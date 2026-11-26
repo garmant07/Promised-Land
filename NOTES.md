@@ -957,6 +957,27 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     `BundledBibleService` remain for deep dives, existing review records and direct API-service
     fallback tests; they were not deleted.
 
+## Round: Formatted built-in Bibles (stage 26) (Nov 2026)
+
+127. **Built-in text keeps source formatting.** The standard-library importer now stores each
+    chapter as ordered blocks (`p`, `m`, `pi`, `nb`, `q1`–`q3`, `d`, `qs`, `qc`, `ms`, `s`, `b`)
+    containing verse markers plus plain, supplied-word and words-of-Jesus runs. `LocalBibleService`
+    exposes those blocks and derives the old flat verse list from them, so the existing reader,
+    reading timer, questions, gate, search and copy paths keep using the same interface. API.Bible
+    chapters have no layout yet. No SwiftData or saved-choice key changed.
+128. **Three complete offline translations.** ASV uses eBible.org `eng-asv_usfm.zip`, KJV uses
+    `eng-kjv2006_usfm.zip`, and BSB uses `engbsb_usfm.zip`. Only the 66 Protestant books are
+    imported. The generated sizes are ASV 5,091,093 bytes, KJV 5,151,373 bytes and BSB 5,585,425
+    bytes: 15,827,891 bytes total, 11,196,815 bytes more than the former flat ASV. This is below the
+    approximately 20 MB limit, so the resources remain uncompressed one-book JSON files.
+129. **Source cleanup and parity.** Footnotes, cross references, Strong's data, parallel-passage
+    lines and unused markup are removed. ASV's stray `[` before Selah is stripped and Selah is a
+    separate `qs` block containing exactly `Selah`. The derived ASV text matches the previously
+    shipped corpus except for Selah and 21 Psalm 119 stanza-ending verses: the old importer had
+    incorrectly appended the following Hebrew letter heading to verses 8 through 168. Those 22
+    headings are now `qc` blocks. The source verse numbers are retained; 16 empty ASV verse markers
+    remain empty rather than being renumbered or invented, and every chapter still contains text.
+
 ## Remove before release
 
 - **`Promised Land/Debug/FullBiblePreview/`** (the whole folder) — the temporary full-Bible preview.

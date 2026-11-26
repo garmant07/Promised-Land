@@ -263,7 +263,7 @@ struct APIBibleServiceTests {
     }
 }
 
-// MARK: - Built-in ASV
+// MARK: - Built-in Bibles
 
 @MainActor
 struct LocalBibleServiceTests {
@@ -283,39 +283,53 @@ struct LocalBibleServiceTests {
         }
     }
 
-    @Test("ASV contains all 66 books and all 1,189 chapters without USFM markup")
+    @Test("Each built-in Bible contains 66 books and 1,189 chapters without USFM markup")
     func completeCorpus() async throws {
         let service = LocalBibleService()
-        var chapters = 0
-        #expect(service.translations == [.asv])
+        #expect(service.translations == [.asv, .kjv, .bsb])
         #expect(BibleCatalog.books.count == 66)
 
-        for book in BibleCatalog.books {
-            for chapter in book.chapterNumbers {
-                let loaded = try? await service.chapter(bookID: book.id, chapter: chapter, translation: .asv)
-                let text = try #require(loaded, "Missing ASV text for \(book.id) \(chapter)")
-                #expect(!text.verses.isEmpty)
-                #expect(text.verses.allSatisfy { !$0.text.contains("\\") && !$0.text.contains("|") && !$0.text.contains("+") })
-                chapters += 1
+        for translation in service.translations {
+            var chapters = 0
+            for book in BibleCatalog.books {
+                for chapter in book.chapterNumbers {
+                    let loaded = try? await service.chapter(bookID: book.id, chapter: chapter, translation: translation)
+                    let text = try #require(loaded, "Missing \(translation.abbreviation) text for \(book.id) \(chapter)")
+                    #expect(!text.verses.isEmpty)
+                    #expect(text.layout?.isEmpty == false)
+                    let storedText = text.layout?.flatMap(\.runs).compactMap(\.displayedText).joined(separator: " ") ?? ""
+                    #expect(!storedText.contains("\\"))
+                    #expect(!storedText.contains("|"))
+                    #expect(!storedText.contains("strong="))
+                    #expect(!storedText.contains("[Selah"))
+                    chapters += 1
+                }
             }
+            #expect(chapters == 1_189)
         }
-        #expect(chapters == 1_189)
     }
 
-    @Test("ASV spot checks match the eBible eng-asv source")
+    @Test("Built-in spot checks match their eBible sources")
     func sourceText() async throws {
         let service = LocalBibleService()
-        let genesis = try await service.chapter(bookID: "genesis", chapter: 1, translation: .asv)
-        let psalm = try await service.chapter(bookID: "psalms", chapter: 23, translation: .asv)
-        let john = try await service.chapter(bookID: "john", chapter: 3, translation: .asv)
+        let expected: [(BibleTranslation, String, String, String, String)] = [
+            (.asv, "In the beginning God created the heavens and the earth.", "Jehovah is my shepherd; I shall not want.", "For God so loved the world, that he gave his only begotten Son, that whosoever believeth on him should not perish, but have eternal life.", "American Standard Version (1901). Public domain."),
+            (.kjv, "In the beginning God created the heaven and the earth.", "The LORD is my shepherd; I shall not want.", "¶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "King James Version. Public domain."),
+            (.bsb, "In the beginning God created the heavens and the earth.", "The LORD is my shepherd; I shall not want.", "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.", "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee."),
+        ]
 
-        #expect(genesis.verses.first { $0.number == 1 }?.text == "In the beginning God created the heavens and the earth.")
-        #expect(psalm.verses.first { $0.number == 1 }?.text == "Jehovah is my shepherd; I shall not want.")
-        #expect(john.verses.first { $0.number == 16 }?.text == "For God so loved the world, that he gave his only begotten Son, that whosoever believeth on him should not perish, but have eternal life.")
-        #expect(john.copyright == "American Standard Version (1901). Public domain.")
+        for (translation, genesisText, psalmText, johnText, notice) in expected {
+            let genesis = try await service.chapter(bookID: "genesis", chapter: 1, translation: translation)
+            let psalm = try await service.chapter(bookID: "psalms", chapter: 23, translation: translation)
+            let john = try await service.chapter(bookID: "john", chapter: 3, translation: translation)
+            #expect(genesis.verses.first { $0.number == 1 }?.text == genesisText)
+            #expect(psalm.verses.first { $0.number == 1 }?.text == psalmText)
+            #expect(john.verses.first { $0.number == 16 }?.text == johnText)
+            #expect(john.copyright == notice)
+        }
     }
 
-    @Test("ASV loads without an API key or a network request")
+    @Test("Every built-in translation loads without an API key or network request")
     func offline() async throws {
         let transport = MockTransport()
         transport.offline = true
@@ -323,12 +337,106 @@ struct LocalBibleServiceTests {
         let api = APIBibleService(key: nil, transport: transport, fallback: local)
         let service = RoutedBibleService(local: local, api: api)
 
-        #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: .asv) == nil)
-        let text = try await service.chapter(bookID: "obadiah", chapter: 1, translation: .asv)
-        #expect(text.translation == "ASV")
-        #expect(text.origin == .bundled)
-        #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: .asv) == text)
+        for translation in TranslationCatalog.builtIn {
+            #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: translation) == nil)
+            let text = try await service.chapter(bookID: "obadiah", chapter: 1, translation: translation)
+            #expect(text.translation == translation.abbreviation)
+            #expect(text.origin == .bundled)
+            #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: translation) == text)
+        }
         #expect(transport.requests.isEmpty)
+    }
+
+    @Test("Built-in layout keeps paragraphs, poetry, titles, Selah, acrostics and Psalm books")
+    func structure() async throws {
+        let service = LocalBibleService()
+        let genesis = try await service.chapter(bookID: "genesis", chapter: 1, translation: .asv)
+        let psalm23 = try await service.chapter(bookID: "psalms", chapter: 23, translation: .asv)
+        let psalm3 = try await service.chapter(bookID: "psalms", chapter: 3, translation: .asv)
+        let psalm119 = try await service.chapter(bookID: "psalms", chapter: 119, translation: .asv)
+
+        #expect(genesis.layout?.filter { $0.kind == "p" }.count ?? 0 > 1)
+        #expect(genesis.layout?.flatMap(\.runs).contains { $0.italic != nil } == true)
+        #expect(psalm23.layout?.contains { $0.kind == "q1" || $0.kind == "q2" } == true)
+        #expect(psalm3.title == "A Psalm of David, when he fled from Absalom his son.")
+        #expect(psalm3.layout?.filter { $0.kind == "qs" }.allSatisfy { $0.runs.compactMap(\.displayedText) == ["Selah"] } == true)
+        #expect(psalm119.layout?.filter { $0.kind == "qc" }.count == 22)
+
+        for (chapter, bookName) in [(1, "BOOK I"), (42, "BOOK II"), (73, "BOOK III"), (90, "BOOK IV"), (107, "BOOK V")] {
+            for translation in TranslationCatalog.builtIn {
+                let psalm = try await service.chapter(bookID: "psalms", chapter: chapter, translation: translation)
+                #expect(psalm.layout?.first?.kind == "ms")
+                #expect(psalm.layout?.first?.runs.first?.displayedText == bookName)
+            }
+        }
+
+        var asvHasSectionHeading = false
+        var bsbHasSectionHeading = false
+        for book in BibleCatalog.books {
+            for chapter in book.chapterNumbers {
+                let asv = try await service.chapter(bookID: book.id, chapter: chapter, translation: .asv)
+                let bsb = try await service.chapter(bookID: book.id, chapter: chapter, translation: .bsb)
+                asvHasSectionHeading = asvHasSectionHeading || (asv.layout?.contains { $0.kind == "s" } == true)
+                bsbHasSectionHeading = bsbHasSectionHeading || (bsb.layout?.contains { $0.kind == "s" } == true)
+            }
+        }
+        #expect(!asvHasSectionHeading)
+        #expect(bsbHasSectionHeading)
+    }
+
+    @Test("KJV epistle subscriptions are complete colophons")
+    func kjvColophons() async throws {
+        let service = LocalBibleService()
+        let secondThessalonians = try await service.chapter(bookID: "2thessalonians", chapter: 3, translation: .kjv)
+        let colophon = try #require(secondThessalonians.layout?.first { $0.kind == "colophon" })
+        #expect(colophon.runs.compactMap(\.displayedText).joined(separator: " ") == "The second epistle to the Thessalonians was written from Athens.")
+
+        var count = 0
+        var hasSectionHeading = false
+        for book in BibleCatalog.books {
+            for chapter in book.chapterNumbers {
+                let text = try await service.chapter(bookID: book.id, chapter: chapter, translation: .kjv)
+                for block in text.layout ?? [] {
+                    hasSectionHeading = hasSectionHeading || block.kind == "s"
+                    if block.kind == "colophon" {
+                        count += 1
+                        #expect(block.runs.compactMap(\.displayedText).joined(separator: " ").hasSuffix("."))
+                    }
+                }
+            }
+        }
+        #expect(count == 14)
+        #expect(!hasSectionHeading)
+    }
+
+    @Test("ASV block-derived text matches the previously shipped flat corpus")
+    func asvParity() async throws {
+        let service = LocalBibleService()
+        var hash: UInt64 = 14_695_981_039_346_656_037
+        for (book, code) in zip(BibleCatalog.books, USFM.codes) {
+            for chapter in book.chapterNumbers {
+                let text = try await service.chapter(bookID: book.id, chapter: chapter, translation: .asv)
+                var currentVerse: Int?
+                var selahVerses = Set<Int>()
+                for block in text.layout ?? [] {
+                    for run in block.runs {
+                        if let verse = run.verse { currentVerse = verse }
+                    }
+                    if block.kind == "qs", let currentVerse { selahVerses.insert(currentVerse) }
+                }
+                for verse in text.verses {
+                    // Selah was intentionally removed from verse text. Psalm 119 letter headings were
+                    // incorrectly appended to these verses by the old flat importer.
+                    if (code == "PSA" && chapter == 119 && stride(from: 8, through: 168, by: 8).contains(verse.number)) || selahVerses.contains(verse.number) {
+                        continue
+                    }
+                    for byte in "\(code)|\(chapter)|\(verse.number)|\(verse.text)\n".utf8 {
+                        hash = (hash ^ UInt64(byte)) &* 1_099_511_628_211
+                    }
+                }
+            }
+        }
+        #expect(hash == 725_412_299_698_161_638)
     }
 
     @Test("ASV uses the current finish flow and switching text updates the session word count")

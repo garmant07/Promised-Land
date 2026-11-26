@@ -48,7 +48,8 @@ final class LocalBibleService: BibleService {
               let book = loadsBook ? loadBook(code: code, folder: folder, translation: translation) : cachedBook(code: code, translation: translation),
               let localChapter = book.chapters[String(chapter)] else { return nil }
         return ChapterText(bookID: bookID, chapter: chapter, translation: translation.abbreviation,
-                           verses: localChapter.verses.map { Verse(number: $0.n, text: $0.t) },
+                           verses: localChapter.derivedVerses, title: localChapter.title,
+                           layout: localChapter.blocks,
                            copyright: translation.chapterNotice, fetched: .distantPast, origin: .bundled)
     }
 
@@ -119,10 +120,29 @@ private struct LocalBook: Decodable {
 
 private struct LocalChapter: Decodable {
     let title: String?
-    let verses: [LocalVerse]
-}
+    let blocks: [PassageBlock]
 
-private struct LocalVerse: Decodable {
-    let n: Int
-    let t: String
+    var derivedVerses: [Verse] {
+        var result: [(number: Int, text: [String])] = []
+        let textKinds = Set(["p", "m", "pi", "nb", "q1", "q2", "q3"])
+        for block in blocks where textKinds.contains(block.kind) {
+            for run in block.runs {
+                if let number = run.verse {
+                    result.append((number, []))
+                } else if let text = run.displayedText, !result.isEmpty {
+                    result[result.count - 1].text.append(text)
+                }
+            }
+        }
+        return result.map { item in
+            let text = item.text.reduce(into: "") { joined, run in
+                if joined.isEmpty || run.hasPrefix("-") {
+                    joined += run
+                } else {
+                    joined += " " + run
+                }
+            }
+            return Verse(number: item.number, text: text)
+        }
+    }
 }
