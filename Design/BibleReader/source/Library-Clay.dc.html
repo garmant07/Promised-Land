@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library · Clay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #8C5847;color: #FBEFE2;font-family: 'Bricolage Grotesque', system-ui, sans-serif;padding: 54px 20px 0;box-sizing: border-box">
+<div style="display: flex;justify-content: space-between;align-items: center">
+<button aria-label="Back to island" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #7A4A3B;color: #FBEFE2;display: flex;align-items: center;justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="display: flex;gap: 8px">
+<span style="height: 44px;padding: 0 14px;border-radius: 22px;background: #7A4A3B;display: flex;align-items: center;gap: 6px;font-size: 15px;font-weight: 800; color: #FBEFE2"><svg width="16" height="16" viewBox="0 0 24 24" fill="#C9643F" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 3 2-1-3 0-5 0-7z"></path></svg>4 days</span>
+<button aria-label="Search the Bible" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #7A4A3B;color: #FBEFE2;display: flex;align-items: center;justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+</div>
+</div>
+<h1 style="margin: 18px 0 4px;font-size: 42px;font-weight: 800;line-height: 1;letter-spacing: -0.5px">The Library</h1>
+<div style="font-size: 15px;color: #EAD3C2">Take a book down. Each one builds its own place.</div>
+<a href="Genesis-Clay.dc.html" style="margin-top: 18px;height: 148px;border-radius: 28px;background: #6E3F31;color: #FBEFE2;display: flex;overflow: hidden;text-decoration: none;position: relative">
+<svg viewBox="0 0 140 148" width="140" height="148" aria-hidden="true" style="flex: none">
+<rect width="140" height="148" fill="#F3D9A8"></rect>
+<circle cx="96" cy="40" r="20" fill="#F2AE4E"></circle>
+<path d="M0 84C40 64 80 92 140 74V148H0Z" fill="#8FA866"></path>
+<rect x="34" y="70" width="7" height="34" rx="3" fill="#7A4E32"></rect>
+<circle cx="38" cy="66" r="18" fill="#6E9450"></circle>
+<path d="M90 148C110 120 120 112 140 110V148Z" fill="#6E3F31"></path>
+</svg>
+<span style="flex: 1;padding: 20px 16px;display: flex;flex-direction: column">
+<span style="font-size: 13px;font-weight: 600;letter-spacing: 1.4px;color: #F1DCC6">CONTINUE READING</span>
+<span style="font-size: 28px;font-weight: 800;margin-top: 4px">Genesis 15</span>
+<span style="margin-top: auto;display: flex;align-items: center;gap: 10px"><span style="flex: 1;height: 5px;border-radius: 3px;background: #7A4F3B; color: #FBEFE2"><span style="display: block;width: 28%;height: 5px;border-radius: 3px;background: #F2AE4E; color: #3B2417"></span></span><span style="font-size: 13px">14/50</span></span>
+</span>
+<span style="position: absolute;right: 14px;top: 16px;width: 40px;height: 40px;border-radius: 20px;background: #4E2C20;display: flex;align-items: center;justify-content: center; color: #FBEFE2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+<div style="display: flex;gap: 8px;margin-top: 18px;overflow: hidden">
+<span style="padding: 9px 14px;border-radius: 18px;background: #FBEFE2;color: #3B2417;font-size: 14px;font-weight: 600;white-space: nowrap">All books</span>
+<span style="padding: 9px 14px;border-radius: 18px;background: #7A4A3B;font-size: 14px;font-weight: 600;white-space: nowrap; color: #FBEFE2">In progress</span>
+<span style="padding: 9px 14px;border-radius: 18px;background: #7A4A3B;font-size: 14px;font-weight: 600;white-space: nowrap; color: #FBEFE2">Read again</span>
+<span style="padding: 9px 14px;border-radius: 18px;background: #7A4A3B;font-size: 14px;font-weight: 600;white-space: nowrap; color: #FBEFE2">Journals</span>
+</div>
+<sc-for list="{{shelves}}" as="s" hint-placeholder-count="2">
+<div style="display: flex;justify-content: space-between;align-items: baseline;margin: 22px 2px 10px"><span style="font-size: 22px;font-weight: 800">{{s.name}}</span><span style="font-size: 13px;color: #EAD3C2">{{s.progress}}</span></div>
+<div style="display: flex;gap: 8px;align-items: flex-end">
+<sc-for list="{{s.books}}" as="b" hint-placeholder-count="5">
+<button aria-label="{{b.label}}" style="width: 58px;height: {{b.h}};flex: none;border-radius: 12px;border: 0;background: {{s.color}};color: #FBEFE2;font-family: inherit;position: relative;overflow: hidden;padding: 0">
+<span style="position: absolute;left: 0;right: 0;bottom: 0;height: {{b.fill}};background: {{b.fillColor}}"></span>
+<span style="position: absolute;left: 50%;top: 50%;transform: translate(-50%, -50%) rotate(-90deg);white-space: nowrap;font-size: 15px;font-weight: 800">{{b.name}}</span>
+</button>
+</sc-for>
+</div>
+<div aria-hidden="true" style="height: 8px;border-radius: 4px;background: #C79B72;margin-top: 2px; color: #3B2417"></div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const b = (name, h, fill, fillColor, label) => ({ name, h: h + 'px', fill: fill + '%', fillColor, label });
+return {
+shelves: [
+{ name: 'The Law', progress: '14 of 187 chapters', color: '#E7B9A3', books: [
+b('Genesis', 150, 28, '#A9BE7E', 'Genesis, 14 of 50 chapters read'),
+b('Exodus', 138, 0, '#A9BE7E', 'Exodus, not started'),
+b('Leviticus', 126, 0, '#A9BE7E', 'Leviticus, not started'),
+b('Numbers', 142, 0, '#A9BE7E', 'Numbers, not started'),
+b('Deuteronomy', 146, 0, '#A9BE7E', 'Deuteronomy, not started')
+] },
+{ name: 'History', progress: '0 of 249 chapters', color: '#DDB7A0', books: [
+b('Joshua', 140, 0, '#A9BE7E', 'Joshua'),
+b('Judges', 134, 0, '#A9BE7E', 'Judges'),
+b('Ruth', 112, 0, '#A9BE7E', 'Ruth'),
+b('1 Samuel', 146, 0, '#A9BE7E', '1 Samuel'),
+b('2 Samuel', 138, 0, '#A9BE7E', '2 Samuel')
+] }
+]
+};
+}
+}
+</script>
+</body>
+</html>

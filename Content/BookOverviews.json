@@ -1,0 +1,2058 @@
+{
+ "source": "Book overviews for the book opening page. Unreviewed. 'verse' is a reference only: the app shows that verse in the reader's selected translation (ASV, KJV, BSB, or an API translation), never stored text.",
+ "books": [
+  {
+   "id": "genesis",
+   "usfm": "GEN",
+   "name": "Genesis",
+   "section": "The Law",
+   "about": "The book of beginnings: creation, the first families, and God's promise to bless every nation through Abraham.",
+   "writtenBy": "By tradition, Moses. The book doesn't say.",
+   "writtenTo": "Israel, about to enter the promised land.",
+   "covers": "Creation to Joseph in Egypt.",
+   "lookFor": "God's promise, kept for every generation.",
+   "verse": {
+    "book": "GEN",
+    "ref": "12:3"
+   },
+   "parts": [
+    {
+     "chapters": "1–11",
+     "title": "Beginnings",
+     "detail": "Creation, the fall, the flood, Babel."
+    },
+    {
+     "chapters": "12–50",
+     "title": "The family of promise",
+     "detail": "Abraham, Isaac, Jacob, Joseph."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "exodus",
+   "usfm": "EXO",
+   "name": "Exodus",
+   "section": "The Law",
+   "about": "God rescues Israel from slavery in Egypt, gives his law at Mount Sinai, and comes to live among his people.",
+   "writtenBy": "By tradition, Moses.",
+   "writtenTo": "Israel, the people God brought out of Egypt.",
+   "covers": "Slavery in Egypt to the tabernacle at Sinai.",
+   "lookFor": "God's presence living among his people.",
+   "verse": {
+    "book": "EXO",
+    "ref": "40:34"
+   },
+   "parts": [
+    {
+     "chapters": "1–18",
+     "title": "Rescued from Egypt",
+     "detail": "Moses, the plagues, the Red Sea."
+    },
+    {
+     "chapters": "19–24",
+     "title": "The covenant at Sinai",
+     "detail": "The ten commandments."
+    },
+    {
+     "chapters": "25–40",
+     "title": "The tabernacle",
+     "detail": "Built, then filled with God's glory."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "leviticus",
+   "usfm": "LEV",
+   "name": "Leviticus",
+   "section": "The Law",
+   "about": "How a holy God can live among his people: offerings, priests, the Day of Atonement, and a call to holy living.",
+   "writtenBy": "By tradition, Moses.",
+   "writtenTo": "Israel's priests and people at Sinai.",
+   "covers": "Israel's time camped at Mount Sinai.",
+   "lookFor": "Holiness in every part of life.",
+   "verse": {
+    "book": "LEV",
+    "ref": "19:2"
+   },
+   "parts": [
+    {
+     "chapters": "1–10",
+     "title": "Offerings and priests",
+     "detail": "How to draw near to God."
+    },
+    {
+     "chapters": "11–16",
+     "title": "Clean and unclean",
+     "detail": "Ending with the Day of Atonement."
+    },
+    {
+     "chapters": "17–27",
+     "title": "A holy people",
+     "detail": "Love, feasts, the jubilee."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "numbers",
+   "usfm": "NUM",
+   "name": "Numbers",
+   "section": "The Law",
+   "about": "Israel's years in the wilderness: counted at Sinai, turned back by unbelief, and led to the edge of the promised land.",
+   "writtenBy": "By tradition, Moses.",
+   "writtenTo": "Israel, the new generation.",
+   "covers": "Sinai to the plains of Moab.",
+   "lookFor": "God's faithfulness when his people grumble.",
+   "verse": {
+    "book": "NUM",
+    "ref": "6:24"
+   },
+   "parts": [
+    {
+     "chapters": "1–10",
+     "title": "Ready at Sinai",
+     "detail": "The census and the camp."
+    },
+    {
+     "chapters": "11–25",
+     "title": "In the wilderness",
+     "detail": "The spies, rebellion, the bronze serpent."
+    },
+    {
+     "chapters": "26–36",
+     "title": "A new generation",
+     "detail": "A second census, ready for the land."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "deuteronomy",
+   "usfm": "DEU",
+   "name": "Deuteronomy",
+   "section": "The Law",
+   "about": "Moses' farewell speeches on the edge of the promised land, calling Israel to love God and keep his covenant.",
+   "writtenBy": "Moses' speeches, by tradition. His death is told by another.",
+   "writtenTo": "Israel, about to cross the Jordan.",
+   "covers": "Moses' last days, on the plains of Moab.",
+   "lookFor": "Loving God with all your heart.",
+   "verse": {
+    "book": "DEU",
+    "ref": "6:5"
+   },
+   "parts": [
+    {
+     "chapters": "1–4",
+     "title": "Looking back",
+     "detail": "Forty years remembered."
+    },
+    {
+     "chapters": "5–26",
+     "title": "The law retold",
+     "detail": "The ten commandments and the great command."
+    },
+    {
+     "chapters": "27–34",
+     "title": "Choose life",
+     "detail": "Blessings, curses, Moses' death."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "joshua",
+   "usfm": "JOS",
+   "name": "Joshua",
+   "section": "History",
+   "about": "Joshua leads Israel across the Jordan into the promised land, and the land is shared out among the tribes.",
+   "writtenBy": "Not named. By tradition, Joshua.",
+   "writtenTo": "Israel, settled in the land.",
+   "covers": "Crossing the Jordan to Joshua's death.",
+   "lookFor": "Every promise of God kept.",
+   "verse": {
+    "book": "JOS",
+    "ref": "21:45"
+   },
+   "parts": [
+    {
+     "chapters": "1–12",
+     "title": "Into the land",
+     "detail": "The Jordan crossing, Jericho."
+    },
+    {
+     "chapters": "13–21",
+     "title": "Sharing the land",
+     "detail": "Each tribe's inheritance."
+    },
+    {
+     "chapters": "22–24",
+     "title": "Joshua's farewell",
+     "detail": "Choose whom you will serve."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "judges",
+   "usfm": "JDG",
+   "name": "Judges",
+   "section": "History",
+   "about": "After Joshua, Israel keeps turning from God. Each time they cry out, God raises up a judge to rescue them.",
+   "writtenBy": "Not named. By tradition, Samuel.",
+   "writtenTo": "Israel, before it had a king.",
+   "covers": "From Joshua's death to before the kings.",
+   "lookFor": "The cycle of turning away and rescue.",
+   "verse": {
+    "book": "JDG",
+    "ref": "21:25"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "An unfinished task",
+     "detail": "Why the cycle begins."
+    },
+    {
+     "chapters": "3–16",
+     "title": "The judges",
+     "detail": "Deborah, Gideon, Samson."
+    },
+    {
+     "chapters": "17–21",
+     "title": "Israel at its lowest",
+     "detail": "No king, and no faithfulness."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ruth",
+   "usfm": "RUT",
+   "name": "Ruth",
+   "section": "History",
+   "about": "A Moabite widow stays loyal to her mother-in-law, and God provides a redeemer, Boaz, in the family line of King David.",
+   "writtenBy": "Not named.",
+   "writtenTo": "Israel.",
+   "covers": "The days of the judges, in Bethlehem.",
+   "lookFor": "Loyal kindness, and a family redeemer.",
+   "verse": {
+    "book": "RUT",
+    "ref": "1:16"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "Loss and loyalty",
+     "detail": "Naomi and Ruth return home."
+    },
+    {
+     "chapters": "2–3",
+     "title": "Ruth and Boaz",
+     "detail": "Gleaning in the fields."
+    },
+    {
+     "chapters": "4",
+     "title": "Redeemed",
+     "detail": "A son, and David's family line."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1samuel",
+   "usfm": "1SA",
+   "name": "1 Samuel",
+   "section": "History",
+   "about": "Israel asks for a king. Samuel anoints Saul, then David, the shepherd who trusts God while Saul turns against him.",
+   "writtenBy": "Not named. By tradition, Samuel and others.",
+   "writtenTo": "Israel.",
+   "covers": "Samuel's birth to Saul's death.",
+   "lookFor": "God sees the heart.",
+   "verse": {
+    "book": "1SA",
+    "ref": "16:7"
+   },
+   "parts": [
+    {
+     "chapters": "1–7",
+     "title": "Samuel",
+     "detail": "Hannah's prayer, a prophet for Israel."
+    },
+    {
+     "chapters": "8–15",
+     "title": "Saul",
+     "detail": "The first king, and his fall."
+    },
+    {
+     "chapters": "16–31",
+     "title": "David",
+     "detail": "Goliath, friendship, and flight."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2samuel",
+   "usfm": "2SA",
+   "name": "2 Samuel",
+   "section": "History",
+   "about": "David becomes king of all Israel. God promises him a lasting kingdom, but David's sin brings sorrow to his family.",
+   "writtenBy": "Not named.",
+   "writtenTo": "Israel.",
+   "covers": "David's reign.",
+   "lookFor": "God's promise of a king forever.",
+   "verse": {
+    "book": "2SA",
+    "ref": "7:16"
+   },
+   "parts": [
+    {
+     "chapters": "1–10",
+     "title": "The kingdom grows",
+     "detail": "Jerusalem, the ark, God's promise."
+    },
+    {
+     "chapters": "11–20",
+     "title": "Sin and sorrow",
+     "detail": "Bathsheba, and family troubles."
+    },
+    {
+     "chapters": "21–24",
+     "title": "Closing words",
+     "detail": "David's songs and last acts."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1kings",
+   "usfm": "1KI",
+   "name": "1 Kings",
+   "section": "History",
+   "about": "Solomon builds the temple, then the kingdom splits in two. The prophet Elijah calls Israel back to God.",
+   "writtenBy": "Not named. By tradition, Jeremiah.",
+   "writtenTo": "God's people, likely in exile.",
+   "covers": "Solomon to the days of Elijah.",
+   "lookFor": "Faithfulness to God, or turning to idols.",
+   "verse": {
+    "book": "1KI",
+    "ref": "18:39"
+   },
+   "parts": [
+    {
+     "chapters": "1–11",
+     "title": "Solomon",
+     "detail": "Wisdom, the temple, and a divided heart."
+    },
+    {
+     "chapters": "12–16",
+     "title": "Two kingdoms",
+     "detail": "Israel and Judah split."
+    },
+    {
+     "chapters": "17–22",
+     "title": "Elijah",
+     "detail": "Fire on Mount Carmel."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2kings",
+   "usfm": "2KI",
+   "name": "2 Kings",
+   "section": "History",
+   "about": "Elisha's ministry and the long decline of both kingdoms, until Israel falls to Assyria and Judah to Babylon.",
+   "writtenBy": "Not named. By tradition, Jeremiah.",
+   "writtenTo": "God's people in exile.",
+   "covers": "Elijah taken up to the exile in Babylon.",
+   "lookFor": "Kings measured by their faithfulness.",
+   "verse": {
+    "book": "2KI",
+    "ref": "23:25"
+   },
+   "parts": [
+    {
+     "chapters": "1–8",
+     "title": "Elisha",
+     "detail": "Miracles and mercy."
+    },
+    {
+     "chapters": "9–17",
+     "title": "Israel falls",
+     "detail": "Its last kings and exile."
+    },
+    {
+     "chapters": "18–25",
+     "title": "Judah falls",
+     "detail": "Hezekiah, Josiah, Babylon."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1chronicles",
+   "usfm": "1CH",
+   "name": "1 Chronicles",
+   "section": "History",
+   "about": "Israel's story retold from Adam to David, with family records and David's preparations for the temple.",
+   "writtenBy": "Not named. By tradition, Ezra.",
+   "writtenTo": "Jews returned from exile.",
+   "covers": "Adam to the death of David.",
+   "lookFor": "God's people and their worship.",
+   "verse": {
+    "book": "1CH",
+    "ref": "16:34"
+   },
+   "parts": [
+    {
+     "chapters": "1–9",
+     "title": "Family records",
+     "detail": "From Adam to the return."
+    },
+    {
+     "chapters": "10–21",
+     "title": "David's reign",
+     "detail": "The ark comes to Jerusalem."
+    },
+    {
+     "chapters": "22–29",
+     "title": "Ready for the temple",
+     "detail": "Plans, people and gifts."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2chronicles",
+   "usfm": "2CH",
+   "name": "2 Chronicles",
+   "section": "History",
+   "about": "From Solomon's temple to Judah's exile, told with a focus on worship and the kings who sought God.",
+   "writtenBy": "Not named. By tradition, Ezra.",
+   "writtenTo": "Jews returned from exile.",
+   "covers": "Solomon to the decree of Cyrus.",
+   "lookFor": "Humble prayer and turning back to God.",
+   "verse": {
+    "book": "2CH",
+    "ref": "7:14"
+   },
+   "parts": [
+    {
+     "chapters": "1–9",
+     "title": "Solomon",
+     "detail": "The temple built and filled."
+    },
+    {
+     "chapters": "10–36",
+     "title": "Judah's kings",
+     "detail": "Revival, decline, exile, and return."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ezra",
+   "usfm": "EZR",
+   "name": "Ezra",
+   "section": "History",
+   "about": "Exiles come home from Babylon, rebuild the temple, and Ezra the scribe teaches them God's law.",
+   "writtenBy": "Not named. By tradition, Ezra.",
+   "writtenTo": "Jews back in Jerusalem.",
+   "covers": "Cyrus's decree to Ezra's reforms.",
+   "lookFor": "God moving kings to keep his word.",
+   "verse": {
+    "book": "EZR",
+    "ref": "7:10"
+   },
+   "parts": [
+    {
+     "chapters": "1–6",
+     "title": "The temple rebuilt",
+     "detail": "The first return home."
+    },
+    {
+     "chapters": "7–10",
+     "title": "Ezra returns",
+     "detail": "Teaching and repentance."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "nehemiah",
+   "usfm": "NEH",
+   "name": "Nehemiah",
+   "section": "History",
+   "about": "Nehemiah leads the rebuilding of Jerusalem's walls despite opposition, and the people renew their covenant with God.",
+   "writtenBy": "Nehemiah, largely in his own words.",
+   "writtenTo": "Jews in Jerusalem.",
+   "covers": "Jerusalem's walls rebuilt.",
+   "lookFor": "Prayer joined with hard work.",
+   "verse": {
+    "book": "NEH",
+    "ref": "8:10"
+   },
+   "parts": [
+    {
+     "chapters": "1–7",
+     "title": "Rebuilding the wall",
+     "detail": "Prayer, plans and opposition."
+    },
+    {
+     "chapters": "8–13",
+     "title": "Renewing the people",
+     "detail": "The law read, a covenant made."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "esther",
+   "usfm": "EST",
+   "name": "Esther",
+   "section": "History",
+   "about": "A Jewish queen in Persia risks her life to save her people. God is never named, yet his care is everywhere.",
+   "writtenBy": "Not named.",
+   "writtenTo": "Jews, explaining the feast of Purim.",
+   "covers": "The court of the king of Persia.",
+   "lookFor": "God's quiet care behind events.",
+   "verse": {
+    "book": "EST",
+    "ref": "4:14"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Esther becomes queen",
+     "detail": "A young woman in the palace."
+    },
+    {
+     "chapters": "3–7",
+     "title": "Courage",
+     "detail": "Haman's plot, Esther's request."
+    },
+    {
+     "chapters": "8–10",
+     "title": "Rescue",
+     "detail": "Sorrow turned to joy: Purim."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "job",
+   "usfm": "JOB",
+   "name": "Job",
+   "section": "Poetry & Wisdom",
+   "about": "A good man loses everything. His friends argue about why, until God himself answers Job out of the whirlwind.",
+   "writtenBy": "Not named.",
+   "writtenTo": "All who suffer and ask why.",
+   "covers": "Job's suffering and restoration.",
+   "lookFor": "Trusting God beyond our understanding.",
+   "verse": {
+    "book": "JOB",
+    "ref": "19:25"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Job is tested",
+     "detail": "Loss upon loss."
+    },
+    {
+     "chapters": "3–37",
+     "title": "The debate",
+     "detail": "Job, his friends, and Elihu."
+    },
+    {
+     "chapters": "38–42",
+     "title": "God speaks",
+     "detail": "Job is humbled and restored."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "psalms",
+   "usfm": "PSA",
+   "name": "Psalms",
+   "section": "Poetry & Wisdom",
+   "about": "Israel's songbook: 150 prayers and songs of praise, sorrow, thanks and trust, for every season of life.",
+   "writtenBy": "Many writers: David, Asaph, the sons of Korah and others.",
+   "writtenTo": "God's people, for worship.",
+   "covers": "Five books of songs and prayers.",
+   "lookFor": "Honest prayer that turns to trust.",
+   "verse": {
+    "book": "PSA",
+    "ref": "23:1"
+   },
+   "parts": [
+    {
+     "chapters": "1–41",
+     "title": "Book I",
+     "detail": "Mostly David's prayers."
+    },
+    {
+     "chapters": "42–72",
+     "title": "Book II",
+     "detail": "The sons of Korah, David."
+    },
+    {
+     "chapters": "73–89",
+     "title": "Book III",
+     "detail": "Asaph and others."
+    },
+    {
+     "chapters": "90–106",
+     "title": "Book IV",
+     "detail": "Beginning with Moses' prayer."
+    },
+    {
+     "chapters": "107–150",
+     "title": "Book V",
+     "detail": "Ending in a burst of praise."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "proverbs",
+   "usfm": "PRO",
+   "name": "Proverbs",
+   "section": "Poetry & Wisdom",
+   "about": "Short sayings of wisdom for everyday life: words, work, money, friendship and family, rooted in fearing God.",
+   "writtenBy": "Mostly Solomon, with Agur and King Lemuel.",
+   "writtenTo": "The young, and all who want wisdom.",
+   "covers": "Wisdom for daily life.",
+   "lookFor": "Where true wisdom begins.",
+   "verse": {
+    "book": "PRO",
+    "ref": "1:7"
+   },
+   "parts": [
+    {
+     "chapters": "1–9",
+     "title": "A father's call",
+     "detail": "Choose wisdom."
+    },
+    {
+     "chapters": "10–29",
+     "title": "Wise sayings",
+     "detail": "Solomon and the wise."
+    },
+    {
+     "chapters": "30–31",
+     "title": "Last words",
+     "detail": "Agur, Lemuel, the worthy woman."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ecclesiastes",
+   "usfm": "ECC",
+   "name": "Ecclesiastes",
+   "section": "Poetry & Wisdom",
+   "about": "The Preacher searches for meaning under the sun and finds it all vanity, until he turns to fearing God.",
+   "writtenBy": "\"The Preacher\", by tradition Solomon.",
+   "writtenTo": "Anyone searching for meaning.",
+   "covers": "Life's limits, and what lasts.",
+   "lookFor": "What gives life meaning.",
+   "verse": {
+    "book": "ECC",
+    "ref": "12:13"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "All is vanity",
+     "detail": "The search begins."
+    },
+    {
+     "chapters": "3–11",
+     "title": "Under the sun",
+     "detail": "Time, work, wisdom, joy."
+    },
+    {
+     "chapters": "12",
+     "title": "The conclusion",
+     "detail": "Remember your Creator."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "songofsongs",
+   "usfm": "SNG",
+   "name": "Song of Songs",
+   "section": "Poetry & Wisdom",
+   "about": "Poems of love between a bride and her beloved. Many also read it as a picture of God's love for his people.",
+   "writtenBy": "Linked to Solomon by its title.",
+   "writtenTo": "Readers who treasure love.",
+   "covers": "Courtship and wedding.",
+   "lookFor": "Love as a gift worth guarding.",
+   "verse": {
+    "book": "SNG",
+    "ref": "8:6"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "Longing",
+     "detail": "Courtship and desire."
+    },
+    {
+     "chapters": "4–5",
+     "title": "Together and apart",
+     "detail": "The wedding and a search."
+    },
+    {
+     "chapters": "6–8",
+     "title": "Lasting love",
+     "detail": "Love strong as death."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "isaiah",
+   "usfm": "ISA",
+   "name": "Isaiah",
+   "section": "The Prophets",
+   "about": "Isaiah warns Judah of judgment and comforts them with hope: a suffering servant, and new heavens and a new earth.",
+   "writtenBy": "Isaiah (1:1). Some see later writers too.",
+   "writtenTo": "Judah and Jerusalem.",
+   "covers": "Judah under four kings, and visions beyond.",
+   "lookFor": "The servant who suffers for others.",
+   "verse": {
+    "book": "ISA",
+    "ref": "53:5"
+   },
+   "parts": [
+    {
+     "chapters": "1–39",
+     "title": "Judgment",
+     "detail": "The Holy One of Israel."
+    },
+    {
+     "chapters": "40–55",
+     "title": "Comfort",
+     "detail": "The servant of Jehovah."
+    },
+    {
+     "chapters": "56–66",
+     "title": "New creation",
+     "detail": "New heavens and a new earth."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "jeremiah",
+   "usfm": "JER",
+   "name": "Jeremiah",
+   "section": "The Prophets",
+   "about": "The weeping prophet warns Judah for forty years, sees Jerusalem fall, and promises a new covenant written on the heart.",
+   "writtenBy": "Jeremiah, with his scribe Baruch.",
+   "writtenTo": "Judah, before and after Jerusalem fell.",
+   "covers": "Jerusalem's last years and its fall.",
+   "lookFor": "A new covenant on the heart.",
+   "verse": {
+    "book": "JER",
+    "ref": "31:31"
+   },
+   "parts": [
+    {
+     "chapters": "1–25",
+     "title": "Warnings",
+     "detail": "Calls to turn back."
+    },
+    {
+     "chapters": "26–45",
+     "title": "Suffering and fall",
+     "detail": "Jeremiah's trials, Jerusalem falls."
+    },
+    {
+     "chapters": "46–52",
+     "title": "The nations",
+     "detail": "Messages abroad, the fall retold."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "lamentations",
+   "usfm": "LAM",
+   "name": "Lamentations",
+   "section": "The Prophets",
+   "about": "Five poems of grief over Jerusalem's destruction, with a bright thread of hope in God's mercy.",
+   "writtenBy": "Not named. By tradition, Jeremiah.",
+   "writtenTo": "Survivors of Jerusalem's fall.",
+   "covers": "Jerusalem in ruins.",
+   "lookFor": "Hope in the middle of grief.",
+   "verse": {
+    "book": "LAM",
+    "ref": "3:22–23"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "The city mourns",
+     "detail": "Jerusalem's sorrow."
+    },
+    {
+     "chapters": "3",
+     "title": "Hope in the dark",
+     "detail": "New mercies every morning."
+    },
+    {
+     "chapters": "4–5",
+     "title": "Remember us",
+     "detail": "A prayer for restoration."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ezekiel",
+   "usfm": "EZK",
+   "name": "Ezekiel",
+   "section": "The Prophets",
+   "about": "A priest in exile sees God's glory leave the temple, then visions of dry bones living again and a new temple.",
+   "writtenBy": "Ezekiel, a priest (1:3).",
+   "writtenTo": "Exiles in Babylon.",
+   "covers": "Before and after Jerusalem's fall.",
+   "lookFor": "God making his name known.",
+   "verse": {
+    "book": "EZK",
+    "ref": "36:26"
+   },
+   "parts": [
+    {
+     "chapters": "1–24",
+     "title": "Judgment",
+     "detail": "Jerusalem will fall."
+    },
+    {
+     "chapters": "25–32",
+     "title": "The nations",
+     "detail": "Messages to Israel's neighbors."
+    },
+    {
+     "chapters": "33–48",
+     "title": "Restoration",
+     "detail": "Dry bones, a new heart, a new temple."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "daniel",
+   "usfm": "DAN",
+   "name": "Daniel",
+   "section": "The Prophets",
+   "about": "Daniel and his friends stay faithful in Babylon, through the furnace and lions' den, and Daniel sees God's kingdom coming.",
+   "writtenBy": "By tradition, Daniel.",
+   "writtenTo": "God's people under foreign rule.",
+   "covers": "The courts of Babylon and Persia.",
+   "lookFor": "God rules over every kingdom.",
+   "verse": {
+    "book": "DAN",
+    "ref": "2:44"
+   },
+   "parts": [
+    {
+     "chapters": "1–6",
+     "title": "Faith in Babylon",
+     "detail": "The furnace and the lions' den."
+    },
+    {
+     "chapters": "7–12",
+     "title": "Visions",
+     "detail": "Kingdoms rise, God's kingdom lasts."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "hosea",
+   "usfm": "HOS",
+   "name": "Hosea",
+   "section": "The Prophets",
+   "about": "God tells Hosea to marry an unfaithful wife, a living picture of Israel's unfaithfulness and God's faithful love.",
+   "writtenBy": "Hosea (1:1).",
+   "writtenTo": "The northern kingdom of Israel.",
+   "covers": "Israel's last years before Assyria.",
+   "lookFor": "Love that will not let go.",
+   "verse": {
+    "book": "HOS",
+    "ref": "6:6"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "Hosea's marriage",
+     "detail": "A picture of God and Israel."
+    },
+    {
+     "chapters": "4–14",
+     "title": "God's case and his love",
+     "detail": "Judgment, then healing."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "joel",
+   "usfm": "JOL",
+   "name": "Joel",
+   "section": "The Prophets",
+   "about": "A plague of locusts becomes a call to return to God, with a promise that he will pour out his Spirit on all people.",
+   "writtenBy": "Joel (1:1).",
+   "writtenTo": "Judah.",
+   "covers": "The day of Jehovah.",
+   "lookFor": "The Spirit poured out on all.",
+   "verse": {
+    "book": "JOL",
+    "ref": "2:28"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "The locusts",
+     "detail": "A land stripped bare."
+    },
+    {
+     "chapters": "2",
+     "title": "Return to me",
+     "detail": "Rend your heart."
+    },
+    {
+     "chapters": "3",
+     "title": "Judgment and blessing",
+     "detail": "God dwells with his people."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "amos",
+   "usfm": "AMO",
+   "name": "Amos",
+   "section": "The Prophets",
+   "about": "A shepherd from Judah warns wealthy Israel that worship without justice means nothing to God.",
+   "writtenBy": "Amos, a shepherd (1:1).",
+   "writtenTo": "The northern kingdom of Israel.",
+   "covers": "Israel's prosperous, unjust days.",
+   "lookFor": "Justice that flows like a river.",
+   "verse": {
+    "book": "AMO",
+    "ref": "5:24"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "The nations",
+     "detail": "Judgment on all, Israel too."
+    },
+    {
+     "chapters": "3–6",
+     "title": "Hear this word",
+     "detail": "Israel's sins named."
+    },
+    {
+     "chapters": "7–9",
+     "title": "Five visions",
+     "detail": "Ending with hope."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "obadiah",
+   "usfm": "OBA",
+   "name": "Obadiah",
+   "section": "The Prophets",
+   "about": "A short warning to Edom for turning on its brother Judah, with a promise that the kingdom will be God's.",
+   "writtenBy": "Obadiah (1:1).",
+   "writtenTo": "Edom, and Judah.",
+   "covers": "Edom's pride and fall.",
+   "lookFor": "God defends his people.",
+   "verse": {
+    "book": "OBA",
+    "ref": "1:21"
+   },
+   "parts": [
+    {
+     "chapters": "1:1–14",
+     "title": "Edom's pride",
+     "detail": "Betraying a brother."
+    },
+    {
+     "chapters": "1:15–21",
+     "title": "The day of Jehovah",
+     "detail": "The kingdom is God's."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "jonah",
+   "usfm": "JON",
+   "name": "Jonah",
+   "section": "The Prophets",
+   "about": "A prophet runs from God, is swallowed by a great fish, and learns that God's mercy reaches even Israel's enemies.",
+   "writtenBy": "Not named.",
+   "writtenTo": "Israel.",
+   "covers": "Jonah's call to Nineveh.",
+   "lookFor": "God's compassion for all people.",
+   "verse": {
+    "book": "JON",
+    "ref": "2:9"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Jonah runs",
+     "detail": "The storm, the fish, a prayer."
+    },
+    {
+     "chapters": "3–4",
+     "title": "Nineveh turns",
+     "detail": "God's mercy, Jonah's anger."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "micah",
+   "usfm": "MIC",
+   "name": "Micah",
+   "section": "The Prophets",
+   "about": "Micah warns Israel and Judah of judgment and promises a ruler from Bethlehem who will shepherd God's people.",
+   "writtenBy": "Micah of Moresheth (1:1).",
+   "writtenTo": "Samaria and Jerusalem.",
+   "covers": "The days of Jotham, Ahaz and Hezekiah.",
+   "lookFor": "What God asks of us.",
+   "verse": {
+    "book": "MIC",
+    "ref": "6:8"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Judgment",
+     "detail": "Sin in both kingdoms."
+    },
+    {
+     "chapters": "3–5",
+     "title": "A coming ruler",
+     "detail": "From Bethlehem."
+    },
+    {
+     "chapters": "6–7",
+     "title": "God's case",
+     "detail": "And a God who pardons."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "nahum",
+   "usfm": "NAM",
+   "name": "Nahum",
+   "section": "The Prophets",
+   "about": "Comfort for Judah: Nineveh, the cruel capital of Assyria, will fall.",
+   "writtenBy": "Nahum (1:1).",
+   "writtenTo": "Judah, about Nineveh.",
+   "covers": "Nineveh's coming fall.",
+   "lookFor": "God is a refuge in trouble.",
+   "verse": {
+    "book": "NAM",
+    "ref": "1:7"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "God's justice",
+     "detail": "Slow to anger, great in power."
+    },
+    {
+     "chapters": "2–3",
+     "title": "Nineveh falls",
+     "detail": "The end of a cruel empire."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "habakkuk",
+   "usfm": "HAB",
+   "name": "Habakkuk",
+   "section": "The Prophets",
+   "about": "A prophet asks God why evil goes unpunished, hears God's answer, and ends with a song of trust.",
+   "writtenBy": "Habakkuk (1:1).",
+   "writtenTo": "Judah.",
+   "covers": "Babylon's rise.",
+   "lookFor": "Living by faith when you don't understand.",
+   "verse": {
+    "book": "HAB",
+    "ref": "2:4"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Questions and answers",
+     "detail": "How long, O Jehovah?"
+    },
+    {
+     "chapters": "3",
+     "title": "A prayer of trust",
+     "detail": "I will rejoice in Jehovah."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "zephaniah",
+   "usfm": "ZEP",
+   "name": "Zephaniah",
+   "section": "The Prophets",
+   "about": "A warning of the day of Jehovah for Judah and the nations, ending with God rejoicing over his people with singing.",
+   "writtenBy": "Zephaniah (1:1).",
+   "writtenTo": "Judah, in the days of Josiah.",
+   "covers": "The day of Jehovah.",
+   "lookFor": "God's joy over his people.",
+   "verse": {
+    "book": "ZEP",
+    "ref": "3:17"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "The day of Jehovah",
+     "detail": "Judgment near and far."
+    },
+    {
+     "chapters": "3",
+     "title": "Restoration",
+     "detail": "Joy for a humble people."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "haggai",
+   "usfm": "HAG",
+   "name": "Haggai",
+   "section": "The Prophets",
+   "about": "Returned exiles are urged to stop delaying and rebuild God's house, with a promise of greater glory to come.",
+   "writtenBy": "Haggai (1:1).",
+   "writtenTo": "Returned exiles in Jerusalem.",
+   "covers": "A few months of messages.",
+   "lookFor": "Putting God's house first.",
+   "verse": {
+    "book": "HAG",
+    "ref": "1:5"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "Build the house",
+     "detail": "Consider your ways."
+    },
+    {
+     "chapters": "2",
+     "title": "Greater glory",
+     "detail": "God is with you."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "zechariah",
+   "usfm": "ZEC",
+   "name": "Zechariah",
+   "section": "The Prophets",
+   "about": "Visions to encourage the rebuilding of the temple, and promises of a humble king who will come to Jerusalem.",
+   "writtenBy": "Zechariah (1:1).",
+   "writtenTo": "Returned exiles.",
+   "covers": "The rebuilding years, and the future.",
+   "lookFor": "The humble king who is coming.",
+   "verse": {
+    "book": "ZEC",
+    "ref": "9:9"
+   },
+   "parts": [
+    {
+     "chapters": "1–6",
+     "title": "Night visions",
+     "detail": "Eight visions of hope."
+    },
+    {
+     "chapters": "7–8",
+     "title": "True fasting",
+     "detail": "Justice and mercy."
+    },
+    {
+     "chapters": "9–14",
+     "title": "The coming king",
+     "detail": "Lowly, and victorious."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "malachi",
+   "usfm": "MAL",
+   "name": "Malachi",
+   "section": "The Prophets",
+   "about": "The last Old Testament prophet calls God's people back to true worship and promises a messenger before the day of Jehovah.",
+   "writtenBy": "Malachi (1:1).",
+   "writtenTo": "Judah, after the exile.",
+   "covers": "Careless worship after the return.",
+   "lookFor": "The messenger who prepares the way.",
+   "verse": {
+    "book": "MAL",
+    "ref": "3:1"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Honor God",
+     "detail": "Worship and faithfulness."
+    },
+    {
+     "chapters": "3–4",
+     "title": "The coming day",
+     "detail": "A messenger, and healing."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "matthew",
+   "usfm": "MAT",
+   "name": "Matthew",
+   "section": "The Gospels",
+   "about": "Jesus is the promised King from David's line. He teaches the kingdom of heaven, dies, rises, and sends his disciples out.",
+   "writtenBy": "Not named. By tradition, Matthew the tax collector.",
+   "writtenTo": "Likely Jewish believers.",
+   "covers": "Jesus' birth to his resurrection.",
+   "lookFor": "Promises fulfilled in Jesus.",
+   "verse": {
+    "book": "MAT",
+    "ref": "28:19"
+   },
+   "parts": [
+    {
+     "chapters": "1–4",
+     "title": "The King arrives",
+     "detail": "Birth, baptism, temptation."
+    },
+    {
+     "chapters": "5–25",
+     "title": "Teaching and miracles",
+     "detail": "The Sermon on the Mount, parables."
+    },
+    {
+     "chapters": "26–28",
+     "title": "Death and resurrection",
+     "detail": "And the great commission."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "mark",
+   "usfm": "MRK",
+   "name": "Mark",
+   "section": "The Gospels",
+   "about": "The shortest Gospel, fast-moving: Jesus the servant acts with power and gives his life as a ransom for many.",
+   "writtenBy": "Not named. By tradition, John Mark.",
+   "writtenTo": "Likely believers in Rome.",
+   "covers": "Jesus' baptism to his resurrection.",
+   "lookFor": "Who is this man?",
+   "verse": {
+    "book": "MRK",
+    "ref": "10:45"
+   },
+   "parts": [
+    {
+     "chapters": "1–8",
+     "title": "In Galilee",
+     "detail": "Healing, teaching, calming storms."
+    },
+    {
+     "chapters": "9–10",
+     "title": "On the road",
+     "detail": "Teaching the cost of following."
+    },
+    {
+     "chapters": "11–16",
+     "title": "The last week",
+     "detail": "The cross and the empty tomb."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "luke",
+   "usfm": "LUK",
+   "name": "Luke",
+   "section": "The Gospels",
+   "about": "A careful account of Jesus, the Savior for all people, with special care for the poor, the lost and the outsider.",
+   "writtenBy": "Not named. By tradition, Luke the doctor.",
+   "writtenTo": "Theophilus (1:3).",
+   "covers": "Jesus' birth to his ascension.",
+   "lookFor": "Jesus seeking the lost.",
+   "verse": {
+    "book": "LUK",
+    "ref": "19:10"
+   },
+   "parts": [
+    {
+     "chapters": "1–4",
+     "title": "Birth and beginnings",
+     "detail": "Shepherds, angels, Nazareth."
+    },
+    {
+     "chapters": "5–19",
+     "title": "Ministry and journey",
+     "detail": "Parables of the lost."
+    },
+    {
+     "chapters": "20–24",
+     "title": "In Jerusalem",
+     "detail": "Death, resurrection, Emmaus."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "john",
+   "usfm": "JHN",
+   "name": "John",
+   "section": "The Gospels",
+   "about": "Written so that you may believe Jesus is the Christ, the Son of God, through his signs, his sayings and his death and rising.",
+   "writtenBy": "\"The disciple whom Jesus loved\", by tradition John.",
+   "writtenTo": "Readers, that they may believe (20:31).",
+   "covers": "Jesus, the Word made flesh.",
+   "lookFor": "Signs and \"I am\" sayings.",
+   "verse": {
+    "book": "JHN",
+    "ref": "3:16"
+   },
+   "parts": [
+    {
+     "chapters": "1–12",
+     "title": "Signs",
+     "detail": "Water to wine to Lazarus raised."
+    },
+    {
+     "chapters": "13–17",
+     "title": "The upper room",
+     "detail": "Love, the Spirit, Jesus' prayer."
+    },
+    {
+     "chapters": "18–21",
+     "title": "The cross and the empty tomb",
+     "detail": "And breakfast by the sea."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "acts",
+   "usfm": "ACT",
+   "name": "Acts",
+   "section": "Acts & the Letters",
+   "about": "The risen Jesus sends his Spirit, and the good news spreads from Jerusalem to Rome through Peter, Paul and many others.",
+   "writtenBy": "Not named. By tradition, Luke.",
+   "writtenTo": "Theophilus (1:1).",
+   "covers": "The first decades of the church.",
+   "lookFor": "The Spirit spreading the good news.",
+   "verse": {
+    "book": "ACT",
+    "ref": "1:8"
+   },
+   "parts": [
+    {
+     "chapters": "1–7",
+     "title": "Jerusalem",
+     "detail": "Pentecost and the first church."
+    },
+    {
+     "chapters": "8–12",
+     "title": "Judea and Samaria",
+     "detail": "Philip, Saul, Peter, Cornelius."
+    },
+    {
+     "chapters": "13–28",
+     "title": "To the ends of the earth",
+     "detail": "Paul's journeys to Rome."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "romans",
+   "usfm": "ROM",
+   "name": "Romans",
+   "section": "Acts & the Letters",
+   "about": "Paul's fullest explanation of the good news: all have sinned, and God makes people right with him through faith in Jesus.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "Believers in Rome.",
+   "covers": "The good news explained.",
+   "lookFor": "Made right with God through faith.",
+   "verse": {
+    "book": "ROM",
+    "ref": "5:1"
+   },
+   "parts": [
+    {
+     "chapters": "1–8",
+     "title": "The good news",
+     "detail": "Sin, grace, life in the Spirit."
+    },
+    {
+     "chapters": "9–11",
+     "title": "God and Israel",
+     "detail": "God's faithful plan."
+    },
+    {
+     "chapters": "12–16",
+     "title": "Living it out",
+     "detail": "Love in action."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1corinthians",
+   "usfm": "1CO",
+   "name": "1 Corinthians",
+   "section": "Acts & the Letters",
+   "about": "Paul writes to a gifted but divided church about unity, purity, worship, love and the resurrection.",
+   "writtenBy": "Paul (1:1), with Sosthenes.",
+   "writtenTo": "The church in Corinth.",
+   "covers": "Problems in a young church.",
+   "lookFor": "The way of love.",
+   "verse": {
+    "book": "1CO",
+    "ref": "13:13"
+   },
+   "parts": [
+    {
+     "chapters": "1–6",
+     "title": "Divisions",
+     "detail": "One body in Christ."
+    },
+    {
+     "chapters": "7–14",
+     "title": "Their questions",
+     "detail": "Marriage, worship, gifts, love."
+    },
+    {
+     "chapters": "15–16",
+     "title": "The resurrection",
+     "detail": "Christ is risen."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2corinthians",
+   "usfm": "2CO",
+   "name": "2 Corinthians",
+   "section": "Acts & the Letters",
+   "about": "Paul's most personal letter: suffering and comfort, generous giving, and God's power made perfect in weakness.",
+   "writtenBy": "Paul (1:1), with Timothy.",
+   "writtenTo": "The church in Corinth.",
+   "covers": "Paul defending his ministry.",
+   "lookFor": "Strength in weakness.",
+   "verse": {
+    "book": "2CO",
+    "ref": "12:9"
+   },
+   "parts": [
+    {
+     "chapters": "1–7",
+     "title": "Paul's ministry",
+     "detail": "Comfort in affliction."
+    },
+    {
+     "chapters": "8–9",
+     "title": "Generous giving",
+     "detail": "A cheerful giver."
+    },
+    {
+     "chapters": "10–13",
+     "title": "Paul's defense",
+     "detail": "Boasting in weakness."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "galatians",
+   "usfm": "GAL",
+   "name": "Galatians",
+   "section": "Acts & the Letters",
+   "about": "Paul insists we are made right with God by faith in Christ, not by the law, and calls believers to walk by the Spirit.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "The churches of Galatia.",
+   "covers": "The good news of grace defended.",
+   "lookFor": "Freedom, and the fruit of the Spirit.",
+   "verse": {
+    "book": "GAL",
+    "ref": "5:22–23"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Paul's gospel",
+     "detail": "One true message."
+    },
+    {
+     "chapters": "3–4",
+     "title": "Faith, not law",
+     "detail": "Children of promise."
+    },
+    {
+     "chapters": "5–6",
+     "title": "Free in the Spirit",
+     "detail": "The fruit of the Spirit."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ephesians",
+   "usfm": "EPH",
+   "name": "Ephesians",
+   "section": "Acts & the Letters",
+   "about": "Every spiritual blessing in Christ, one new people of Jews and Gentiles, and a life worthy of that calling.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "Believers in Ephesus.",
+   "covers": "The church in God's plan.",
+   "lookFor": "Saved by grace.",
+   "verse": {
+    "book": "EPH",
+    "ref": "2:8"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "What God has done",
+     "detail": "Grace and one new people."
+    },
+    {
+     "chapters": "4–6",
+     "title": "How to live",
+     "detail": "Unity, love, the armor of God."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "philippians",
+   "usfm": "PHP",
+   "name": "Philippians",
+   "section": "Acts & the Letters",
+   "about": "A joyful thank-you letter from prison, urging believers to share the mind of Christ and rejoice always.",
+   "writtenBy": "Paul (1:1), with Timothy.",
+   "writtenTo": "Believers in Philippi.",
+   "covers": "Joy in hard times.",
+   "lookFor": "Joy that circumstances can't take.",
+   "verse": {
+    "book": "PHP",
+    "ref": "4:4"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Living for Christ",
+     "detail": "The humble mind of Christ."
+    },
+    {
+     "chapters": "3–4",
+     "title": "Pressing on",
+     "detail": "Rejoice, and do not worry."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "colossians",
+   "usfm": "COL",
+   "name": "Colossians",
+   "section": "Acts & the Letters",
+   "about": "Christ is above all things and is all we need, so believers need no added rules or empty philosophies.",
+   "writtenBy": "Paul (1:1), with Timothy.",
+   "writtenTo": "Believers in Colossae.",
+   "covers": "Christ over everything.",
+   "lookFor": "Christ, first in everything.",
+   "verse": {
+    "book": "COL",
+    "ref": "1:15"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Christ above all",
+     "detail": "Complete in him."
+    },
+    {
+     "chapters": "3–4",
+     "title": "New life",
+     "detail": "Set your mind on things above."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1thessalonians",
+   "usfm": "1TH",
+   "name": "1 Thessalonians",
+   "section": "Acts & the Letters",
+   "about": "Paul encourages a young church under pressure and comforts them about believers who have died and Jesus' return.",
+   "writtenBy": "Paul (1:1), with Silvanus and Timothy.",
+   "writtenTo": "Believers in Thessalonica.",
+   "covers": "Faith, hope and Jesus' return.",
+   "lookFor": "Hope that comforts.",
+   "verse": {
+    "book": "1TH",
+    "ref": "4:18"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "A faithful church",
+     "detail": "Thanks and memories."
+    },
+    {
+     "chapters": "4–5",
+     "title": "While we wait",
+     "detail": "Living ready for his return."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2thessalonians",
+   "usfm": "2TH",
+   "name": "2 Thessalonians",
+   "section": "Acts & the Letters",
+   "about": "Paul clears up confusion about the day of the Lord and urges believers to stand firm and keep working.",
+   "writtenBy": "Paul (1:1), with Silvanus and Timothy.",
+   "writtenTo": "Believers in Thessalonica.",
+   "covers": "Waiting well for Jesus' return.",
+   "lookFor": "Steady faith while waiting.",
+   "verse": {
+    "book": "2TH",
+    "ref": "3:13"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "Encouragement",
+     "detail": "God sees your suffering."
+    },
+    {
+     "chapters": "2",
+     "title": "The day of the Lord",
+     "detail": "Not yet: stand firm."
+    },
+    {
+     "chapters": "3",
+     "title": "Keep working",
+     "detail": "Don't grow weary."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1timothy",
+   "usfm": "1TI",
+   "name": "1 Timothy",
+   "section": "Acts & the Letters",
+   "about": "Paul guides his young co-worker in leading the church at Ephesus: true teaching, prayer, and leaders of good character.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "Timothy, in Ephesus.",
+   "covers": "How God's household should live.",
+   "lookFor": "Godliness with contentment.",
+   "verse": {
+    "book": "1TI",
+    "ref": "6:6"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "Order in the church",
+     "detail": "Teaching, prayer, leaders."
+    },
+    {
+     "chapters": "4–6",
+     "title": "A good servant",
+     "detail": "Train yourself in godliness."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2timothy",
+   "usfm": "2TI",
+   "name": "2 Timothy",
+   "section": "Acts & the Letters",
+   "about": "Paul's last letter, from prison: guard the good news, endure hardship, and preach the word.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "Timothy.",
+   "covers": "Paul's final words.",
+   "lookFor": "Finishing faithfully.",
+   "verse": {
+    "book": "2TI",
+    "ref": "4:7"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Be strong",
+     "detail": "Guard what was entrusted."
+    },
+    {
+     "chapters": "3–4",
+     "title": "Preach the word",
+     "detail": "I have kept the faith."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "titus",
+   "usfm": "TIT",
+   "name": "Titus",
+   "section": "Acts & the Letters",
+   "about": "Paul tells Titus to appoint good leaders in Crete and teach believers to live out God's grace.",
+   "writtenBy": "Paul (1:1).",
+   "writtenTo": "Titus, in Crete.",
+   "covers": "Grace that changes how we live.",
+   "lookFor": "Good works that grow from grace.",
+   "verse": {
+    "book": "TIT",
+    "ref": "2:11"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "Leaders",
+     "detail": "Elders of good character."
+    },
+    {
+     "chapters": "2",
+     "title": "Sound living",
+     "detail": "Grace that teaches us."
+    },
+    {
+     "chapters": "3",
+     "title": "Saved by mercy",
+     "detail": "Not by works."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "philemon",
+   "usfm": "PHM",
+   "name": "Philemon",
+   "section": "Acts & the Letters",
+   "about": "A short, personal plea: Paul asks Philemon to welcome back Onesimus, his runaway slave, as a brother in Christ.",
+   "writtenBy": "Paul (1:1), with Timothy.",
+   "writtenTo": "Philemon and the church in his house.",
+   "covers": "One runaway, one request.",
+   "lookFor": "Forgiveness between brothers.",
+   "verse": {
+    "book": "PHM",
+    "ref": "1:16"
+   },
+   "parts": [
+    {
+     "chapters": "1:1–7",
+     "title": "Thanks",
+     "detail": "Paul's love for Philemon."
+    },
+    {
+     "chapters": "1:8–25",
+     "title": "The request",
+     "detail": "Receive him as a brother."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "hebrews",
+   "usfm": "HEB",
+   "name": "Hebrews",
+   "section": "Acts & the Letters",
+   "about": "Jesus is greater than angels, Moses and the old priesthood: the perfect priest and sacrifice. So hold on and don't turn back.",
+   "writtenBy": "Not named.",
+   "writtenTo": "Believers tempted to turn back.",
+   "covers": "Jesus and the better covenant.",
+   "lookFor": "Faith that endures.",
+   "verse": {
+    "book": "HEB",
+    "ref": "12:2"
+   },
+   "parts": [
+    {
+     "chapters": "1–10",
+     "title": "Jesus is greater",
+     "detail": "Priest, sacrifice, covenant."
+    },
+    {
+     "chapters": "11–13",
+     "title": "Faith that endures",
+     "detail": "The great cloud of witnesses."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "james",
+   "usfm": "JAS",
+   "name": "James",
+   "section": "Acts & the Letters",
+   "about": "Practical wisdom for living out faith: endure trials, guard your tongue, care for the poor.",
+   "writtenBy": "James (1:1), by tradition Jesus' brother.",
+   "writtenTo": "The twelve tribes scattered abroad (1:1).",
+   "covers": "Faith that works.",
+   "lookFor": "Faith shown in action.",
+   "verse": {
+    "book": "JAS",
+    "ref": "2:17"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Trials and true faith",
+     "detail": "Hearers and doers."
+    },
+    {
+     "chapters": "3–5",
+     "title": "Words and wisdom",
+     "detail": "Patience and prayer."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1peter",
+   "usfm": "1PE",
+   "name": "1 Peter",
+   "section": "Acts & the Letters",
+   "about": "Peter encourages believers who are suffering: you are God's people, so live with hope and follow Christ's example.",
+   "writtenBy": "Peter (1:1).",
+   "writtenTo": "Believers scattered across Asia Minor.",
+   "covers": "Hope in suffering.",
+   "lookFor": "A living hope.",
+   "verse": {
+    "book": "1PE",
+    "ref": "1:3"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "A living hope",
+     "detail": "A holy people."
+    },
+    {
+     "chapters": "3–5",
+     "title": "Suffering well",
+     "detail": "Following Christ's steps."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2peter",
+   "usfm": "2PE",
+   "name": "2 Peter",
+   "section": "Acts & the Letters",
+   "about": "Peter's last warning: grow in faith, beware of false teachers, and be ready for the Lord's return.",
+   "writtenBy": "Peter, as the letter says (1:1).",
+   "writtenTo": "Believers who share Peter's faith.",
+   "covers": "Truth against false teaching.",
+   "lookFor": "God's patience.",
+   "verse": {
+    "book": "2PE",
+    "ref": "3:9"
+   },
+   "parts": [
+    {
+     "chapters": "1",
+     "title": "Grow in faith",
+     "detail": "Add to your faith."
+    },
+    {
+     "chapters": "2",
+     "title": "False teachers",
+     "detail": "A clear warning."
+    },
+    {
+     "chapters": "3",
+     "title": "The day of the Lord",
+     "detail": "Not slow, but patient."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "1john",
+   "usfm": "1JN",
+   "name": "1 John",
+   "section": "Acts & the Letters",
+   "about": "God is light and God is love. Those who know him walk in the light, love one another, and believe in Jesus.",
+   "writtenBy": "Not named. By tradition, the apostle John.",
+   "writtenTo": "Believers, that they may know (5:13).",
+   "covers": "Knowing we belong to God.",
+   "lookFor": "God's love, and ours.",
+   "verse": {
+    "book": "1JN",
+    "ref": "4:8"
+   },
+   "parts": [
+    {
+     "chapters": "1–2",
+     "title": "Walk in the light",
+     "detail": "Confession and obedience."
+    },
+    {
+     "chapters": "3–5",
+     "title": "Love and faith",
+     "detail": "Children of God."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "2john",
+   "usfm": "2JN",
+   "name": "2 John",
+   "section": "Acts & the Letters",
+   "about": "A brief letter urging believers to walk in love and not welcome teachers who deny that Jesus came in the flesh.",
+   "writtenBy": "\"The elder\", by tradition John.",
+   "writtenTo": "\"The elect lady and her children\".",
+   "covers": "Truth and love together.",
+   "lookFor": "Walking in love.",
+   "verse": {
+    "book": "2JN",
+    "ref": "1:6"
+   },
+   "parts": [
+    {
+     "chapters": "1:1–6",
+     "title": "Walk in love",
+     "detail": "Keep his commandments."
+    },
+    {
+     "chapters": "1:7–13",
+     "title": "Watch out",
+     "detail": "Deceivers in the world."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "3john",
+   "usfm": "3JN",
+   "name": "3 John",
+   "section": "Acts & the Letters",
+   "about": "The elder praises Gaius for welcoming travelling teachers and warns against proud Diotrephes.",
+   "writtenBy": "\"The elder\", by tradition John.",
+   "writtenTo": "Gaius.",
+   "covers": "Welcoming those who serve.",
+   "lookFor": "Imitating what is good.",
+   "verse": {
+    "book": "3JN",
+    "ref": "1:11"
+   },
+   "parts": [
+    {
+     "chapters": "1:1–8",
+     "title": "Gaius's welcome",
+     "detail": "Walking in truth."
+    },
+    {
+     "chapters": "1:9–14",
+     "title": "Two examples",
+     "detail": "Diotrephes and Demetrius."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "jude",
+   "usfm": "JUD",
+   "name": "Jude",
+   "section": "Acts & the Letters",
+   "about": "A short, urgent letter: contend for the faith against false teachers, and keep yourselves in God's love.",
+   "writtenBy": "Jude, brother of James (1:1).",
+   "writtenTo": "Those called and kept by God.",
+   "covers": "Contending for the faith.",
+   "lookFor": "Kept by God.",
+   "verse": {
+    "book": "JUD",
+    "ref": "1:24"
+   },
+   "parts": [
+    {
+     "chapters": "1:1–16",
+     "title": "Warning",
+     "detail": "False teachers among you."
+    },
+    {
+     "chapters": "1:17–25",
+     "title": "Keep yourselves",
+     "detail": "In the love of God."
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "revelation",
+   "usfm": "REV",
+   "name": "Revelation",
+   "section": "Revelation",
+   "about": "John's vision of the risen Jesus, his letters to seven churches, and God's final victory: a new heaven and a new earth.",
+   "writtenBy": "John (1:1), by tradition the apostle.",
+   "writtenTo": "Seven churches in Asia (1:4).",
+   "covers": "The end of the story.",
+   "lookFor": "God making all things new.",
+   "verse": {
+    "book": "REV",
+    "ref": "21:5"
+   },
+   "parts": [
+    {
+     "chapters": "1–3",
+     "title": "The seven churches",
+     "detail": "Jesus speaks to his church."
+    },
+    {
+     "chapters": "4–20",
+     "title": "Visions",
+     "detail": "Judgment and victory."
+    },
+    {
+     "chapters": "21–22",
+     "title": "All things new",
+     "detail": "The holy city."
+    }
+   ],
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Formatting choices with live preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7EEDD; color: #3B2417; font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 54px 18px 0; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-size: 28px; font-weight: 800">Text layout</h1>
+<button style="height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #3B2417; color: #FFF9EE; font-family: inherit; font-size: 15px; font-weight: 600">Done</button>
+</div>
+<div style="margin-top: 16px; border-radius: 24px; background: #FFF9EE; padding: 16px 18px; font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.65; height: 290px; overflow: hidden; box-sizing: border-box">
+<sc-if value="{{paragraphs}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0"><sc-for list="{{verses}}" as="v" hint-placeholder-count="3"><sc-if value="{{showNums}}" hint-placeholder-val="{{ true }}"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 10px; font-weight: 800; color: #A84A28">{{v.n}} </sup></sc-if>{{v.a}}<span style="font-style: {{ital}}">{{v.i}}</span>{{v.b}} </sc-for></p>
+</sc-if>
+<sc-if value="{{lines}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{verses}}" as="v" hint-placeholder-count="3"><div style="display: flex; margin-bottom: 8px"><sc-if value="{{showNums}}" hint-placeholder-val="{{ true }}"><span style="width: 26px; flex: none; font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #A84A28; padding-top: 5px">{{v.n}}</span></sc-if><span style="flex: 1">{{v.a}}<span style="font-style: {{ital}}">{{v.i}}</span>{{v.b}}</span></div></sc-for>
+</sc-if>
+</div>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<div style="font-size: 14px; font-weight: 600; margin-bottom: 8px">Layout</div>
+<div style="display: flex; height: 44px; padding: 4px; border-radius: 22px; background: #EFE2C9; box-sizing: border-box">
+<button aria-pressed="{{pOn}}" onClick="{{setPara}}" style="flex: 1; border: 0; border-radius: 18px; background: {{pBg}}; color: {{pFg}}; font-family: inherit; font-size: 15px; font-weight: 600">Paragraphs</button>
+<button aria-pressed="{{lOn}}" onClick="{{setLines}}" style="flex: 1; border: 0; border-radius: 18px; background: {{lBg}}; color: {{lFg}}; font-family: inherit; font-size: 15px; font-weight: 600">Verse by verse</button>
+</div>
+</div>
+<button role="switch" aria-checked="{{numsOn}}" onClick="{{toggleNums}}" style="height: 52px; border: 0; border-radius: 18px; background: #FFF9EE; color: #3B2417; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-family: inherit; font-size: 16px; font-weight: 600">Verse numbers<span style="width: 50px; height: 30px; border-radius: 15px; background: {{numsTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{numsKnob}}; width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></span></button>
+<button role="switch" aria-checked="{{italOn}}" onClick="{{toggleItal}}" style="height: 64px; border: 0; border-radius: 18px; background: #FFF9EE; color: #3B2417; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-family: inherit; text-align: left"><span><span style="display: block; font-size: 16px; font-weight: 600">Supplied words in italics</span><span style="display: block; font-size: 13px; color: #7A5A45">Words the translators added for sense</span></span><span style="width: 50px; height: 30px; flex: none; border-radius: 15px; background: {{italTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{italKnob}}; width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></span></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const para = s.para !== false;
+const nums = s.nums !== false;
+const ital = s.ital !== false;
+const on = '#5F8A4A', off = '#D9C7A6';
+return {
+verses: [
+{ n: '29', a: 'And God said, Behold, I have given you every herb yielding seed, which is upon the face of all the earth, and every tree, in which is the fruit of a tree yielding seed; to you it shall be for food:', i: '', b: '' },
+{ n: '30', a: 'and to every beast of the earth, and to every bird of the heavens, and to everything that creepeth upon the earth, wherein there is life, ', i: 'I have given', b: ' every green herb for food: and it was so.' },
+{ n: '31', a: 'And God saw everything that he had made, and, behold, it was very good. And there was evening and there was morning, the sixth day.', i: '', b: '' }
+],
+paragraphs: para, lines: !para, showNums: nums,
+ital: ital ? 'italic' : 'normal',
+pOn: para ? 'true' : 'false', lOn: para ? 'false' : 'true',
+pBg: para ? '#3B2417' : 'transparent', pFg: para ? '#FFF9EE' : '#3B2417',
+lBg: para ? 'transparent' : '#3B2417', lFg: para ? '#3B2417' : '#FFF9EE',
+setPara: () => this.setState({ para: true }), setLines: () => this.setState({ para: false }),
+numsOn: nums ? 'true' : 'false', numsTrack: nums ? on : off, numsKnob: nums ? '23px' : '3px',
+toggleNums: () => this.setState({ nums: !nums }),
+italOn: ital ? 'true' : 'false', italTrack: ital ? on : off, italKnob: ital ? '23px' : '3px',
+toggleItal: () => this.setState({ ital: !ital })
+};
+}
+}
+</script>
+</body>
+</html>

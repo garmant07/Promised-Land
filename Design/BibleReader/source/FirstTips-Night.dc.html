@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First time in the reader · Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #211710;color: #F1E3CC;font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div aria-hidden="true" style="padding: 120px 28px 0">
+<div style="text-align: center;font-size: 42px;font-weight: 800">Chapter 1</div>
+<p style="margin: 20px 0 0;font-family: Literata, Georgia, serif;font-size: 19px;line-height: 1.7">In the beginning God created the heavens and the earth. And the earth was waste and void; and darkness was upon the face of the deep.</p>
+</div>
+<div aria-hidden="true" style="position: absolute;inset: 0;background: rgba(43,23,14,0.55)"></div>
+<div role="dialog" aria-label="How reading works" style="position: absolute;left: 12px;right: 12px;bottom: 12px;border-radius: 32px;background: #2E2118;padding: 26px 22px 22px; color: #F1E3CC">
+<div style="font-size: 13px;font-weight: 600;letter-spacing: 1.6px;color: #BFA88E">HOW READING WORKS</div>
+<h1 style="margin: 6px 0 18px;font-size: 30px;font-weight: 800;line-height: 1.1">Read, finish, watch it grow</h1>
+<div style="display: flex;flex-direction: column;gap: 16px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="display: flex;gap: 14px;align-items: flex-start">
+<span style="width: 40px;height: 40px;flex: none;border-radius: 14px;background: {{s.bg}};color: {{s.fg}};display: flex;align-items: center;justify-content: center;font-size: 17px;font-weight: 800">{{s.n}}</span>
+<span><span style="display: block;font-size: 17px;font-weight: 800">{{s.title}}</span><span style="display: block;font-size: 15px;line-height: 1.4;color: #D6C3AA;margin-top: 2px">{{s.body}}</span></span>
+</div>
+</sc-for>
+</div>
+<button style="margin-top: 22px;width: 100%;height: 58px;border-radius: 29px;border: 0;background: #F1E3CC;color: #2B1A10;font-family: inherit;font-size: 17px;font-weight: 800">Start reading</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { steps: [
+{ n: '1', bg: '#EFE2C9', fg: '#3B2417', title: 'Scroll the whole chapter', body: 'Tap Aa any time to change the size, font or colours.' },
+{ n: '2', bg: '#3B2417', fg: '#FFF9EE', title: 'Hold to finish', body: 'At the end, press and hold until it fills.' },
+{ n: '3', bg: '#8FA866', fg: '#FFFFFF', title: 'Answer 3 quick questions', body: 'Then something new grows on your island.' }
+] };
+}
+}
+</script>
+</body>
+</html>

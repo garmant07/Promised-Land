@@ -1,0 +1,146 @@
+# Bible Reader — Design Spec
+
+Plain-language rules behind the mockups. The screen images and `source/` files remain the
+reference for exact layout; this file explains the system and the behaviour.
+
+## 1. Themes (one token set, three values)
+
+The reader has three themes, picked in the **Aa** panel: **Cream** (default), **Clay**, **Night**.
+They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token set.
+
+| Token | Cream | Clay | Night |
+|---|---|---|---|
+| Page background | `#F7EEDD` | `#8C5847` | `#211710` |
+| Card / sheet | `#FFF9EE` | `#7E4D3E` | `#2E2118` |
+| Chip / button fill | `#EFE2C9` | `#7A4A3B` | `#3A2A1F` |
+| Main text | `#3B2417` | `#FBEFE2` | `#F1E3CC` |
+| Secondary text | `#7A5A45` | `#EAD3C2` | `#BFA88E` |
+| Faded text (not the focus) | `#A8957E` | `#D9B8A6` | `#8C7864` |
+| Accent (verse numbers, links) | `#A84A28` | `#FFD0B5` | `#EBA07D` |
+| Verse menu background / text | `#3B2417` / `#FBEFE2` | `#3B2417` / `#FBEFE2` | `#F1E3CC` / `#2B1A10` |
+
+- The book opening page (e.g. Genesis) sits on the island brown **`#5A3524`** with cards `#43271A`
+  in every theme; only its text and accents follow the theme. Check `Genesis*.png`.
+- Contrast: body text and controls must meet 4.5:1 against their background; large titles 3:1.
+  Every mockup value already passes. If you derive a new colour, check it.
+- Respect Dynamic Type for UI text where the layout allows, and Reduce Motion (fades instead of moves).
+
+## 2. Fonts
+
+- **Bible text:** Literata (serif), 19 pt default, line height 1.7. The Aa panel offers Serif
+  (Literata) or Sans (Bricolage Grotesque) and sizes 15–30.
+- **Everything else:** Bricolage Grotesque (400, 600, 800).
+- Both are free (SIL Open Font License). Bundle the `.ttf` files in the app and include the licence
+  text in Settings → About/Acknowledgements. Rome downloads them from fonts.google.com.
+- Chapter openings use a large accent-coloured drop capital (see `PolishRead.png`).
+
+## 3. Reading layout
+
+- **Continuous scroll** for the whole chapter. There is no page-turning and no Next button
+  mid-chapter. Next chapter is offered only at the end, after finishing (gate below).
+- **Top bar:** back, chapter title pill (tap → chapter switcher, `PolishChapters`), **Aa** quick panel.
+  Translation chip (e.g. `ASV ⌄`) above the chapter title.
+- **Bottom pill:** reading progress ring, "Verse 4 of 31 · about 3 min left", search button.
+- **Focus mode** (`PolishFocus`): controls fade away while scrolling down and return on scroll up or tap.
+- **Welcome back** (`PolishResume`): reopening a chapter returns to the last verse, briefly
+  highlighted, with a small "pick up here" note.
+- **Loading / Offline** (`Loading`, `Offline`): built-in translations never need the network.
+
+## 4. Passage formatting (`screens/4-passage-formatting/`)
+
+Bible text keeps its real structure from the source files:
+
+- **Paragraphs** (`\p`, `\m`, `\pi`, `\nb`): new paragraphs start a new block; verses inside flow together.
+- **Poetry** (`\q1`, `\q2`, `\q3`): one line per line, with deeper indents for q2/q3 (`FmtPsalm`).
+- **Psalm titles** (`\d`): small italic line above verse 1 (`FmtSelah`).
+- **Selah** (`\qs`): on its own line, right-aligned, italic, muted colour — never as "[Selah". (`FmtSelah`)
+- **Psalm 119 letter headings** (`\qc`): the Hebrew letter and its name (א ALEPH.) as section headers (`FmtAcrostic`).
+- **Psalms Book I–V** (`\ms1`): a divider before Psalms 1, 42, 73, 90, 107 (`FmtBooks`).
+- **Supplied words** (`\add`, italic in the ASV/KJV): shown in italics. Can be turned off.
+- **Section headings:** the ASV has none — never invent them. Show them only when the translation's
+  source has them (the BSB does).
+- In Psalms the chapter title reads "Psalm 23", not "Chapter 23".
+- **Formatting choices** (`FmtSettings`): paragraphs vs one verse per line, verse numbers on/off,
+  headings on/off, italics for supplied words on/off. Applies live.
+- API translations (NIV/NLT/CSB) without structure fall back to plain verse paragraphs.
+
+## 5. Book opening page (`Genesis*.png`)
+
+- One per book, before chapter 1 and from the Library. It scrolls; "Start reading · Chapter N"
+  stays pinned at the bottom (or "Continue · Chapter N" once started).
+- Top: an illustration for the book (Genesis art exists; others use a shared placeholder until
+  drawn). Then title, "Book 1 of 66 · The Law · 50 chapters · 0 read", the short overview.
+- Four large stacked cards: **Written by**, **Written to**, **Covers**, **Look for**. Look for shows the
+  book's key verse **in the reader's selected translation**, with the reference and translation
+  abbreviation underneath. Then the book's parts, then "Grows the … on your island".
+- Content comes from `Content/BookOverviews.json` (66 books, `reviewed: false` → list in `REVIEW.md`,
+  show as drafts per `ContentGate`). The JSON stores only a verse **reference**, never Bible text.
+
+## 6. Finishing a chapter (reading gate)
+
+The existing gate rules in `ReadingGate.swift` and `NOTES.md` stay in charge. The mockups change the look:
+
+- At the end of the chapter the bottom pill becomes **"Hold to finish"** (1.5 s hold) with the next
+  growth step for this book ("The tree of life sprouts") — `PolishEnd`.
+- Then **3 questions** (`Reflection`), with a gentle retry on a wrong answer (`Missed`). **Skip** is
+  shown only when Strict mode is off. Kids profiles keep Strict.
+- **First read** (`Complete`): "Chapter sown", +1 volume, what it builds, and **See it built on my
+  island** handing off to the existing island reveal (`RevealPlan`). Then Next chapter.
+
+## 7. Rereading and Seed to Harvest (`screens/2-…`, `screens/5-…`)
+
+- A reread uses the same gate (hold, then 3 questions; Skip when Strict is off).
+- A reread **counts at most once per chapter per day**.
+- Rereads earn **richness and crown progress**, never extra volumes.
+- Chapter tiles (chapter switcher, Library, book page, jump) are coloured by how many times the
+  chapter has been read. Each tile also shows dots for its read count (a star at Harvest):
+
+| Times read | Level | Tile colour | On brown screens |
+|---|---|---|---|
+| 0 | Unread soil | `#F3E8D4` | — |
+| 1 | Sown | `#DCE4BF` | — |
+| 2 | Sprouted | `#A9BE7E` | — |
+| 3 | Growing | `#5F8A4A` | — |
+| 4 | Golden grain | `#C9932E` | — |
+| 5+ | Harvest | `#8A3B1E` | `#E9764A` |
+
+- Screens: `RereadBook` (book page when rereading), `RereadReader` ("3rd time through"),
+  `RereadEnd` (chapter grows a level, garden richer, crown progress), `BookDone`, `CharacterUnlock`
+  (hands off to the existing character journey unlock).
+
+## 8. Verse actions and highlights (`VerseMenu*`, `HlMarker`, `HlPicker*`)
+
+- **Press and hold a verse** → the verse lifts on a card and a menu appears: highlight colours on
+  top (with a sliders button at the end), then Copy, Share, Note, Search.
+- Tap a colour to highlight; the chosen colour shows ✕ and tapping it again removes the highlight.
+- **Highlight style: Marker** (option B). Solid colour behind the words; highlighted words are
+  always dark ink **`#2B1A10`**, in every theme.
+
+| Colour | Stored base | Cream shows | Clay and Night show |
+|---|---|---|---|
+| Wheat | `#E9B949` | `#F7D96B` | `#FBEBCB` |
+| Sage | `#9DB36A` | `#BFD88C` | `#DCE6C2` |
+| Sky | `#6FB2C2` | `#A9D4DE` | `#D2E5EA` |
+| Rose | `#E08A74` | `#F2B3A6` | `#F6D2C6` |
+| Lavender | `#A98BD1` | `#D2BEEB` | `#E3D8F2` |
+
+- Store the **base** colour; the display colour is chosen per theme at draw time.
+- **Custom colours** (sliders button → `HlPicker`): up to 6 of the reader's own colours from an
+  18-colour grid, plus show/hide for the 5 presets. A custom colour is shown mixed with white —
+  30% on Cream, 70% on Clay and Night — then lightened further until dark ink reaches 7:1.
+  The picker previews the colour in all three themes. Same logic as `HlPicker.dc.html` script.
+- Search-word highlights in results and the "Welcome back" verse use Wheat with the same rule.
+- **Share** opens a verse card (`ShareCard`, three card styles). **Copy** copies with the reference
+  and translation.
+
+## 9. Find and help (`screens/3-find-share-help/`)
+
+- **Search and jump** (`Jump`): type a reference ("John 3:16", "ps 23") or words. Book grid with
+  Seed to Harvest chapter tiles. Results (`SearchResults`) and an empty state (`NoResults`).
+- **First time in the reader** (`FirstTips`): three short tips, shown once.
+
+## 10. Translations
+
+- Built in and offline: **ASV, KJV, BSB**. NIV, NLT, CSB stay on API.Bible as today.
+- Every chapter ends with the translation's notice (already defined for each translation).
+- Verses quoted anywhere in the reader (book pages, share cards) use the selected translation.

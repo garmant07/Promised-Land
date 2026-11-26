@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switch chapter from the title · Clay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #8C5847;color: #FBEFE2;font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div aria-hidden="true" style="padding: 130px 28px 0;text-align: center;font-size: 42px;font-weight: 800">Chapter 1</div>
+<div aria-hidden="true" style="position: absolute;inset: 0;background: rgba(43,23,14,0.45)"></div>
+<div role="dialog" aria-label="Switch chapter" style="position: absolute;left: 0;right: 0;bottom: 0;top: 196px;border-radius: 32px 32px 0 0;background: #7E4D3E;padding: 12px 18px 0;box-sizing: border-box; color: #FBEFE2">
+<div aria-hidden="true" style="width: 40px;height: 5px;border-radius: 3px;background: #E2D4BC;margin: 0 auto 14px; color: #3B2417"></div>
+<label style="height: 48px;border-radius: 24px;background: #9A6352;display: flex;align-items: center;gap: 10px;padding: 0 16px; color: #FBEFE2">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAD3C2" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position: absolute;left: -9999px">Go to a reference or search</span>
+<input type="search" placeholder="Go to John 3:16, or search" style="flex: 1;border: 0;background: transparent;font-family: inherit;font-size: 16px;color: #FBEFE2;outline: none">
+</label>
+<div style="display: flex;align-items: center;justify-content: space-between;margin-top: 16px">
+<div><div style="font-size: 24px;font-weight: 800">Genesis</div><div style="font-size: 13px;color: #EAD3C2">14 of 50 read · reading chapter 1</div></div>
+<a href="Jump-Clay.dc.html" style="height: 40px;padding: 0 14px;border-radius: 20px;background: #FBEFE2;color: #3B2417;display: flex;align-items: center;font-size: 14px;font-weight: 600;text-decoration: none">All books</a>
+</div>
+<div style="display: grid;grid-template-columns: repeat(6, minmax(0, 1fr));gap: 8px;margin-top: 14px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="36">
+<button aria-label="{{c.label}}" style="height: 46px;border-radius: 14px;border: {{c.border}};box-sizing: border-box;background: {{c.bg}};color: {{c.fg}};font-family: inherit;font-size: 15px;font-weight: 800;display: flex;flex-direction: column;align-items: center;justify-content: center;line-height: 1">{{c.n}}<span style="font-size: 7px;letter-spacing: 1px;margin-top: 3px;height: 7px">{{c.dots}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const lv = [
+{ name: 'unread', bg: '#F3E8D4', fg: '#3B2417', border: '1px solid #E2D2B4', dots: '' },
+{ name: 'sown', bg: '#DCE4BF', fg: '#3B2417', border: '0', dots: '•' },
+{ name: 'sprouted', bg: '#A9BE7E', fg: '#2B1A10', border: '0', dots: '••' },
+{ name: 'growing', bg: '#5F8A4A', fg: '#FFFFFF', border: '0', dots: '•••' },
+{ name: 'golden grain', bg: '#C9932E', fg: '#2B1A10', border: '0', dots: '••••' },
+{ name: 'harvest', bg: '#8A3B1E', fg: '#FFF3E6', border: '0', dots: '★' }
+];
+const counts = [2, 5, 4, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1];
+const chapters = [];
+for (let i = 0; i < 30; i++) {
+const l = lv[counts[i] || 0];
+const here = i === 0;
+chapters.push({ n: i + 1, bg: l.bg, fg: l.fg, dots: l.dots, border: here ? '3px solid #3B2417' : l.border, label: 'Chapter ' + (i + 1) + ', ' + (here ? 'reading now, ' : '') + l.name });
+}
+return { chapters };
+}
+}
+</script>
+</body>
+</html>

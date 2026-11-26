@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reader, Night theme while scrolling</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #211710; color: #F1E3CC; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 50px 14px 0">
+<button aria-label="Back to Library" style="width: 44px; height: 44px; border: 0; background: transparent; color: #CDB79C; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="font-size: 15px; font-weight: 600; color: #CDB79C">Genesis 1</div>
+<button aria-label="Reading settings" style="width: 44px; height: 44px; border: 0; background: transparent; color: #CDB79C; font-family: inherit; font-size: 16px; font-weight: 800">Aa</button>
+</div>
+<div style="padding: 10px 28px 0; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7">
+<p style="margin: 0 0 16px"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #EBA07D">9</sup> And God said, Let the waters under the heavens be gathered together unto one place, and let the dry land appear: and it was so. <sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #EBA07D">10</sup> And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good.</p>
+<p style="margin: 0 0 16px"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #EBA07D">11</sup> And God said, Let the earth put forth grass, herbs yielding seed, and fruit-trees bearing fruit after their kind, wherein is the seed thereof, upon the earth: and it was so. <sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #EBA07D">12</sup> And the earth brought forth grass, herbs yielding seed after their kind, and trees bearing fruit, wherein is the seed thereof, after their kind: and God saw that it was good. <sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #EBA07D">13</sup> And there was evening and there was morning, a third day.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(to bottom, rgba(33,23,16,0), #211710 62%)"></div>
+<div style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); height: 40px; padding: 0 18px; border-radius: 20px; background: #3A2A1F; color: #F1E3CC; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600">
+<span>Verse 13 of 31</span>
+<span style="width: 60px; height: 4px; border-radius: 2px; background: #5C4434"><span style="display: block; width: 42%; height: 4px; border-radius: 2px; background: #F2AE4E"></span></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

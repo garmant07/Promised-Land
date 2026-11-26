@@ -1,0 +1,38 @@
+# Bible Reader — Build Plan
+
+Eight stages. Each stage is one branch and one merge, so any stage can be undone on its own.
+Stage numbers continue from the app's earlier stages (last was 25).
+
+## How every stage runs
+
+1. **Rome** makes sure `main` is clean, then creates the stage branch from `main`
+   (`git checkout main && git pull && git checkout -b stage-NN-name`).
+2. **Rome** gives the agent the stage prompt from `Prompts/`.
+3. **Agent** reads `AGENTS.md`, this folder (`README.md`, `DESIGN_SPEC.md`, this plan, the stage's
+   screens and their `source/` files), then builds. Builds after each part. Reports back per
+   `AGENTS.md` §9, including which mockup screens it matched and any differences.
+4. **Rome** tests on the Simulator and his iPhone, asks for fixes on the same branch if needed.
+5. **Rome** commits, merges into `main`, pushes. Only then does the next stage branch start.
+6. If the design changes during a stage, Rome updates this folder (Claude exports the canvas)
+   and commits it on the stage branch with the code.
+
+## Stages
+
+| # | Branch | What it delivers | Mockups |
+|---|---|---|---|
+| 26 | `stage-26-bible-text-formatting` | Importer keeps paragraphs, poetry, Psalm titles, Selah, Psalm 119 letters, Psalms Book I–V, supplied-word italics. ASV re-imported; **KJV and BSB** added built in. Loader and models read the new format. Existing reader keeps working. | `4-passage-formatting` (data only) |
+| 27 | `stage-27-reader-look` | Theme tokens (Cream/Clay/Night), bundled fonts, the new reading screen: continuous scroll, top bar, chapter switcher, Aa quick panel, translation chip, progress pill, focus mode, formatted passages, formatting choices, loading and offline states. | `PolishRead`, `PolishFocus`, `PolishQuick`, `PolishChapters`, all `Fmt*`, `Loading`, `Offline` |
+| 28 | `stage-28-library-book-pages` | Library in the new look; a book opening page for all 66 books from `BookOverviews.json` (key verse in the selected translation); Genesis illustration with a placeholder for the rest; Welcome back. | `Library`, `Genesis`, `PolishResume` |
+| 29 | `stage-29-finish-chapter` | New end of chapter: Hold to finish in the pill, 3 questions, missed answer, first-read celebration, hand-off to the island reveal, Next chapter. Gate rules unchanged. | `PolishEnd`, `Reflection`, `Missed`, `Complete` |
+| 30 | `stage-30-rereads` | Reread counting (once per chapter per day), richness and crown progress (no volumes), Seed to Harvest tile colours everywhere, reread screens, book finished, character unlock hand-off. Starts with an investigation of how reads are stored today. | `ColorIdeas` (Seed to Harvest), `RereadBook`, `RereadReader`, `RereadEnd`, `BookDone`, `CharacterUnlock` |
+| 31 | `stage-31-verse-actions` | Press-and-hold verse menu, Marker highlights with the theme rule, highlight picker with custom colours, copy, note, share card. New stored data (highlights) needs a new schema version and a migration test. | `VerseMenu`, `HlMarker`, `HlPicker`, `ShareCard` |
+| 32 | `stage-32-search-jump` | Search and jump by reference or words, results, no results, first-time tips. | `Jump`, `SearchResults`, `NoResults`, `FirstTips` |
+| 33 | `stage-33-reader-polish` | Full pass on a real iPhone: all three themes on every screen, Dynamic Type, VoiceOver, Reduce Motion, speed on long chapters (Psalm 119), memory. Fixes only. | All |
+
+## Things Rome provides along the way
+
+- Before stage 26: the KJV and BSB USFM zips from eBible.org in `Tools/BibleSources/` (the agent
+  will say exactly which files if it can't download them).
+- Before stage 27: Literata and Bricolage Grotesque `.ttf` files from fonts.google.com.
+- Before stage 28: book illustrations as they're drawn (placeholder until then).
+- Content review: the 66 book overviews stay `reviewed: false` until Rome or Tyler checks them.

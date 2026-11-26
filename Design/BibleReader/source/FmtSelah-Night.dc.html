@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Psalm titles and Selah · Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #211710;color: #F1E3CC;font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex;justify-content: space-between;align-items: center;padding: 54px 16px 0">
+<button aria-label="Back to Library" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #3A2A1F;color: #F1E3CC;display: flex;align-items: center;justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="height: 44px;padding: 0 18px;border-radius: 22px;background: #3A2A1F;display: flex;align-items: center;font-size: 16px;font-weight: 600; color: #F1E3CC">Psalm 3</div>
+<button aria-label="Text and colours" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #3A2A1F;color: #F1E3CC;font-family: inherit;font-size: 16px;font-weight: 800">Aa</button>
+</div>
+<div style="padding: 22px 24px 0">
+<h1 style="margin: 0;text-align: center;font-size: 34px;font-weight: 800;line-height: 1">Psalm 3</h1>
+<div style="margin: 10px 0 6px;text-align: center;font-family: Literata, Georgia, serif;font-style: italic;font-size: 16px;color: #BFA88E">A Psalm of David, when he fled from Absalom his son.</div>
+
+<div style="font-family: Literata, Georgia, serif;font-size: 18px;line-height: 1.55">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="12">
+<sc-if value="{{l.isHead}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 20px 0 8px;text-align: center;font-family: Literata, Georgia, serif;font-size: 13px;letter-spacing: 2px;color: #BFA88E"><span lang="he" style="font-size: 18px;letter-spacing: 0;color: #EBA07D;margin-right: 8px">{{l.letter}}</span>{{l.text}}</div>
+</sc-if>
+<sc-if value="{{l.isLine}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex;margin-top: {{l.gap}}">
+<span style="width: 26px;flex: none;font-family: 'Bricolage Grotesque', sans-serif;font-size: 11px;font-weight: 800;color: #EBA07D;padding-top: 5px">{{l.v}}</span>
+<span style="flex: 1;padding-left: {{l.indent}}">{{l.text}}</span>
+</div>
+<sc-if value="{{l.selah}}" hint-placeholder-val="{{ false }}">
+<div style="text-align: right;font-style: italic;font-size: 15px;color: #A8937C;margin-top: 2px">Selah</div>
+</sc-if>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute;left: 0;right: 0;bottom: 0;height: 110px;background: linear-gradient(to bottom, rgba(33,23,16,0), #211710 70%)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const raw = [{"v": "1", "t": "Jehovah, how are mine adversaries increased!"}, {"t": "Many are they that rise up against me."}, {"v": "2", "t": "Many there are that say of my soul,"}, {"t": "There is no help for him in God.", "s": 1}, {"v": "3", "t": "But thou, O Jehovah, art a shield about me;"}, {"t": "My glory, and the lifter up of my head."}, {"v": "4", "t": "I cry unto Jehovah with my voice,"}, {"t": "And he answereth me out of his holy hill.", "s": 1}, {"v": "5", "t": "I laid me down and slept;"}, {"t": "I awaked; for Jehovah sustaineth me."}];
+return { lines: raw.map((r) => {
+if (r.h) return { isHead: true, isLine: false, letter: r.letter || '', text: r.h };
+return { isHead: false, isLine: true, v: r.v || '', text: r.t, indent: r.v ? '0' : '22px', gap: r.v ? '10px' : '0', selah: !!r.s };
+}) };
+}
+}
+</script>
+</body>
+</html>
