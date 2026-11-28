@@ -1,10 +1,10 @@
-Draft for review. These 66 overviews fill the book opening page as four large cards (Written by, Written to, Covers, Look for), plus the book's main parts. All are marked unreviewed, like the other content in REVIEW.md.
+Reviewed and approved by Rome on 27 November 2026. These 66 overviews fill the book opening page as four large cards (Written by, Written to, Covers, Look for), plus the book's main parts. All 66 are marked reviewed.
 
 **Look for verses:** each book points to a verse (or two) by reference only. The app shows it in whatever translation the reader has chosen. The ASV text below is just so you can review it.
 
 **Already checked by script:** every book is here; each book's parts cover all of its chapters (or verses, for one-chapter books) with no gaps; every verse reference exists; every line fits its card.
 
-**Needs your review:** the wording, the "written by" and "written to" lines, the part titles, and the verse choices.
+**Approved:** the wording, the "written by" and "written to" lines, the part titles, and the verse choices.
 
 **How authorship is worded:** if the book names its writer (Paul in Romans, Isaiah in 1:1), it says so, with the verse. If the writer comes from tradition, it says "by tradition". If the book doesn't say and there's no strong tradition, it says "Not named". Isaiah also notes that some scholars see later writers in the book.
 

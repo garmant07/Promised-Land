@@ -108,6 +108,9 @@ Bible text keeps its real structure from the source files:
   abbreviation underneath. Then the book's parts ("TWO PARTS", "THREE PARTS"… as a list; Psalms'
   five books as a two-column grid, `BookPsalms`), then "Grows <the book's Place name> on your island"
   using the Place name from `PlaceData`.
+- **Short page** (`BookShort`): in Release, a book whose overview is still `reviewed: false` shows only the
+  illustration, title, meta line, progress, "Grows …" line and the button — no overview sentence, cards or
+  parts. DEBUG shows the full page with the Draft badge.
 - Content comes from `Content/BookOverviews.json` (66 books, `reviewed: false` → list in `REVIEW.md`,
   show as drafts per `ContentGate`). The JSON stores only a verse **reference**, never Bible text.
 

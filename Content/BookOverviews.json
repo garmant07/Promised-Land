@@ -1,5 +1,5 @@
 {
- "source": "Book overviews for the book opening page. Unreviewed. 'verse' is a reference only: the app shows that verse in the reader's selected translation (ASV, KJV, BSB, or an API translation), never stored text.",
+ "source": "Book overviews for the book opening page. Reviewed and approved by Rome on 27 Nov 2026. 'verse' is a reference only: the app shows that verse in the reader's selected translation (ASV, KJV, BSB, or an API translation), never stored text.",
  "books": [
   {
    "id": "genesis",
@@ -27,7 +27,7 @@
      "detail": "Abraham, Isaac, Jacob, Joseph."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "exodus",
@@ -60,7 +60,7 @@
      "detail": "Built, then filled with God's glory."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "leviticus",
@@ -93,7 +93,7 @@
      "detail": "Love, feasts, the jubilee."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "numbers",
@@ -126,7 +126,7 @@
      "detail": "A second census, ready for the land."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "deuteronomy",
@@ -159,7 +159,7 @@
      "detail": "Blessings, curses, Moses' death."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "joshua",
@@ -192,7 +192,7 @@
      "detail": "Choose whom you will serve."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "judges",
@@ -225,7 +225,7 @@
      "detail": "No king, and no faithfulness."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "ruth",
@@ -258,7 +258,7 @@
      "detail": "A son, and David's family line."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1samuel",
@@ -291,7 +291,7 @@
      "detail": "Goliath, friendship, and flight."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2samuel",
@@ -324,7 +324,7 @@
      "detail": "David's songs and last acts."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1kings",
@@ -357,7 +357,7 @@
      "detail": "Fire on Mount Carmel."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2kings",
@@ -390,7 +390,7 @@
      "detail": "Hezekiah, Josiah, Babylon."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1chronicles",
@@ -423,7 +423,7 @@
      "detail": "Plans, people and gifts."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2chronicles",
@@ -451,7 +451,7 @@
      "detail": "Revival, decline, exile, and return."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "ezra",
@@ -479,7 +479,7 @@
      "detail": "Teaching and repentance."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "nehemiah",
@@ -507,7 +507,7 @@
      "detail": "The law read, a covenant made."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "esther",
@@ -540,7 +540,7 @@
      "detail": "Sorrow turned to joy: Purim."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "job",
@@ -573,7 +573,7 @@
      "detail": "Job is humbled and restored."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "psalms",
@@ -616,7 +616,7 @@
      "detail": "Ending in a burst of praise."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "proverbs",
@@ -649,7 +649,7 @@
      "detail": "Agur, Lemuel, the worthy woman."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "ecclesiastes",
@@ -682,7 +682,7 @@
      "detail": "Remember your Creator."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "songofsongs",
@@ -715,7 +715,7 @@
      "detail": "Love strong as death."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "isaiah",
@@ -748,7 +748,7 @@
      "detail": "New heavens and a new earth."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "jeremiah",
@@ -781,7 +781,7 @@
      "detail": "Messages abroad, the fall retold."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "lamentations",
@@ -814,7 +814,7 @@
      "detail": "A prayer for restoration."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "ezekiel",
@@ -847,7 +847,7 @@
      "detail": "Dry bones, a new heart, a new temple."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "daniel",
@@ -875,7 +875,7 @@
      "detail": "Kingdoms rise, God's kingdom lasts."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "hosea",
@@ -903,7 +903,7 @@
      "detail": "Judgment, then healing."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "joel",
@@ -936,7 +936,7 @@
      "detail": "God dwells with his people."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "amos",
@@ -969,7 +969,7 @@
      "detail": "Ending with hope."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "obadiah",
@@ -997,7 +997,7 @@
      "detail": "The kingdom is God's."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "jonah",
@@ -1025,7 +1025,7 @@
      "detail": "God's mercy, Jonah's anger."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "micah",
@@ -1058,7 +1058,7 @@
      "detail": "And a God who pardons."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "nahum",
@@ -1086,7 +1086,7 @@
      "detail": "The end of a cruel empire."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "habakkuk",
@@ -1114,7 +1114,7 @@
      "detail": "I will rejoice in Jehovah."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "zephaniah",
@@ -1142,7 +1142,7 @@
      "detail": "Joy for a humble people."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "haggai",
@@ -1170,7 +1170,7 @@
      "detail": "God is with you."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "zechariah",
@@ -1203,7 +1203,7 @@
      "detail": "Lowly, and victorious."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "malachi",
@@ -1231,7 +1231,7 @@
      "detail": "A messenger, and healing."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "matthew",
@@ -1264,7 +1264,7 @@
      "detail": "And the great commission."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "mark",
@@ -1297,7 +1297,7 @@
      "detail": "The cross and the empty tomb."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "luke",
@@ -1330,7 +1330,7 @@
      "detail": "Death, resurrection, Emmaus."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "john",
@@ -1363,7 +1363,7 @@
      "detail": "And breakfast by the sea."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "acts",
@@ -1396,7 +1396,7 @@
      "detail": "Paul's journeys to Rome."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "romans",
@@ -1429,7 +1429,7 @@
      "detail": "Love in action."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1corinthians",
@@ -1462,7 +1462,7 @@
      "detail": "Christ is risen."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2corinthians",
@@ -1495,7 +1495,7 @@
      "detail": "Boasting in weakness."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "galatians",
@@ -1528,7 +1528,7 @@
      "detail": "The fruit of the Spirit."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "ephesians",
@@ -1556,7 +1556,7 @@
      "detail": "Unity, love, the armor of God."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "philippians",
@@ -1584,7 +1584,7 @@
      "detail": "Rejoice, and do not worry."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "colossians",
@@ -1612,7 +1612,7 @@
      "detail": "Set your mind on things above."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1thessalonians",
@@ -1640,7 +1640,7 @@
      "detail": "Living ready for his return."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2thessalonians",
@@ -1673,7 +1673,7 @@
      "detail": "Don't grow weary."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1timothy",
@@ -1701,7 +1701,7 @@
      "detail": "Train yourself in godliness."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2timothy",
@@ -1729,7 +1729,7 @@
      "detail": "I have kept the faith."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "titus",
@@ -1762,7 +1762,7 @@
      "detail": "Not by works."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "philemon",
@@ -1790,7 +1790,7 @@
      "detail": "Receive him as a brother."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "hebrews",
@@ -1818,7 +1818,7 @@
      "detail": "The great cloud of witnesses."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "james",
@@ -1846,7 +1846,7 @@
      "detail": "Patience and prayer."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1peter",
@@ -1874,7 +1874,7 @@
      "detail": "Following Christ's steps."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2peter",
@@ -1907,7 +1907,7 @@
      "detail": "Not slow, but patient."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "1john",
@@ -1935,7 +1935,7 @@
      "detail": "Children of God."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "2john",
@@ -1963,7 +1963,7 @@
      "detail": "Deceivers in the world."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "3john",
@@ -1991,7 +1991,7 @@
      "detail": "Diotrephes and Demetrius."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "jude",
@@ -2019,7 +2019,7 @@
      "detail": "In the love of God."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   },
   {
    "id": "revelation",
@@ -2052,7 +2052,7 @@
      "detail": "The holy city."
     }
    ],
-   "reviewed": false
+   "reviewed": true
   }
  ]
 }

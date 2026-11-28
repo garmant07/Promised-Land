@@ -9,7 +9,7 @@ must change `project.pbxproj`, tell Rome first.
 2. `Design/BibleReader/README.md`, `DESIGN_SPEC.md` **§1, §5 and §5b** (just updated), `BUILD_PLAN.md`.
 3. **Open every image** for this stage in all three themes, and its `source/*.dc.html`:
    - `screens/1-reading-flow/`: `Library`, `LibraryFull` (new, whole page), `Genesis`, `BookStarted` (new), `BookPsalms` (new, full-length
-     page), `PolishResume`.
+     page), `BookShort` (new), `PolishResume`.
 4. `Content/BookOverviews.json` (66 books; verse is a **reference only**).
 5. Code: `LibraryHubView.swift` (the Library to restyle; `BookSection`, `BookSpine`, `LibraryStageCard`),
    `LibraryData.swift` (`LibraryStage`), `ReadingViews.swift` (`LibraryView`, `BookView`), `ContinuousReaderView.swift` and `ReaderTheme.swift` (stage 27),
@@ -48,9 +48,10 @@ must change `project.pbxproj`, tell Rome first.
   up art per book id so a book's own art can be dropped in later (add the naming to `ART_ASSETS.md`).
 - Page colours per theme and the always-dark-icon back/save buttons: `DESIGN_SPEC.md` §1. The save button
   can stay a no-op this stage if bookmarks don't exist — say so; don't invent a feature.
-- **Content review:** the overviews are `reviewed: false`. Follow `ContentGate`: DEBUG shows them with the
-  "Draft" badge; **Release must still show something useful** — if `ContentGate` would hide them in Release,
-  stop and ask Rome before deciding. List the 66 overviews in `REVIEW.md` as one item.
+- **Content review (Rome decided):** follow `ContentGate` per book. DEBUG: full page with the "Draft" badge.
+  Release: reviewed books show the full page; unreviewed books show the **short page** (`BookShort`): no
+  overview sentence, cards or parts. Rome is reviewing the 66 overviews now and will set `reviewed: true`
+  himself in `BookOverviews.json` — never set it yourself. List the overviews in `REVIEW.md` as one item.
 - Opening a book from the Library shows this page first; the chapter sheet and Go to (stage 27) still jump
   straight into the reader.
 
