@@ -20,8 +20,9 @@ They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token
 | Go to / chapter-sheet search field | see `Jump`, `PolishChapters` | `#8C5847` + 1 px `#A87563` border | see `Jump`, `PolishChapters` |
 | Verse menu background / text | `#3B2417` / `#FBEFE2` | `#3B2417` / `#FBEFE2` | `#F1E3CC` / `#2B1A10` |
 
-- The book opening page (e.g. Genesis) sits on the island brown **`#5A3524`** with cards `#43271A`
-  in every theme; only its text and accents follow the theme. Check `Genesis*.png`.
+- The book opening page uses a deep brown page with darker cards, one pair per theme:
+  Cream `#5A3524` / cards `#43271A`, Clay `#6E3F31` / `#5E3628`, Night `#2A1D15` / `#3A2A1F`.
+  Its back and save buttons are always light circles with dark `#3B2417` icons (they sit on the art).
 - Clay's accent was lightened from `#FFD0B5` to `#FFDDC9` (27 Nov) so small verse numbers pass 4.5:1
   on the Clay page. Field placeholders use the theme's secondary text colour.
 - Contrast: body text and controls must meet 4.5:1 against their background; large titles 3:1.
@@ -96,13 +97,44 @@ Bible text keeps its real structure from the source files:
 
 - One per book, before chapter 1 and from the Library. It scrolls; "Start reading · Chapter N"
   stays pinned at the bottom (or "Continue · Chapter N" once started).
-- Top: an illustration for the book (Genesis art exists; others use a shared placeholder until
-  drawn). Then title, "Book 1 of 66 · The Law · 50 chapters · 0 read", the short overview.
+- Top: the book's illustration. Genesis has its own; every other book uses the **shared illustration**
+  (`BookStarted`) until its own art exists — the app picks a book's art if present, else the shared one.
+  Then the title and "Book 2 of 66 · The Law · 40 chapters" (Psalms: "150 psalms").
+- **Not started:** no read count; button "Start reading · Chapter 1" (Psalms: "Psalm 1").
+  **Started** (`BookStarted`): a progress bar with "3 of 40 read" under the title line, and the button
+  "Continue · Chapter N" (the next unread chapter after the last one read).
 - Four large stacked cards: **Written by**, **Written to**, **Covers**, **Look for**. Look for shows the
   book's key verse **in the reader's selected translation**, with the reference and translation
-  abbreviation underneath. Then the book's parts, then "Grows the … on your island".
+  abbreviation underneath. Then the book's parts ("TWO PARTS", "THREE PARTS"… as a list; Psalms'
+  five books as a two-column grid, `BookPsalms`), then "Grows <the book's Place name> on your island"
+  using the Place name from `PlaceData`.
 - Content comes from `Content/BookOverviews.json` (66 books, `reviewed: false` → list in `REVIEW.md`,
   show as drafts per `ContentGate`). The JSON stores only a verse **reference**, never Bible text.
+
+## 5b. Library (`Library*.png`, full length in `LibraryFull*.png`) and Welcome back (`PolishResume*.png`)
+
+The Library is the existing `LibraryHubView` (opened by Read on the island) in the new look. **Everything it has
+today stays**, in this order:
+
+1. Top: back to the island, streak pill, search (opens **Go to**). "The Library" and its subtitle.
+2. **Your Library** card: the Library building's stage art and name ("Reading room"), "15 volumes · 2 notes",
+   a progress bar to the next stage, and "Library with wings in 31 more. Each chapter read adds a volume; each
+   journal entry adds two." (from `LibraryStage`; at the last stage, the existing grand-library line).
+3. **On the reading desk:** the Continue reading card (last chapter in progress, book progress, tap → the
+   reader at the saved place). Hidden when nothing is started.
+4. **The reading room:** two tiles, **What can I build?** (opens the existing catalog) and **Your journals**
+   (opens the existing journals shelf; "None yet" / "N entries").
+5. **Volumes:** a shelf of small spines, one per chapter read, with "15 of 1,189".
+6. Filter chips: **All books**, **In progress** (started, not finished), **Read again** (finished at least once).
+   Empty filters show one friendly line.
+7. Shelves by Bible section, "N of M chapters" each, 7 spines per row, wrapping onto more shelves. Spines: height
+   from chapter count (tall enough for the name), section colour, green fill for chapters read, chapter count at
+   the foot. Tap → the book's opening page.
+8. Footer: "<translation> is built in and works offline." (built-in translations only).
+
+- **Welcome back:** reopening a chapter you left part-way returns to that verse, briefly marked in Wheat,
+  with a pill "Welcome back · verse 14" and a **From the start** button. The pill fades after a few
+  seconds or on scroll. Not shown when opening at the top or jumping to a verse.
 
 ## 6. Finishing a chapter (reading gate)
 

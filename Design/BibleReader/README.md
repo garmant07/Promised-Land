@@ -57,6 +57,10 @@ and Bricolage Grotesque (everything else).
 | `Reflection.png` | 9 · Chapter question · Cream |  |
 | `Missed.png` | 10 · Missed answer · Cream |  |
 | `Complete.png` | 11 · Chapter read · first time · Cream |  |
+| `BookStarted.png` | 12 · Book page · started, shared illustration (Exodus) · Cream |  |
+| `BookPsalms.png` | 13 · Book page · full length, five parts (Psalms) · Cream |  |
+| `BookStarted-Clay.png`, `BookStarted-Night.png`, `BookPsalms-Clay.png`, `BookPsalms-Night.png` | the same in Clay and Night |  |
+| `LibraryFull.png`, `LibraryFull-Clay.png`, `LibraryFull-Night.png` | 14 · Library · full length, everything on it |  |
 | `Library-Clay.png` | 1 · Library (tap Read on the island) · Clay |  |
 | `Genesis-Clay.png` | 2 · Genesis opening page · Clay | yes |
 | `PolishRead-Clay.png` | 3 · Reading · everything one tap away · Clay |  |
