@@ -455,11 +455,11 @@ struct HomeView: View {
     private func content(for sheet: ActiveSheet) -> some View {
         switch sheet {
         case .read:
-            LibraryView(onClose: { activeSheet = nil },
-                        onFocusPlace: { bookID in
-                            placeFocus.request(bookID)
-                            activeSheet = nil
-                        }, showsSuggestion: true)
+            LibraryHubView(onClose: { activeSheet = nil },
+                           onFocusPlace: { bookID in
+                               placeFocus.request(bookID)
+                               activeSheet = nil
+                           })
         case .journeys:
             JourneysSheet()
         case .friends:

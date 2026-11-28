@@ -116,24 +116,28 @@ Bible text keeps its real structure from the source files:
 
 ## 5b. Library (`Library*.png`, full length in `LibraryFull*.png`) and Welcome back (`PolishResume*.png`)
 
-The Library is the existing `LibraryHubView` (opened by Read on the island) in the new look. **Everything it has
-today stays**, in this order:
+The Library is the existing `LibraryHubView` (opened by Read on the island) in the new look. Order, top to bottom
+(Rome, 27 Nov):
 
-1. Top: back to the island, streak pill, search (opens **Go to**). "The Library" and its subtitle.
-2. **Your Library** card: the Library building's stage art and name ("Reading room"), "15 volumes · 2 notes",
-   a progress bar to the next stage, and "Library with wings in 31 more. Each chapter read adds a volume; each
-   journal entry adds two." (from `LibraryStage`; at the last stage, the existing grand-library line).
-3. **On the reading desk:** the Continue reading card (last chapter in progress, book progress, tap → the
-   reader at the saved place). Hidden when nothing is started.
-4. **The reading room:** two tiles, **What can I build?** (opens the existing catalog) and **Your journals**
-   (opens the existing journals shelf; "None yet" / "N entries").
-5. **Volumes:** a shelf of small spines, one per chapter read, with "15 of 1,189".
-6. Filter chips: **All books**, **In progress** (started, not finished), **Read again** (finished at least once).
-   Empty filters show one friendly line.
-7. Shelves by Bible section, "N of M chapters" each, 7 spines per row, wrapping onto more shelves. Spines: height
-   from chapter count (tall enough for the name), section colour, green fill for chapters read, chapter count at
-   the foot. Tap → the book's opening page.
-8. Footer: "<translation> is built in and works offline." (built-in translations only).
+1. **Header:** back to the island on the left. On the right: streak pill, then three icon buttons, in this order
+   left to right: **What can I build?**, **Your journals**, and **Go to** at the far right —
+   **Go to** (uses the bottom bar's **Read** icon, SF Symbol `book.fill`, so it's familiar; opens the book
+   selector — the stage 27 Go to sheet, straight to the book list), **What can I build?**
+   (opens the existing catalog) and **Your journals** (opens the existing journals shelf). Each has an accessibility
+   label. Then the title "The Library" (no subtitle).
+2. **Continue reading** card — the first thing under the title. Last chapter in progress, book progress, tap → the
+   reader at the saved place. When nothing has been started it reads "Start here · Genesis 1".
+3. **Volumes** card: a shelf of small spines (one per chapter read) with "15 of 1,189", and under it the Library's
+   growth: stage art and name ("Reading room · 15 volumes · 2 notes"), a progress bar and "Library with wings in
+   31 more" (from `LibraryStage`; at the last stage, the grand-library line). Tap → the Library on the island.
+4. Filter chips: **All books**, **In progress**, **Read again**. Empty filters show one friendly line.
+5. **Shelves by Bible section**, one shelf each, **one row that scrolls sideways** (no stacked rows). The next
+   spine peeks at the right edge to show there's more. "N of M chapters" on the right of the section name.
+   Spines: height from chapter count (tall enough for the name), section colour, green fill for chapters read,
+   chapter count at the foot. Tap → the book's opening page.
+6. Footer: "<translation> is built in and works offline." (built-in translations only).
+
+The reading room section is removed; its two items live in the header.
 
 - **Welcome back:** reopening a chapter you left part-way returns to that verse, briefly marked in Wheat,
   with a pill "Welcome back · verse 14" and a **From the start** button. The pill fades after a few

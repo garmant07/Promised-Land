@@ -120,6 +120,12 @@ extension View {
                     ChapterReaderView(book: book, chapter: ref.chapter).closeReadingButton()
                 }
             }
+            .navigationDestination(for: ReaderRoute.self) { route in
+                if let book = BibleCatalog.book(id: route.reference.bookID) {
+                    ChapterReaderView(book: book, chapter: route.reference.chapter, initialVerse: route.verse)
+                        .closeReadingButton()
+                }
+            }
     }
 
     /// Adds a ✕ that closes reading straight back to the home page (when reading was opened from there).
@@ -216,85 +222,9 @@ struct BookRow: View {
 
 struct BookView: View {
     let book: Book
-    @ProgressQuery private var progress: GameProgress
-    @Environment(\.bibleService) private var bible
-    private var translation = TranslationChoice()
-
-    private let columns = [GridItem(.adaptive(minimum: 52), spacing: 10)]
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                // What reading this book builds.
-                BuildPreviewRow(book: book, read: progress.chaptersRead(book.id))
-                if let landmark = WorldData.landmark(bookID: book.id) {
-                    NavigationLink(value: landmark) {
-                        LandmarkRow(landmark: landmark, progress: progress)
-                    }
-                    .buttonStyle(.plain)
-                }
-                HStack {
-                    Text("Chapters")
-                        .font(.serifTitle(.title3))
-                        .foregroundStyle(Color.bodyText)
-                    Spacer()
-                    Text("\(progress.chaptersRead(book.id)) of \(book.chapterCount) read")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
-                }
-                .padding(.top, 6)
-                LazyVGrid(columns: columns, spacing: 10) {
-                    ForEach(Array(book.chapterNumbers), id: \.self) { number in
-                        NavigationLink(value: ChapterRef(bookID: book.id, chapter: number)) {
-                            chapterCell(number)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                // Built-in translations (ASV, KJV, BSB) never need the internet.
-                if !bible.isLive && !book.hasSampleText && translation.current?.isBuiltIn != true {
-                    Label("Connect to the internet to load chapters of \(book.name). You can also choose “I read this in my own Bible” in any chapter and answer a quick question.",
-                          systemImage: "info.circle")
-                        .font(.footnote)
-                        .foregroundStyle(Color.secondaryText)
-                        .padding(.top, 4)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-        }
-        .themedScreen()
-        .debugOpenTiming("Book")
-        .navigationTitle(book.name)
-    }
-
-    private func chapterCell(_ number: Int) -> some View {
-        let isRead = progress.isRead(book.id, chapter: number)
-        let hasText = bible.hasText(bookID: book.id, chapter: number)
-        // With live text every chapter has text: no dots needed.
-        let showDot = hasText && !bible.isLive
-        return Text("\(number)")
-            .font(.headline.monospacedDigit())
-            .foregroundStyle(isRead ? Color.onPrimary : Color.bodyText)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .background(isRead ? Color.olive : (showDot ? Color.sand : Color.card),
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(alignment: .topTrailing) {
-                if showDot && !isRead {
-                    Circle().fill(Color.terracotta).frame(width: 7, height: 7).padding(6)
-                }
-            }
-            .overlay(alignment: .bottom) {
-                // One dot per read, up to five.
-                let reads = min(5, progress.readCount(book.id, chapter: number))
-                if reads > 0 {
-                    HStack(spacing: 3) {
-                        ForEach(0..<reads, id: \.self) { _ in Circle().fill(Color.onPrimary.opacity(0.85)).frame(width: 4, height: 4) }
-                    }
-                    .padding(.bottom, 5)
-                }
-            }
-            .accessibilityLabel("Chapter \(number), \(isRead ? "read \(progress.readCount(book.id, chapter: number)) \(progress.readCount(book.id, chapter: number) == 1 ? "time" : "times")" : "not read")\(hasText ? ", text available" : "")")
+        BookOpeningPage(book: book)
     }
 }
 
@@ -303,8 +233,8 @@ struct BookView: View {
 struct ChapterReaderView: View {
     @State private var route: ReaderRoute
 
-    init(book: Book, chapter: Int) {
-        _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter)))
+    init(book: Book, chapter: Int, initialVerse: Int? = nil) {
+        _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter), verse: initialVerse))
     }
 
     var body: some View {

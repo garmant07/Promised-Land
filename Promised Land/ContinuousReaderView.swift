@@ -101,6 +101,7 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var endTracker = ReaderEndTracker()
     @State private var highlightedVerse: Int?
     @State private var jumping = false
+    @State private var welcomeVerse: Int?
 
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
     private var fontChoice: ReaderFontChoice { ReaderFontChoice(rawValue: fontRaw) ?? .serif }
@@ -113,14 +114,15 @@ struct ContinuousReaderView<Footer: View>: View {
         let rows = PassageLayout.rows(for: blocks)
         let dropCapIndex = PassageLayout.dropCapIndex(in: blocks)
         let style = PassageStyle(theme: theme, size: textSize, fontChoice: fontChoice,
-                                 showNumbers: showVerseNumbers, showItalics: showItalics)
+                                 showNumbers: showVerseNumbers, showItalics: showItalics,
+                                 welcomeHighlight: welcomeVerse)
         ZStack {
             theme.page.ignoresSafeArea()
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         if isOfflineFallback { offlineBanner }
-                        readerHeading
+                        readerHeading.id("reader-top")
                         ForEach(rows) { row in
                             PassageBlockView(block: row.block, style: style, dropCap: row.id == dropCapIndex,
                                              highlightedVerse: highlightedVerse)
@@ -160,6 +162,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onScrollPhaseChange { _, newPhase, context in
                     scrollPhase = newPhase
                     if newPhase == .interacting {
+                        dismissWelcome()
                         scrollTracker.previousOffsetBucket = Int((context.geometry.contentOffset.y + context.geometry.contentInsets.top) / 2)
                         scrollTracker.directionalTravel = 0
                     }
@@ -168,7 +171,22 @@ struct ContinuousReaderView<Footer: View>: View {
                     updateVisibleVerse(visibleRows: visibleRows, rows: rows)
                 }
                 .simultaneousGesture(TapGesture().onEnded { setControlsVisible(true, respectingInterval: false) })
-                .onAppear { jump(to: initialVerse, in: blocks, proxy: proxy) }
+                .onAppear { open(in: blocks, proxy: proxy) }
+                .overlay(alignment: .top) {
+                    if let welcomeVerse {
+                        WelcomeBackPill(verse: welcomeVerse, theme: theme) {
+                            dismissWelcome()
+                            jumping = true
+                            proxy.scrollTo("reader-top", anchor: .top)
+                            Task {
+                                try? await Task.sleep(for: .milliseconds(300))
+                                jumping = false
+                            }
+                        }
+                        .padding(.top, 64)
+                        .transition(.opacity)
+                    }
+                }
             }
             StatusBarFade(color: theme.page, extra: controlsVisible ? 52 : 0)
             if controlsVisible { controls.transition(.opacity) }
@@ -188,9 +206,29 @@ struct ContinuousReaderView<Footer: View>: View {
         .onDisappear { isCovered = false }
     }
 
+    private func open(in blocks: [PassageBlock], proxy: ScrollViewProxy) {
+        if initialVerse != nil {
+            jump(to: initialVerse, in: blocks, proxy: proxy)
+            return
+        }
+        let saved = ReaderResumeStore.verse(bookID: book.id, chapter: text.chapter)
+        guard let verse = ReaderResumeRule.welcomeVerse(
+            savedVerse: saved,
+            lastVerse: text.verses.last?.number ?? text.verses.count,
+            openedAtVerse: initialVerse
+        ) else { return }
+        welcomeVerse = verse
+        jump(to: verse, in: blocks, proxy: proxy, clearsHighlight: false)
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            dismissWelcome()
+        }
+    }
+
     /// Opened at a verse ("jn 3:16"): bring its paragraph to the top (so a verse late in a long
     /// paragraph is still on screen), keep the controls showing, and highlight the verse briefly.
-    private func jump(to verse: Int?, in blocks: [PassageBlock], proxy: ScrollViewProxy) {
+    private func jump(to verse: Int?, in blocks: [PassageBlock], proxy: ScrollViewProxy,
+                      clearsHighlight: Bool = true) {
         guard let verse, let index = PassageLayout.blockIndex(containing: verse, in: blocks) else { return }
         highlightedVerse = verse
         jumping = true
@@ -209,8 +247,18 @@ struct ContinuousReaderView<Footer: View>: View {
             visibleVerse = blocks[index].firstVerse ?? verse
             try? await Task.sleep(for: .milliseconds(300))
             jumping = false
-            try? await Task.sleep(for: .seconds(3))
-            withAnimation(.easeOut(duration: 0.8)) { highlightedVerse = nil }
+            if clearsHighlight {
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation(.easeOut(duration: 0.8)) { highlightedVerse = nil }
+            }
+        }
+    }
+
+    private func dismissWelcome() {
+        guard welcomeVerse != nil else { return }
+        withAnimation(.easeOut(duration: 0.35)) {
+            welcomeVerse = nil
+            highlightedVerse = nil
         }
     }
 
@@ -269,6 +317,9 @@ struct ContinuousReaderView<Footer: View>: View {
         )
         guard next != visibleVerse else { return }
         visibleVerse = next
+        if next > 1 && !jumping {
+            ReaderResumeStore.save(verse: next, bookID: book.id, chapter: text.chapter)
+        }
     }
 
     private func goBack() {
@@ -372,6 +423,31 @@ private struct StatusBarFade: View {
     }
 }
 
+private struct WelcomeBackPill: View {
+    let verse: Int
+    let theme: ReaderTheme
+    let fromStart: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text("Welcome back · verse \(verse)")
+                .font(ReaderFonts.ui(14, weight: .semibold))
+            Button("From the start", action: fromStart)
+                .font(ReaderFonts.ui(13, weight: .semibold))
+                .padding(.horizontal, 12)
+                .frame(height: 34)
+                .background(theme == .cream ? Color(hex: "5A3E2E") : Color(hex: "4A3628"), in: Capsule())
+                .foregroundStyle(Color(hex: theme == .night ? "F1E3CC" : "FBEFE2"))
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, 6)
+        .frame(height: 44)
+        .foregroundStyle(Color(hex: theme == .cream ? "F7EEDD" : "2B1A10"))
+        .background(theme == .cream ? Color(hex: "3B2417") : Color(hex: theme == .clay ? "FBEFE2" : "F1E3CC"), in: Capsule())
+        .accessibilityElement(children: .contain)
+    }
+}
+
 // MARK: - Passage layout
 
 /// Which blocks to show, how far apart, and where the drop capital goes.
@@ -435,6 +511,7 @@ struct PassageStyle: Equatable {
     let fontChoice: ReaderFontChoice
     let showNumbers: Bool
     let showItalics: Bool
+    var welcomeHighlight: Int? = nil
 
     var bodyFont: UIFont { ReaderFonts.bibleUIFont(size, choice: fontChoice) }
     /// Line height is 1.7 × the font size, baseline to baseline. Literata's own line height is
@@ -442,7 +519,8 @@ struct PassageStyle: Equatable {
     var lineSpacing: CGFloat { max(0, size * 1.7 - bodyFont.lineHeight) }
     var numberSize: CGFloat { max(10, size * 0.58) }
     var numberRaise: CGFloat { size * 0.32 }
-    var highlight: Color { theme.accent.opacity(0.28) }
+    var highlight: Color { welcomeHighlight == nil ? theme.accent.opacity(0.28) : Color(hex: "F7D96B") }
+    var highlightInk: Color? { welcomeHighlight == nil ? nil : Color(hex: "2B1A10") }
 }
 
 /// One piece of a passage: running text or a verse number, in the order it is shown.
@@ -606,6 +684,7 @@ enum PassageText {
             }
             if let highlightedVerse, (piece.verse ?? verseForAll) == highlightedVerse, piece.kind != .space {
                 part.backgroundColor = style.highlight
+                if let ink = style.highlightInk { part.foregroundColor = ink }
             }
             result.append(part)
         }
@@ -633,6 +712,7 @@ enum PassageText {
             }
             if let highlightedVerse, (piece.verse ?? verseForAll) == highlightedVerse, piece.kind != .space {
                 attributes[.backgroundColor] = UIColor(style.highlight)
+                if let ink = style.highlightInk { attributes[.foregroundColor] = UIColor(ink) }
             }
             result.append(NSAttributedString(string: piece.string, attributes: attributes))
         }
@@ -991,7 +1071,7 @@ private struct ReaderFormattingView: View {
     /// Genesis 1:29–30 drawn by the reader's own passage view, so every choice shows live.
     private var preview: some View {
         let style = PassageStyle(theme: theme, size: 17, fontChoice: ReaderFontChoice(rawValue: fontRaw) ?? .serif,
-                                 showNumbers: numbers, showItalics: italics)
+                                 showNumbers: numbers, showItalics: italics, welcomeHighlight: nil)
         let blocks = ReaderLayoutPreview.blocks(layout: ReaderTextLayout(rawValue: layout) ?? .paragraphs)
         return VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
@@ -1182,7 +1262,7 @@ private struct ReferenceSearch: View {
     }
 }
 
-private struct GoToView: View {
+struct GoToView: View {
     let currentBook: Book
     let currentChapter: Int
     let theme: ReaderTheme

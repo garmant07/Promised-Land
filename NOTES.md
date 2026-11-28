@@ -1024,6 +1024,22 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     passed. Release Instruments hitch measurements remain to be run; no physical device was
     measured.
 
+## Round: Library and book opening pages (stage 28) (Nov 2026)
+
+136. **The Library and every book share the reader themes.** The island's Read action now opens the
+    themed Library hub. Its existing growth card, reading desk, catalog, journals, volume count and
+    cached summaries remain in place; the shelves wrap seven spines per row and can be filtered by
+    all books, books in progress or completed books.
+137. **Book opening pages use one reviewed data file.** All 66 approved overviews decode once from
+    the bundled `BookOverviews.json`. Genesis and the shared fallback illustration are drawn in
+    SwiftUI; future images use `book_<bookID>` with `book_shared` as the fallback. Key verses are
+    loaded through `BibleService` in the selected translation, with ASV as the offline fallback.
+    No Bible wording is stored in the overview file.
+138. **Reader position is lightweight, not reading history.** The last visible part-way verse is
+    saved in `UserDefaults` per book and chapter. Reopening returns there with the Wheat marker and
+    Welcome back pill; explicit verse jumps do not show it. This adds no SwiftData model or migration
+    and cannot change checked reads.
+
 ## Remove before release
 
 - `Promised Land/PageReaderView.swift` and its page-turner tests, after no remaining screen or

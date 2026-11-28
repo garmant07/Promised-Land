@@ -6,6 +6,11 @@ these chapters to light this stop"). Set `reviewed: true` on each entry once it'
 
 Imported question set: owner-approved, all volumes.
 
+## Reviewed and approved
+
+- **Book opening-page overviews** — all 66 entries in `Content/BookOverviews.json`, approved by
+  Rome on 27 November 2026 and marked `reviewed: true`.
+
 ## 0. Places (new this round) — `PlaceData.swift`
 66 Places (one per book), each with a name, a style and its growth pieces' captions. Most
 captions describe the illustration ("the barn is built") rather than make a claim, but check
