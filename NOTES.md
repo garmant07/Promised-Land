@@ -978,7 +978,56 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     headings are now `qc` blocks. The source verse numbers are retained; 16 empty ASV verse markers
     remain empty rather than being renumbered or invented, and every chapter still contains text.
 
+## Round: New reading screen (stage 27) (Nov 2026)
+
+130. **The reader is one continuous scroll.** `ChapterReaderView` now presents
+    `ContinuousReaderView` instead of `PageReaderView`. A lazy stack renders the stage 26 passage
+    blocks as paragraphs, indented poetry, Psalm titles, Selah, acrostic headings, Psalms book
+    dividers, source section headings and KJV colophons. API chapters fall back to one block per
+    verse. The existing `ReadingSession`, question/reflection sheets, own-Bible action, deep dives,
+    hold-to-finish control, chapter-read cover and footer actions remain the gate and completion
+    path. “Reached the end” now latches once when the final display block first becomes visible,
+    instead of when the last page is selected.
+131. **Reader appearance is saved separately.** Cream, Clay and Night use reader-only tokens;
+    text size, serif/sans, paragraph/verse layout, verse numbers, source headings and supplied-word
+    italics use new `reader.*` UserDefaults keys. Literata and Bricolage Grotesque are bundled and
+    registered in `Info.plist`; their SIL licence notice is in Settings → About. The design-source
+    Clay secondary and Cream faded pairs did not meet the prompt's WCAG thresholds (4.05:1 and
+    2.51:1 respectively), so readable text uses the nearest existing theme ink for those roles.
+    Clay accent was later lightened to `#FFDDC9`; it now passes 4.5:1 on the Clay page and is used
+    directly for verse numbers, links and the drop capital.
+132. **Reader controls pause reading time.** The top controls and progress pill fade while moving
+    down and return while moving up or after a tap. Opening Aa, formatting or chapter choices marks
+    the text covered, so the existing reading clock pauses just as it does for questions and deep
+    dives. The bottom estimate uses `ReadingGate.wordsPerMinute` rather than a second pace.
+133. **Psalm 119 Simulator check.** On the 402 × 874 iOS 27 Simulator, ASV Psalm 119 loaded as
+    lazy continuous blocks and scrolled smoothly in the two manual swipes exercised. Scrolling
+    down hid both control bars, scrolling up restored them, and Aa showed size, theme, font and
+    More controls. That check found and prompted fixes for three issues: the progress pill covering
+    text, visible-verse progress lagging after a reverse scroll, and bidirectional layout reversing
+    Hebrew acrostic headings. No trustworthy `-perfLog` fps, slowest-second or worst-frame figures
+    appeared in the captured logs, so none are claimed. A physical iPhone 11 / SE was not measured.
+134. **Stage 27 final visual check.** On the 402 × 874 iOS 27 Simulator, Clay verse numbers use the
+    light accent; the chapter sheet covers the bottom edge; Psalm 119 poetry keeps wrapped lines on
+    a hanging indent; and the existing finish, next-chapter and copyright area uses Clay colours.
+    Controls hid after a downward scroll and returned after roughly 15 points upward or a tap. The
+    island-origin Back check could not be exercised: the DEBUG `-openPlace genesis` launch route
+    stayed on the island and its Canvas did not expose a tappable Place through accessibility.
+135. **Reader scrolling no longer feeds control changes back into layout.** The continuous reader
+    always reserves the full 64-point top and 82-point bottom control space, whether the overlay is
+    visible or hidden. Focus mode reads two-point scroll buckets only while the phase is
+    `interacting`, requires 0.3 seconds between visibility changes, and holds the controls visible
+    while the finish area is on screen. Visible rows have stable identities and equatable content;
+    the progress pill updates only when its reading-line verse changes and shows the chapter's last
+    verse in the finish area. TextKit passage views skip identical configurations and cache their
+    final height per width. A build-for-testing succeeded and the two targeted inset/counter tests
+    passed. Release Instruments hitch measurements remain to be run; no physical device was
+    measured.
+
 ## Remove before release
+
+- `Promised Land/PageReaderView.swift` and its page-turner tests, after no remaining screen or
+  debug path uses the old paged reader.
 
 - **`Promised Land/Debug/FullBiblePreview/`** (the whole folder) — the temporary full-Bible preview.
 - In `SettingsExtras.swift`, the "Preview full Bible" button and its `fullScreenCover` (inside

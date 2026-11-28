@@ -18,7 +18,7 @@ body{margin:0}
 <h1 style="margin: 0;font-size: 28px;font-weight: 800">Text layout</h1>
 <button style="height: 44px;padding: 0 16px;border-radius: 22px;border: 0;background: #F1E3CC;color: #2B1A10;font-family: inherit;font-size: 15px;font-weight: 600">Done</button>
 </div>
-<div style="margin-top: 16px;border-radius: 24px;background: #2E2118;padding: 16px 18px;font-family: Literata, Georgia, serif;font-size: 17px;line-height: 1.65;height: 290px;overflow: hidden;box-sizing: border-box; color: #F1E3CC">
+<div style="margin-top: 16px;border-radius: 24px;background: #2E2118;padding: 16px 18px;font-family: Literata, Georgia, serif;font-size: 17px;line-height: 1.65;height: 236px;overflow: hidden;box-sizing: border-box; color: #F1E3CC">
 <sc-if value="{{paragraphs}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0"><sc-for list="{{verses}}" as="v" hint-placeholder-count="3"><sc-if value="{{showNums}}" hint-placeholder-val="{{ true }}"><sup style="font-family: 'Bricolage Grotesque', sans-serif;font-size: 10px;font-weight: 800;color: #EBA07D">{{v.n}} </sup></sc-if>{{v.a}}<span style="font-style: {{ital}}">{{v.i}}</span>{{v.b}} </sc-for></p>
 </sc-if>
@@ -26,7 +26,7 @@ body{margin:0}
 <sc-for list="{{verses}}" as="v" hint-placeholder-count="3"><div style="display: flex;margin-bottom: 8px"><sc-if value="{{showNums}}" hint-placeholder-val="{{ true }}"><span style="width: 26px;flex: none;font-family: 'Bricolage Grotesque', sans-serif;font-size: 11px;font-weight: 800;color: #EBA07D;padding-top: 5px">{{v.n}}</span></sc-if><span style="flex: 1">{{v.a}}<span style="font-style: {{ital}}">{{v.i}}</span>{{v.b}}</span></div></sc-for>
 </sc-if>
 </div>
-<div style="margin-top: 18px;display: flex;flex-direction: column;gap: 16px">
+<div style="margin-top: 16px;display: flex;flex-direction: column;gap: 12px">
 <div>
 <div style="font-size: 14px;font-weight: 600;margin-bottom: 8px">Layout</div>
 <div style="display: flex;height: 44px;padding: 4px;border-radius: 22px;background: #3A2A1F;box-sizing: border-box; color: #F1E3CC">
@@ -36,6 +36,8 @@ body{margin:0}
 </div>
 <button role="switch" aria-checked="{{numsOn}}" onClick="{{toggleNums}}" style="height: 52px;border: 0;border-radius: 18px;background: #2E2118;color: #F1E3CC;display: flex;align-items: center;justify-content: space-between;padding: 0 16px;font-family: inherit;font-size: 16px;font-weight: 600">Verse numbers<span style="width: 50px;height: 30px;border-radius: 15px;background: {{numsTrack}};position: relative"><span style="position: absolute;top: 3px;left: {{numsKnob}};width: 24px;height: 24px;border-radius: 12px;background: #FFFFFF; color: #2B1A10"></span></span></button>
 <button role="switch" aria-checked="{{italOn}}" onClick="{{toggleItal}}" style="height: 64px;border: 0;border-radius: 18px;background: #2E2118;color: #F1E3CC;display: flex;align-items: center;justify-content: space-between;padding: 0 16px;font-family: inherit;text-align: left"><span><span style="display: block;font-size: 16px;font-weight: 600">Supplied words in italics</span><span style="display: block;font-size: 13px;color: #BFA88E">Words the translators added for sense</span></span><span style="width: 50px;height: 30px;flex: none;border-radius: 15px;background: {{italTrack}};position: relative"><span style="position: absolute;top: 3px;left: {{italKnob}};width: 24px;height: 24px;border-radius: 12px;background: #FFFFFF; color: #2B1A10"></span></span></button>
+<button role="switch" aria-checked="{{headsOn}}" onClick="{{toggleHeads}}" style="height: 64px;border: 0;border-radius: 18px;background: #2E2118;color: #F1E3CC;display: flex;align-items: center;justify-content: space-between;padding: 0 16px;font-family: inherit;text-align: left"><span><span style="display: block;font-size: 16px;font-weight: 600">Section headings</span><span style="display: block;font-size: 13px;color: #BFA88E">Where the translation has them, like the BSB</span></span><span style="width: 50px;height: 30px;flex: none;border-radius: 15px;background: {{headsTrack}};position: relative"><span style="position: absolute;top: 3px;left: {{headsKnob}};width: 24px;height: 24px;border-radius: 12px;background: #FFFFFF; color: #2B1A10"></span></span></button>
+<button aria-label="Translation, ASV" style="height: 52px; border: 0; border-radius: 18px; background: #2E2118; color: #F1E3CC; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-family: inherit; font-size: 16px; font-weight: 600">Translation<span style="display: flex; align-items: center; gap: 6px; color: #BFA88E; font-weight: 600">ASV<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></button>
 </div>
 </div>
 </x-dc>
@@ -46,6 +48,7 @@ const s = this.state || {};
 const para = s.para !== false;
 const nums = s.nums !== false;
 const ital = s.ital !== false;
+const heads = s.heads !== false;
 const on = '#5F8A4A', off = '#D9C7A6';
 return {
 verses: [
@@ -56,13 +59,15 @@ verses: [
 paragraphs: para, lines: !para, showNums: nums,
 ital: ital ? 'italic' : 'normal',
 pOn: para ? 'true' : 'false', lOn: para ? 'false' : 'true',
-pBg: para ? '#3B2417' : 'transparent', pFg: para ? '#FFF9EE' : '#3B2417',
-lBg: para ? 'transparent' : '#3B2417', lFg: para ? '#3B2417' : '#FFF9EE',
+pBg: para ? '#F1E3CC' : 'transparent', pFg: para ? '#211710' : '#F1E3CC',
+lBg: para ? 'transparent' : '#F1E3CC', lFg: para ? '#F1E3CC' : '#211710',
 setPara: () => this.setState({ para: true }), setLines: () => this.setState({ para: false }),
 numsOn: nums ? 'true' : 'false', numsTrack: nums ? on : off, numsKnob: nums ? '23px' : '3px',
 toggleNums: () => this.setState({ nums: !nums }),
 italOn: ital ? 'true' : 'false', italTrack: ital ? on : off, italKnob: ital ? '23px' : '3px',
-toggleItal: () => this.setState({ ital: !ital })
+toggleItal: () => this.setState({ ital: !ital }),
+headsOn: heads ? 'true' : 'false', headsTrack: heads ? on : off, headsKnob: heads ? '23px' : '3px',
+toggleHeads: () => this.setState({ heads: !heads })
 };
 }
 }

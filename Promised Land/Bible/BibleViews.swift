@@ -13,6 +13,7 @@ struct TranslationChoice: DynamicProperty {
 /// Built-in and API.Bible translations in the reader's toolbar.
 struct TranslationMenu: View {
     private var choice = TranslationChoice()
+    var readerTheme: ReaderTheme? = nil
 
     var body: some View {
         if choice.available.count > 1, let current = choice.current {
@@ -25,12 +26,12 @@ struct TranslationMenu: View {
                 }
             } label: {
                 Text(current.abbreviation)
-                    .font(.footnote.weight(.bold))
+                    .font(readerTheme == nil ? .footnote.weight(.bold) : ReaderFonts.ui(15, weight: .semibold))
                     .padding(.horizontal, 10)
                     .frame(minWidth: 44, minHeight: 32)
-                    .background(Color.sand, in: Capsule())
+                    .background(readerTheme?.chip ?? Color.sand, in: Capsule())
             }
-            .tint(Color.primaryBrown)
+            .tint(readerTheme?.secondary ?? Color.primaryBrown)
             .accessibilityLabel("Translation: \(current.name)")
             .accessibilityHint("Choose another translation")
         }
@@ -44,19 +45,24 @@ struct ChapterUnavailableView<Actions: View>: View {
     let error: BibleError
     var retry: () -> Void
     @ViewBuilder var actions: () -> Actions
+    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
+    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text(title)
-                    .font(.serifTitle(.largeTitle))
-                    .foregroundStyle(Color.bodyText)
+                Image(systemName: error == .offline ? "wifi.slash" : "exclamationmark.circle")
+                    .font(.system(size: 42, weight: .semibold)).foregroundStyle(theme.accent)
+                    .frame(maxWidth: .infinity)
+                Text(error == .offline ? "You're offline" : title)
+                    .font(ReaderFonts.ui(36, weight: .black))
+                    .foregroundStyle(theme.text).frame(maxWidth: .infinity)
                 VStack(alignment: .leading, spacing: 10) {
                     Label(error.title, systemImage: error == .offline ? "wifi.slash" : "exclamationmark.circle")
                         .font(.headline)
-                        .foregroundStyle(Color.primaryBrown)
+                        .foregroundStyle(theme.text)
                     Text(error.message)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if error.canRetry {
                         Button { retry() } label: { Label("Retry", systemImage: "arrow.clockwise") }
@@ -69,6 +75,7 @@ struct ChapterUnavailableView<Actions: View>: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
+        .background(theme.page)
     }
 }
 

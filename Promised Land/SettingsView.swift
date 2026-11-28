@@ -73,6 +73,8 @@ struct SettingsView: View {
                             .foregroundStyle(Color.secondaryText)
                         Text("Only Bible text is downloaded. Your reading, island and journal stay on this device, with no account, and everything else works offline. Your journal is private: it never leaves your phone. \"Reset all progress\" clears reading only; journal entries are kept.")
                             .foregroundStyle(Color.secondaryText)
+                        Text("Reader typefaces: Literata and Bricolage Grotesque, licensed under the SIL Open Font License 1.1. Licence files are included with the app.")
+                            .foregroundStyle(Color.secondaryText)
                     }
                 }
                 .padding(16)

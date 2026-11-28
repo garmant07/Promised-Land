@@ -16,6 +16,7 @@ struct LibraryHubView: View {
     @State private var path = NavigationPath()
     @State private var showingJournals = false
     @Environment(\.bibleService) private var bible
+    private var translation = TranslationChoice()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -29,11 +30,11 @@ struct LibraryHubView: View {
                     ForEach(BookSection.all) { section in
                         bookShelf(section)
                     }
-                    Text(bible.isLive
-                         ? "ASV is built in and works offline. NIV, NLT and CSB chapters load as you open them and are kept for reading offline."
-                         : "The complete American Standard Version is built in and works offline.")
-                        .font(.caption)
-                        .foregroundStyle(Color.secondaryText)
+                    if let selected = translation.current, selected.isBuiltIn {
+                        Text("\(selected.abbreviation) is built in and works offline.")
+                            .font(.caption)
+                            .foregroundStyle(Color.secondaryText)
+                    }
                 }
                 .padding(16)
                 .frame(maxWidth: 820)

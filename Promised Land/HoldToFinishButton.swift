@@ -45,6 +45,7 @@ struct HoldToFinishButton: View {
     static let holdDuration = ChapterReadTimings.holdDuration
 
     let canFinish: Bool
+    var readerTheme: ReaderTheme? = nil
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -65,17 +66,18 @@ struct HoldToFinishButton: View {
 
     var body: some View {
         Text("Hold · I read this.")
-            .primaryButtonAppearance(background: .card, foreground: .bodyText)
+            .primaryButtonAppearance(background: readerTheme?.card ?? .card,
+                                     foreground: readerTheme?.text ?? .bodyText)
         .overlay {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
-                    Color.primaryBrown
+                    (readerTheme?.text ?? Color.primaryBrown)
                         .frame(width: proxy.size.width * fillProgress)
                         .opacity(fillOpacity)
 
                     Text("Hold · I read this.")
                         .font(.headline)
-                        .foregroundStyle(Color.cream)
+                        .foregroundStyle(readerTheme?.onText ?? Color.cream)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .padding(.horizontal, 16)
                         .mask(alignment: .leading) {

@@ -215,6 +215,7 @@ struct FinishButton: View {
     var remaining: Double = 0
     /// The chapter has been read before.
     var readBefore = false
+    var readerTheme: ReaderTheme? = nil
     let action: () -> Void
 
     static func title(readBefore: Bool) -> String { readBefore ? "Mark complete again" : "Mark complete" }
@@ -239,9 +240,9 @@ struct FinishButton: View {
             if ReadingGate.readingTimerEnabled {
                 HStack(spacing: 10) {
                     ZStack {
-                        Circle().stroke(Color.onPrimary.opacity(0.3), lineWidth: 3)
+                        Circle().stroke((readerTheme?.onText ?? Color.onPrimary).opacity(0.3), lineWidth: 3)
                         Circle().trim(from: 0, to: progress)
-                            .stroke(Color.onPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .stroke(readerTheme?.onText ?? Color.onPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                         if enabled { Image(systemName: "checkmark").font(.caption.weight(.bold)) }
                     }
@@ -256,7 +257,8 @@ struct FinishButton: View {
                 Text(Self.title(readBefore: readBefore))
             }
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(readerTheme.map { AnyButtonStyle(ReaderPillButtonStyle(theme: $0)) }
+                     ?? AnyButtonStyle(PrimaryButtonStyle()))
         .opacity(enabled ? 1 : 0.75)
         .disabled(!enabled)
         .accessibilityLabel(Self.title(readBefore: readBefore))

@@ -16,11 +16,14 @@ They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token
 | Main text | `#3B2417` | `#FBEFE2` | `#F1E3CC` |
 | Secondary text | `#7A5A45` | `#EAD3C2` | `#BFA88E` |
 | Faded text (not the focus) | `#A8957E` | `#D9B8A6` | `#8C7864` |
-| Accent (verse numbers, links) | `#A84A28` | `#FFD0B5` | `#EBA07D` |
+| Accent (verse numbers, links) | `#A84A28` | `#FFDDC9` | `#EBA07D` |
+| Go to / chapter-sheet search field | see `Jump`, `PolishChapters` | `#8C5847` + 1 px `#A87563` border | see `Jump`, `PolishChapters` |
 | Verse menu background / text | `#3B2417` / `#FBEFE2` | `#3B2417` / `#FBEFE2` | `#F1E3CC` / `#2B1A10` |
 
 - The book opening page (e.g. Genesis) sits on the island brown **`#5A3524`** with cards `#43271A`
   in every theme; only its text and accents follow the theme. Check `Genesis*.png`.
+- Clay's accent was lightened from `#FFD0B5` to `#FFDDC9` (27 Nov) so small verse numbers pass 4.5:1
+  on the Clay page. Field placeholders use the theme's secondary text colour.
 - Contrast: body text and controls must meet 4.5:1 against their background; large titles 3:1.
   Every mockup value already passes. If you derive a new colour, check it.
 - Respect Dynamic Type for UI text where the layout allows, and Reduce Motion (fades instead of moves).
@@ -32,16 +35,40 @@ They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token
 - **Everything else:** Bricolage Grotesque (400, 600, 800).
 - Both are free (SIL Open Font License). Bundle the `.ttf` files in the app and include the licence
   text in Settings → About/Acknowledgements. Rome downloads them from fonts.google.com.
-- Chapter openings use a large accent-coloured drop capital (see `PolishRead.png`).
+- Chapter openings use a large **accent-coloured drop capital** (see `PolishRead.png`). It takes the
+  first 2–3 lines only; those lines wrap beside it and the rest of the paragraph uses the full width.
+  Verse number 1 is hidden when the drop capital shows, and the first word continues straight after
+  the letter ("I" + "n the beginning").
+- **Line height is 1.7 × the font size** (19 pt → about 32 pt per line), measured from baseline to
+  baseline. Verse numbers have a normal space before them and hug the verse they start.
 
 ## 3. Reading layout
 
 - **Continuous scroll** for the whole chapter. There is no page-turning and no Next button
   mid-chapter. Next chapter is offered only at the end, after finishing (gate below).
-- **Top bar:** back, chapter title pill (tap → chapter switcher, `PolishChapters`), **Aa** quick panel.
+- **Top bar:** back, chapter title pill (tap → chapter sheet, `PolishChapters`), **Aa** quick panel.
+- **Getting around (one reader, content swaps in place):** choosing another chapter or book replaces
+  the text in the same reader — never a new reader pushed or presented on top. Back always returns
+  in one tap to where the reader was opened from (island or Library).
+  - **Chapter sheet** (`PolishChapters`): book name and progress, every chapter as a big tile (6 per
+    row, current one ringed), a "Go to John 3:16" field, and **All books**.
+  - **Go to** (`Jump`, from All books): Old / New Testament, books grouped by section, tap a book to
+    expand its chapters inline (current book open on arrival), tap a chapter to go.
+  - Typing a reference ("jn 3:16", "ps 23", "1 cor 13") jumps straight there and briefly
+    highlights the verse. Word search arrives in stage 32.
+- **Edges:** the theme colour fills the whole screen including safe areas; light status bar text
+  on Clay and Night; a short page-colour fade sits behind the status bar when the controls hide.
   Translation chip (e.g. `ASV ⌄`) above the chapter title.
 - **Bottom pill:** reading progress ring, "Verse 4 of 31 · about 3 min left", search button.
-- **Focus mode** (`PolishFocus`): controls fade away while scrolling down and return on scroll up or tap.
+- **Focus mode** (`PolishFocus`): controls fade away while scrolling down (more than ~20 pt) and return
+  on a small scroll up (~11 pt) or a tap. Showing or hiding the controls **never moves the text**: they
+  float over it, and the text keeps the same top and bottom space either way. Near the end of the
+  chapter (the finish area in view) the controls stay shown and stop toggling.
+- **Verse counter** in the pill: the verse at the reading line (about a third down the screen); when
+  the end of the chapter is in view it reads the last verse ("Verse 22 of 22"). It changes only when
+  the verse number changes.
+- Scrolling must stay smooth on a real iPhone (no hitches): the screen does work only when a value
+  actually changes, never on every scroll frame.
 - **Welcome back** (`PolishResume`): reopening a chapter returns to the last verse, briefly
   highlighted, with a small "pick up here" note.
 - **Loading / Offline** (`Loading`, `Offline`): built-in translations never need the network.
@@ -60,8 +87,9 @@ Bible text keeps its real structure from the source files:
 - **Section headings:** the ASV has none — never invent them. Show them only when the translation's
   source has them (the BSB does).
 - In Psalms the chapter title reads "Psalm 23", not "Chapter 23".
-- **Formatting choices** (`FmtSettings`): paragraphs vs one verse per line, verse numbers on/off,
-  headings on/off, italics for supplied words on/off. Applies live.
+- **Text layout** (`FmtSettings`): live preview, paragraphs vs verse by verse, verse numbers,
+  supplied words in italics, section headings (where the translation has them), and a Translation
+  row. Every control uses theme colours — never system white cards or segmented controls.
 - API translations (NIV/NLT/CSB) without structure fall back to plain verse paragraphs.
 
 ## 5. Book opening page (`Genesis*.png`)

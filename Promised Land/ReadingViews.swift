@@ -94,6 +94,8 @@ struct LibraryView: View {
                                   onCatalogFocus: onFocusPlace)
         }
         .environment(\.closeReading, onClose.map(CloseReadingAction.init))
+        // Opened straight into a chapter from the island: the reader's back goes to the island.
+        .environment(\.readerExit, startAt == nil ? nil : onClose.map(CloseReadingAction.init))
         .onAppear {
             guard path.isEmpty, let startAt, let book = BibleCatalog.book(id: startAt.bookID) else { return }
             path.append(book)
@@ -108,6 +110,8 @@ extension View {
     func readingDestinations(onCatalogRead: @escaping (Book) -> Void = { _ in },
                              onCatalogFocus: @escaping (String) -> Void = { _ in }) -> some View {
         self
+            // Every stack that can hold the reader takes its colour scheme from the one shared value.
+            .modifier(ReaderAppearanceScheme())
             .navigationDestination(for: Book.self) { BookView(book: $0).closeReadingButton() }
             .navigationDestination(for: CatalogLink.self) { _ in BuildCatalogView(onRead: onCatalogRead, onFocusPlace: onCatalogFocus) }
             .navigationDestination(for: Landmark.self) { PlaceDetailView(landmark: $0).closeReadingButton() }
@@ -214,6 +218,7 @@ struct BookView: View {
     let book: Book
     @ProgressQuery private var progress: GameProgress
     @Environment(\.bibleService) private var bible
+    private var translation = TranslationChoice()
 
     private let columns = [GridItem(.adaptive(minimum: 52), spacing: 10)]
 
@@ -246,7 +251,8 @@ struct BookView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                if !bible.isLive && !book.hasSampleText {
+                // Built-in translations (ASV, KJV, BSB) never need the internet.
+                if !bible.isLive && !book.hasSampleText && translation.current?.isBuiltIn != true {
                     Label("Connect to the internet to load chapters of \(book.name). You can also choose “I read this in my own Bible” in any chapter and answer a quick question.",
                           systemImage: "info.circle")
                         .font(.footnote)
@@ -295,13 +301,41 @@ struct BookView: View {
 // MARK: - Reader
 
 struct ChapterReaderView: View {
+    @State private var route: ReaderRoute
+
+    init(book: Book, chapter: Int) {
+        _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter)))
+    }
+
+    var body: some View {
+        if let book = BibleCatalog.book(id: route.reference.bookID) {
+            // One reader: another chapter or book swaps the content in place (a fresh reading
+            // session, scrolled to the top), never a new screen on top. Back leaves in one tap.
+            ChapterReaderContent(book: book, chapter: route.reference.chapter, initialVerse: route.verse) { newRoute in
+                route = newRoute
+            }
+            .id(route)
+            .onAppear { ReaderAppearance.shared.colorScheme = theme.colorScheme }
+            .onChange(of: themeRaw) { ReaderAppearance.shared.colorScheme = theme.colorScheme }
+            .onDisappear { ReaderAppearance.shared.colorScheme = nil }
+        }
+    }
+
+    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
+    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+}
+
+private struct ChapterReaderContent: View {
     let book: Book
     let chapter: Int
+    let initialVerse: Int?
+    let navigate: (ReaderRoute) -> Void
 
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.closeReading) private var closeReading
     @Query private var reads: [ChapterRead]
+    @Query private var bookReads: [ChapterRead]
     @State private var deepDive: (dive: DeepDive, text: String)?
     @AppStorage(StorageKeys.readingStrictMode) private var strictMode = false
     @Environment(\.bibleService) private var bible
@@ -311,7 +345,7 @@ struct ChapterReaderView: View {
     @AppStorage("debug.apiOverlay") private var showsAPIUsage = true
     #endif
 
-    /// The reading gate (reach the last page, and spend the chapter's reading time). Owned by
+    /// The reading gate (scroll the chapter's end into view, and spend the chapter's reading time). Owned by
     /// `ReadingSessions`, not this view, so nothing here can recreate or reset it. Time counts only
     /// while the text is on screen: loaded, this page in front, nothing over it, and the app open.
     private let session: ReadingSession
@@ -320,15 +354,23 @@ struct ChapterReaderView: View {
     @State private var ownBible: ChapterRef?
     @State private var counted = false
     @State private var chapterReadCoverVisible = false
+    @State private var readerCovered = false
 
-    init(book: Book, chapter: Int) {
+    init(book: Book, chapter: Int, initialVerse: Int?, navigate: @escaping (ReaderRoute) -> Void) {
         self.book = book
         self.chapter = chapter
+        self.initialVerse = initialVerse
+        self.navigate = navigate
         self.session = ReadingSessions.shared.session(bookID: book.id, chapter: chapter)
         let id = book.id
         _reads = Query(filter: #Predicate<ChapterRead> { $0.bookID == id && $0.chapterNumber == chapter },
                        sort: \ChapterRead.date, order: .reverse)
+        _bookReads = Query(filter: #Predicate<ChapterRead> { $0.bookID == id })
     }
+
+    @AppStorage(ReaderSettings.theme) private var readerThemeRaw = ReaderTheme.cream.rawValue
+    private var readerTheme: ReaderTheme { ReaderTheme(rawValue: readerThemeRaw) ?? .cream }
+    private var usesReaderPage: Bool { if case .ownBible = loader.state { false } else { true } }
 
     private var isRead: Bool { !reads.isEmpty }
     /// A read from before the reading gate, still waiting for its quick check.
@@ -339,20 +381,26 @@ struct ChapterReaderView: View {
         Group {
             switch loader.state {
             case .loading:
-                ProgressView("Opening \(book.name) \(chapter)…")
-                    .tint(Color.primaryBrown)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ReaderLoadingView(title: "Opening \(book.name) \(chapter)…")
             case .loaded(let text):
-                PageReaderView(title: "\(book.name) \(chapter)", verses: text.verses,
-                               deepDive: { DeepDiveData.entry(bookID: book.id, chapter: chapter, verse: $0.number) },
-                               onDeepDive: { dive, verse in deepDive = (dive, verse.text) },
-                               onReachedEnd: { session.markReachedEnd() }, footerHeight: 330) {
+                ContinuousReaderView(book: book, text: text, session: session,
+                                     isRead: { number in bookReads.contains { $0.chapterNumber == number && $0.checked } },
+                                     isCovered: $readerCovered,
+                                     isOfflineFallback: text.origin == .bundled && bible.isLive && text.translation != translation.current?.abbreviation,
+                                     retry: { Task { await load() } },
+                                     stayOnFallback: { translation.select(.asv) },
+                                     navigate: navigate,
+                                     initialVerse: initialVerse,
+                                     onDeepDive: { verse in
+                                         if let dive = DeepDiveData.entry(bookID: book.id, chapter: chapter, verse: verse.number) {
+                                             deepDive = (dive, verse.text)
+                                         }
+                                     }, onReachedEnd: { session.markReachedEnd() }) {
                     VStack(spacing: 10) {
                         actions(compact: true)
                         textNotice(text)
                     }
                 }
-                .padding(.bottom, 4)
             case .failed(let error):
                 ChapterUnavailableView(title: "\(book.name) \(chapter)", error: error, retry: { Task { await load() } }) {
                     actions(compact: false)
@@ -386,10 +434,10 @@ struct ChapterReaderView: View {
                 }
             }
         }
-        .themedScreen()
-        .navigationTitle("Chapter \(chapter)")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { TranslationMenu() } }
+        // The reader's page colour reaches every edge, safe areas included (the own-Bible page
+        // keeps the app's cream look).
+        .background((usesReaderPage ? readerTheme.page : Color.cream).ignoresSafeArea())
+        .toolbarBackground(usesReaderPage ? readerTheme.page : Color.cream, for: .navigationBar)
         .overlayPreferenceValue(HoldToFinishButtonBoundsKey.self) { anchor in
             GeometryReader { proxy in
                 ChapterReadCover(
@@ -471,7 +519,7 @@ struct ChapterReaderView: View {
                 .multilineTextAlignment(.center)
         }
         .font(.caption2)
-        .foregroundStyle(Color.secondaryText)
+        .foregroundStyle(readerTheme.secondary)
         .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
     }
@@ -479,7 +527,7 @@ struct ChapterReaderView: View {
     /// The chapter's text is actually being read: loaded and on screen, nothing covering it, and
     /// the app in the foreground.
     private var isReading: Bool {
-        onScreen && scenePhase == .active && loader.text != nil && !asking && ownBible == nil && deepDive == nil && !counted
+        onScreen && scenePhase == .active && loader.text != nil && !asking && ownBible == nil && deepDive == nil && !readerCovered && !counted
     }
 
     /// Finish (after the gate), "I read this in my own Bible", what's been read, and the next chapter.
@@ -489,11 +537,11 @@ struct ChapterReaderView: View {
         VStack(spacing: compact ? 6 : 10) {
             if counted {
                 Label("Counted! Your island is growing.", systemImage: "checkmark.seal.fill")
-                    .font(.headline)
-                    .foregroundStyle(Color.olive)
+                    .font(ReaderFonts.ui(17, weight: .semibold))
+                    .foregroundStyle(readerTheme.accent)
                     .frame(maxWidth: .infinity, minHeight: 44)
             } else if hasText {
-                SessionFinishButton(session: session, readBefore: isRead) { startChapterReadMoment() }
+                SessionFinishButton(session: session, readBefore: isRead, theme: readerTheme) { startChapterReadMoment() }
             }
             if !counted && translation.current?.isBuiltIn != true {
                 Button { ownBible = ChapterRef(bookID: book.id, chapter: chapter) } label: {
@@ -506,27 +554,29 @@ struct ChapterReaderView: View {
                 if count > 0 {
                     Label(count == 1 ? "You've read this chapter" : "You've read this chapter \(count) times",
                           systemImage: "checkmark.circle.fill")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.olive)
+                        .font(ReaderFonts.ui(14, weight: .semibold))
+                        .foregroundStyle(readerTheme.accent)
                 }
                 if needsCheck {
                     Button { asking = true } label: {
                         Label("Answer the question to count your earlier read", systemImage: "questionmark.circle")
                             .font(.footnote.weight(.semibold))
                     }
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(readerTheme.accent)
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 Button("Undo last read") { withAnimation { context.undoLastRead(book.id, chapter) } }
-                    .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .font(ReaderFonts.ui(14))
+                    .foregroundStyle(readerTheme.secondary)
                     .frame(minHeight: 44)
             }
             if chapter < book.chapterCount {
-                NavigationLink(value: ChapterRef(bookID: book.id, chapter: chapter + 1)) {
+                Button {
+                    navigate(ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter + 1)))
+                } label: {
                     Text("Next: chapter \(chapter + 1)")
                 }
-                .buttonStyle(SoftButtonStyle())
+                .buttonStyle(ReaderPillButtonStyle(theme: readerTheme, filled: false))
             }
         }
     }
@@ -579,24 +629,26 @@ struct ChapterReaderView: View {
 private struct SessionFinishButton: View {
     let session: ReadingSession
     let readBefore: Bool
+    let theme: ReaderTheme
     let action: () -> Void
 
     var body: some View {
         VStack(spacing: 4) {
             if ReadingGate.readingTimerEnabled {
                 FinishButton(progress: session.progress, enabled: session.canFinish,
-                             remaining: Double(session.secondsLeft), readBefore: readBefore, action: action)
+                             remaining: Double(session.secondsLeft), readBefore: readBefore,
+                             readerTheme: theme, action: action)
                     // The ring moves once a second; easing each step keeps it smooth.
                     .animation(.linear(duration: 1), value: session.progress)
             } else {
-                HoldToFinishButton(canFinish: session.canFinish, action: action)
+                HoldToFinishButton(canFinish: session.canFinish, readerTheme: theme, action: action)
             }
             if ReadingGate.readingTimerEnabled {
                 #if DEBUG
                 // Developers: check the required time against the chapter's length.
                 Text("DEBUG: \(session.words ?? 0) words → \(Int(session.requiredSeconds))s required (\(session.strictness.title))")
                     .font(.caption2.monospacedDigit())
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 #endif
             }
         }

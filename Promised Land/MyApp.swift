@@ -47,7 +47,9 @@ import UIKit
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .preferredColorScheme(.light)
+                // Cream app; the Bible reader switches to light status bar text on Clay and Night
+                // while it is open (see `ReaderAppearance`).
+                .modifier(ReaderAppearanceScheme())
                 #if DEBUG
                 .onChange(of: showsFPS) { _, enabled in PerfProbe.setEnabled(enabled) }
                 #endif

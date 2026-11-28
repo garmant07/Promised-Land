@@ -4,6 +4,15 @@
 <dict>
 	<key>APIBibleKey</key>
 	<string>$(API_BIBLE_KEY)</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Literata_18pt-Regular.ttf</string>
+		<string>Literata_18pt-Italic.ttf</string>
+		<string>Literata_18pt-SemiBold.ttf</string>
+		<string>BricolageGrotesque-Regular.ttf</string>
+		<string>BricolageGrotesque-SemiBold.ttf</string>
+		<string>BricolageGrotesque-ExtraBold.ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

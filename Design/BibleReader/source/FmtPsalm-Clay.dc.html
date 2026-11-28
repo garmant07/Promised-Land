@@ -26,11 +26,11 @@ body{margin:0}
 <div style="font-family: Literata, Georgia, serif;font-size: 18px;line-height: 1.55">
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="12">
 <sc-if value="{{l.isHead}}" hint-placeholder-val="{{ false }}">
-<div style="margin: 20px 0 8px;text-align: center;font-family: Literata, Georgia, serif;font-size: 13px;letter-spacing: 2px;color: #EAD3C2"><span lang="he" style="font-size: 18px;letter-spacing: 0;color: #FFD0B5;margin-right: 8px">{{l.letter}}</span>{{l.text}}</div>
+<div style="margin: 20px 0 8px;text-align: center;font-family: Literata, Georgia, serif;font-size: 13px;letter-spacing: 2px;color: #EAD3C2"><span lang="he" style="font-size: 18px;letter-spacing: 0;color: #FFDDC9;margin-right: 8px">{{l.letter}}</span>{{l.text}}</div>
 </sc-if>
 <sc-if value="{{l.isLine}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex;margin-top: {{l.gap}}">
-<span style="width: 26px;flex: none;font-family: 'Bricolage Grotesque', sans-serif;font-size: 11px;font-weight: 800;color: #FFD0B5;padding-top: 5px">{{l.v}}</span>
+<span style="width: 26px;flex: none;font-family: 'Bricolage Grotesque', sans-serif;font-size: 11px;font-weight: 800;color: #FFDDC9;padding-top: 5px">{{l.v}}</span>
 <span style="flex: 1;padding-left: {{l.indent}}">{{l.text}}</span>
 </div>
 <sc-if value="{{l.selah}}" hint-placeholder-val="{{ false }}">
