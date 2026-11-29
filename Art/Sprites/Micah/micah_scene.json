@@ -1,0 +1,255 @@
+{
+  "book": "Micah",
+  "chapters": 7,
+  "coordinates": "u,v run 0-1 across the plot diamond. (0,0)=back (top) corner, (1,0)=right corner, (0,1)=left corner, (1,1)=front (bottom) corner. Screen point = centre + (u-v)*halfWidth, (u+v-1)*halfHeight.",
+  "sprite_canvas": {
+    "size_px": [
+      256,
+      384
+    ],
+    "scale": "@2x",
+    "ground_point_px": [
+      128,
+      300
+    ]
+  },
+  "width": "Drawn width of the whole 256px sprite canvas, as a fraction of the plot width (left corner to right corner). Height follows at 1.5x width.",
+  "shadowWidth": "Full width of the soft shadow ellipse under the sprite, as a fraction of the plot width. Height is 0.28x that.",
+  "depth": "Draw in order of u+v, smallest first (back to front).",
+  "grow": "A grow event replaces the sprite already in that slot (same position).",
+  "shared_sprites": "Sprites not in this folder live elsewhere in Art/Sprites/ (Shared/, Genesis/ or the book folder that first used them). Every sprite name is unique across Art/Sprites.",
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "TM",
+      "sprite": "obj_micah_temple_1",
+      "u": 0.3952,
+      "v": 0.4048,
+      "width": 0.4154,
+      "mirror": false,
+      "shadowWidth": 0.339,
+      "caption": "The temple on the mountain of the Lord"
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "TM",
+      "sprite": "obj_micah_temple_2",
+      "u": 0.3952,
+      "v": 0.4048,
+      "width": 0.4154,
+      "mirror": false,
+      "shadowWidth": 0.339
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "GR",
+      "sprite": "obj_grass",
+      "u": 0.3091,
+      "v": 0.6565,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "F1",
+      "sprite": "obj_flower_seed",
+      "u": 0.2769,
+      "v": 0.8577,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "TM",
+      "sprite": "obj_micah_temple_3",
+      "u": 0.3952,
+      "v": 0.4048,
+      "width": 0.4154,
+      "mirror": false,
+      "shadowWidth": 0.339
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "F2",
+      "sprite": "obj_flower_white",
+      "u": 0.667,
+      "v": 0.1739,
+      "width": 0.0492,
+      "mirror": false,
+      "shadowWidth": 0.04
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "F3",
+      "sprite": "obj_flower_sprout",
+      "u": 0.5081,
+      "v": 0.658,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "TM",
+      "sprite": "obj_micah_temple_4",
+      "u": 0.3952,
+      "v": 0.4048,
+      "width": 0.4154,
+      "mirror": false,
+      "shadowWidth": 0.339
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "G2",
+      "sprite": "obj_grass",
+      "u": 0.1115,
+      "v": 0.8113,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "F4",
+      "sprite": "obj_flower_white",
+      "u": 0.8563,
+      "v": 0.837,
+      "width": 0.0492,
+      "mirror": false,
+      "shadowWidth": 0.04
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "RK",
+      "sprite": "obj_rocks",
+      "u": 0.1395,
+      "v": 0.6296,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "TM",
+      "sprite": "obj_micah_temple_5",
+      "u": 0.3952,
+      "v": 0.4048,
+      "width": 0.4154,
+      "mirror": false,
+      "shadowWidth": 0.339
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "F5",
+      "sprite": "obj_flower_seed",
+      "u": 0.5067,
+      "v": 0.9042,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "PB2",
+      "sprite": "obj_pebbles",
+      "u": 0.5422,
+      "v": 0.2468,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "WL",
+      "sprite": "obj_cistern_well",
+      "u": 0.7657,
+      "v": 0.5249,
+      "width": 0.0897,
+      "mirror": false,
+      "shadowWidth": 0.073
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "RK2",
+      "sprite": "obj_rocks",
+      "u": 0.486,
+      "v": 0.7689,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "PB",
+      "sprite": "obj_pebbles",
+      "u": 0.691,
+      "v": 0.6503,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "F6",
+      "sprite": "obj_flower_sprout",
+      "u": 0.8581,
+      "v": 0.6985,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "RK3",
+      "sprite": "obj_rocks",
+      "u": 0.4669,
+      "v": 0.0689,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "G3",
+      "sprite": "obj_grass",
+      "u": 0.8722,
+      "v": 0.1649,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "RK4",
+      "sprite": "obj_rocks",
+      "u": 0.9622,
+      "v": 0.5213,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    }
+  ]
+}
