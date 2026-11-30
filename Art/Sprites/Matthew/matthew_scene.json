@@ -1,0 +1,277 @@
+{
+  "book": "Matthew",
+  "chapters": 28,
+  "coordinates": "u,v run 0-1 across the plot diamond. (0,0)=back (top) corner, (1,0)=right corner, (0,1)=left corner, (1,1)=front (bottom) corner. Screen point = centre + (u-v)*halfWidth, (u+v-1)*halfHeight.",
+  "sprite_canvas": {
+    "size_px": [
+      256,
+      384
+    ],
+    "scale": "@2x",
+    "ground_point_px": [
+      128,
+      300
+    ]
+  },
+  "width": "Drawn width of the whole 256px sprite canvas, as a fraction of the plot width (left corner to right corner). Height follows at 1.5x width.",
+  "shadowWidth": "Full width of the soft shadow ellipse under the sprite, as a fraction of the plot width. Height is 0.28x that.",
+  "depth": "Draw in order of u+v, smallest first (back to front).",
+  "grow": "A grow event replaces the sprite already in that slot (same position).",
+  "shared_sprites": "Sprites not in this folder live elsewhere in Art/Sprites/ (Shared/, Genesis/ or the book folder that first used them). Every sprite name is unique across Art/Sprites.",
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "QP",
+      "sprite": "obj_quay_post",
+      "u": 0.1238,
+      "v": 0.5571,
+      "width": 0.222,
+      "mirror": false,
+      "shadowWidth": 0.181,
+      "caption": "The Galilee shore"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "QP_copy1",
+      "sprite": "obj_quay_post",
+      "u": 0.394,
+      "v": 0.5774,
+      "width": 0.222,
+      "mirror": false,
+      "shadowWidth": 0.181
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "QP_copy1_copy2",
+      "sprite": "obj_quay_post",
+      "u": 0.7095,
+      "v": 0.6048,
+      "width": 0.222,
+      "mirror": false,
+      "shadowWidth": 0.181
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "HUT",
+      "sprite": "obj_fisher_hut_1",
+      "u": 0.2512,
+      "v": 0.244,
+      "width": 0.3122,
+      "mirror": false,
+      "shadowWidth": 0.254
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "RT",
+      "sprite": "obj_reeds_tall",
+      "u": 1.0934,
+      "v": 0.1756,
+      "width": 0.1478,
+      "mirror": false,
+      "shadowWidth": 0.12
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "BT",
+      "sprite": "obj_fishing_boat",
+      "u": 0.6155,
+      "v": 0.8655,
+      "width": 0.2333,
+      "mirror": false,
+      "shadowWidth": 0.19
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "MB",
+      "sprite": "obj_fishing_boat_mast",
+      "u": 0.9131,
+      "v": 0.8345,
+      "width": 0.222,
+      "mirror": false,
+      "shadowWidth": 0.181
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "NT",
+      "sprite": "obj_fishing_nets",
+      "u": 0.4381,
+      "v": 0.3286,
+      "width": 0.1374,
+      "mirror": false,
+      "shadowWidth": 0.112
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "CT",
+      "sprite": "obj_fishing_boat_catch",
+      "u": 0.2952,
+      "v": 0.8143,
+      "width": 0.2211,
+      "mirror": false,
+      "shadowWidth": 0.18
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "RL",
+      "sprite": "obj_reeds_low",
+      "u": 0.9771,
+      "v": 0.5974,
+      "width": 0.1416,
+      "mirror": false,
+      "shadowWidth": 0.115
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "PB",
+      "sprite": "obj_pebbles",
+      "u": 0.4315,
+      "v": 0.0622,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "RK",
+      "sprite": "obj_rocks",
+      "u": 0.8526,
+      "v": 0.1879,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "GR",
+      "sprite": "obj_grass",
+      "u": 0.9686,
+      "v": 0.2922,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "HUT",
+      "sprite": "obj_fisher_hut_2",
+      "u": 0.2512,
+      "v": 0.244,
+      "width": 0.3122,
+      "mirror": false,
+      "shadowWidth": 0.254
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "PB2",
+      "sprite": "obj_pebbles",
+      "u": 0.7101,
+      "v": 0.236,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 17,
+      "action": "add",
+      "slot": "GR2",
+      "sprite": "obj_grass",
+      "u": 0.5901,
+      "v": 0.0756,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 18,
+      "action": "grow",
+      "slot": "HUT",
+      "sprite": "obj_fisher_hut_3",
+      "u": 0.2512,
+      "v": 0.244,
+      "width": 0.3122,
+      "mirror": false,
+      "shadowWidth": 0.254
+    },
+    {
+      "chapter": 20,
+      "action": "add",
+      "slot": "RT2",
+      "sprite": "obj_reeds_tall",
+      "u": 0.9836,
+      "v": 0.1374,
+      "width": 0.117,
+      "mirror": false,
+      "shadowWidth": 0.095
+    },
+    {
+      "chapter": 21,
+      "action": "add",
+      "slot": "RL2",
+      "sprite": "obj_reeds_low",
+      "u": 1.0664,
+      "v": 0.6177,
+      "width": 0.1416,
+      "mirror": false,
+      "shadowWidth": 0.115
+    },
+    {
+      "chapter": 23,
+      "action": "add",
+      "slot": "GR3",
+      "sprite": "obj_grass",
+      "u": 0.8139,
+      "v": 0.3041,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 24,
+      "action": "add",
+      "slot": "PB3",
+      "sprite": "obj_pebbles",
+      "u": 0.1517,
+      "v": 0.361,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 27,
+      "action": "add",
+      "slot": "RK3",
+      "sprite": "obj_rocks",
+      "u": 0.9617,
+      "v": 0.4234,
+      "width": 0.0737,
+      "mirror": false,
+      "shadowWidth": 0.06
+    },
+    {
+      "chapter": 28,
+      "action": "add",
+      "slot": "GR4",
+      "sprite": "obj_grass",
+      "u": 0.5163,
+      "v": 0.2303,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    }
+  ]
+}
