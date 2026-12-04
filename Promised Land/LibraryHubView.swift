@@ -27,15 +27,12 @@ struct LibraryHubView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 22) {
                     header
-                    LibraryStageCard(growth: growth)
                     readingDesk
-                    readingRoom
                     volumesShelf
                     filterChips
                     ForEach(BookSection.all) { section in
                         bookShelf(section)
                     }
-                    whatCanIBuildCard
                     if let selected = translation.current, selected.isBuiltIn {
                         Text("\(selected.abbreviation) is built in and works offline.")
                             .font(.caption)
@@ -79,74 +76,31 @@ struct LibraryHubView: View {
                 Spacer()
                 LibraryStreakPill(days: progress.streak, theme: theme)
                 Button { showingGoTo = true } label: {
-                    Image(systemName: "magnifyingglass")
-                        .font(.system(size: 17, weight: .bold))
-                        .frame(width: 44, height: 44)
-                        .background(theme.chip, in: Circle())
+                    LibraryHeaderIcon(systemName: "book.fill", color: theme.text, theme: theme)
                 }
-                .accessibilityLabel("Search the Bible")
+                .accessibilityLabel(LibraryHeaderDestination.goTo.accessibilityLabel)
+                Button { path.append(CatalogLink()) } label: {
+                    LibraryHeaderIcon(systemName: "building.columns.fill", color: Color.terracotta, theme: theme)
+                }
+                .accessibilityLabel(LibraryHeaderDestination.catalog.accessibilityLabel)
+                Button { showingJournals = true } label: {
+                    LibraryHeaderIcon(systemName: "books.vertical.fill", color: Color.lavender, theme: theme)
+                }
+                .accessibilityLabel(LibraryHeaderDestination.journals.accessibilityLabel)
             }
             .foregroundStyle(theme.text)
             Text("The Library")
                 .font(ReaderFonts.ui(42, weight: .black))
                 .foregroundStyle(theme.text)
                 .padding(.top, 8)
-            Text("Every book of the Bible is on these shelves. Take one down to read; each builds its own place on your island.")
-                .font(ReaderFonts.ui(15))
-                .lineSpacing(4)
-                .foregroundStyle(theme.secondary)
         }
     }
 
-    @ViewBuilder
     private var readingDesk: some View {
-        if let suggestion = ReadingSuggestion.make(from: progress), suggestion.kind == .continuing {
-            VStack(alignment: .leading, spacing: 8) {
-                ThemedLibraryLabel(title: "On the reading desk", theme: theme)
-                NavigationLink(value: suggestion.ref) { LibraryContinueCard(suggestion: suggestion, theme: theme) }
-                    .buttonStyle(.plain)
-            }
-        }
-    }
-
-    private var readingRoom: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ThemedLibraryLabel(title: "The reading room", theme: theme)
-            VStack(spacing: 0) {
-                Button { showingJournals = true } label: {
-                    RoomObject(title: "Your journals", detail: journal.isEmpty ? "None yet" : "\(journal.count) \(journal.count == 1 ? "entry" : "entries")",
-                               symbol: "books.vertical.fill", color: Color.lavender)
-                }
-                .buttonStyle(.plain)
-                .padding(.horizontal, 10)
-                LibraryPlank()
-            }
-        }
-    }
-
-    private var whatCanIBuildCard: some View {
-        NavigationLink(value: CatalogLink()) {
-            HStack(spacing: 16) {
-                Image(systemName: "building.columns.fill")
-                    .font(.system(size: 28, weight: .semibold))
-                    .foregroundStyle(Color.terracotta)
-                    .frame(width: 52, height: 52)
-                    .background(theme.chip, in: RoundedRectangle(cornerRadius: 14))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("What can I build?")
-                        .font(ReaderFonts.ui(18, weight: .bold))
-                        .foregroundStyle(theme.text)
-                    Text("See the place every book grows on your island")
-                        .font(ReaderFonts.ui(14))
-                        .foregroundStyle(theme.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption.bold())
-                    .foregroundStyle(theme.secondary)
-            }
-            .padding(16)
-            .background(theme.card, in: RoundedRectangle(cornerRadius: 20))
+        let suggestion = ReadingSuggestion.make(from: progress)
+            ?? ReadingSuggestion(kind: .suggested, book: BibleCatalog.books[0], chapter: 1, read: 0)
+        return NavigationLink(value: suggestion.ref) {
+            LibraryContinueCard(suggestion: suggestion, theme: theme)
         }
         .buttonStyle(.plain)
     }
@@ -160,16 +114,17 @@ struct LibraryHubView: View {
         let notesByBook = journalSummary.value(for: journal, build: { LibraryJournalSummary(entries: $0) }).byBook
         return VStack(alignment: .leading, spacing: 8) {
             if !books.isEmpty {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
                 ThemedLibraryLabel(title: section.name, theme: theme, large: true)
+                    .layoutPriority(1)
                 Spacer()
                 Text("\(read) of \(total) chapters")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(theme.secondary)
+                    .fixedSize(horizontal: true, vertical: false)
             }
-            VStack(spacing: 0) {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .bottom), count: 7),
-                          alignment: .leading, spacing: 0) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .bottom, spacing: 7) {
                         ForEach(books) { book in
                             NavigationLink(value: book) {
                                 BookSpine(book: book, read: progress.chaptersRead(book.id), color: section.color,
@@ -178,10 +133,11 @@ struct LibraryHubView: View {
                             .buttonStyle(.plain)
                         }
                 }
-                .padding(.horizontal, 4)
+                .padding(.horizontal, 20)
                 .padding(.top, 4)
-                LibraryPlank()
             }
+            .padding(.horizontal, -16)
+            LibraryPlank()
             }
         }
     }
@@ -223,7 +179,7 @@ struct LibraryHubView: View {
             (section.color, section.books.reduce(0) { $0 + progress.chaptersRead($1.id) })
         }
         let total = counts.reduce(0) { $0 + $1.1 }
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
                 ThemedLibraryLabel(title: "Volumes", theme: theme)
                 Spacer()
@@ -240,9 +196,28 @@ struct LibraryHubView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(total) volumes on the Library's shelves, one for every chapter read")
+            LibraryGrowthRow(growth: growth, theme: theme)
         }
+        .padding(14)
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
+}
+
+enum LibraryHeaderDestination: String, CaseIterable {
+    case goTo
+    case catalog
+    case journals
+
+    static let displayedOrder: [Self] = [.goTo, .catalog, .journals]
+
+    var accessibilityLabel: String {
+        switch self {
+        case .goTo: "Go to a book or chapter"
+        case .catalog: "What can I build?"
+        case .journals: "Your journals"
+        }
+    }
 }
 
 #Preview("Library hub") {
@@ -383,39 +358,49 @@ private struct TuckedNotes: View {
     }
 }
 
-/// The Library's stage, what it's made of, and how far to the next.
-struct LibraryStageCard: View {
-    let growth: LibraryGrowth
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+private struct LibraryHeaderIcon: View {
+    let systemName: String
+    let color: Color
+    let theme: ReaderTheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                LibraryStageThumbnail(stage: growth.stage)
-                    .frame(width: 64, height: 64)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("YOUR LIBRARY").font(ReaderFonts.ui(12, weight: .black)).tracking(1.2).foregroundStyle(theme.secondary)
-                    Text(growth.stage.name).font(ReaderFonts.ui(19, weight: .black)).foregroundStyle(theme.text)
-                    Text("\(growth.volumes) \(growth.volumes == 1 ? "volume" : "volumes") · \(growth.notes) \(growth.notes == 1 ? "note" : "notes")")
-                        .font(.subheadline.monospacedDigit())
+        Image(systemName: systemName)
+            .font(.system(size: 17, weight: .bold))
+            .foregroundStyle(color)
+            .frame(width: 44, height: 44)
+            .background(theme.chip, in: Circle())
+    }
+}
+
+/// The Library's stage and progress, folded beneath its volume shelf.
+private struct LibraryGrowthRow: View {
+    let growth: LibraryGrowth
+    let theme: ReaderTheme
+
+    var body: some View {
+        HStack(spacing: 12) {
+            LibraryStageThumbnail(stage: growth.stage)
+                .frame(width: 64, height: 64)
+            VStack(alignment: .leading, spacing: 5) {
+                Text("\(growth.stage.name) · \(growth.volumes) \(growth.volumes == 1 ? "volume" : "volumes") · \(growth.notes) \(growth.notes == 1 ? "note" : "notes")")
+                    .font(ReaderFonts.ui(15, weight: .black))
+                    .foregroundStyle(theme.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if let next = growth.stage.next, let left = growth.pointsToNext {
+                    ProgressView(value: growth.progressToNext)
+                        .tint(Color(hex: "A9BE7E"))
+                    Text("\(next.name) in \(left) more")
+                        .font(.footnote)
+                        .foregroundStyle(theme.secondary)
+                } else {
+                    Text("The grand central library: the heart of your island.")
+                        .font(.footnote)
                         .foregroundStyle(theme.secondary)
                 }
             }
-            if let next = growth.stage.next, let left = growth.pointsToNext {
-                ProgressView(value: growth.progressToNext).tint(Color(hex: "A9BE7E"))
-                Text("\(next.name) in \(left) more. Each chapter read adds a volume; each journal entry adds two.")
-                    .font(.footnote)
-                    .foregroundStyle(theme.secondary)
-            } else {
-                Text("The grand central library: the heart of your island.")
-                    .font(.footnote)
-                    .foregroundStyle(theme.secondary)
-            }
         }
-        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -518,7 +503,7 @@ private struct LibraryContinueCard: View {
             BookHeaderIllustration(bookID: suggestion.book.id, ground: Color(hex: "5A3524"))
                 .frame(width: 140)
             VStack(alignment: .leading, spacing: 6) {
-                Text("CONTINUE READING")
+                Text(suggestion.kind == .continuing ? "CONTINUE READING" : "START HERE")
                     .font(ReaderFonts.ui(13, weight: .semibold))
                     .tracking(1.4)
                     .foregroundStyle(Color(hex: "F1DCC6"))
@@ -542,6 +527,6 @@ private struct LibraryContinueCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 28))
         .contentShape(RoundedRectangle(cornerRadius: 28))
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Returns to the saved place")
+        .accessibilityHint(suggestion.kind == .continuing ? "Returns to the saved place" : "Starts reading Genesis")
     }
 }
