@@ -62,6 +62,7 @@ and Bricolage Grotesque (everything else).
 | `BookStarted-Clay.png`, `BookStarted-Night.png`, `BookPsalms-Clay.png`, `BookPsalms-Night.png` | the same in Clay and Night |  |
 | `LibraryFull.png`, `LibraryFull-Clay.png`, `LibraryFull-Night.png` | 14 · Library · full length, everything on it |  |
 | `BookShort.png`, `BookShort-Clay.png`, `BookShort-Night.png` | 15 · Book page · short, until its overview is reviewed (Release) |  |
+| `ReflectWrite.png`, `ReflectWrite-Clay.png`, `ReflectWrite-Night.png` | 16 · Written reflection, for chapters without questions yet |  |
 | `Library-Clay.png` | 1 · Library (tap Read on the island) · Clay |  |
 | `Genesis-Clay.png` | 2 · Genesis opening page · Clay | yes |
 | `PolishRead-Clay.png` | 3 · Reading · everything one tap away · Clay |  |

@@ -145,14 +145,32 @@ The reading room section is removed; its two items live in the header.
 
 ## 6. Finishing a chapter (reading gate)
 
-The existing gate rules in `ReadingGate.swift` and `NOTES.md` stay in charge. The mockups change the look:
+The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mode, Kids default to Strict,
+"I read this in my own Bible"). The look and flow:
 
-- At the end of the chapter the bottom pill becomes **"Hold to finish"** (1.5 s hold) with the next
-  growth step for this book ("The tree of life sprouts") — `PolishEnd`.
-- Then **3 questions** (`Reflection`), with a gentle retry on a wrong answer (`Missed`). **Skip** is
-  shown only when Strict mode is off. Kids profiles keep Strict.
-- **First read** (`Complete`): "Chapter sown", +1 volume, what it builds, and **See it built on my
-  island** handing off to the existing island reveal (`RevealPlan`). Then Next chapter.
+- **End card** (`PolishEnd`): at the end of the chapter, a card replaces the plain buttons: the next growth
+  step's picture and line ("Finish to grow your garden · The tree of life sprouts", from the book's scene /
+  Place data), **Hold to finish** (1.5 s hold, existing `HoldToFinishButton` behaviour), and a small row with
+  "I read this in my own Bible" and "Skip to Genesis 2 ›" (moves on without counting this chapter).
+  On the last chapter of a book the skip link is hidden.
+- **Questions** (`Reflection`): a sheet over the brown island colour with a small island picture, progress
+  dots for the 3 questions, ✕ (back to reading) and **Skip** (only when Strict is off). Card with
+  "QUESTION 1 OF 3 · GENESIS 1", the question, answer rows, and **Check answer**. True/false and
+  fill-in-the-blank questions use the same card, rows and buttons.
+- **Wrong answer** (`Missed`): the right answer is marked "Answer", the pick "Your pick", and a box shows
+  "Not quite. Here's where it is:" with the verse (in the reader's translation). Buttons: **Read it again**
+  (back to that verse in the reader; the question set resumes where it was) and **Next question**.
+  After the 3rd question the chapter counts.
+- **No questions yet** (`ReflectWrite`): the same sheet with one reflection prompt, a text box, "Saved
+  privately in your journal.", the journal row (change journal) and **Save and count it** (at least 2
+  characters). Saving a note failing never stops the chapter counting (existing rule).
+- **Chapter read** (`Complete`): check mark, "3 questions answered", "Genesis 1 is read", a card with what
+  this chapter built (picture, "Built in your garden", line, "Genesis · 1 of 50"), chips (+1 volume on a first
+  read, Chapter sown, streak), then **Next: Genesis 2 →** and **See it built on my island**, with "Keep
+  reading? It plays when you're back on your island." The island's reveal already saves up changes, so
+  reading on loses nothing. On a book's last chapter, Next becomes the book-finished moment (stage 30)
+  or the island.
+- Every screen in all three themes; the sheet's top area uses the book page brown for the theme (§1).
 
 ## 7. Rereading and Seed to Harvest (`screens/2-…`, `screens/5-…`)
 
