@@ -284,6 +284,13 @@ private struct ChapterReaderContent: View {
     @State private var ownBible: ChapterRef?
     @State private var counted = false
     @State private var chapterReadCoverVisible = false
+    @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
+    @State private var readerGuideVisible = false
+
+    private var isFirstJourneyPsalm1: Bool {
+        firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
+    }
+
     @State private var readerCovered = false
     @State private var finishSession = ChapterFinishSession()
     @State private var readResult: ChapterReadResult?
@@ -406,6 +413,17 @@ private struct ChapterReaderContent: View {
         // The reader's page colour reaches every edge, safe areas included (the own-Bible page
         // keeps the app's cream look).
         .background((usesReaderPage ? readerTheme.page : Color.cream).ignoresSafeArea())
+        .safeAreaInset(edge: .top, spacing: 8) {
+            if isFirstJourneyPsalm1 && readerGuideVisible {
+                FirstJourneyBubble(
+                    text: "Read to the end, then press and hold the button when you're done.",
+                    buttonTitle: "Got it",
+                    onButton: { readerGuideVisible = false }
+                )
+                .padding(.horizontal, 16)
+            }
+        }
+        .onAppear { if isFirstJourneyPsalm1 { readerGuideVisible = true } }
         .toolbarBackground(usesReaderPage ? readerTheme.page : Color.cream, for: .navigationBar)
         .overlayPreferenceValue(HoldToFinishButtonBoundsKey.self) { anchor in
             GeometryReader { proxy in
@@ -636,6 +654,7 @@ private struct ChapterReaderContent: View {
         } else {
             context.recordRead(book.id, chapter, checked: true)
         }
+        if isFirstJourneyPsalm1 { FirstJourneyStore.advance() }
         counted = true
         reviewingQuestion = false
         session.reset()

@@ -1,0 +1,3 @@
+// Copy to Local.xcconfig to sign with your own team and bundle ID (for example Tyler's personal team SNB4Z68T65).
+// PL_TEAM = SNB4Z68T65
+// PL_BUNDLE_ID = com.tylergarmanpersonalteam.PromisedLand

@@ -28,7 +28,7 @@ Promised Land is an iOS app where reading the Bible grows an isometric island. E
 - **Swift:** Swift 5 language mode with `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Code is main-actor by default; types used off the main actor are marked `nonisolated` (see `AppSchema.swift`).
 - **Frameworks:** SwiftUI, SwiftData, AVAudioEngine (synthesised Collect All whoosh). **No SpriteKit** — the island is a SwiftUI `Canvas`. No third-party packages.
 - **Data:** everything is local and works offline. ASV, KJV and BSB Bible text is built in; NIV, NLT and CSB are the only network-backed text and come from API.Bible (§5). Friends and Groups are mocks (`MockFriendsService`, `MockGroupsService`); nothing is sent anywhere.
-- **Bundle ID / signing:** `com.tylergarmanpersonalteam.PromisedLand`. Do not change bundle IDs, team, signing or entitlements unless asked.
+- **Bundle ID / signing:** defaults to `com.Rome.PromisedLand` and team `DDZ22PMRX2` in `Config.xcconfig`; local overrides use gitignored `Local.xcconfig`. Do not change bundle IDs, team, signing or entitlements unless asked.
 
 ### Configuration and secrets
 
@@ -49,6 +49,9 @@ Promised Land is an iOS app where reading the Bible grows an isometric island. E
 There is no `CLAUDE.md`; this file and the documents above are the conventions.
 
 ## 4. Scope and source control
+
+- Signing overrides live in gitignored `Local.xcconfig`, never in the project file.
+  Rome uses the defaults in `Config.xcconfig`; other developers copy `Local.example.xcconfig`.
 
 - Change only what the task requires. Avoid unrelated renaming, formatting and refactoring — large files like `IslandView.swift` and `HomeView.swift` are especially easy to churn.
 - Preserve existing user edits. Report unrelated issues separately rather than silently fixing them.

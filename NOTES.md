@@ -1129,6 +1129,41 @@ runs (and the 4g build has the preload problem above), so both are measured agai
       both arguments and set Run back to Release, otherwise every launch seeds the Bible and
       jumps into a Place.
 
+## Round: sync GitHub main with the Stage 27–29 reader
+
+146. **First-time journey retained in the new reader.** The guided Library tap opens Psalm 1
+    in the continuous reader. Tyler's reading and quiz guidance is retained, and counting
+    advances to the first-Place reveal while keeping the themed Stage 29 completion screen.
+    The presentation gate still holds arrivals behind reveals; the journey's closing bubble
+    finishes before arrivals. Existing onboarding/avatar behavior and Settings features from
+    both branches are retained. No schema or reading-history rules changed. NOTES, REVIEW
+    and ART_ASSETS merged without numbered-entry clashes; no renumbering was necessary.
+147. **Signing defaults belong to Rome.** Config.xcconfig defaults to PL_TEAM DDZ22PMRX2
+    and PL_BUNDLE_ID com.Rome.PromisedLand. App and test targets resolve those settings;
+    tests append .tests. Other developers copy Local.example.xcconfig to gitignored
+    Local.xcconfig. Rome needs no local file. The unused project-level SNB4Z68T65 team
+    remains unchanged as requested; target-level PL_TEAM overrides it. Tyler's display name,
+    iPhone/iPad support and build number 1 are retained. REGISTER_APP_GROUPS is a Boolean,
+    not a group identifier; no explicit entitlement, app-group or keychain-group files exist.
+148. **Merge verification.** Xcode Build Project succeeded with no Local.xcconfig,
+    resolving Rome's bundle ID and team. Full xcodebuild test on iPhone 17 / iOS 27.2 passed:
+    375 tests, 430 executions including parameterized cases, no failures or skips; all nine
+    FirstJourneyTests passed. Initial sandboxed command-line testing could not access
+    DerivedData/CoreSimulator; the permitted rerun succeeded. Fresh-install Debug Simulator
+    verification on a dedicated iPhone 18 Pro / iOS 27 passed onboarding, the welcome and Library
+    spotlight, Psalm 1 in the new reader, both guidance bubbles, a full hold, all three questions,
+    the chapter-read screen, island reveal, first-Place banner and Start exploring. The session
+    was closed; no launch flags were saved. The new-art -seedAll check was not run because
+    the prophet art is not bundled (note 149). No physical-device signing or Release flow
+    was tested.
+149. **Prophet art awaits Tyler's readiness confirmation.** The prophet sprites and scene JSON
+    files are present in `Art/Sprites` but are not yet bundled into the app's assets and scene
+    resources. Rome directed that this merge leave them unbundled. Tyler will confirm whether
+    they are ready; importing and verifying them is a separate task.
+150. **Question quotation labels need a later fix.** Some question quotations are labelled WEB
+    while the reader shows ASV. This was observed during the fresh-install Psalm 1 walkthrough
+    and is retained unchanged in this merge for a later fix.
+
 ## Remove before release
 
 - `-readerReflection` in `ReadingQuestionView.swift`: DEBUG-only fixture to exercise the normal
@@ -1142,6 +1177,9 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   `#if DEBUG`), and in `HomeView.swift` the `-fullBiblePreview` launch option and
   `debugBiblePreview` state (also DEBUG only).
 - `Promised Land Tests/FullBiblePreviewTests.swift`.
+- The DEBUG-only `Replay first-time journey` Settings button and `-replayFirstJourney` launch
+  argument reset only the first-time journey step to `welcome`; they do not touch reading history,
+  island layout, or SwiftData. Remove them before release with the other temporary developer tools.
 Everything above is compiled only in DEBUG builds, so Release is unaffected even if it stays.
 
 - **Scheme launch arguments:** in the shared `Promised Land.xcscheme` (Run → Arguments), untick or

@@ -6,3 +6,6 @@ Tools/BibleSources/
 
 .DS_Store
 xcuserdata/
+
+# Per-developer signing overrides
+Local.xcconfig

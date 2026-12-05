@@ -8,3 +8,9 @@ API_BIBLE_KEY =
 
 // Optional include ("#include?"): no error or warning when the file doesn't exist.
 #include? "Secrets.xcconfig"
+
+// Default signing for Rome. Other developers can override these locally.
+PL_BUNDLE_ID = com.Rome.PromisedLand
+PL_TEAM = DDZ22PMRX2
+
+#include? "Local.xcconfig"

@@ -1,0 +1,167 @@
+{
+  "book": "Zephaniah",
+  "chapters": 3,
+  "coordinates": "u,v run 0-1 across the plot diamond. (0,0)=back (top) corner, (1,0)=right corner, (0,1)=left corner, (1,1)=front (bottom) corner. Screen point = centre + (u-v)*halfWidth, (u+v-1)*halfHeight.",
+  "sprite_canvas": {
+    "size_px": [
+      256,
+      384
+    ],
+    "scale": "@2x",
+    "ground_point_px": [
+      128,
+      300
+    ]
+  },
+  "width": "Drawn width of the whole 256px sprite canvas, as a fraction of the plot width (left corner to right corner). Height follows at 1.5x width.",
+  "shadowWidth": "Full width of the soft shadow ellipse under the sprite, as a fraction of the plot width. Height is 0.28x that.",
+  "depth": "Draw in order of u+v, smallest first (back to front).",
+  "grow": "A grow event replaces the sprite already in that slot (same position).",
+  "shared_sprites": "Sprites not in this folder live elsewhere in Art/Sprites/ (Shared/, Genesis/ or the book folder that first used them). Every sprite name is unique across Art/Sprites.",
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "HL",
+      "sprite": "obj_zephaniah_hill_1",
+      "u": 0.6036,
+      "v": 0.5917,
+      "width": 0.6427,
+      "mirror": false,
+      "shadowWidth": 0.524,
+      "caption": "Remnant gathered to the hill of Jerusalem"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "GR",
+      "sprite": "obj_grass",
+      "u": 0.2913,
+      "v": 0.7315,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "GR_copy1",
+      "sprite": "obj_grass",
+      "u": 0.9139,
+      "v": 0.8613,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "GR_copy1_copy2",
+      "sprite": "obj_grass",
+      "u": 0.8424,
+      "v": 0.1184,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "HL",
+      "sprite": "obj_zephaniah_hill_2",
+      "u": 0.6036,
+      "v": 0.5917,
+      "width": 0.6427,
+      "mirror": false,
+      "shadowWidth": 0.524
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "RK",
+      "sprite": "obj_rocks",
+      "u": 0.7824,
+      "v": 0.3629,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "RK_copy5",
+      "sprite": "obj_rocks",
+      "u": 0.7919,
+      "v": 0.7439,
+      "width": 0.1041,
+      "mirror": false,
+      "shadowWidth": 0.085
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "RK_copy5_copy6",
+      "sprite": "obj_rocks",
+      "u": 0.2176,
+      "v": 0.8696,
+      "width": 0.0787,
+      "mirror": false,
+      "shadowWidth": 0.064
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "HL",
+      "sprite": "obj_zephaniah_hill_3",
+      "u": 0.6036,
+      "v": 0.5917,
+      "width": 0.6427,
+      "mirror": false,
+      "shadowWidth": 0.524
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "MS",
+      "sprite": "obj_zephaniah_milestone",
+      "u": 0.1048,
+      "v": 0.7381,
+      "width": 0.3429,
+      "mirror": false,
+      "shadowWidth": 0.279
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "PB",
+      "sprite": "obj_pebbles",
+      "u": 0.6494,
+      "v": 0.7301,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "PB_copy3",
+      "sprite": "obj_pebbles",
+      "u": 0.1196,
+      "v": 0.9265,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "PB_copy3_copy4",
+      "sprite": "obj_pebbles",
+      "u": 0.8648,
+      "v": 0.4908,
+      "width": 0.0584,
+      "mirror": false,
+      "shadowWidth": 0.048
+    }
+  ]
+}

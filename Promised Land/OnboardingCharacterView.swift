@@ -5,25 +5,18 @@ nonisolated enum OnboardingAvatarSelection {
     static func config(for sex: AvatarSex) -> AvatarConfig {
         AvatarSexRules.defaults(for: sex)
     }
+
+    /// The cover's dismissal binding must not run the Back/reset path after Done.
+    nonisolated static func shouldResetAfterEditorDismissal(isFinishing: Bool) -> Bool {
+        !isFinishing
+    }
 }
 
 struct OnboardingCharacterFlow: View {
-    @Environment(\.modelContext) private var context
-    @State private var selectedSide: AvatarSex?
+    var onPick: (AvatarSex) -> Void
 
     var body: some View {
-        if selectedSide != nil {
-            AvatarCreatorView(onBack: { self.selectedSide = nil }, showsName: true)
-        } else {
-            OnboardingCharacterPickView { sex in
-                let profile = AvatarProfile.ensure(in: context)
-                profile.apply(OnboardingAvatarSelection.config(for: sex))
-                try? context.save()
-                self.selectedSide = sex
-            } onBack: {
-                // The parent owns the onboarding page navigation.
-            }
-        }
+        OnboardingCharacterPickView(onPick: onPick, onBack: {})
     }
 }
 
