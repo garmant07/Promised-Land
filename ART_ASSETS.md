@@ -16,6 +16,7 @@ instead. No code changes are needed, and if an image is missing the code-drawn a
 | A chapter artifact | `art_<kind>_<level>` | `1`–`5`, one per read of that chapter |
 | An avatar layer | `av_<layer>_<option>` | one image per option; layers: `shadow`, `hairBack`, `cloakBack`, `body`, `robe`, `sash`, `cloakFront`, `head`, `beard`, `hairFront`, `covering`, `item` (options are the raw values in `AvatarParts.swift`, e.g. `av_hairFront_shortCurly`, `av_item_staff`) |
 | A building's inside page | `int_<bookID>` | one image (the header illustration inside the building) |
+| A book opening-page illustration | `book_<bookID>` | one wide header image per book; `book_shared` is the fallback until a book has its own art |
 | A Bible character | `char_<id>` | one image (ids in `CharacterUnlocks.swift`: `moses`, `jonah`, `ruth`, `david`, `daniel`, `paul`, `disciples`, `jesus`) |
 
 - `bookID` is the id in `BibleCatalog.swift`, e.g. `genesis`, `1samuel`, `songofsongs`.

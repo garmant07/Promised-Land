@@ -27,8 +27,8 @@ Promised Land is an iOS app where reading the Bible grows an isometric island. E
 - **Platform:** iOS 26.0 minimum (lowered from 27.0 on purpose — do not raise it). iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`); iPhone supports portrait and landscape.
 - **Swift:** Swift 5 language mode with `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Code is main-actor by default; types used off the main actor are marked `nonisolated` (see `AppSchema.swift`).
 - **Frameworks:** SwiftUI, SwiftData, AVAudioEngine (synthesised Collect All whoosh). **No SpriteKit** — the island is a SwiftUI `Canvas`. No third-party packages.
-- **Data:** everything is local and works offline. ASV Bible text is built in; NIV, NLT and CSB are the only network-backed text and come from API.Bible (§5). Friends and Groups are mocks (`MockFriendsService`, `MockGroupsService`); nothing is sent anywhere.
-- **Bundle ID / signing:** `com.tylergarmanpersonalteam.PromisedLand`. Do not change bundle IDs, team, signing or entitlements unless asked.
+- **Data:** everything is local and works offline. ASV, KJV and BSB Bible text is built in; NIV, NLT and CSB are the only network-backed text and come from API.Bible (§5). Friends and Groups are mocks (`MockFriendsService`, `MockGroupsService`); nothing is sent anywhere.
+- **Bundle ID / signing:** defaults to `com.Rome.PromisedLand` and team `DDZ22PMRX2` in `Config.xcconfig`; local overrides use gitignored `Local.xcconfig`. Do not change bundle IDs, team, signing or entitlements unless asked.
 
 ### Configuration and secrets
 
@@ -44,10 +44,14 @@ Promised Land is an iOS app where reading the Bible grows an isometric island. E
 - **`ART_ASSETS.md`** — asset naming for swapping code-drawn art with images.
 - **`GROUPS.md`, `GROUP_BUILDS.md`** — design notes only; there is no backend.
 - **`README.md`** — API key setup, Bible text behaviour, the test command.
+- **Bible reader work: read `Design/BibleReader/` first (README, DESIGN_SPEC, BUILD_PLAN, and the stage's screens). The mockups are the source of truth for the reader's look and behaviour; never edit that folder.**
 
 There is no `CLAUDE.md`; this file and the documents above are the conventions.
 
 ## 4. Scope and source control
+
+- Signing overrides live in gitignored `Local.xcconfig`, never in the project file.
+  Rome uses the defaults in `Config.xcconfig`; other developers copy `Local.example.xcconfig`.
 
 - Change only what the task requires. Avoid unrelated renaming, formatting and refactoring — large files like `IslandView.swift` and `HomeView.swift` are especially easy to churn.
 - Preserve existing user edits. Report unrelated issues separately rather than silently fixing them.
@@ -76,9 +80,9 @@ There is no `CLAUDE.md`; this file and the documents above are the conventions.
 - Kids (Under 13) default to Strict; changing it on a Kids profile requires the grown-up sum.
 - Island growth counts distinct checked reads of a book, not which chapter was read.
 
-### Bible text (built-in ASV and API.Bible)
+### Bible text (built-in ASV, KJV and BSB, plus API.Bible)
 
-- The complete ASV is bundled, public domain and fully offline. It loads one book resource at a time and never enters the API cache.
+- The complete ASV, KJV and BSB are bundled and fully offline. They load one book resource at a time and never enter the API cache.
 - Base `https://rest.api.bible/v1`, header `api-key`. Translations (NIV, NLT, CSB) are found by abbreviation from `GET /bibles?language=eng`; **never hard-code Bible ids**.
 - Fetch one chapter at a time, only when opened. Cache per translation in `Application Support/BibleText/<translation>/<book>.<chapter>.json`, refresh after 30 days when online, always show the saved copy offline. Never download whole Bibles.
 - The “never download whole Bibles” rule applies to API.Bible; development-time imports of public-domain built-in translations are separate.

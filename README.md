@@ -2,7 +2,8 @@
 
 An iOS app where reading the Bible grows an island. Everything (reading progress, the island,
 journeys, the journal) stays on the device and works offline. The complete American Standard
-Version (ASV) is built into the app. NIV, NLT and CSB load from
+Version (ASV), King James Version (KJV) and Berean Standard Bible (BSB) are built into the app.
+NIV, NLT and CSB load from
 [API.Bible](https://docs.api.bible) one chapter at a time.
 
 ## Setting up the API.Bible key
@@ -24,8 +25,8 @@ How it gets into the app: `Config.xcconfig` (the app target's base configuration
 `#include? "Secrets.xcconfig"`, and `Info.plist` has `APIBibleKey = $(API_BIBLE_KEY)`.
 `APIBibleService.fromBundle()` reads it.
 
-**Without a key** the app still builds and runs with the complete built-in ASV. It is selected by
-default and every chapter works offline.
+**Without a key** the app still builds and runs with the three complete built-in translations.
+ASV remains the default and every chapter works offline.
 
 Note: a key built into an app can be extracted from the app bundle by a determined person.
 API.Bible's docs advise against putting keys in client-side code. For a public release, consider
@@ -33,16 +34,16 @@ a small server that holds the key and forwards chapter requests.
 
 ## Bible text
 
-- **Translations**: ASV is built in, public domain and always available offline. NIV, NLT and CSB
+- **Translations**: ASV, KJV and BSB are built in and always available offline. NIV, NLT and CSB
   come from API.Bible. On first run with a key the app calls `GET /bibles?language=eng` and finds
   each API translation by abbreviation (Bible ids are never hard-coded). A translation that isn't
   on your API plan is hidden, and Settings → Bible text says so. Pick one in Settings or in the
   reader's toolbar; the choice is remembered.
 - **Default**: new installs and installs without an available API translation use ASV. Existing
   saved translation choices are kept when that translation is available.
-- **Built-in ASV**: one bundled JSON resource per book is loaded only when a chapter from that book
-  opens. It never uses the network or the `Application Support/BibleText/` cache. Every chapter ends
-  with “American Standard Version (1901). Public domain.”
+- **Built-in translations**: one bundled JSON resource per book is loaded only when a chapter from
+  that book opens. Built-in text never uses the network or the `Application Support/BibleText/`
+  cache. Every chapter ends with that translation's notice.
 - **Fetching**: one chapter at a time, only when opened
   (`GET /bibles/{id}/chapters/{BOOK.N}?content-type=text&include-notes=false…`). The
   translation's copyright notice from the response is shown at the end of every chapter.
@@ -51,8 +52,8 @@ a small server that holds the key and forwards chapter requests.
   then refreshed when online; offline the saved copy is always shown. Whole Bibles are never
   downloaded from API.Bible. Reading-time word counts and quick questions use text already on the
   device, never the network.
-- **Offline, nothing saved**: an API translation falls back to the built-in ASV. Selecting ASV
-  directly is always fully offline.
+- **Offline, nothing saved**: an API translation falls back to the built-in ASV. Selecting ASV,
+  KJV or BSB directly is always fully offline.
 - **Errors**: rate limits (429) and a rejected key (401, or 403 "Invalid API key") get clear messages.
 - **Usage**: DEBUG builds show API calls this month against the Starter plan's 5,000 in the reader
   and in Settings → Developer (which can also clear the cache).
@@ -77,3 +78,12 @@ The command performs the Stage 0 dry-run report and then writes the JSON resourc
 `Promised Land/Questions/`. The converter is not part of the app target. Questions load lazily
 one book at a time when a chapter's reading check opens; the quiz selects three of that chapter's
 eight questions and creates fill-in word chips at that point.
+
+## Signing on your own Mac
+
+Rome uses the defaults in `Config.xcconfig`: team `DDZ22PMRX2` and bundle ID
+`com.Rome.PromisedLand`. The test target uses the same ID followed by `.tests`.
+To sign with another account, copy `Local.example.xcconfig` to `Local.xcconfig`,
+uncomment the two settings, and set your own team and bundle ID. For example,
+Tyler's personal team is `SNB4Z68T65`. `Local.xcconfig` is gitignored; never commit
+local signing settings or put them in the project file.

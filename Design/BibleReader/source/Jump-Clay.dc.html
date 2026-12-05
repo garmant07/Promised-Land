@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search and jump with reread colours · Clay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #8C5847;color: #FBEFE2;font-family: 'Bricolage Grotesque', system-ui, sans-serif;padding: 54px 20px 0;box-sizing: border-box">
+<div style="display: flex;justify-content: space-between;align-items: center">
+<h1 style="margin: 0;font-size: 32px;font-weight: 800">Go to</h1>
+<button aria-label="Close" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #7A4A3B;color: #FBEFE2;display: flex;align-items: center;justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<label style="margin-top: 16px;height: 52px;border-radius: 26px;background: #7E4D3E;border: 1px solid #A87563;display: flex;align-items: center;gap: 10px;padding: 0 18px;box-sizing: border-box; color: #FBEFE2">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAD3C2" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="position: absolute;left: -9999px">Search the Bible</span>
+<input type="search" placeholder="Search words, or type John 3:16" style="flex: 1;border: 0;background: transparent;font-family: inherit;font-size: 16px;color: #FBEFE2;outline: none">
+</label>
+<div style="display: flex;gap: 10px;margin-top: 14px">
+<div style="flex: 1;display: flex;height: 44px;padding: 4px;border-radius: 22px;background: #7A4A3B;box-sizing: border-box; color: #FBEFE2">
+<button aria-pressed="true" style="flex: 1;border: 0;border-radius: 18px;background: #FBEFE2;color: #3B2417;font-family: inherit;font-size: 15px;font-weight: 600">Old Testament</button>
+<button style="flex: 1;border: 0;border-radius: 18px;background: transparent;color: #FBEFE2;font-family: inherit;font-size: 15px;font-weight: 600">New</button>
+</div>
+<button aria-label="Translation, ASV" style="height: 44px;padding: 0 16px;border-radius: 22px;border: 0;background: #7A4A3B;color: #FBEFE2;font-family: inherit;font-size: 15px;font-weight: 800">ASV</button>
+</div>
+<div style="display: flex;justify-content: space-between;align-items: baseline;margin: 20px 4px 10px">
+<span style="font-size: 13px;font-weight: 600;letter-spacing: 1.6px;color: #EAD3C2">THE LAW</span>
+<span style="font-size: 13px;color: #EAD3C2">14 of 187 chapters</span>
+</div>
+<div style="border-radius: 24px;background: #7E4D3E;padding: 14px 14px 14px; color: #FBEFE2">
+<div style="display: flex;align-items: center;gap: 12px">
+<span aria-hidden="true" style="width: 12px;height: 40px;border-radius: 4px;background: #E7B9A3; color: #3B2417"></span>
+<span style="flex: 1"><span style="display: block;font-size: 19px;font-weight: 800">Genesis</span><span style="display: block;font-size: 13px;color: #EAD3C2">14 of 50 read · 6 grown past once</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBEFE2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+</div>
+<div style="display: grid;grid-template-columns: repeat(6, minmax(0, 1fr));gap: 8px;margin-top: 14px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="18">
+<button aria-label="{{c.label}}" style="height: 46px;border-radius: 14px;border: {{c.border}};box-sizing: border-box;background: {{c.bg}};color: {{c.fg}};font-family: inherit;font-size: 15px;font-weight: 800;display: flex;flex-direction: column;align-items: center;justify-content: center;line-height: 1">{{c.n}}<span style="font-size: 7px;letter-spacing: 1px;margin-top: 3px;height: 7px">{{c.dots}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex;gap: 6px;margin-top: 14px;align-items: center">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="6">
+<span title="{{l.name}}" style="flex: 1;height: 8px;border-radius: 4px;background: {{l.bg}};border: {{l.border}};box-sizing: border-box"></span>
+</sc-for>
+</div>
+<div style="display: flex;justify-content: space-between;margin-top: 6px;font-size: 12px;color: #EAD3C2"><span>Unread</span><span>Sown</span><span>Growing</span><span>Harvest</span></div>
+</div>
+<div style="margin-top: 6px;display: flex;flex-direction: column">
+<sc-for list="{{books}}" as="b" hint-placeholder-count="3">
+<button style="height: 54px;border: 0;border-bottom: 1px solid #A87563;background: transparent;color: #FBEFE2;display: flex;align-items: center;gap: 12px;padding: 0 14px;font-family: inherit;text-align: left">
+<span aria-hidden="true" style="width: 12px;height: 30px;border-radius: 4px;background: #E7B9A3; color: #3B2417"></span>
+<span style="flex: 1;font-size: 17px;font-weight: 600">{{b.name}}</span>
+<span style="font-size: 14px;color: #EAD3C2">{{b.count}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const lv = [
+{ name: 'Unread', bg: '#F3E8D4', fg: '#3B2417', border: '1px solid #E2D2B4', dots: '' },
+{ name: 'Sown, read once', bg: '#DCE4BF', fg: '#3B2417', border: '0', dots: '•' },
+{ name: 'Sprouted, read twice', bg: '#A9BE7E', fg: '#2B1A10', border: '0', dots: '••' },
+{ name: 'Growing, read 3 times', bg: '#5F8A4A', fg: '#FFFFFF', border: '0', dots: '•••' },
+{ name: 'Golden grain, read 4 times', bg: '#C9932E', fg: '#2B1A10', border: '0', dots: '••••' },
+{ name: 'Harvest, read 5 or more times', bg: '#8A3B1E', fg: '#FFF3E6', border: '0', dots: '★' }
+];
+const counts = [2, 5, 4, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0];
+const chapters = counts.map((k, i) => {
+const l = lv[k];
+const isNext = i === 14;
+return { n: i + 1, bg: l.bg, fg: l.fg, dots: l.dots, border: isNext ? '2px solid #3B2417' : l.border, label: 'Chapter ' + (i + 1) + ', ' + (isNext ? 'up next' : l.name) };
+});
+return {
+chapters,
+legend: lv,
+books: [
+{ name: 'Exodus', count: '40' },
+{ name: 'Leviticus', count: '27' },
+{ name: 'Numbers', count: '36' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

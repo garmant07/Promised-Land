@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter loading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7EEDD; color: #3B2417; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 54px 20px 0">
+<button aria-label="Back to Library" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #EFE2C9; color: #3B2417; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="height: 44px; padding: 0 18px; border-radius: 22px; background: #EFE2C9; display: flex; align-items: center; font-size: 16px; font-weight: 600">John 3</div>
+<button aria-label="Reading settings" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #EFE2C9; color: #3B2417; font-family: inherit; font-size: 16px; font-weight: 800">Aa</button>
+</div>
+<div style="padding: 28px 28px 0">
+<div style="text-align: center; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; color: #7A5A45">JOHN · NIV</div>
+<h1 style="margin: 6px 0 26px; text-align: center; font-size: 42px; font-weight: 800; line-height: 1">Chapter 3</h1>
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="10">
+<span style="display: block; height: 16px; border-radius: 8px; background: #EADCC2; width: {{b}}"></span>
+</sc-for>
+</div>
+</div>
+<div role="status" style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 22px; background: #3B2417; color: #F7EEDD; font-size: 14px; font-weight: 600; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2AE4E" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>
+Getting John 3 from the NIV
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { bars: ['100%', '92%', '97%', '64%', '100%', '88%', '95%', '72%', '100%', '58%'] };
+}
+}
+</script>
+</body>
+</html>

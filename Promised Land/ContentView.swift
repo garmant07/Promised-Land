@@ -17,11 +17,13 @@ struct ContentView: View {
     @AppStorage(StorageKeys.hasOnboarded) private var hasOnboarded = false
     @Query private var profiles: [AvatarProfile]
     @State private var showingAvatarUpdate = false
+    @State private var gate = PresentationGate()
     @State private var finishedOnboardingThisSession = false
 
     var body: some View {
         HomeView()
             .tint(Color.primaryBrown)
+            .environment(\.presentationGate, gate)
         .fullScreenCover(isPresented: Binding(get: { !hasOnboarded }, set: { hasOnboarded = !$0 }), onDismiss: {
             decideWhetherToShowAvatarUpdate()
         }) {
@@ -40,6 +42,9 @@ struct ContentView: View {
             decideWhetherToShowAvatarUpdate()
         }
         .onChange(of: hasOnboarded) { _, _ in decideWhetherToShowAvatarUpdate() }
+        // The avatar update waits for a reveal, then shows once it has finished or been skipped.
+        .onChange(of: gate.revealHolding) { _, _ in decideWhetherToShowAvatarUpdate() }
+        .onChange(of: showingAvatarUpdate) { _, showing in gate.avatarUpdateShowing = showing }
         .onChange(of: profiles.first?.config.sex) { _, _ in decideWhetherToShowAvatarUpdate() }
         .task {
             AvatarProfile.ensure(in: context)
@@ -52,11 +57,9 @@ struct ContentView: View {
 
     private func decideWhetherToShowAvatarUpdate() {
         guard !showingAvatarUpdate else { return }
-        guard ContentViewRouting.shouldPresentAvatarUpdate(
-            hasOnboarded: hasOnboarded,
-            sex: profiles.first?.config.sex,
-            finishedOnboardingThisSession: finishedOnboardingThisSession
-        ) else { return }
+        guard AvatarUpdateRouting.shouldPresent(hasOnboarded: hasOnboarded, sex: profiles.first?.config.sex,
+                                                gate: gate) else { return }
+        guard !finishedOnboardingThisSession else { return }
         showingAvatarUpdate = true
     }
 }

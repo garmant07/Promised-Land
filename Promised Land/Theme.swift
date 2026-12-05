@@ -133,8 +133,7 @@ extension View {
         self
             .background(Color.cream.ignoresSafeArea())
             .toolbarBackground(Color.cream, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-        #else
+            .toolbarBackground(.visible, for: .navigationBar)        #else
         self.background(Color.cream.ignoresSafeArea())
         #endif
     }

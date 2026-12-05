@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Press and hold a verse</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #8C5847; color: #FBEFE2; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex; justify-content: center; align-items: center; padding: 50px 14px 0; color: #EAD3C2">
+<span style="font-size: 15px; font-weight: 600">Genesis 1</span>
+</div>
+<div style="padding: 14px 28px 0; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7">
+<p style="margin: 0; color: #D9B8A6"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">1</sup> In the beginning God created the heavens and the earth. <sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">2</sup> And the earth was waste and void; and darkness was upon the face of the deep: and the Spirit of God moved upon the face of the waters.</p>
+<p style="margin: 14px -10px; padding: 10px; border-radius: 16px; background: #7E4D3E; box-shadow: 0 8px 24px rgba(40,20,10,0.18); color: #FBEFE2"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #FFDDC9">3</sup> <span style="background: {{verseBg}}; color: {{verseFg}}; border-radius: 4px; padding: 1px 2px">And God said, Let there be light: and there was light.</span></p>
+<p style="margin: 0; color: #D9B8A6"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">4</sup> And God saw the light, that it was good: and God divided the light from the darkness.</p>
+</div>
+<div role="menu" aria-label="Verse actions for Genesis 1:3" style="position: absolute; left: 16px; right: 16px; top: 372px; border-radius: 28px; background: #3B2417; color: #FBEFE2; padding: 14px 12px 8px; box-shadow: 0 10px 30px rgba(40,20,10,0.3)">
+<div role="group" aria-label="Highlight colour" style="display: flex; align-items: center; gap: 8px; padding: 0 2px 12px">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+<button aria-label="{{s.label}}" aria-pressed="{{s.on}}" onClick="{{s.tap}}" style="width: 40px; height: 40px; flex: none; border-radius: 20px; border: 0; padding: 0; background: {{s.color}}; box-shadow: {{s.ring}}; display: flex; align-items: center; justify-content: center; color: {{s.xFg}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" style="display: {{s.xShow}}"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</sc-for>
+<span style="flex: 1"></span>
+<a href="HlPicker-Clay.dc.html" aria-label="Manage highlight colours" style="width: 40px; height: 40px; flex: none; border-radius: 20px; border: 1.5px solid #FBEFE255; color: #FBEFE2; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+</a>
+</div>
+<div style="height: 1px; background: #FBEFE222; margin: 0 4px 6px"></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+<button role="menuitem" style="height: 64px; border: 0; border-radius: 18px; background: transparent; color: #FBEFE2; font-family: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>{{a.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 30px; border-radius: 20px; background: #7A4A3B; padding: 14px 16px; font-size: 14px; line-height: 1.4; color: #F3E2D3">Tap a colour to highlight. Tap it again to remove. The sliders button lets you add your own colours.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+
+class Component extends DCLogic {
+renderVals() {
+const PRESETS = [
+ { id: 'wheat', name: 'Wheat', base: '#E9B949', cream: '#F7D96B', clay: '#FBEBCB', night: '#FBEBCB' },
+ { id: 'sage', name: 'Sage', base: '#9DB36A', cream: '#BFD88C', clay: '#DCE6C2', night: '#DCE6C2' },
+ { id: 'sky', name: 'Sky', base: '#6FB2C2', cream: '#A9D4DE', clay: '#D2E5EA', night: '#D2E5EA' },
+ { id: 'rose', name: 'Rose', base: '#E08A74', cream: '#F2B3A6', clay: '#F6D2C6', night: '#F6D2C6' },
+ { id: 'lavender', name: 'Lavender', base: '#A98BD1', cream: '#D2BEEB', clay: '#E3D8F2', night: '#E3D8F2' }
+];
+const TEXT = { cream: '#2B1A10', clay: '#2B1A10', night: '#2B1A10' };
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = (h) => { const c = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+// Custom colours are lightened toward white: a marker brightness on Cream, a soft cream-like tint on Clay and Night.
+const tune = (base, theme) => {
+ const target = '#FFFFFF';
+ let t = theme === 'cream' ? 0.3 : 0.7;
+ let c = mix(base, target, t);
+ while (contrast(c, TEXT[theme]) < 7 && t < 0.95) { t += 0.03; c = mix(base, target, t); }
+ return c;
+};
+const show = (base, theme) => { const p = PRESETS.find((x) => x.base === base); return p ? p[theme] : tune(base, theme); };
+
+const theme = 'clay';
+const s = this.state || {};
+const picked = s.picked === undefined ? null : s.picked;
+const list = PRESETS.map((p) => ({ base: p.base, name: p.name })).concat([{ base: '#2C7F8A', name: 'Your colour, teal' }]);
+const verseBg = picked ? show(picked, theme) : 'transparent';
+return {
+verseBg, verseFg: picked ? TEXT[theme] : 'inherit',
+swatches: list.map((c) => {
+ const on = picked === c.base;
+ return {
+  label: (on ? 'Remove ' : 'Highlight ') + c.name,
+  on: on ? 'true' : 'false',
+  color: show(c.base, theme),
+  ring: on ? '0 0 0 2px #3B2417, 0 0 0 4px #FBEFE2' : 'inset 0 0 0 1px rgba(0,0,0,0.12)',
+  xShow: on ? 'block' : 'none', xFg: TEXT[theme],
+  tap: () => this.setState({ picked: on ? null : c.base })
+ };
+}),
+actions: [
+{ label: 'Copy', icon: 'M9 9h10v11H9zM5 15V4h10' },
+{ label: 'Share', icon: 'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6' },
+{ label: 'Note', icon: 'M5 4h10l4 4v12H5zM9 12h6M9 16h4' },
+{ label: 'Search', icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

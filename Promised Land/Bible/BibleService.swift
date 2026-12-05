@@ -31,6 +31,8 @@ nonisolated struct BibleTranslation: RawRepresentable, CaseIterable, Identifiabl
     }
 
     static let asv = BibleTranslation(known: "ASV")
+    static let kjv = BibleTranslation(known: "KJV")
+    static let bsb = BibleTranslation(known: "BSB")
     static let niv = BibleTranslation(known: "NIV")
     static let nlt = BibleTranslation(known: "NLT")
     static let csb = BibleTranslation(known: "CSB")
@@ -64,6 +66,10 @@ nonisolated enum TranslationCatalog {
     static let entries: [Entry] = [
         Entry(name: "American Standard Version", abbreviation: "ASV", source: .bundled(folder: "ASV"),
               chapterNotice: "American Standard Version (1901). Public domain."),
+        Entry(name: "King James Version", abbreviation: "KJV", source: .bundled(folder: "KJV"),
+              chapterNotice: "King James Version. Public domain."),
+        Entry(name: "Berean Standard Bible", abbreviation: "BSB", source: .bundled(folder: "BSB"),
+              chapterNotice: "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee."),
         Entry(name: "New International Version", abbreviation: "NIV", source: .apiBible, chapterNotice: ""),
         Entry(name: "New Living Translation", abbreviation: "NLT", source: .apiBible, chapterNotice: ""),
         Entry(name: "Christian Standard Bible", abbreviation: "CSB", source: .apiBible, chapterNotice: ""),
@@ -80,12 +86,30 @@ nonisolated struct ChapterText: Codable, Equatable, Sendable {
     /// The translation abbreviation.
     let translation: String
     let verses: [Verse]
+    /// A source title such as a Psalm superscription. API translations do not provide this yet.
+    let title: String?
+    /// Source paragraphs, poetry and headings. API translations do not provide this yet.
+    let layout: [PassageBlock]?
     /// Shown at the bottom of the chapter (from the API response for live text).
     let copyright: String
     /// When it was downloaded (cached chapters older than `ChapterCache.maxAge` are refreshed).
     let fetched: Date
     /// Where this copy came from (not stored; set when it's handed out).
     var origin: Origin = .live
+
+    init(bookID: String, chapter: Int, translation: String, verses: [Verse],
+         title: String? = nil, layout: [PassageBlock]? = nil, copyright: String,
+         fetched: Date, origin: Origin = .live) {
+        self.bookID = bookID
+        self.chapter = chapter
+        self.translation = translation
+        self.verses = verses
+        self.title = title
+        self.layout = layout
+        self.copyright = copyright
+        self.fetched = fetched
+        self.origin = origin
+    }
 
     nonisolated enum Origin: String, Codable, Sendable {
         /// Just downloaded.
@@ -98,9 +122,36 @@ nonisolated struct ChapterText: Codable, Equatable, Sendable {
         case bundled
     }
 
-    private enum CodingKeys: String, CodingKey { case bookID, chapter, translation, verses, copyright, fetched }
+    private enum CodingKeys: String, CodingKey {
+        case bookID, chapter, translation, verses, title, layout, copyright, fetched
+    }
 
     var words: Int { ReadingGate.words(verses) }
+}
+
+/// One source-formatted passage block, ready for the formatted reader.
+nonisolated struct PassageBlock: Codable, Equatable, Sendable {
+    let kind: String
+    let runs: [PassageRun]
+
+    private enum CodingKeys: String, CodingKey { case kind = "k", runs = "r" }
+}
+
+/// A verse marker or a styled piece of text inside a passage block.
+nonisolated struct PassageRun: Codable, Equatable, Sendable {
+    let verse: Int?
+    let text: String?
+    let italic: String?
+    let wordsOfJesus: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case verse = "v"
+        case text = "t"
+        case italic = "i"
+        case wordsOfJesus = "j"
+    }
+
+    var displayedText: String? { text ?? italic ?? wordsOfJesus }
 }
 
 /// What can go wrong getting a chapter, in words a reader understands.

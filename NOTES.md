@@ -957,7 +957,220 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     `BundledBibleService` remain for deep dives, existing review records and direct API-service
     fallback tests; they were not deleted.
 
+## Round: Formatted built-in Bibles (stage 26) (Nov 2026)
+
+127. **Built-in text keeps source formatting.** The standard-library importer now stores each
+    chapter as ordered blocks (`p`, `m`, `pi`, `nb`, `q1`–`q3`, `d`, `qs`, `qc`, `ms`, `s`, `b`)
+    containing verse markers plus plain, supplied-word and words-of-Jesus runs. `LocalBibleService`
+    exposes those blocks and derives the old flat verse list from them, so the existing reader,
+    reading timer, questions, gate, search and copy paths keep using the same interface. API.Bible
+    chapters have no layout yet. No SwiftData or saved-choice key changed.
+128. **Three complete offline translations.** ASV uses eBible.org `eng-asv_usfm.zip`, KJV uses
+    `eng-kjv2006_usfm.zip`, and BSB uses `engbsb_usfm.zip`. Only the 66 Protestant books are
+    imported. The generated sizes are ASV 5,091,093 bytes, KJV 5,151,373 bytes and BSB 5,585,425
+    bytes: 15,827,891 bytes total, 11,196,815 bytes more than the former flat ASV. This is below the
+    approximately 20 MB limit, so the resources remain uncompressed one-book JSON files.
+129. **Source cleanup and parity.** Footnotes, cross references, Strong's data, parallel-passage
+    lines and unused markup are removed. ASV's stray `[` before Selah is stripped and Selah is a
+    separate `qs` block containing exactly `Selah`. The derived ASV text matches the previously
+    shipped corpus except for Selah and 21 Psalm 119 stanza-ending verses: the old importer had
+    incorrectly appended the following Hebrew letter heading to verses 8 through 168. Those 22
+    headings are now `qc` blocks. The source verse numbers are retained; 16 empty ASV verse markers
+    remain empty rather than being renumbered or invented, and every chapter still contains text.
+
+## Round: New reading screen (stage 27) (Nov 2026)
+
+130. **The reader is one continuous scroll.** `ChapterReaderView` now presents
+    `ContinuousReaderView` instead of `PageReaderView`. A lazy stack renders the stage 26 passage
+    blocks as paragraphs, indented poetry, Psalm titles, Selah, acrostic headings, Psalms book
+    dividers, source section headings and KJV colophons. API chapters fall back to one block per
+    verse. The existing `ReadingSession`, question/reflection sheets, own-Bible action, deep dives,
+    hold-to-finish control, chapter-read cover and footer actions remain the gate and completion
+    path. “Reached the end” now latches once when the final display block first becomes visible,
+    instead of when the last page is selected.
+131. **Reader appearance is saved separately.** Cream, Clay and Night use reader-only tokens;
+    text size, serif/sans, paragraph/verse layout, verse numbers, source headings and supplied-word
+    italics use new `reader.*` UserDefaults keys. Literata and Bricolage Grotesque are bundled and
+    registered in `Info.plist`; their SIL licence notice is in Settings → About. The design-source
+    Clay secondary and Cream faded pairs did not meet the prompt's WCAG thresholds (4.05:1 and
+    2.51:1 respectively), so readable text uses the nearest existing theme ink for those roles.
+    Clay accent was later lightened to `#FFDDC9`; it now passes 4.5:1 on the Clay page and is used
+    directly for verse numbers, links and the drop capital.
+132. **Reader controls pause reading time.** The top controls and progress pill fade while moving
+    down and return while moving up or after a tap. Opening Aa, formatting or chapter choices marks
+    the text covered, so the existing reading clock pauses just as it does for questions and deep
+    dives. The bottom estimate uses `ReadingGate.wordsPerMinute` rather than a second pace.
+133. **Psalm 119 Simulator check.** On the 402 × 874 iOS 27 Simulator, ASV Psalm 119 loaded as
+    lazy continuous blocks and scrolled smoothly in the two manual swipes exercised. Scrolling
+    down hid both control bars, scrolling up restored them, and Aa showed size, theme, font and
+    More controls. That check found and prompted fixes for three issues: the progress pill covering
+    text, visible-verse progress lagging after a reverse scroll, and bidirectional layout reversing
+    Hebrew acrostic headings. No trustworthy `-perfLog` fps, slowest-second or worst-frame figures
+    appeared in the captured logs, so none are claimed. A physical iPhone 11 / SE was not measured.
+134. **Stage 27 final visual check.** On the 402 × 874 iOS 27 Simulator, Clay verse numbers use the
+    light accent; the chapter sheet covers the bottom edge; Psalm 119 poetry keeps wrapped lines on
+    a hanging indent; and the existing finish, next-chapter and copyright area uses Clay colours.
+    Controls hid after a downward scroll and returned after roughly 15 points upward or a tap. The
+    island-origin Back check could not be exercised: the DEBUG `-openPlace genesis` launch route
+    stayed on the island and its Canvas did not expose a tappable Place through accessibility.
+135. **Reader scrolling no longer feeds control changes back into layout.** The continuous reader
+    always reserves the full 64-point top and 82-point bottom control space, whether the overlay is
+    visible or hidden. Focus mode reads two-point scroll buckets only while the phase is
+    `interacting`, requires 0.3 seconds between visibility changes, and holds the controls visible
+    while the finish area is on screen. Visible rows have stable identities and equatable content;
+    the progress pill updates only when its reading-line verse changes and shows the chapter's last
+    verse in the finish area. TextKit passage views skip identical configurations and cache their
+    final height per width. A build-for-testing succeeded and the two targeted inset/counter tests
+    passed. Release Instruments hitch measurements remain to be run; no physical device was
+    measured.
+
+## Round: Library and book opening pages (stage 28) (Nov 2026)
+
+136. **The Library and every book share the reader themes.** The island's Read action now opens the
+    themed Library hub. Its existing growth card, reading desk, catalog, journals, volume count and
+    cached summaries remain in place; the shelves wrap seven spines per row and can be filtered by
+    all books, books in progress or completed books.
+137. **Book opening pages use one reviewed data file.** All 66 approved overviews decode once from
+    the bundled `BookOverviews.json`. Genesis and the shared fallback illustration are drawn in
+    SwiftUI; future images use `book_<bookID>` with `book_shared` as the fallback. Key verses are
+    loaded through `BibleService` in the selected translation, with ASV as the offline fallback.
+    No Bible wording is stored in the overview file.
+138. **Reader position is lightweight, not reading history.** The last visible part-way verse is
+    saved in `UserDefaults` per book and chapter. Reopening returns there with the Wheat marker and
+    Welcome back pill; explicit verse jumps do not show it. This adds no SwiftData model or migration
+    and cannot change checked reads.
+
+## Round: Finishing a chapter (stage 29) (Dec 2026)
+
+139. **One growth caption for reading and the island.** Rome approved using a book's authored
+    scene caption when the growth step has one, falling back to the existing Place caption and
+    its content gate. `ChapterGrowthStep` is the shared lookup for the end card, Chapter read
+    card and reveal. Genesis's first step now says “The tree of life sprouts” in all three.
+    Only reveal text changes: its steps, duration, focus, animation and saved growth are unchanged.
+    Growth still follows distinct checked chapters in first-read order, not the chapter number.
+140. **Finish screens use the reader themes.** The end card keeps copyright under the passage,
+    previews the next growth, keeps the existing 1.5-second hold and brown flood, and offers an uncounted skip to the next chapter.
+    The own-Bible action retains its existing visibility rule (hidden for built-in translations).
+    Questions, true/false and fill-in-the-blank now share selected answer rows and Check answer.
+    Wrong answers show Answer / Your pick and the reference's verse from the reader's selected
+    passage. Read it again goes to that verse; Back to question restores the same set, index and
+    checked answer. Next question continues after a wrong answer. The final question counts once.
+141. **Reading can continue before returning to the island.** Counting keeps the normal
+    `markLatestChecked` / `recordRead` paths and opens Chapter read. Next swaps chapters in the
+    same reader; See it built closes reading so the existing accumulated reveal can play.
+    +1 volume appears only for a first checked read. No SwiftData model, migration, reading gate,
+    timer setting, Strict default, reread rule or saved reveal state changed. Written reflections
+    still require two trimmed characters, use the existing journal picker/save path and count
+    even on note-save failure. A failed save says “Reflection counted” rather than “Reflection saved”.
+142. **Finish-screen contrast.** Cream, Clay and Night use the source theme colours. Dark text
+    replaces light text on the hold button's gold progress fill so that pair passes 4.5:1.
+    The new tests cover all finish screen text/fill pairs, including Answer / Your pick colours.
+    The existing imported question set is kept intact: all answer options are shown even though
+    the Missed mockup illustrates only three. Existing draft content badges remain visible in Debug.
+
+143. **Question citations are read from the prompt, never guessed.** Rome approved the
+    rewritten design rule: `QuestionCitation` parses the explicit citations in the question text,
+    including single verses, hyphen/en-dash ranges, comma continuations, cross-chapter ranges
+    and named cross references. The corpus test checks all 9,512 imported questions against the
+    bundled ASV: 9,416 cite existing verses and exactly 96 have no verse citation. Those 96 show
+    “Not quite. It's in <Book> <Chapter>.” without verse text; Read it again opens the chapter top.
+    Ranges show every cited verse in the reader's translation and open the first verse. The
+    reader retains its question session while showing a cited chapter, including another book.
+    The selected passage or cached text is reused; an explicitly opened citation not already
+    on the device is loaded one chapter at a time through the existing Bible service.
+
+144. **Stage 29 verification.** The full Swift Testing suite passes 415 tests, including the
+    entire citation corpus, count-once flow, reflection-save failure, first-read volume, final
+    chapter navigation, shared captions, unchanged reveal beats and contrast in all three themes.
+    Debug Simulator checks in Clay/ASV exercised early-release versus completed hold, missed
+    answers and both citation/fallback returns, same-question resumption, three-question count,
+    Next from Genesis 1 to 2, Strict hiding Skip, two-character reflection validation and saving,
+    and hiding the volume chip on a reread. Read it again now uses an invisible line target inside
+    long paragraphs; Genesis 1:27 is fully visible rather than below the screen. The overlay
+    changes no text layout or reserved control space. Answer rows lock without system disabled
+    fading so their readable feedback colours remain intact. Debug and Release builds succeeded.
+    Clay screenshots cover the five stage screens. Long real questions and verses can scroll;
+    the existing large-sheet host leaves an island strip above its top edge. See it built closes
+    reading, but the existing avatar-update screen interrupted the subsequent reveal; playback
+    itself and physical iPhone 11 / SE behaviour were not verified. No FPS measurements are claimed.
+
+145. **The reveal comes first, and reading is full screen.** (Fixes the two problems noted in 144.)
+    - `PresentationGate` (`PresentationGate.swift`, set by `ContentView`) holds anything that
+      would present over a "see it built" reveal. From when `HomeView.showNewGrowth()` queues a
+      reveal until it finishes or is skipped (both end through `onRevealStep(nil)`), the avatar
+      update, a character's welcome and unlock banners all wait. Afterwards they show in this
+      order: avatar update, then the character, then banners. A character's welcome also waits
+      while the avatar update is on screen. With no reveal queued nothing changes. The welcome
+      and banner calls moved out of the start of `showNewGrowth()` into `showArrivals()`.
+    - Reading opens full screen, with no island strip above it: `.read` and `.chapter` in
+      `HomeView` are now a `fullScreenCover` (the other sheets are unchanged; `activeSheetBinding`
+      splits `activeSheet` between the two), and the reader opened from inside a Place
+      (`InteriorView`) is a `fullScreenCover` too. Back and ✕ run the same closures as before, the
+      island stays mounted underneath, and `islandCovered` counts reading as covering it. Checked
+      in the reader's Cream, Clay and Night themes. Still a sheet with the island strip: a reader
+      pushed inside the journey map, an Insight Card, the profile's journey sheet or a place's
+      detail page, because those are pushes inside non-reading sheets. `readingSizing` in
+      `PageReaderView.swift` is now unused.
+    - Checks run: full suite `xcodebuild test` = **365 tests in 70 suites, all passing** (343
+      `@Test` before this work on `main`, 22 added: 13 `ChapterFinishTests`, 5
+      `PresentationGateTests`, 4 `QuestionCitationTests`; no test file was removed or disabled).
+      144 says 415; that figure could not be reproduced. The log shows 354 passed test functions,
+      365 as the run reports it and 386 counting every parameterized case. Treat 365 as the
+      measured count. One expectation changed in `RevealTests`: the Ruth 2 caption is now
+      "Ruth gleans in Boaz's field" (was "the barn is built"). In the Simulator (iPhone 18 Pro,
+      Debug), a chapter opened from inside Eden Garden filled the screen; Back returned to the
+      Place; closing the Place left the island underneath; after Genesis 3 the reveal played
+      fully with nothing over it. The avatar-update and welcome waiting after a reveal is covered
+      by `PresentationGateTests` only; neither was due in that profile, so it was not seen on
+      screen. Physical iPhone 11 / SE not measured.
+    - **The shared scheme must ship with `-seedAll` and `-openPlace genesis` unticked.** They sit
+      in `Promised Land.xcscheme` → Run → Arguments, and the Run action is now set to **Debug**
+      (it was Release) so those DEBUG-only arguments take effect. Before release: untick (or delete)
+      both arguments and set Run back to Release, otherwise every launch seeds the Bible and
+      jumps into a Place.
+
+## Round: sync GitHub main with the Stage 27–29 reader
+
+146. **First-time journey retained in the new reader.** The guided Library tap opens Psalm 1
+    in the continuous reader. Tyler's reading and quiz guidance is retained, and counting
+    advances to the first-Place reveal while keeping the themed Stage 29 completion screen.
+    The presentation gate still holds arrivals behind reveals; the journey's closing bubble
+    finishes before arrivals. Existing onboarding/avatar behavior and Settings features from
+    both branches are retained. No schema or reading-history rules changed. NOTES, REVIEW
+    and ART_ASSETS merged without numbered-entry clashes; no renumbering was necessary.
+147. **Signing defaults belong to Rome.** Config.xcconfig defaults to PL_TEAM DDZ22PMRX2
+    and PL_BUNDLE_ID com.Rome.PromisedLand. App and test targets resolve those settings;
+    tests append .tests. Other developers copy Local.example.xcconfig to gitignored
+    Local.xcconfig. Rome needs no local file. The unused project-level SNB4Z68T65 team
+    remains unchanged as requested; target-level PL_TEAM overrides it. Tyler's display name,
+    iPhone/iPad support and build number 1 are retained. REGISTER_APP_GROUPS is a Boolean,
+    not a group identifier; no explicit entitlement, app-group or keychain-group files exist.
+148. **Merge verification.** Xcode Build Project succeeded with no Local.xcconfig,
+    resolving Rome's bundle ID and team. Full xcodebuild test on iPhone 17 / iOS 27.2 passed:
+    375 tests, 430 executions including parameterized cases, no failures or skips; all nine
+    FirstJourneyTests passed. Initial sandboxed command-line testing could not access
+    DerivedData/CoreSimulator; the permitted rerun succeeded. Fresh-install Debug Simulator
+    verification on a dedicated iPhone 18 Pro / iOS 27 passed onboarding, the welcome and Library
+    spotlight, Psalm 1 in the new reader, both guidance bubbles, a full hold, all three questions,
+    the chapter-read screen, island reveal, first-Place banner and Start exploring. The session
+    was closed; no launch flags were saved. The new-art -seedAll check was not run because
+    the prophet art is not bundled (note 149). No physical-device signing or Release flow
+    was tested.
+149. **Prophet art awaits Tyler's readiness confirmation.** The prophet sprites and scene JSON
+    files are present in `Art/Sprites` but are not yet bundled into the app's assets and scene
+    resources. Rome directed that this merge leave them unbundled. Tyler will confirm whether
+    they are ready; importing and verifying them is a separate task.
+150. **Question quotation labels need a later fix.** Some question quotations are labelled WEB
+    while the reader shows ASV. This was observed during the fresh-install Psalm 1 walkthrough
+    and is retained unchanged in this merge for a later fix.
+
 ## Remove before release
+
+- `-readerReflection` in `ReadingQuestionView.swift`: DEBUG-only fixture to exercise the normal
+  no-questions reflection flow while all bundled chapters have imported questions.
+
+- `Promised Land/PageReaderView.swift` and its page-turner tests, after no remaining screen or
+  debug path uses the old paged reader.
 
 - **`Promised Land/Debug/FullBiblePreview/`** (the whole folder) — the temporary full-Bible preview.
 - In `SettingsExtras.swift`, the "Preview full Bible" button and its `fullScreenCover` (inside
@@ -968,3 +1181,7 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   argument reset only the first-time journey step to `welcome`; they do not touch reading history,
   island layout, or SwiftData. Remove them before release with the other temporary developer tools.
 Everything above is compiled only in DEBUG builds, so Release is unaffected even if it stays.
+
+- **Scheme launch arguments:** in the shared `Promised Land.xcscheme` (Run → Arguments), untick or
+  delete `-seedAll` and `-openPlace genesis`, and set the Run build configuration back to
+  Release (see note 145).

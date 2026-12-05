@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aa quick panel with live preview · Clay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: {{t.bg}};color: {{t.fg}};font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex;justify-content: space-between;align-items: center;padding: 54px 16px 0">
+<button aria-label="Back to Library" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: {{t.chip}};color: {{t.fg}};display: flex;align-items: center;justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="height: 44px;padding: 0 18px;border-radius: 22px;background: {{t.chip}};display: flex;align-items: center;font-size: 16px;font-weight: 600">Genesis 1</div>
+<button aria-label="Close text and colours" aria-expanded="true" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: #7E4D3E;color: #FBEFE2;font-family: inherit;font-size: 16px;font-weight: 800;box-shadow: 0 0 0 2px #FBEFE2">Aa</button>
+</div>
+<div style="padding: 236px 28px 0;font-family: {{fontFamily}};font-size: {{px}};line-height: 1.7">
+<p style="margin: 0">And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness.</p>
+</div>
+<div role="dialog" aria-label="Text and colours" style="position: absolute;right: 12px;top: 108px;width: 300px;border-radius: 26px;background: #7E4D3E;color: #FBEFE2;padding: 14px;box-sizing: border-box;box-shadow: 0 12px 32px rgba(40,20,10,0.22);display: flex;flex-direction: column;gap: 12px">
+<div style="display: flex;align-items: center;gap: 8px">
+<button aria-label="Smaller text" onClick="{{smaller}}" style="width: 52px;height: 48px;border-radius: 16px;border: 0;background: #7A4A3B;color: #FBEFE2;font-family: inherit;font-size: 15px;font-weight: 800">A−</button>
+<div style="flex: 1;text-align: center;font-size: 22px;font-weight: 800">{{size}}</div>
+<button aria-label="Larger text" onClick="{{larger}}" style="width: 52px;height: 48px;border-radius: 16px;border: 0;background: #7A4A3B;color: #FBEFE2;font-family: inherit;font-size: 20px;font-weight: 800">A+</button>
+</div>
+<div style="display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 8px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="3">
+<button aria-pressed="{{th.on}}" onClick="{{th.pick}}" style="height: 48px;border-radius: 16px;border: {{th.border}};background: {{th.bg}};color: {{th.fg}};font-family: inherit;font-size: 14px;font-weight: 700;box-shadow: {{th.ring}}">{{th.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex;height: 44px;padding: 4px;border-radius: 22px;background: #7A4A3B;box-sizing: border-box; color: #FBEFE2">
+<button aria-pressed="{{serifOn}}" onClick="{{pickSerif}}" style="flex: 1;border: 0;border-radius: 18px;background: {{serifBg}};color: {{serifFg}};font-family: Literata, Georgia, serif;font-size: 15px">Serif</button>
+<button aria-pressed="{{sansOn}}" onClick="{{pickSans}}" style="flex: 1;border: 0;border-radius: 18px;background: {{sansBg}};color: {{sansFg}};font-family: inherit;font-size: 15px;font-weight: 600">Sans</button>
+</div>
+<a href="Settings.dc.html" style="height: 40px;display: flex;align-items: center;justify-content: space-between;padding: 0 6px;color: #FBEFE2;font-size: 15px;font-weight: 600;text-decoration: none">More: spacing, verse numbers, translation<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const size = s.size || 19;
+const themeId = s.theme || 'clay';
+const serif = s.serif !== false;
+const all = [
+{ id: 'cream', name: 'Cream', bg: '#F7EEDD', fg: '#3B2417', chip: '#EFE2C9' },
+{ id: 'clay', name: 'Clay', bg: '#8C5847', fg: '#FBEFE2', chip: '#7A4A3B' },
+{ id: 'night', name: 'Night', bg: '#211710', fg: '#F1E3CC', chip: '#3A2A1F' }
+];
+const t = all.find((x) => x.id === themeId);
+return {
+t, size,
+px: size + 'px',
+fontFamily: serif ? "Literata, Georgia, serif" : "'Bricolage Grotesque', system-ui, sans-serif",
+smaller: () => this.setState({ size: Math.max(15, size - 1) }),
+larger: () => this.setState({ size: Math.min(30, size + 1) }),
+themes: all.map((x) => ({
+...x,
+on: x.id === themeId ? 'true' : 'false',
+border: x.id === 'cream' ? '1px solid #DCCBAE' : '0',
+ring: x.id === themeId ? '0 0 0 3px #FFF9EE, 0 0 0 5px #3B2417' : 'none',
+pick: () => this.setState({ theme: x.id })
+})),
+serifOn: serif ? 'true' : 'false', sansOn: serif ? 'false' : 'true',
+serifBg: serif ? '#FBEFE2' : 'transparent', serifFg: serif ? '#7E4D3E' : '#FBEFE2',
+sansBg: serif ? 'transparent' : '#FBEFE2', sansFg: serif ? '#FBEFE2' : '#7E4D3E',
+pickSerif: () => this.setState({ serif: true }),
+pickSans: () => this.setState({ serif: false })
+};
+}
+}
+</script>
+</body>
+</html>

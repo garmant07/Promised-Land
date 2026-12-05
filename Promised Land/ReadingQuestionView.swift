@@ -25,29 +25,20 @@ enum ReadingQuestionFlow {
     }
 }
 
-/// After "Mark complete": one easy question about the chapter. A right answer counts it (and the island
-/// grows); a wrong one has no penalty: "Have another look", then try again. Chapters without a
-/// question yet get a gentle reflection instead (anything you write counts, and it's saved to
-/// your journal).
+/// The question set lives in the reader's session, including while its verse is revisited.
 struct ReadingQuestionView: View {
     let book: Book
     let chapter: Int
     let strictMode: Bool
-    /// Called once the chapter counts.
-    var onCounted: () -> Void
-    /// "Have another look": back to the text.
-    var onLookAgain: () -> Void
+    @Bindable var session: ChapterFinishSession
+    let passage: ChapterText?
+    var onCounted: (String) -> Void
+    var onLookAgain: (ReaderRoute?) -> Void
 
-    @Environment(\.modelContext) private var context
     @Environment(\.bibleService) private var bible
+    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
+    @State private var loadedEvidence: QuestionVerseEvidence?
     private var translation = TranslationChoice()
-    @State private var questionSet: [ChapterQuestion]?
-    @State private var questionIndex = 0
-    @State private var reflection = ""
-    @State private var noteSaveFailed = false
-    @State private var selectedNotebook: JournalNotebook?
-    @State private var picker: JournalPickerRoute?
-    @State private var newJournal: JournalSheetRoute?
     @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
     @State private var quizGuideVisible = false
 
@@ -55,81 +46,39 @@ struct ReadingQuestionView: View {
         firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
     }
 
-    private var currentQuestion: ChapterQuestion? {
-        guard let questionSet, questionSet.indices.contains(questionIndex) else { return nil }
-        return questionSet[questionIndex]
-    }
-
-    private var prompt: String { ReflectionData.prompts(bookID: book.id, chapter: chapter).prompts.first ?? ReflectionData.general[0] }
+    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
     var body: some View {
-        NavigationStack {
+        GeometryReader { geometry in
             ScrollView {
-                Group {
-                    if let questionSet, let question = currentQuestion,
-                       question.format == .trueFalse {
-                        TrueFalseQuestionView(
-                            bookName: book.name,
-                            chapter: chapter,
-                            question: question,
-                            questionNumber: questionIndex + 1,
-                            questionCount: questionSet.count,
-                            onContinue: continueQuestion
-                        )
-                        .id(questionIndex)
-                    } else if let questionSet, let question = currentQuestion,
-                              question.format == .multipleChoice {
-                        MultipleChoiceQuestionView(
-                            bookName: book.name,
-                            chapter: chapter,
-                            question: question,
-                            questionNumber: questionIndex + 1,
-                            questionCount: questionSet.count,
-                            onContinue: continueQuestion
-                        )
-                        .id(questionIndex)
-                    } else if let questionSet, let question = currentQuestion,
-                              question.format == .fillInBlank {
-                        FillInBlankQuestionView(
-                            bookName: book.name,
-                            chapter: chapter,
-                            question: question,
-                            questionNumber: questionIndex + 1,
-                            questionCount: questionSet.count,
-                            onContinue: continueQuestion
-                        )
-                        .id(questionIndex)
+                VStack(spacing: 0) {
+                    FinishQuestionHeader(theme: theme, questionNumber: session.index,
+                                         questionCount: session.questions?.count ?? 0,
+                                         showsSkip: ReadingQuestionFlow.showsSkip(strictMode: strictMode),
+                                         onClose: { onLookAgain(nil) }, onSkip: skip)
+                    if !session.isMissed {
+                        FinishIslandPicture(theme: theme).padding(.top, 6).padding(.bottom, 16)
                     } else {
-                        VStack(alignment: .leading, spacing: 16) {
-                            Text("\(book.name) \(chapter)")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(Color.secondaryText)
-                                .textCase(.uppercase)
-                            if questionSet == nil {
-                                ProgressView()
-                                    .tint(Color.primaryBrown)
-                                    .frame(maxWidth: .infinity)
-                            } else {
-                                reflectionCard
+                        Color.clear.frame(height: 52)
+                    }
+                    Group {
+                        if let question = session.question {
+                            questionCard(question)
+                        } else if session.questions != nil {
+                            WrittenReflectionCard(book: book, chapter: chapter, theme: theme, session: session) { saved in
+                                onCounted(saved ? "Reflection saved" : "Reflection counted")
                             }
+                        } else {
+                            ProgressView().frame(maxWidth: .infinity, minHeight: 200)
                         }
                     }
+                    .frame(minHeight: max(0, geometry.size.height - (session.isMissed ? 100 : 216)))
+                    .background(theme.card, in: UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32))
                 }
-                .padding(16)
+                .frame(minHeight: geometry.size.height, alignment: .top)
             }
-            .themedScreen()
-            .navigationTitle("One quick question")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Back to reading") { onLookAgain() }.tint(Color.primaryBrown) }
-                if ReadingQuestionFlow.showsSkip(strictMode: strictMode) {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Skip") { skip() }
-                            .accessibilityLabel("Skip questions")
-                    }
-                }
-            }
-            .tint(Color.primaryBrown)
+            .scrollIndicators(.hidden)
+            .background(theme.finishPage.ignoresSafeArea())
         }
         .safeAreaInset(edge: .top, spacing: 8) {
             if isFirstJourneyPsalm1 && quizGuideVisible {
@@ -141,87 +90,57 @@ struct ReadingQuestionView: View {
                 .padding(.horizontal, 16)
             }
         }
-        .onAppear {
-            if isFirstJourneyPsalm1 { quizGuideVisible = true }
+        .onAppear { if isFirstJourneyPsalm1 { quizGuideVisible = true } }
+        .presentationDragIndicator(.hidden)
+        .presentationDetents([.large])
+        .presentationBackground(theme.finishPage)
+        .task(id: "\(session.index)-\(session.isMissed)-\(translation.current?.rawValue ?? "")") {
+            loadedEvidence = nil
+            guard session.isMissed, let question = session.question else { return }
+            let evidence = await QuestionVerseEvidence.load(question: question, passage: passage, service: bible, translation: translation.current)
+            guard !Task.isCancelled else { return }
+            loadedEvidence = evidence
         }
-        .task(id: "\(book.id)-\(chapter)-\(translation.current?.rawValue ?? "")") {
-            questionSet = QuestionData.quizQuestions(bookID: book.id, chapter: chapter, service: bible, translation: translation.current)
-            questionIndex = 0
+        .task {
+            session.prepare {
+                #if DEBUG
+                // Lets the real no-questions flow be checked while all bundled chapters have questions.
+                if ProcessInfo.processInfo.arguments.contains("-readerReflection") { return [] }
+                #endif
+                return QuestionData.quizQuestions(bookID: book.id, chapter: chapter, service: bible, translation: translation.current)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func questionCard(_ question: ChapterQuestion) -> some View {
+        let evidence = loadedEvidence ?? QuestionVerseEvidence.resolve(question: question, passage: passage, service: bible, translation: translation.current)
+        switch question.format {
+        case .multipleChoice:
+            MultipleChoiceQuestionView(bookName: book.name, chapter: chapter, question: question,
+                questionNumber: session.index + 1, questionCount: session.questions?.count ?? 0,
+                theme: theme, answer: $session.answer, verseText: evidence.text, evidenceHeading: evidence.heading,
+                onLookAgain: { onLookAgain(evidence.citation.firstRoute) }, onContinue: continueQuestion)
+        case .trueFalse:
+            TrueFalseQuestionView(bookName: book.name, chapter: chapter, question: question,
+                questionNumber: session.index + 1, questionCount: session.questions?.count ?? 0,
+                theme: theme, answer: $session.answer, verseText: evidence.text, evidenceHeading: evidence.heading,
+                onLookAgain: { onLookAgain(evidence.citation.firstRoute) }, onContinue: continueQuestion)
+        case .fillInBlank:
+            FillInBlankQuestionView(bookName: book.name, chapter: chapter, question: question,
+                questionNumber: session.index + 1, questionCount: session.questions?.count ?? 0,
+                theme: theme, answer: $session.answer, verseText: evidence.text, evidenceHeading: evidence.heading,
+                onLookAgain: { onLookAgain(evidence.citation.firstRoute) }, onContinue: continueQuestion)
         }
     }
 
     private func continueQuestion() {
-        guard let questionSet else { return }
-        if questionIndex + 1 < questionSet.count {
-            questionIndex += 1
-        } else {
-            count()
-        }
-    }
-
-    private var reflectionCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(prompt)
-                .font(.system(.title3, design: .serif))
-                .foregroundStyle(Color.bodyText)
-            TextEditor(text: $reflection)
-                .scrollContentBackground(.hidden)
-                .frame(minHeight: 110)
-                .padding(8)
-                .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .accessibilityLabel("Your reflection")
-            Text("Saved privately in your journal.")
-                .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
-            JournalDestinationRow(name: selectedNotebook?.name ?? "Choose a journal") {
-                picker = JournalPickerRoute()
-            }
-            Button("Save and count it") {
-                do {
-                    let notebook = try selectedNotebook ?? JournalStore.preferredNotebook(in: context, bookID: book.id)
-                    try JournalStore.save(in: context, notebook: notebook, text: reflection,
-                                          bookID: book.id, chapter: chapter, prompt: prompt)
-                    noteSaveFailed = false
-                } catch {
-                    noteSaveFailed = true
-                }
-                // As before, a note-save failure does not prevent this chapter from counting.
-                count()
-            }
-            .buttonStyle(PrimaryButtonStyle())
-            .disabled(reflection.trimmingCharacters(in: .whitespacesAndNewlines).count < 2)
-        }
-        .cardStyle()
-        .onAppear {
-            selectedNotebook = try? JournalStore.preferredNotebook(in: context, bookID: book.id)
-        }
-        .sheet(item: $picker) { _ in
-            JournalDestinationPicker(bookID: book.id, onSelected: { selectedNotebook = $0 },
-                                     onNewJournal: { shelf in newJournal = JournalSheetRoute(kind: .newJournal(shelf?.id)) })
-        }
-        .sheet(item: $newJournal) { route in
-            if case .newJournal(let shelfID) = route.kind {
-                NewJournalSheet(initialShelf: (try? context.fetch(FetchDescriptor<JournalShelf>())).flatMap { $0.first { $0.id == shelfID } }) { name, shelf, colorIndex in
-                    let notebook = JournalNotebook(name: name, shelf: shelf, colorIndex: colorIndex)
-                    context.insert(notebook)
-                    selectedNotebook = notebook
-                    try? context.save()
-                }
-            }
-        }
+        if session.advance() { onCounted("\(session.questions?.count ?? 0) questions answered") }
     }
 
     private func skip() {
-        guard ReadingQuestionFlow.countsChapter(.skip, strictMode: strictMode) else { return }
-        count()
-    }
-
-    private func count() {
-        Task {
-            try? await Task.sleep(for: .milliseconds(650))
-            onCounted()
-            if noteSaveFailed { JournalSaveNotice.shared.isPresented = true }
-        }
+        guard ReadingQuestionFlow.countsChapter(.skip, strictMode: strictMode), session.claimCount() else { return }
+        onCounted("Chapter counted")
     }
 }
 
@@ -234,6 +153,7 @@ struct FinishButton: View {
     var remaining: Double = 0
     /// The chapter has been read before.
     var readBefore = false
+    var readerTheme: ReaderTheme? = nil
     let action: () -> Void
 
     static func title(readBefore: Bool) -> String { readBefore ? "Mark complete again" : "Mark complete" }
@@ -258,9 +178,9 @@ struct FinishButton: View {
             if ReadingGate.readingTimerEnabled {
                 HStack(spacing: 10) {
                     ZStack {
-                        Circle().stroke(Color.onPrimary.opacity(0.3), lineWidth: 3)
+                        Circle().stroke((readerTheme?.onText ?? Color.onPrimary).opacity(0.3), lineWidth: 3)
                         Circle().trim(from: 0, to: progress)
-                            .stroke(Color.onPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .stroke(readerTheme?.onText ?? Color.onPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                         if enabled { Image(systemName: "checkmark").font(.caption.weight(.bold)) }
                     }
@@ -275,7 +195,8 @@ struct FinishButton: View {
                 Text(Self.title(readBefore: readBefore))
             }
         }
-        .buttonStyle(PrimaryButtonStyle())
+        .buttonStyle(readerTheme.map { AnyButtonStyle(ReaderPillButtonStyle(theme: $0)) }
+                     ?? AnyButtonStyle(PrimaryButtonStyle()))
         .opacity(enabled ? 1 : 0.75)
         .disabled(!enabled)
         .accessibilityLabel(Self.title(readBefore: readBefore))
@@ -284,11 +205,7 @@ struct FinishButton: View {
 }
 
 #Preview("Question") {
-    ReadingQuestionView(book: BibleCatalog.book(id: "john")!, chapter: 15, strictMode: false, onCounted: {}, onLookAgain: {})
-        .modelContainer(PreviewData.container)
-}
-
-#Preview("Reflection") {
-    ReadingQuestionView(book: BibleCatalog.book(id: "obadiah")!, chapter: 1, strictMode: false, onCounted: {}, onLookAgain: {})
+    ReadingQuestionView(book: BibleCatalog.books[0], chapter: 1, strictMode: false,
+                        session: ChapterFinishSession(), passage: nil, onCounted: { _ in }, onLookAgain: { _ in })
         .modelContainer(PreviewData.container)
 }

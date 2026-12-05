@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Genesis page while rereading · Clay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #6E3F31;color: #FBEFE2;font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<svg viewBox="0 0 390 250" width="390" height="250" aria-hidden="true" style="position: absolute;left: 0;top: 0;display: block">
+<rect width="390" height="250" fill="#F3D9A8"></rect>
+<circle cx="300" cy="96" r="34" fill="#F2AE4E"></circle>
+<path d="M0 170C80 130 170 170 250 150S350 140 390 150V250H0Z" fill="#8FA866"></path>
+<rect x="70" y="120" width="10" height="50" rx="4" fill="#7A4E32"></rect>
+<circle cx="75" cy="112" r="26" fill="#6E9450"></circle>
+<path d="M120 172l6-14 6 14M150 168l6-16 6 16M180 172l6-14 6 14" stroke="#C9932E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M0 214C90 190 160 230 250 206S350 196 390 204V250H0Z" fill="#6E3F31"></path>
+</svg>
+<div style="position: absolute;left: 20px;right: 20px;top: 54px;display: flex;justify-content: space-between">
+<button aria-label="Back to Library" style="width: 44px;height: 44px;border-radius: 22px;border: 0;background: rgba(255,249,238,0.85);color: #FBEFE2;display: flex;align-items: center;justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+</div>
+<div style="position: absolute;left: 0;right: 0;top: 212px;padding: 0 22px">
+<h1 style="margin: 0;font-size: 50px;font-weight: 800;line-height: 1;letter-spacing: -1px">Genesis</h1>
+<div style="font-size: 15px;color: #F1DCC6;margin-top: 8px">14 of 50 read · 6 chapters grown past once</div>
+<div style="margin-top: 18px;border-radius: 24px;background: #5E3628;padding: 16px; color: #FBEFE2">
+<div style="display: flex;justify-content: space-between;align-items: baseline"><span style="font-size: 16px;font-weight: 800">Your field</span><span style="font-size: 13px;color: #F1DCC6">Tap a chapter to read it</span></div>
+<div style="display: grid;grid-template-columns: repeat(10, minmax(0, 1fr));gap: 5px;margin-top: 12px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="50">
+<span title="{{c.label}}" style="aspect-ratio: 1;border-radius: 7px;background: {{c.bg}}"></span>
+</sc-for>
+</div>
+<div style="display: flex;gap: 12px;margin-top: 12px;font-size: 12px;color: #F1DCC6;flex-wrap: wrap">
+<span style="display: flex;align-items: center;gap: 5px"><span style="width: 10px;height: 10px;border-radius: 3px;background: #DCE4BF; color: #3B2417"></span>Sown</span>
+<span style="display: flex;align-items: center;gap: 5px"><span style="width: 10px;height: 10px;border-radius: 3px;background: #5F8A4A; color: #3B2417"></span>Growing</span>
+<span style="display: flex;align-items: center;gap: 5px"><span style="width: 10px;height: 10px;border-radius: 3px;background: #C9932E; color: #3B2417"></span>Golden</span>
+<span style="display: flex;align-items: center;gap: 5px"><span style="width: 10px;height: 10px;border-radius: 3px;background: #E9764A; color: #3B2417"></span>Harvest</span>
+</div>
+</div>
+<div style="margin-top: 12px;display: flex;align-items: center;gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#F2AE4E" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"></path></svg>
+<div style="flex: 1">
+<div style="font-size: 14px;font-weight: 600">Crown: read every chapter twice</div>
+<div style="margin-top: 6px;height: 6px;border-radius: 3px;background: #5E3628; color: #FBEFE2"><div style="width: 12%;height: 6px;border-radius: 3px;background: #F2AE4E; color: #3B2417"></div></div>
+</div>
+<span style="font-size: 13px;color: #F1DCC6">6/50</span>
+</div>
+<div style="margin-top: 14px;display: flex;align-items: center;gap: 10px">
+<span style="font-size: 14px;font-weight: 600;color: #F1DCC6">Who belongs here</span>
+<span style="padding: 7px 12px;border-radius: 16px;background: #5E3628;font-size: 13px;font-weight: 600;opacity: 0.75; color: #FBEFE2">Abraham</span>
+<span style="padding: 7px 12px;border-radius: 16px;background: #5E3628;font-size: 13px;font-weight: 600;opacity: 0.75; color: #FBEFE2">Sarah</span>
+</div>
+<a href="Main.dc.html" style="margin-top: 16px;height: 56px;border-radius: 28px;background: #FBEFE2;color: #3B2417;display: flex;align-items: center;justify-content: center;font-size: 17px;font-weight: 800;text-decoration: none">Continue at chapter 15</a>
+<a href="RereadReader-Clay.dc.html" style="margin-top: 10px;height: 52px;border-radius: 26px;border: 1px solid #A87563;box-sizing: border-box;color: #FBEFE2;display: flex;align-items: center;justify-content: center;font-size: 16px;font-weight: 600;text-decoration: none">Read a chapter again</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const lv = [
+['#6B4433', 'unread'], ['#DCE4BF', 'sown'], ['#A9BE7E', 'sprouted'], ['#5F8A4A', 'growing'], ['#C9932E', 'golden grain'], ['#E9764A', 'harvest']
+];
+const counts = [2, 5, 4, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1];
+const cells = [];
+for (let i = 0; i < 50; i++) {
+const k = counts[i] || 0;
+cells.push({ bg: lv[k][0], label: 'Chapter ' + (i + 1) + ', ' + lv[k][1] });
+}
+return { cells };
+}
+}
+</script>
+</body>
+</html>

@@ -33,7 +33,7 @@ enum ActiveSheet: Identifiable, Equatable {
         }
     }
 
-    /// Reading gets a page-sized sheet on iPad, wide enough for a two-page spread.
+    /// Reading opens full screen, with no island strip above it.
     var isReading: Bool {
         switch self {
         case .read, .chapter: true
@@ -69,6 +69,7 @@ struct HomeView: View {
     private let showsFPS = false
     #endif
     @Environment(\.modelContext) private var context
+    @Environment(\.presentationGate) private var gate
 
     @State private var activeSheet: ActiveSheet?
     @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
@@ -159,8 +160,9 @@ struct HomeView: View {
         if debugBiblePreview || debugGallery { return true }
         #endif
         if interior != nil || IslandCovers.shared.covered > 0 { return true }
-        // A sheet at full height covers the island too.
+        // Reading is full screen; a sheet at full height covers the island too.
         guard let activeSheet else { return false }
+        if activeSheet.isReading { return true }
         return !activeSheet.detents.contains(.medium) || sheetDetent == .large
     }
 
@@ -168,6 +170,16 @@ struct HomeView: View {
     private func detentBinding(_ sheet: ActiveSheet) -> Binding<PresentationDetent> {
         Binding(get: { sheet.detents.contains(sheetDetent) ? sheetDetent : .large },
                 set: { sheetDetent = $0 })
+    }
+
+    /// `activeSheet` seen as a sheet (everything but reading) or as the full-screen reading cover.
+    /// Only one of the two ever holds a value.
+    private func activeSheetBinding(reading: Bool) -> Binding<ActiveSheet?> {
+        Binding(get: { activeSheet.flatMap { $0.isReading == reading ? $0 : nil } },
+                set: { newValue in
+                    if let newValue { activeSheet = newValue }
+                    else if activeSheet?.isReading == reading { activeSheet = nil }
+                })
     }
 
     /// Characters whose journeys are complete.
@@ -232,6 +244,9 @@ struct HomeView: View {
             withAnimation(.easeInOut(duration: 0.35)) { revealing = step }
             if step == nil {
                 revealActive = false
+                // Finished or skipped: whatever waited behind the reveal can show now.
+                gate.revealEnded()
+                showArrivals()
                 if firstJourneyStep == .reveal {
                     firstJourneyBannerVisible = true
                 }
@@ -328,6 +343,7 @@ struct HomeView: View {
                     onExplore: {
                         firstJourneyClosingVisible = false
                         FirstJourneyStore.advance()
+                        showArrivals()
                     }
                 )
             }
@@ -423,11 +439,14 @@ struct HomeView: View {
                 .transition(.identity)
             }
         }
-        .sheet(item: $activeSheet, onDismiss: handleSheetDismissed) { sheet in
+        .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
                 .presentationDetents(sheet.detents, selection: detentBinding(sheet))
-                .readingSizing(sheet.isReading)
                 .presentationDragIndicator(.visible)
+        }
+        // Reading covers the whole screen; the island stays mounted underneath.
+        .fullScreenCover(item: activeSheetBinding(reading: true), onDismiss: handleSheetDismissed) { sheet in
+            content(for: sheet)
         }
         .onChange(of: activeSheet) { _, sheet in
             guard sheet == nil else { return }
@@ -453,6 +472,9 @@ struct HomeView: View {
             #if DEBUG
             debugOpen(island)
             #endif
+        }
+        .onChange(of: gate.avatarUpdateShowing) { _, showing in
+            if !showing { showArrivals() }
         }
         .onChange(of: Self.signature(island)) { _, _ in
             if activeSheet == nil && interior == nil { showNewGrowth() }
@@ -526,11 +548,11 @@ struct HomeView: View {
     private func content(for sheet: ActiveSheet) -> some View {
         switch sheet {
         case .read:
-            LibraryView(onClose: { activeSheet = nil },
-                        onFocusPlace: { bookID in
-                            placeFocus.request(bookID)
-                            activeSheet = nil
-                        }, showsSuggestion: true)
+            LibraryHubView(onClose: { activeSheet = nil },
+                           onFocusPlace: { bookID in
+                               placeFocus.request(bookID)
+                               activeSheet = nil
+                           })
         case .journeys:
             JourneysSheet()
         case .friends:
@@ -852,18 +874,20 @@ struct HomeView: View {
         nextNotice()
     }
 
-    private func showNewGrowth() {
-        let island = island
+    /// A character's welcome, then unlock banners. They wait while a reveal is queued or playing
+    /// (or the avatar update is up), and show once it is over, in this same order.
+    private func showArrivals() {
         #if DEBUG
         // "-quiet" skips welcomes and banners (for screenshots).
-        let quiet = ProcessInfo.processInfo.arguments.contains("-quiet")
-        #else
-        let quiet = false
+        if ProcessInfo.processInfo.arguments.contains("-quiet") { return }
         #endif
-        if !quiet && firstJourneyStep != .reveal {
-            welcomeCharacters()
-            announceUnlocks(island)
-        }
+        guard firstJourneyStep != .reveal, gate.canShowArrivals else { return }
+        welcomeCharacters()
+        announceUnlocks(island)
+    }
+
+    private func showNewGrowth() {
+        let island = island
         let signature = Self.signature(island)
         let libraryStage = island.index(of: .library).map { LibraryArt.stage(of: island.items[$0]) }
         let librarySeen = libraryStageSeen
@@ -873,7 +897,7 @@ struct HomeView: View {
             if let libraryStage { libraryStageSeen = libraryStage.rawValue }
         }
         // The first look (or the first after the move to growing Places) is quiet.
-        guard gardenSeen >= 0 else { return }
+        guard gardenSeen >= 0 else { showArrivals(); return }
         let before = Dictionary(progressSeen.split(separator: ",").compactMap { pair -> (String, Int)? in
             let parts = pair.split(separator: ":")
             guard parts.count == 2, let n = Int(parts[1]) else { return nil }
@@ -888,11 +912,14 @@ struct HomeView: View {
         }
         guard !plan.steps.isEmpty else {
             if firstJourneyStep == .reveal { firstJourneyClosingVisible = true }
+            showArrivals()
             return
         }
         reveal = plan.steps
         revealInitial = plan.initial
         revealActive = true
+        // The reveal comes first: arrivals and the avatar update wait until it ends.
+        gate.revealQueued()
         revealID += 1
     }
 

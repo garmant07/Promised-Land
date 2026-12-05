@@ -23,18 +23,16 @@ NOTE_BLOCK = re.compile(r"\\(?:f|fe|ef|x|ex)\b.*?\\(?:f|fe|ef|x|ex)\*", re.DOTAL
 WORD = re.compile(r"\\\+?w\s+([^|\\]+?)(?:\|[^\\]*?)?\\\+?w\*")
 MILESTONE = re.compile(r"\\[^\s\\]+-s\b.*?\\\*")
 END_MILESTONE = re.compile(r"\\[^\s\\]+-e\\\*")
+INLINE_STYLE = re.compile(r"\\\+?(add|wj)\s+(.*?)\\\+?\1\*", re.DOTALL)
 INLINE_MARKER = re.compile(r"\\\+?[A-Za-z0-9-]+\*?")
 WHITESPACE = re.compile(r"\s+")
 
-# Lines with these markers are structure/headings, not verse continuations.
-NON_TEXT_MARKERS = {
-    "id", "ide", "h", "toc1", "toc2", "toc3", "mt", "mt1", "mt2", "mt3", "mt4",
-    "mte", "mte1", "mte2", "ms", "ms1", "ms2", "ms3", "ms4", "mr", "s", "s1", "s2",
-    "s3", "s4", "sr", "r", "rq", "rem", "cl", "cp", "ca", "cd", "sp",
-}
+BLOCK_MARKERS = {"p", "m", "pi", "nb", "q1", "q2", "q3"}
+HEADING_MARKERS = {"s", "s1", "s2", "s3", "s4"}
+PSALM_BOOKS = {1: "BOOK I", 42: "BOOK II", 73: "BOOK III", 90: "BOOK IV", 107: "BOOK V"}
 
 
-def clean_text(value: str) -> str:
+def strip_non_text(value: str) -> str:
     previous = None
     while previous != value:
         previous = value
@@ -42,12 +40,50 @@ def clean_text(value: str) -> str:
     value = WORD.sub(lambda match: match.group(1), value)
     value = MILESTONE.sub("", value)
     value = END_MILESTONE.sub("", value)
-    value = INLINE_MARKER.sub("", value)
     value = value.replace("//", " ")
+    return value
+
+
+def clean_text(value: str) -> str:
+    value = strip_non_text(value)
+    value = INLINE_MARKER.sub("", value)
     return WHITESPACE.sub(" ", value).strip()
 
 
-def parse_usfm(path: Path) -> tuple[str, dict]:
+def text_runs(value: str) -> list[dict]:
+    """Return plain/supplied/Jesus runs while discarding all other inline USFM."""
+    value = strip_non_text(value)
+    runs: list[dict] = []
+    position = 0
+    for match in INLINE_STYLE.finditer(value):
+        append_run(runs, "t", clean_text(value[position:match.start()]))
+        append_run(runs, "i" if match.group(1) == "add" else "j", clean_text(match.group(2)))
+        position = match.end()
+    append_run(runs, "t", clean_text(value[position:]))
+    return runs
+
+
+def append_run(runs: list[dict], key: str, value: str) -> None:
+    if not value:
+        return
+    # Closing punctuation immediately after an inline style belongs to that styled run. Keeping it
+    # there lets consumers join runs with one space without changing the displayed verse text.
+    if key == "t" and runs:
+        punctuation = re.match(r"^[,.;:!?’'”\)\]]+", value)
+        if punctuation:
+            previous_key = next(iter(runs[-1]))
+            if previous_key != "v":
+                runs[-1][previous_key] += punctuation.group(0)
+                value = value[punctuation.end():].strip()
+                if not value:
+                    return
+    if runs and key in runs[-1]:
+        runs[-1][key] = f"{runs[-1][key]} {value}"
+    else:
+        runs.append({key: value})
+
+
+def parse_usfm(path: Path, abbreviation: str) -> tuple[str, dict]:
     content = path.read_text(encoding="utf-8-sig")
     id_match = re.search(r"^\\id\s+([0-9A-Z]{3})\b", content, re.MULTILINE)
     if not id_match:
@@ -55,58 +91,117 @@ def parse_usfm(path: Path) -> tuple[str, dict]:
     code = id_match.group(1)
     if code not in BOOK_CODES:
         return code, {}
+
     chapters: dict[str, dict] = {}
     chapter: dict | None = None
-    current_verse: dict | None = None
-    pending_title: str | None = None
+    chapter_number = 0
+    current_block: dict | None = None
+    seen_verses: set[int] = set()
+
+    def add_block(kind: str, runs: list[dict] | None = None) -> dict:
+        nonlocal current_block
+        assert chapter is not None
+        block = {"k": kind, "r": runs or []}
+        chapter["blocks"].append(block)
+        current_block = block if kind in BLOCK_MARKERS else None
+        return block
 
     for raw_line in content.splitlines():
         line = raw_line.strip()
         if not line:
             continue
-        chapter_match = re.match(r"^\\c\s+(\d+)\b", line)
-        if chapter_match:
-            chapter = {"verses": []}
-            chapters[chapter_match.group(1)] = chapter
-            current_verse = None
-            pending_title = None
+        marker_match = re.match(r"^\\([^\s\\]+)\s*(.*)", line)
+        if not marker_match:
+            if current_block is not None:
+                for run in text_runs(line):
+                    append_run(current_block["r"], next(iter(run)), next(iter(run.values())))
+            continue
+        marker, remainder = marker_match.groups()
+        inline_selah = bool(re.search(r"\\qs\s+.*?\\qs\*", remainder))
+        if inline_selah:
+            remainder = re.sub(r"\\qs\s+.*?\\qs\*", "", remainder)
+
+        if marker == "c":
+            number_match = re.match(r"(\d+)\b", remainder)
+            if not number_match:
+                raise ValueError(f"Invalid chapter marker in {path}: {line}")
+            chapter_number = int(number_match.group(1))
+            chapter = {"blocks": []}
+            chapters[str(chapter_number)] = chapter
+            current_block = None
+            seen_verses = set()
+            if code == "PSA" and chapter_number in PSALM_BOOKS:
+                add_block("ms", [{"t": PSALM_BOOKS[chapter_number]}])
             continue
         if chapter is None:
             continue
-        title_match = re.match(r"^\\d\s+(.*)", line)
-        if title_match:
-            title = clean_text(title_match.group(1))
-            pending_title = title or None
-            current_verse = None
+
+        if marker in ("ms", "ms1", "ms2", "ms3", "ms4"):
+            # Psalm book dividers are inserted at chapter creation for consistent placement.
             continue
-        verse_match = re.match(r"^\\v\s+(\S+)\s*(.*)", line)
-        if verse_match:
-            number = verse_match.group(1)
-            if not number.isdigit():
+        if marker == "d":
+            runs = text_runs(remainder)
+            title = " ".join(next(iter(run.values())) for run in runs).strip()
+            if title and "title" not in chapter:
+                chapter["title"] = title
+            elif runs:
+                add_block("d", runs)
+            current_block = None
+            continue
+        if marker in ("qc", "qa") or (
+            code == "PSA" and chapter_number == 119 and marker in HEADING_MARKERS and "\\tl" in remainder
+        ):
+            runs = text_runs(remainder)
+            if runs:
+                add_block("qc", runs)
+            continue
+        if marker in HEADING_MARKERS:
+            runs = text_runs(remainder)
+            if runs:
+                add_block("colophon" if abbreviation.upper() == "KJV" else "s", runs)
+            continue
+        if marker in ("qs", "qr"):
+            text = clean_text(remainder).lstrip("[").strip()
+            if "Selah" in text:
+                add_block("qs", [{"t": "Selah"}])
+            continue
+        if marker == "b":
+            add_block("b")
+            continue
+        if marker in BLOCK_MARKERS:
+            block = add_block(marker)
+            for run in text_runs(remainder):
+                append_run(block["r"], next(iter(run)), next(iter(run.values())))
+            if inline_selah:
+                add_block("qs", [{"t": "Selah"}])
+            continue
+        if marker == "v":
+            verse_match = re.match(r"(\S+)\s*(.*)", remainder)
+            if not verse_match or not verse_match.group(1).isdigit():
+                number = verse_match.group(1) if verse_match else remainder
                 raise ValueError(f"Unsupported verse number {number!r} in {path}")
-            if any(verse["n"] == int(number) for verse in chapter["verses"]):
+            number = int(verse_match.group(1))
+            if number in seen_verses:
                 raise ValueError(f"Duplicate verse {number} in {path}")
-            current_verse = {"n": int(number), "t": clean_text(verse_match.group(2))}
-            chapter["verses"].append(current_verse)
-            if pending_title and "title" not in chapter:
-                chapter["title"] = pending_title
-            pending_title = None
+            seen_verses.add(number)
+            if current_block is None:
+                current_block = add_block("p")
+            current_block["r"].append({"v": number})
+            for run in text_runs(verse_match.group(2)):
+                append_run(current_block["r"], next(iter(run)), next(iter(run.values())))
+            if inline_selah:
+                add_block("qs", [{"t": "Selah"}])
             continue
-        marker_match = re.match(r"^\\([^\s\\]+)\s*(.*)", line)
-        if not marker_match:
-            if current_verse:
-                current_verse["t"] = clean_text(current_verse["t"] + " " + line)
-            continue
-        marker, remainder = marker_match.groups()
-        if marker in NON_TEXT_MARKERS:
-            current_verse = None
-        elif current_verse and remainder:
-            continuation = clean_text(remainder)
-            if continuation:
-                current_verse["t"] = clean_text(current_verse["t"] + " " + continuation)
+
+        if marker not in {"r", "rq", "rem", "cl", "cp", "ca", "cd", "sp"} and current_block is not None:
+            for run in text_runs(remainder):
+                append_run(current_block["r"], next(iter(run)), next(iter(run.values())))
 
     if not chapters:
         raise ValueError(f"No chapters in {path}")
+    for number, parsed_chapter in chapters.items():
+        if not any("v" in run for block in parsed_chapter["blocks"] for run in block["r"]):
+            raise ValueError(f"No verses in {code} {number} from {path}")
     return code, {"chapters": chapters}
 
 
@@ -132,7 +227,7 @@ def main() -> None:
     try:
         parsed: dict[str, dict] = {}
         for path in sorted(folder.rglob("*.usfm")):
-            code, book = parse_usfm(path)
+            code, book = parse_usfm(path, args.abbreviation)
             if code in BOOK_CODES:
                 parsed[code] = book
         missing = [code for code in BOOK_CODES if code not in parsed]

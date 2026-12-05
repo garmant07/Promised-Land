@@ -75,9 +75,8 @@ struct InteriorView: View {
                 if let book { ReflectionCard(book: book, chapter: latestChapter) }
             }
             .sheet(item: $sharing) { SharePreviewSheet(image: $0.image) }
-            .sheet(item: $reading) { ref in
+            .fullScreenCover(item: $reading) { ref in
                 LibraryView(startAt: ref, onClose: { reading = nil })
-                    .readingSizing(true)
             }
             .sheet(item: $learningScreen) { screen in
                 if let landmark, let learning = LearningData.forBook(bookID) {

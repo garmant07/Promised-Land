@@ -222,6 +222,21 @@ struct SpreadTests {
 
 @MainActor
 struct LibraryHubTests {
+    @Test("Library header destinations are Go to, catalog, then journals")
+    func headerDestinations() {
+        #expect(LibraryHeaderDestination.displayedOrder == [.goTo, .catalog, .journals])
+        #expect(LibraryHeaderDestination.displayedOrder.map(\.accessibilityLabel)
+                == ["Go to a book or chapter", "What can I build?", "Your journals"])
+    }
+
+    @Test("An untouched Library starts readers at Genesis 1")
+    func initialReadingCard() {
+        let suggestion = ReadingSuggestion.make(from: GameProgress(reads: [], quizzes: [], memorised: []))
+        #expect(suggestion?.kind == ReadingSuggestion.Kind.suggested)
+        #expect(suggestion?.book.id == "genesis")
+        #expect(suggestion?.chapter == 1)
+    }
+
     @Test("The Library's shelves hold all 66 books, once each, in order")
     func shelves() {
         let shelved = BookSection.all.flatMap(\.books).map(\.id)

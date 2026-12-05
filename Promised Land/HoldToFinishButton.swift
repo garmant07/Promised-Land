@@ -45,6 +45,7 @@ struct HoldToFinishButton: View {
     static let holdDuration = ChapterReadTimings.holdDuration
 
     let canFinish: Bool
+    var readerTheme: ReaderTheme? = nil
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -64,19 +65,22 @@ struct HoldToFinishButton: View {
     }
 
     var body: some View {
-        Text("Hold · I read this.")
-            .primaryButtonAppearance(background: .card, foreground: .bodyText)
+        Text("Hold to finish")
+            .font(ReaderFonts.ui(17, weight: .black))
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .foregroundStyle(readerTheme?.text ?? .bodyText)
+            .background(readerTheme?.page ?? .cream, in: Capsule())
         .overlay {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
-                    Color.primaryBrown
+                    Color(hex: "F2C55C")
                         .frame(width: proxy.size.width * fillProgress)
                         .opacity(fillOpacity)
 
-                    Text("Hold · I read this.")
-                        .font(.headline)
-                        .foregroundStyle(Color.cream)
-                        .frame(maxWidth: .infinity, minHeight: 52)
+                    Text("Hold to finish")
+                        .font(ReaderFonts.ui(17, weight: .black))
+                        .foregroundStyle(Color(hex: "3B2417"))
+                        .frame(maxWidth: .infinity, minHeight: 60)
                         .padding(.horizontal, 16)
                         .mask(alignment: .leading) {
                             Rectangle()
@@ -84,7 +88,7 @@ struct HoldToFinishButton: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .clipShape(Capsule())
             }
             .allowsHitTesting(false)
         }
@@ -97,7 +101,7 @@ struct HoldToFinishButton: View {
         ) { pressing in
             updatePressing(pressing)
         }
-        .accessibilityLabel("I read this")
+        .accessibilityLabel("Hold to finish")
         .accessibilityHint("Press and hold to finish the chapter")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
