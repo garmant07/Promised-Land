@@ -19,7 +19,7 @@ struct RevealTests {
         let plan = RevealPlanner.plan(island: i, before: ["ruth": 1], chapterOrder: order)
         #expect(plan.steps.count == 1)
         let step = plan.steps[0]
-        #expect(step.caption == "Ruth 2: the barn is built")
+        #expect(step.caption == "Ruth 2: Ruth gleans in Boaz's field")
         #expect(step.progressLabel == "The Farmstead · 2 of 4 chapters")
         #expect(step.kind == .grow)
         // The scene's single book-level item crossfades to the new authored stage.

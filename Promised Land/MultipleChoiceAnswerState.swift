@@ -19,6 +19,18 @@ struct MultipleChoiceAnswerState: Equatable {
         self.isRight = isRight
     }
 
+    /// Picking a row does not reveal the answer until Check answer is pressed.
+    mutating func choose(_ index: Int) {
+        guard !revealed else { return }
+        selected = index
+    }
+
+    mutating func check(correctIndex: Int) {
+        guard let selected, !revealed else { return }
+        revealed = true
+        isRight = selected == correctIndex
+    }
+
     mutating func select(index: Int, correctIndex: Int) {
         guard canSelect else { return }
         selected = index

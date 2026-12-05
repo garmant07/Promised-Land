@@ -151,7 +151,9 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 - **End card** (`PolishEnd`): at the end of the chapter, a card replaces the plain buttons: the next growth
   step's picture and line ("Finish to grow your garden · The tree of life sprouts", from the book's scene /
   Place data), **Hold to finish** (1.5 s hold, existing `HoldToFinishButton` behaviour), and a small row with
-  "I read this in my own Bible" and "Skip to Genesis 2 ›" (moves on without counting this chapter).
+  "Skip to Genesis 2 ›" (moves on without counting this chapter). "I read this in my own Bible" appears there
+  only when the chapter's text can't be shown (internet translations offline); built-in ASV, KJV and BSB never
+  need it (existing rule).
   On the last chapter of a book the skip link is hidden.
 - **Questions** (`Reflection`): a sheet over the brown island colour with a small island picture, progress
   dots for the 3 questions, ✕ (back to reading) and **Skip** (only when Strict is off). Card with
@@ -161,6 +163,9 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
   "Not quite. Here's where it is:" with the verse (in the reader's translation). Buttons: **Read it again**
   (back to that verse in the reader; the question set resumes where it was) and **Next question**.
   After the 3rd question the chapter counts.
+  The verse comes from the citation in the question's text (e.g. "Genesis 1:3"; a range shows every verse in
+  it). If a question cites no verse, the box reads "Not quite. It's in Genesis 1." with no verse text, and
+  Read it again opens the top of that chapter.
 - **No questions yet** (`ReflectWrite`): the same sheet with one reflection prompt, a text box, "Saved
   privately in your journal.", the journal row (change journal) and **Save and count it** (at least 2
   characters). Saving a note failing never stops the chapter counting (existing rule).

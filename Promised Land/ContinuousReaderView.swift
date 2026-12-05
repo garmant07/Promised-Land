@@ -76,6 +76,7 @@ struct ContinuousReaderView<Footer: View>: View {
     let stayOnFallback: () -> Void
     let navigate: (ReaderRoute) -> Void
     let initialVerse: Int?
+    var reviewJump: ReaderVerseJump? = nil
     let onDeepDive: (Verse) -> Void
     let onReachedEnd: () -> Void
     @ViewBuilder let footer: () -> Footer
@@ -171,7 +172,23 @@ struct ContinuousReaderView<Footer: View>: View {
                     updateVisibleVerse(visibleRows: visibleRows, rows: rows)
                 }
                 .simultaneousGesture(TapGesture().onEnded { setControlsVisible(true, respectingInterval: false) })
-                .onAppear { open(in: blocks, proxy: proxy) }
+                .onAppear {
+                    if let request = reviewJump {
+                        if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
+                        else { proxy.scrollTo("reader-top", anchor: .top) }
+                    } else {
+                        open(in: blocks, proxy: proxy)
+                    }
+                }
+                .onChange(of: reviewJump) { _, request in
+                    if let request {
+                        if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
+                        else {
+                            highlightedVerse = nil
+                            proxy.scrollTo("reader-top", anchor: .top)
+                        }
+                    }
+                }
                 .overlay(alignment: .top) {
                     if let welcomeVerse {
                         WelcomeBackPill(verse: welcomeVerse, theme: theme) {
@@ -242,7 +259,7 @@ struct ContinuousReaderView<Footer: View>: View {
             proxy.scrollTo(id, anchor: anchor)
             // The lazy stack only estimates rows it hasn't drawn; once they are laid out, settle again.
             try? await Task.sleep(for: .milliseconds(250))
-            proxy.scrollTo(id, anchor: anchor)
+            proxy.scrollTo(ReaderVerseAnchorID(verse: verse), anchor: .top)
             try? await Task.sleep(for: .milliseconds(80))
             visibleVerse = blocks[index].firstVerse ?? verse
             try? await Task.sleep(for: .milliseconds(300))
@@ -584,22 +601,29 @@ private struct PassageBlockView: View, Equatable {
     private var size: Double { style.size }
 
     var body: some View {
-        switch block.kind {
-        case "b": Color.clear.frame(height: 16)
-        case "qs":
-            Text(joinedText).font(ReaderFonts.bible(size - 2, choice: style.fontChoice, italic: true))
-                .foregroundStyle(theme.secondary).frame(maxWidth: .infinity, alignment: .trailing).padding(.top, 2)
-        case "qc": acrosticHeading
-        case "ms":
-            HStack(spacing: 12) { line; Text(joinedText).font(ReaderFonts.bible(size - 4, choice: style.fontChoice)).tracking(3).fixedSize(); line }
-                .foregroundStyle(theme.secondary).padding(.vertical, 10)
-        case "s":
-            Text(joinedText).font(ReaderFonts.ui(size - 1, weight: .semibold)).foregroundStyle(theme.secondary).padding(.top, 8)
-        case "colophon":
-            Text(joinedText).font(ReaderFonts.bible(size - 3, choice: style.fontChoice, italic: true)).foregroundStyle(theme.faded)
-                .frame(maxWidth: .infinity, alignment: .center).padding(.top, 14)
-        case "q1", "q2", "q3", "verse": gutterLine
-        default: prose
+        Group {
+            switch block.kind {
+            case "b": Color.clear.frame(height: 16)
+            case "qs":
+                Text(joinedText).font(ReaderFonts.bible(size - 2, choice: style.fontChoice, italic: true))
+                    .foregroundStyle(theme.secondary).frame(maxWidth: .infinity, alignment: .trailing).padding(.top, 2)
+            case "qc": acrosticHeading
+            case "ms":
+                HStack(spacing: 12) { line; Text(joinedText).font(ReaderFonts.bible(size - 4, choice: style.fontChoice)).tracking(3).fixedSize(); line }
+                    .foregroundStyle(theme.secondary).padding(.vertical, 10)
+            case "s":
+                Text(joinedText).font(ReaderFonts.ui(size - 1, weight: .semibold)).foregroundStyle(theme.secondary).padding(.top, 8)
+            case "colophon":
+                Text(joinedText).font(ReaderFonts.bible(size - 3, choice: style.fontChoice, italic: true)).foregroundStyle(theme.faded)
+                    .frame(maxWidth: .infinity, alignment: .center).padding(.top, 14)
+            case "q1", "q2", "q3", "verse": gutterLine
+            default: prose
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if let verse = highlightedVerse, block.runs.contains(where: { $0.verse == verse }) {
+                ReaderVerseAnchor(block: block, style: style, dropCap: dropCap, verse: verse)
+            }
         }
     }
 
@@ -852,6 +876,15 @@ final class DropCapTextView: UIView {
         letterFrame = CGRect(x: 0, y: second - letterFont.ascender, width: letterWidth, height: letterFont.lineHeight)
         container.exclusionPaths = [UIBezierPath(rect: CGRect(x: 0, y: 0, width: letterWidth + 10, height: secondBottom - 1))]
         layoutManager.ensureLayout(for: container)
+    }
+
+    func lineOffset(character: Int, width: CGFloat) -> CGFloat {
+        guard width.isFinite, width > 0, storage.length > 0 else { return 0 }
+        layout(forWidth: width)
+        let index = max(0, min(character, storage.length - 1))
+        let glyph = layoutManager.glyphIndexForCharacter(at: index)
+        let offset = layoutManager.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil).minY
+        return offset.isFinite ? max(0, offset) : 0
     }
 
     override func layoutSubviews() {
@@ -1432,5 +1465,57 @@ private struct BookJumpRow: View {
     private func marker(height: CGFloat) -> some View {
         RoundedRectangle(cornerRadius: 4).fill(Color(hex: ReaderTheme.bookMarkerHex)).frame(width: 12, height: height)
             .accessibilityHidden(true)
+    }
+}
+
+/// A repeated jump to the same verse still needs to scroll and highlight again.
+struct ReaderVerseJump: Equatable {
+    let id = UUID()
+    let verse: Int?
+}
+
+struct ReaderVerseAnchorID: Hashable {
+    let verse: Int
+}
+
+/// A zero-impact scroll target inside a paragraph. Measuring the cited line avoids jumping
+/// to a paragraph's beginning when its later verses are more than a screen away.
+private struct ReaderVerseAnchor: View {
+    let block: PassageBlock
+    let style: PassageStyle
+    let dropCap: Bool
+    let verse: Int
+
+    var body: some View {
+        GeometryReader { geometry in
+            VStack(spacing: 0) {
+                Color.clear.frame(height: ReaderVerseLocation.offset(block: block, style: style,
+                                                                     dropCap: dropCap, verse: verse, width: geometry.size.width))
+                Color.clear.frame(height: 1).id(ReaderVerseAnchorID(verse: verse))
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+enum ReaderVerseLocation {
+    static func offset(block: PassageBlock, style: PassageStyle, dropCap: Bool, verse: Int, width: CGFloat) -> CGFloat {
+        guard width.isFinite, width > 0 else { return 0 }
+        // Poetry/verse rows already start at the target verse; only prose needs an internal target.
+        guard !["q1", "q2", "q3", "verse"].contains(block.kind) else { return 0 }
+        var pieces = PassagePiece.pieces(for: block.runs, showNumbers: style.showNumbers,
+                                        showItalics: style.showItalics, hiding: dropCap ? block.firstVerse : nil)
+        var letter: String?
+        if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
+            letter = drop.letter
+            pieces = drop.rest
+        }
+        guard let first = pieces.firstIndex(where: { $0.verse == verse }) else { return 0 }
+        let character = pieces.prefix(first).reduce(0) { $0 + $1.string.utf16.count }
+        let view = DropCapTextView()
+        view.configure(letter: letter, text: PassageText.attributed(pieces, style: style, highlightedVerse: nil),
+                       letterColor: .clear, bodyFont: style.bodyFont)
+        return view.lineOffset(character: character, width: max(1, width - (block.kind == "pi" ? 16 : 0)))
     }
 }

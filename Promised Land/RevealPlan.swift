@@ -88,22 +88,13 @@ enum RevealPlanner {
     private static func step(island: Island, bookID: String, k: Int, chapterOrder: [String: [Int]]) -> RevealStep? {
         guard let book = BibleCatalog.book(id: bookID) else { return nil }
         let spec = PlaceData.spec(for: bookID)
-        let after = PlaceGrowth.after(k, spec: spec, chapters: book.chapterCount)
         let diff = changes(island: island, bookID: bookID, from: k - 1, to: k)
         let arriving: Int? = diff.first(where: { $0.from == 0 })?.index
         let growing: Int? = diff.first?.index
         guard let focus = arriving ?? growing ?? island.placeIndex(bookID) else { return nil }
         let chapter = chapterOrder[bookID].flatMap { k - 1 < $0.count ? $0[k - 1] : nil } ?? k
-        let what: String
-        if after.lastPieces.isEmpty {
-            what = "flowers bloom across \(spec.name)"
-        } else if after.lastPieces.allSatisfy({ (PlaceGrowth.after(k - 1, spec: spec, chapters: book.chapterCount).pieces[$0]) == nil }) {
-            what = after.lastPieces.map { spec.pieces[$0].caption }.joined(separator: ", and ")
-        } else {
-            what = after.lastPieces.map { spec.pieces[$0].growCaption ?? spec.pieces[$0].caption }.joined(separator: ", and ")
-        }
         let kind: RevealStep.Kind = k == 1 ? .found : k == book.chapterCount ? .complete : .grow
-        let caption = ContentGate.isVisible(spec) ? "\(book.name) \(chapter): \(what)" : "\(book.name) \(chapter): \(spec.name) grows"
+        let caption = "\(book.name) \(chapter): \(ChapterGrowthStep(book: book, step: k).caption)"
         return RevealStep(id: "\(bookID)-\(k)", bookID: bookID, kind: kind, caption: caption,
                           progressLabel: "\(spec.name) · \(k) of \(book.chapterCount) \(book.chapterCount == 1 ? "chapter" : "chapters")",
                           progress: Double(k) / Double(book.chapterCount), changes: diff, focus: focus)

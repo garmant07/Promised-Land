@@ -27,9 +27,10 @@ struct SceneEvent: Decodable, Equatable {
     let mirror: Bool
     let shadowWidth: CGFloat?
     let tall: Bool?
+    let caption: String?
 
     private enum CodingKeys: String, CodingKey {
-        case chapter, action, slot, sprite, u, v, width, mirror, shadowWidth, tall
+        case chapter, action, slot, sprite, u, v, width, mirror, shadowWidth, tall, caption
     }
 
     init(from decoder: Decoder) throws {
@@ -44,6 +45,7 @@ struct SceneEvent: Decodable, Equatable {
         mirror = try values.decode(Bool.self, forKey: .mirror)
         shadowWidth = try values.decodeIfPresent(CGFloat.self, forKey: .shadowWidth)
         tall = try values.decodeIfPresent(Bool.self, forKey: .tall)
+        caption = try values.decodeIfPresent(String.self, forKey: .caption)
     }
 }
 

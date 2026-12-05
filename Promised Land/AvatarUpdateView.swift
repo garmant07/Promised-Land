@@ -6,6 +6,11 @@ enum AvatarUpdateRouting {
         hasOnboarded && sex == nil
     }
 
+    /// As above, but not while a reveal is queued or playing.
+    static func shouldPresent(hasOnboarded: Bool, sex: AvatarSex?, gate: PresentationGate) -> Bool {
+        gate.canShowAvatarUpdate && shouldPresent(hasOnboarded: hasOnboarded, sex: sex)
+    }
+
     static func selectedConfig(_ config: AvatarConfig, side: AvatarSex) -> AvatarConfig {
         config.converted(to: side)
     }
