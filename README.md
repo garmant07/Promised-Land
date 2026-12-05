@@ -78,3 +78,12 @@ The command performs the Stage 0 dry-run report and then writes the JSON resourc
 `Promised Land/Questions/`. The converter is not part of the app target. Questions load lazily
 one book at a time when a chapter's reading check opens; the quiz selects three of that chapter's
 eight questions and creates fill-in word chips at that point.
+
+## Signing on your own Mac
+
+Rome uses the defaults in `Config.xcconfig`: team `DDZ22PMRX2` and bundle ID
+`com.Rome.PromisedLand`. The test target uses the same ID followed by `.tests`.
+To sign with another account, copy `Local.example.xcconfig` to `Local.xcconfig`,
+uncomment the two settings, and set your own team and bundle ID. For example,
+Tyler's personal team is `SNB4Z68T65`. `Local.xcconfig` is gitignored; never commit
+local signing settings or put them in the project file.

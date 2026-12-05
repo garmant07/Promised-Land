@@ -39,6 +39,13 @@ struct ReadingQuestionView: View {
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var loadedEvidence: QuestionVerseEvidence?
     private var translation = TranslationChoice()
+    @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
+    @State private var quizGuideVisible = false
+
+    private var isFirstJourneyPsalm1: Bool {
+        firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
+    }
+
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
     var body: some View {
@@ -73,6 +80,17 @@ struct ReadingQuestionView: View {
             .scrollIndicators(.hidden)
             .background(theme.finishPage.ignoresSafeArea())
         }
+        .safeAreaInset(edge: .top, spacing: 8) {
+            if isFirstJourneyPsalm1 && quizGuideVisible {
+                FirstJourneyBubble(
+                    text: "Answer a few quick questions about what you read. You'll see why each answer is right.",
+                    buttonTitle: "Got it",
+                    onButton: { quizGuideVisible = false }
+                )
+                .padding(.horizontal, 16)
+            }
+        }
+        .onAppear { if isFirstJourneyPsalm1 { quizGuideVisible = true } }
         .presentationDragIndicator(.hidden)
         .presentationDetents([.large])
         .presentationBackground(theme.finishPage)
