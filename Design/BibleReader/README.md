@@ -63,6 +63,7 @@ and Bricolage Grotesque (everything else).
 | `LibraryFull.png`, `LibraryFull-Clay.png`, `LibraryFull-Night.png` | 14 · Library · full length, everything on it |  |
 | `BookShort.png`, `BookShort-Clay.png`, `BookShort-Night.png` | 15 · Book page · short, until its overview is reviewed (Release) |  |
 | `ReflectWrite.png`, `ReflectWrite-Clay.png`, `ReflectWrite-Night.png` | 16 · Written reflection, for chapters without questions yet |  |
+| `RereadToday.png`, `RereadToday-Clay.png`, `RereadToday-Night.png` | 6 · Reread again the same day (counts once a day) — in `screens/2-milestones-and-rereading/` |  |
 | `Library-Clay.png` | 1 · Library (tap Read on the island) · Clay |  |
 | `Genesis-Clay.png` | 2 · Genesis opening page · Clay | yes |
 | `PolishRead-Clay.png` | 3 · Reading · everything one tap away · Clay |  |

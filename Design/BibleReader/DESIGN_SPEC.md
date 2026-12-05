@@ -180,23 +180,38 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 ## 7. Rereading and Seed to Harvest (`screens/2-…`, `screens/5-…`)
 
 - A reread uses the same gate (hold, then 3 questions; Skip when Strict is off).
-- A reread **counts at most once per chapter per day**.
-- Rereads earn **richness and crown progress**, never extra volumes.
-- Chapter tiles (chapter switcher, Library, book page, jump) are coloured by how many times the
-  chapter has been read. Each tile also shows dots for its read count (a star at Harvest):
+- **A chapter's read count = the number of different days it was read** (checked reads, the reader's
+  local calendar day). Reading it again the same day is welcome but doesn't add to the count. Every read
+  is still saved as today; only the counting changes.
+- Rereads earn **richness and crown progress**, never extra volumes (volumes already count first reads only).
+- Chapter tiles everywhere (chapter sheet, Go to, book page field) take their colour from that count. Each
+  tile also shows dots for its read count (a star at Harvest):
 
 | Times read | Level | Tile colour | On brown screens |
 |---|---|---|---|
-| 0 | Unread soil | `#F3E8D4` | — |
+| 0 | Unread soil | `#F3E8D4` | `#6B4433` |
 | 1 | Sown | `#DCE4BF` | — |
 | 2 | Sprouted | `#A9BE7E` | — |
 | 3 | Growing | `#5F8A4A` | — |
 | 4 | Golden grain | `#C9932E` | — |
 | 5+ | Harvest | `#8A3B1E` | `#E9764A` |
 
-- Screens: `RereadBook` (book page when rereading), `RereadReader` ("3rd time through"),
-  `RereadEnd` (chapter grows a level, garden richer, crown progress), `BookDone`, `CharacterUnlock`
-  (hands off to the existing character journey unlock).
+- **Book page, rereading** (`RereadBook`): once any chapter of the book has been read on 2+ days, the
+  book page's progress bar is replaced by **Your field** (every chapter as a tile, tap to read it, legend),
+  the crown line ("Crown: read every chapter twice · 6/50", from `minimumReads`/`crownsEarned`) and **Who
+  belongs here** (characters whose journeys use this book; tap → their journey). Buttons: **Continue ·
+  Chapter N** and **Read a chapter again** (opens the chapter sheet). The rest of the page is unchanged.
+- **Reader, rereading** (`RereadReader`): a chip above the chapter title, "3rd time reading · Sprouted", and a
+  short "Fresh eyes" tip on the 2nd+ read. The pill shows the tile it will grow to.
+- **Chapter grows a level** (`RereadEnd`): replaces Chapter read for a reread that counts: old tile → new tile,
+  "Third time through", "Genesis 1 is growing", the level strip, "Your garden grows richer" and the crown
+  progress, then **Next** and **See my Genesis field** (the book page).
+- **Read again the same day** (`RereadToday`): for a reread that doesn't count, the tile stays, "Read again
+  today", "Rereads grow a chapter once a day. Come back tomorrow…", "Already counted today…", then Next and
+  See my field. No volume, richness or crown change.
+- **Book finished** (`BookDone`) and **A character joins** (`CharacterUnlock`) hand off to the existing
+  book-complete and character-journey unlock (rarity shows the character's real rarity: Common, Rare,
+  Legendary). Celebration screens are dark in every theme (§1 book-page browns).
 
 ## 8. Verse actions and highlights (`VerseMenu*`, `HlMarker`, `HlPicker*`)
 

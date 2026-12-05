@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Read again today (already counted) · Chapter grows a level · Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px;height: 844px;position: relative;overflow: hidden;background: #2A1D15;color: #F1E3CC;font-family: 'Bricolage Grotesque', system-ui, sans-serif;display: flex;flex-direction: column;align-items: center;padding: 100px 24px 34px;box-sizing: border-box">
+<div style="display: flex;align-items: center;gap: 18px"><span style="width: 112px;height: 112px;border-radius: 34px;background: #5F8A4A;color: #FFFFFF;display: flex;flex-direction: column;align-items: center;justify-content: center;font-size: 40px;font-weight: 800;line-height: 1">1<span style="font-size: 12px;letter-spacing: 2px;margin-top: 6px">•••</span></span></div>
+<div style="font-size: 13px;font-weight: 600;letter-spacing: 1.6px;color: #D6C3AA;margin-top: 34px">READ AGAIN TODAY</div>
+<h1 style="margin: 8px 0 0;font-size: 38px;font-weight: 800;line-height: 1.08;text-align: center">Genesis 1, read<br>again</h1>
+<p style="margin: 14px 0 0;font-size: 16px;line-height: 1.5;color: #D6C3AA;text-align: center;max-width: 310px">Rereads grow a chapter once a day. Come back tomorrow and Genesis 1 turns to golden grain.</p>
+<div style="width: 100%;margin-top: 26px;border-radius: 24px;background: #3A2A1F;padding: 16px 18px;box-sizing: border-box; color: #F1E3CC">
+<div style="display: flex;gap: 6px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<span style="flex: 1;height: 10px;border-radius: 5px;background: {{s.bg}};opacity: {{s.op}}"></span>
+</sc-for>
+</div>
+<div style="display: flex;justify-content: space-between;margin-top: 8px;font-size: 12px;color: #D6C3AA"><span>Sown</span><span>Growing</span><span>Harvest</span></div>
+</div>
+<div style="width: 100%;margin-top: 12px;border-radius: 22px;background: #3A2A1F;padding: 14px;font-size: 15px;line-height: 1.45;color: #D6C3AA">Already counted today, so your garden and crown stay the same. Time in the Word is never wasted.</div>
+<a href="#" style="margin-top: auto;width: 100%;height: 60px;border-radius: 30px;background: #F1E3CC;color: #2B1A10;display: flex;align-items: center;justify-content: center;font-size: 17px;font-weight: 800;text-decoration: none">Next: Genesis 2</a>
+<a href="RereadBook-Night.dc.html" style="margin-top: 10px;width: 100%;height: 52px;border-radius: 26px;border: 1px solid #4A3628;box-sizing: border-box;color: #F1E3CC;display: flex;align-items: center;justify-content: center;font-size: 16px;font-weight: 600;text-decoration: none">See my Genesis field</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { steps: [
+{ bg: '#DCE4BF', op: 1 }, { bg: '#A9BE7E', op: 1 }, { bg: '#5F8A4A', op: 1 }, { bg: '#C9932E', op: 0.3 }, { bg: '#E9764A', op: 0.3 }
+] };
+}
+}
+</script>
+</body>
+</html>
