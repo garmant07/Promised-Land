@@ -840,12 +840,14 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     and CoreSimulator was denied. Physical iPhone Release upgrade checks and save-failure UI
     checks remain for the owners.
 
-115. **Owner-approved chapter question import.** The 11 approved exports in `QuestionSource/`
-    are converted by `swift Tools/QuestionImport/main.swift --generate`. Stage 0 validates
-    929 Old Testament chapters / 7,432 questions and 260 New Testament chapters / 2,080
-    questions, eight per chapter, with no parse failures or unmapped books. The app bundles one
-    JSON file per book and loads it into an in-memory per-book cache only when that book's
-    reading check opens. Each quiz chooses three questions and builds fill-in chips then.
+115. **Owner-approved chapter question import.** The eight approved Markdown exports in
+    `QuestionSource/` are converted by `swift Tools/QuestionMarkdownImport/main.swift` into a
+    staging folder before the 66 bundled book files are replaced. The approved export contains
+    1,189 chapters / 9,512 questions, eight per chapter (three Easy, three Medium and two Hard),
+    with no unmapped books or parse failures. Multiple-choice answer positions use the converter's
+    fixed seed and finish evenly at 1,528 each for A, B, C and D. The app loads one JSON book
+    at a time into its in-memory cache; each quiz still chooses three questions and builds
+    fill-in chips then.
 
 116. **Island rotation removed (one fixed angle) to prepare for sprite art.** The island now
     always uses the former turn-0 projection. Rotation controls, twist gestures, turn animation,

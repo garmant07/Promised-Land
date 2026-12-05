@@ -1,36 +1,37 @@
 [
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "zephaniah",
     "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Verse 11 reads “Wail, you inhabitants of Maktesh, for all the people of Canaan are undone! All those who were loaded with silver are cut off.”; verse 13 reads “… but won't inhabit them. They will plant vineyards, but won't drink their wine.”. These establish the first and second answers respectively.",
+    "lesson" : "Josiah, king of Judah.",
     "options" : [
-      "Canaan; wine",
-      "wine; Canaan",
-      "Canaan; barley",
-      "Israel; wine"
+      "Ahab",
+      "Zedekiah",
+      "Josiah",
+      "Manasseh"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Wail, you inhabitants of Maktesh, for all the people of ______ are undone! All those who were loaded with silver are cut off.” (1:11); “… but won't inhabit them. They will plant vineyards, but won't drink their ______.” (1:13, WEB)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "During which king's reign did Zephaniah prophesy? (1:1)",
+    "reference" : "Zephaniah 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “those who worship the host of the sky on the housetops, those who worship and swear by Yahweh and also swear by Malcam,” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "worship Malcam"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “those who ____ the host of the sky on the housetops, those who worship and swear by Yahweh and also swear by ,” (1:5, WEB)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "Zephaniah said silver and gold could save people on the day of the LORD. (1:18)",
+    "reference" : "Zephaniah 1:18",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -38,96 +39,120 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the son of Amariah, the son of Hezekiah, in the days of Josiah, the son of Amon, king of Judah.”",
+    "lesson" : "",
     "options" : [
-      "Josiah"
+      "silent"
     ],
-    "prompt" : "Complete the quotation: “… the son of Amariah, the son of Hezekiah, in the days of ____, the son of Amon, king of Judah.” (1:1, WEB)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "\"Be ____ before the Sovereign LORD, for the day of the LORD is near.\" (1:7)",
+    "reference" : "Zephaniah 1:7",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 1,
     "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Lamps, finding those who were careless and comfortable.",
+    "options" : [
+      "soldiers",
+      "lamps",
+      "dogs",
+      "angels"
+    ],
+    "prompt" : "God said He would search Jerusalem with what? (1:12)",
+    "reference" : "Zephaniah 1:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"The LORD will do nothing, either good or bad.\"",
+    "options" : [
+      "\"He will do nothing\"",
+      "\"He is near\"",
+      "\"He is angry\"",
+      "\"He lives in the temple\""
+    ],
+    "prompt" : "The complacent people said what about God? (1:12)",
+    "reference" : "Zephaniah 1:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 1,
+    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… those who leap over the threshold, who fill their master's house with violence and deceit.” It says violence, not transgression.",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… those who leap over the threshold, who fill their master's house with transgression and deceit.” (1:9, WEB)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "Zephaniah was a descendant of King Hezekiah. (1:1)",
+    "reference" : "Zephaniah 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The list of descriptions occurs in verse 15; verse 14 announces that the day is near.",
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "They tried to follow two gods at once.",
     "options" : [
-      "distress"
+      "Baal",
+      "Molek",
+      "Dagon",
+      "Chemosh"
     ],
-    "prompt" : "The approaching day is described as a day of wrath, trouble and ____. (1:14-15)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "Some people bowed to the LORD but also swore by which false god? (1:5)",
+    "reference" : "Zephaniah 1:5",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "zephaniah",
     "chapter" : 1,
-    "difficulty" : "easy",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Zephaniah 1:4 uses priests: “… of Baal from this place: the name of the idolatrous and pagan priests,”",
+    "lesson" : "",
     "options" : [
-      "fathers",
-      "king",
-      "priest",
-      "priests"
+      "Matthew 3:2",
+      "Matthew 9:37",
+      "Matthew 19:26",
+      "Matthew 6:24"
     ],
-    "prompt" : "Which word completes “… of Baal from this place: the name of the idolatrous and pagan ______,”? (1:4, WEB)",
+    "prompt" : "Where did Jesus say, \"No one can serve two masters\"?",
     "reference" : "Zephaniah 1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "zephaniah",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies sacrifice: “It will happen in the day of Yahweh's sacrifice, that I will punish the princes, the king's sons, and all those who as are clothed with …”",
-    "options" : [
-      "thanksgiving",
-      "power",
-      "sacrifice",
-      "offerings"
-    ],
-    "prompt" : "Which detail belongs in this passage: “It will happen in the day of Yahweh's ______, that I will punish the princes, the king's sons, and all those who as are clothed with …”? (1:8, WEB)",
-    "reference" : "Zephaniah 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "zephaniah",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… distress and anguish, a day of trouble and ruin, a day of darkness and gloom, a day of clouds and blackness,”; the second reads “Neither their silver nor their gold will be able to deliver them in the day of Yahweh's wrath, but the whole land will be devoured by …”. Keeping the details with their own passages gives the stated order.",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The humble of the land.",
     "options" : [
-      "darkness gold"
+      "the humble",
+      "the kings",
+      "the priests",
+      "the rich"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… distress and anguish, a day of trouble and ruin, a day of ____ and gloom, a day of clouds and blackness,” (1:15); “Neither their silver nor their will be able to deliver them in the day of Yahweh's wrath, but the whole land will be devoured by …” (1:18, WEB)",
-    "reference" : "Zephaniah 1",
+    "prompt" : "Who did Zephaniah call to seek the LORD? (2:3)",
+    "reference" : "Zephaniah 2:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -135,15 +160,15 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Zephaniah 2:3 records: “Seek Yahweh, all you humble of the land, who have kept his ordinances. Seek righteousness. Seek humility. It may be that you will be hidden in the day of Yahweh's anger.”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "Zephaniah said to seek the LORD, all you humble of the land. (2:3)",
-    "reference" : "Zephaniah 2",
+    "prompt" : "Zephaniah said Nineveh would become as dry as the desert. (2:13)",
+    "reference" : "Zephaniah 2:13",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -151,195 +176,102 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “before the appointed time when the day passes as the chaff, before the fierce anger of Yahweh comes on you, before the day of Yahweh's anger …”",
+    "lesson" : "\"Perhaps you will be sheltered.\"",
     "options" : [
-      "appointed"
+      "humility"
     ],
-    "prompt" : "Complete the quotation: “before the ____ time when the day passes as the chaff, before the fierce anger of Yahweh comes on you, before the day of Yahweh's anger …” (2:2, WEB)",
-    "reference" : "Zephaniah 2",
+    "prompt" : "\"Seek righteousness, seek ____.\" (2:3)",
+    "reference" : "Zephaniah 2:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 3,
-    "bookID" : "zephaniah",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “Therefore as I live, says Yahweh of Hosts, the God of Israel, surely Moab will be as Sodom, and the children of Ammon as Gomorrah, a …”; verse 11 reads “… worship him, everyone from his place, even all the shores of the nations.”. These establish the first and second answers respectively.",
-    "options" : [
-      "obey; nations",
-      "live; survivors",
-      "nations; live",
-      "live; nations"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Therefore as I ______, says Yahweh of Hosts, the God of Israel, surely Moab will be as Sodom, and the children of Ammon as Gomorrah, a …” (2:9); “… worship him, everyone from his place, even all the shores of the ______.” (2:11, WEB)",
-    "reference" : "Zephaniah 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
+    "answer" : 0,
     "bookID" : "zephaniah",
     "chapter" : 2,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Judah: “The coast will be for the remnant of the house of Judah. They will find pasture. In the houses of Ashkelon, they will lie down in …”",
+    "lesson" : "",
     "options" : [
-      "Manasseh",
-      "Enoch",
-      "Judah",
-      "Amos"
+      "Sodom and Gomorrah",
+      "Babylon and the city of Ur",
+      "Tyre and Sidon",
+      "Gaza and Gath"
     ],
-    "prompt" : "Which detail belongs in this passage: “The coast will be for the remnant of the house of ______. They will find pasture. In the houses of Ashkelon, they will lie down in …”? (2:7, WEB)",
-    "reference" : "Zephaniah 2",
+    "prompt" : "Moab and Ammon would become like which cities? (2:9)",
+    "reference" : "Zephaniah 2:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… stretch out his hand against the north, destroy Assyria, and will make Nineveh a desolation, and dry like the wilderness.”; the second reads “Herds will lie down in the midst of her, all the animals of the nations. Both the pelican and the porcupine will lodge in its capitals. …”. Keeping the details with their own passages gives the stated order.",
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"I am the one! And there is none besides me.\"",
     "options" : [
-      "Nineveh midst"
+      "\"I am small\"",
+      "\"I am the one\"",
+      "\"I am sorry\"",
+      "\"I need help\""
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… stretch out his hand against the north, destroy Assyria, and will make ____ a desolation, and dry like the wilderness.” (2:13); “Herds will lie down in the of her, all the animals of the nations. Both the pelican and the porcupine will lodge in its capitals. …” (2:14, WEB)",
-    "reference" : "Zephaniah 2",
+    "prompt" : "What did proud Nineveh boast? (2:15)",
+    "reference" : "Zephaniah 2:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 2,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “I have heard the reproach of Moab, and the insults of the children of Ammon, with which they have reproached my people, and magnified themselves against …”",
+    "lesson" : "It also spoke to Philistia, Moab, Ammon, Cush and Assyria.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “I have heard the reproach of Moab, and the insults of the children of Ammon, with which they have reproached my people, and magnified themselves against …” (2:8, WEB)",
-    "reference" : "Zephaniah 2",
+    "prompt" : "The message in this chapter was only for Judah. (2:4-15)",
+    "reference" : "Zephaniah 2:4-15",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "zephaniah",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… the inhabitants of the sea coast, the nation of the Cherethites! The word of Yahweh is against you, Canaan, the land of the Philistines. I will …” The missing terms belong in that order.",
-    "options" : [
-      "nation Canaan"
-    ],
-    "prompt" : "Supply the missing words in order: “… the inhabitants of the sea coast, the ____ of the Cherethites! The word of Yahweh is against you, , the land of the Philistines. I will …” (2:5, WEB)",
-    "reference" : "Zephaniah 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "zephaniah",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Zephaniah 2:4 uses drive: “For Gaza will be forsaken, and Ashkelon a desolation. They will drive out Ashdod at noonday, and Ekron will be rooted up.”",
-    "options" : [
-      "Philistines",
-      "Ashdod",
-      "drive",
-      "inherit"
-    ],
-    "prompt" : "Which word completes “For Gaza will be forsaken, and Ashkelon a desolation. They will ______ out Ashdod at noonday, and Ekron will be rooted up.”? (2:4, WEB)",
-    "reference" : "Zephaniah 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "zephaniah",
-    "chapter" : 3,
+    "chapter" : 2,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The ending includes purification, renewed worship and God's joy over His people. Hope does not require denying the wrongdoing named earlier.",
+    "lesson" : "Zephaniah also honored the humble.",
     "options" : [
-      "The book offers judgment without any restoration.",
-      "The ending declares injustice harmless.",
-      "Humility is rejected as a fault.",
-      "God judges corruption and also promises a humble, restored people."
+      "Matthew 7:12",
+      "Matthew 13:44",
+      "Matthew 22:39",
+      "Matthew 5:5"
     ],
-    "prompt" : "How do the promises of restoration relate to the earlier rebukes of the city? (3:1-5, 9-20)",
-    "reference" : "Zephaniah 3",
+    "prompt" : "Where did Jesus say, \"Blessed are the meek, for they will inherit the earth\"?",
+    "reference" : "Zephaniah 2",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "zephaniah",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “She didn't obey the voice. She didn't receive correction. She didn't trust in Yahweh. She didn't draw near to her God.”",
-    "options" : [
-      "obey"
-    ],
-    "prompt" : "Complete the quotation: “She didn't ____ the voice. She didn't receive correction. She didn't trust in Yahweh. She didn't draw near to her God.” (3:2, WEB)",
-    "reference" : "Zephaniah 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "zephaniah",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Zephaniah 3:17 records: “Yahweh, your God, is in the midst of you, a mighty one who will save. He will rejoice over you with joy. He will rest in his love. He will rejoice over you with singing.”",
-    "options" : [
-      "singing"
-    ],
-    "prompt" : "In this paraphrase, the LORD will rejoice over His people with ____. (3:17)",
-    "reference" : "Zephaniah 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "zephaniah",
-    "chapter" : 3,
-    "difficulty" : "medium",
+    "chapter" : 2,
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies fire: “… my fierce anger, for all the earth will be devoured with the fire of my jealousy.”",
+    "lesson" : "Cush, the land south of Egypt.",
     "options" : [
-      "rise",
-      "honor",
-      "serve",
-      "fire"
+      "Cush",
+      "Edom",
+      "Persia",
+      "Greece"
     ],
-    "prompt" : "Which detail belongs in this passage: “… my fierce anger, for all the earth will be devoured with the ______ of my jealousy.”? (3:8, WEB)",
-    "reference" : "Zephaniah 3",
+    "prompt" : "Which people did God say would be killed by His sword? (2:12)",
+    "reference" : "Zephaniah 2:12",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "zephaniah",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “I have cut off nations. Their battlements are desolate. I have made their streets waste, so that no one passes by. Their cities are destroyed, so …” The missing terms belong in that order.",
-    "options" : [
-      "nations waste"
-    ],
-    "prompt" : "Supply the missing words in order: “I have cut off ____. Their battlements are desolate. I have made their streets , so that no one passes by. Their cities are destroyed, so …” (3:6, WEB)",
-    "reference" : "Zephaniah 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -347,47 +279,135 @@
     "chapter" : 3,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Zephaniah 3:4 uses law: “… Her priests have profaned the sanctuary. They have done violence to the law.”",
+    "lesson" : "Sings. \"He will rejoice over you with singing.\"",
     "options" : [
-      "law",
-      "testimonies",
-      "teaching",
-      "words"
+      "sings",
+      "watches quietly",
+      "weeps",
+      "stays silent"
     ],
-    "prompt" : "Which word completes “… Her priests have profaned the sanctuary. They have done violence to the ______.”? (3:4, WEB)",
-    "reference" : "Zephaniah 3",
+    "prompt" : "What does God do over His people? (3:17)",
+    "reference" : "Zephaniah 3:17",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "zephaniah",
     "chapter" : 3,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… my worshipers, even the daughter of my dispersed people, will bring my offering.” It says offering, not deliverance.",
+    "lesson" : "\"She does not trust in the LORD.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… my worshipers, even the daughter of my dispersed people, will bring my deliverance.” (3:10, WEB)",
-    "reference" : "Zephaniah 3",
+    "prompt" : "Jerusalem trusted in the LORD in Zephaniah's day. (3:2)",
+    "reference" : "Zephaniah 3:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "",
+    "options" : [
+      "Warrior"
+    ],
+    "prompt" : "\"The LORD your God is with you, the Mighty ____ who saves.\" (3:17)",
+    "reference" : "Zephaniah 3:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "zephaniah",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Evening wolves, leaving nothing behind.",
+    "options" : [
+      "faithful shepherds",
+      "eagles",
+      "foxes",
+      "evening wolves"
+    ],
+    "prompt" : "Jerusalem's rulers were compared to what? (3:3)",
+    "reference" : "Zephaniah 3:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Lips, so all could call on the name of the LORD.",
+    "options" : [
+      "lips",
+      "hands",
+      "lands",
+      "waters"
+    ],
+    "prompt" : "God promised to purify what of the peoples? (3:9)",
+    "reference" : "Zephaniah 3:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God would leave a meek and humble remnant who trust Him. (3:12)",
+    "reference" : "Zephaniah 3:12",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "zephaniah",
     "chapter" : 3,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “In that day, it will be said to Jerusalem, \"Don't be afraid, Zion. Don't let your hands be slack.\"”; the second reads “… lame, and gather those who were driven away. I will give them praise and honor, whose shame has been in all the earth.”. Keeping the details with their own passages gives the stated order.",
+    "format" : "multipleChoice",
+    "lesson" : "Luke 15:7, like God rejoicing over His people in Zephaniah 3:17.",
     "options" : [
-      "Jerusalem praise"
+      "Luke 15:7",
+      "Luke 2:14",
+      "Luke 6:20",
+      "Luke 24:52"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “In that day, it will be said to ____, \"Don't be afraid, Zion. Don't let your hands be slack.\"” (3:16); “… lame, and gather those who were driven away. I will give them and honor, whose shame has been in all the earth.” (3:19, WEB)",
+    "prompt" : "Where did Jesus say there is joy in heaven over one sinner who repents?",
     "reference" : "Zephaniah 3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "zephaniah",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Gather them and bring them home, giving them honor and praise.",
+    "options" : [
+      "gather them",
+      "destroy",
+      "leave",
+      "build walls"
+    ],
+    "prompt" : "What does God promise at the very end of the book? (3:20)",
+    "reference" : "Zephaniah 3:20",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

@@ -50,7 +50,7 @@ struct ParseResult {
     var beforeLetters: [String: Int] = ["A": 0, "B": 0, "C": 0, "D": 0]
 }
 
-let books: [BookDefinition] = [
+let bookTuples: [(String, String, Int)] = [
     ("Genesis", "genesis", 50), ("Exodus", "exodus", 40), ("Leviticus", "leviticus", 27),
     ("Numbers", "numbers", 36), ("Deuteronomy", "deuteronomy", 34), ("Joshua", "joshua", 24),
     ("Judges", "judges", 21), ("Ruth", "ruth", 4), ("1 Samuel", "1samuel", 31),
@@ -74,7 +74,8 @@ let books: [BookDefinition] = [
     ("2 John", "2john", 1), ("3 John", "3john", 1), ("Jude", "jude", 1), ("Revelation", "revelation", 22)
 ]
 
-let bookByName = Dictionary(uniqueKeysWithValues: books.map { ($0.name, $0) })
+let books = bookTuples.map { BookDefinition(name: $0.0, id: $0.1, chapters: $0.2) }
+var bookByName = Dictionary(uniqueKeysWithValues: books.map { ($0.name, $0) })
 bookByName["Psalms"] = bookByName["Psalm"]
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
@@ -151,6 +152,21 @@ func answerAndLesson(_ line: String) -> (answer: String, lesson: String)? {
     return (answer, String(rest))
 }
 
+func trueFalseAnswerAndLesson(_ line: String) -> (answer: String, lesson: String)? {
+    guard line.hasPrefix("Answer: ") else { return nil }
+    let body = String(line.dropFirst("Answer: ".count))
+    for value in ["True", "False"] {
+        if body == value { return (value, "") }
+        if body.hasPrefix("\(value).") {
+            return (value, String(body.dropFirst(value.count + 1)).trimmingCharacters(in: .whitespaces))
+        }
+        if body.hasPrefix("\(value),") {
+            return (value, String(body.dropFirst(value.count + 1)).trimmingCharacters(in: .whitespaces))
+        }
+    }
+    return nil
+}
+
 func reference(for prompt: String, bookName: String, chapter: Int) -> String {
     let pattern = #"\(([^()]*(?:\([^()]*\)[^()]*)?)\)"#
     let references = (try? NSRegularExpression(pattern: pattern))?.matches(
@@ -159,20 +175,42 @@ func reference(for prompt: String, bookName: String, chapter: Int) -> String {
         guard let range = Range(result.range(at: 1), in: prompt) else { return nil }
         return String(prompt[range]).trimmingCharacters(in: .whitespaces)
     } ?? []
-    guard let raw = references.last, !raw.isEmpty else { return "(bookName) (chapter)" }
+    guard let raw = references.last, !raw.isEmpty else { return "\(bookName) \(chapter)" }
     if raw.range(of: #"^\d+:"#, options: .regularExpression) != nil {
-        return "(bookName) (raw)"
+        return "\(bookName) \(raw)"
     }
     let withoutLead = raw.replacingOccurrences(of: #"^(see also|see)\s+"#, with: "", options: .regularExpression)
-    return withoutLead.isEmpty ? "(bookName) (chapter)" : withoutLead
+    return withoutLead.isEmpty ? "\(bookName) \(chapter)" : withoutLead
 }
 
 func parseFile(_ url: URL, result: inout ParseResult) {
     guard let raw = try? String(contentsOf: url, encoding: .utf8) else {
-        result.failures.append("(url.lastPathComponent): unable to read UTF-8")
+        result.failures.append("\(url.lastPathComponent): unable to read UTF-8")
         return
     }
-    let lines = raw.components(separatedBy: .newlines).map(clean)
+    var lines: [String] = []
+    for rawLine in raw.components(separatedBy: .newlines) {
+        let line = clean(rawLine)
+        guard line.hasPrefix("Q") || line.hasPrefix("**Q") else {
+            lines.append(line)
+            continue
+        }
+        let answerParts = line.components(separatedBy: " Answer: ")
+        guard answerParts.count > 1 else {
+            lines.append(line)
+            continue
+        }
+        let beforeAnswer = answerParts[0]
+        let answerLine = "Answer: " + answerParts.dropFirst().joined(separator: " Answer: ")
+        let optionParts = beforeAnswer.components(separatedBy: " A)")
+        if optionParts.count == 2 {
+            lines.append(optionParts[0])
+            lines.append("A)" + optionParts[1])
+        } else {
+            lines.append(beforeAnswer)
+        }
+        lines.append(answerLine)
+    }
     var currentBook: BookDefinition?
     var currentChapter: Int?
     var index = 0
@@ -181,29 +219,29 @@ func parseFile(_ url: URL, result: inout ParseResult) {
         let line = lines[index]
         if let heading = match(#"^## (.+?) (\d+)$"#, line), let chapter = Int(heading[2]) {
             guard let book = bookByName[heading[1]] else {
-                result.failures.append("(url.lastPathComponent):(index + 1): unmatched book heading \"(heading[1])\"")
+                result.failures.append("\(url.lastPathComponent):\(index + 1): unmatched book heading \"\(heading[1])\"")
                 index += 1
                 continue
             }
             guard chapter >= 1 && chapter <= book.chapters else {
-                result.failures.append("(url.lastPathComponent):(index + 1): chapter (chapter) is outside (book.name)")
+                result.failures.append("\(url.lastPathComponent):\(index + 1): chapter \(chapter) is outside \(book.name)")
                 index += 1
                 continue
             }
             currentBook = book
             currentChapter = chapter
             result.headings.append((url.lastPathComponent, index + 1, book.name, chapter))
-            result.chapters.insert("(book.id):(chapter)")
+            result.chapters.insert("\(book.id):\(chapter)")
             index += 1
             continue
         }
 
-        guard let question = match(#"^\*\*Q\d+\. (Multiple choice|True or false|Fill in the blank): (.*?)\*\* (Easy|Medium|Hard)$"#, line) else {
+        guard let question = match(#"^\*{0,2}Q\d+\. (Multiple choice|True or false|Fill in the blank): (.*?)\*{0,2} (Easy|Medium|Hard)$"#, line) else {
             index += 1
             continue
         }
         guard let book = currentBook, let chapter = currentChapter else {
-            result.failures.append("(url.lastPathComponent):(index + 1): question before a chapter heading")
+            result.failures.append("\(url.lastPathComponent):\(index + 1): question before a chapter heading")
             index += 1
             continue
         }
@@ -212,9 +250,9 @@ func parseFile(_ url: URL, result: inout ParseResult) {
         let difficulty = question[3].lowercased()
         let rawPrompt = question[2].replacingOccurrences(of: #"^True or false:\s*"#, with: "", options: .regularExpression)
         let prompt = type == "Fill in the blank" ? normalizedBlankPrompt(rawPrompt) : rawPrompt
-        let source = "(url.lastPathComponent):(index + 1)"
+        let source = "\(url.lastPathComponent):\(index + 1)"
         guard let next = nextNonEmptyLine(after: index, in: lines) else {
-            result.failures.append("(source): missing answer")
+            result.failures.append("\(source): missing answer")
             index += 1
             continue
         }
@@ -232,20 +270,20 @@ func parseFile(_ url: URL, result: inout ParseResult) {
                   parsedAnswer.answer.count == 1,
                   let letter = parsedAnswer.answer.first,
                   ["A", "B", "C", "D"].contains(String(letter)) else {
-                result.failures.append("(source): malformed multiple-choice block")
+                result.failures.append("\(source): malformed multiple-choice block")
                 index += 1
                 continue
             }
             options = parsedOptions
             answer = Int(letter.asciiValue! - Character("A").asciiValue!)
-            let expectedPrefix = "(options[answer])."
+            let expectedPrefix = "\(options[answer])."
             let answerBody = String(answerLine.line.dropFirst("Answer: ".count))
             let afterLetter = String(answerBody.dropFirst(3))
             if afterLetter.hasPrefix(expectedPrefix) {
                 lesson = String(afterLetter.dropFirst(expectedPrefix.count)).trimmingCharacters(in: .whitespaces)
             } else {
                 lesson = parsedAnswer.lesson
-                result.warnings.append("(source): repeated option does not exactly match option (parsedAnswer.answer): (answerLine.line)")
+                result.warnings.append("\(source): repeated option does not exactly match option \(parsedAnswer.answer): \(answerLine.line)")
             }
             result.beforeLetters[String(letter), default: 0] += 1
             consumed = answerLine.index
@@ -253,26 +291,48 @@ func parseFile(_ url: URL, result: inout ParseResult) {
             var answerLine = next
             if next.line.hasPrefix("A)") {
                 let supplied = parseOptions(next.line)
-                guard supplied == ["True", "False"], let following = nextNonEmptyLine(after: next.index, in: lines) else {
-                    result.failures.append("(source): true/false options must be A) True and B) False")
+                guard supplied == ["True", "False"] || supplied == ["False", "True"],
+                      let following = nextNonEmptyLine(after: next.index, in: lines) else {
+                    result.failures.append("\(source): true/false options must contain exactly True and False: \(supplied)")
                     index += 1
                     continue
                 }
                 answerLine = following
             }
-            guard let parsedAnswer = answerAndLesson(answerLine.line),
-                  parsedAnswer.answer == "True" || parsedAnswer.answer == "False" else {
-                result.failures.append("(source): malformed true/false answer")
+            guard let parsedAnswer = trueFalseAnswerAndLesson(answerLine.line) ?? answerAndLesson(answerLine.line) else {
+                result.failures.append("\(source): malformed true/false answer")
                 index += 1
                 continue
             }
             options = ["True", "False"]
-            answer = parsedAnswer.answer == "True" ? 0 : 1
-            lesson = parsedAnswer.lesson
+            if parsedAnswer.answer == "True" || parsedAnswer.answer == "False" {
+                answer = parsedAnswer.answer == "True" ? 0 : 1
+                lesson = parsedAnswer.lesson
+            } else if parsedAnswer.answer == "A" || parsedAnswer.answer == "B" {
+                let answerBody = String(answerLine.line.dropFirst("Answer: ".count))
+                let afterLetter = String(answerBody.dropFirst(3))
+                let answerText: String
+                if afterLetter.hasPrefix("True.") {
+                    answerText = "True."
+                    answer = 0
+                } else if afterLetter.hasPrefix("False.") {
+                    answerText = "False."
+                    answer = 1
+                } else {
+                    result.failures.append("\(source): true/false letter answer does not match its text")
+                    index += 1
+                    continue
+                }
+                lesson = String(afterLetter.dropFirst(answerText.count)).trimmingCharacters(in: .whitespaces)
+            } else {
+                result.failures.append("\(source): true/false answer must be True, False, A, or B")
+                index += 1
+                continue
+            }
             consumed = answerLine.index
         } else {
             guard let parsedAnswer = answerAndLesson(next.line) else {
-                result.failures.append("(source): malformed fill-in answer")
+                result.failures.append("\(source): malformed fill-in answer")
                 index += 1
                 continue
             }
@@ -368,11 +428,19 @@ guard parsed.failures.isEmpty else {
     print(parsed.failures.joined(separator: "\n"))
     exit(2)
 }
-guard parsed.questions.count == 9512 else { fatalError("Expected 9512 questions, found \(parsed.questions.count)") }
+if parsed.questions.count != 9512 {
+    print("Expected 9512 questions, found \(parsed.questions.count)")
+    exit(2)
+}
 guard parsed.headings.count == 1189 else { fatalError("Expected 1189 chapter headings, found \(parsed.headings.count)") }
 guard parsed.chapters.count == 1189 else { fatalError("Expected 1189 distinct chapters, found \(parsed.chapters.count)") }
 
-let targets = shuffledTargets(count: parsed.questions.filter { $0.format == "multipleChoice" }.count, seed: shuffleSeed)
+let targets: [Int]
+if CommandLine.arguments.contains("--no-shuffle") {
+    targets = parsed.questions.filter { $0.format == "multipleChoice" }.map(\.answer)
+} else {
+    targets = shuffledTargets(count: parsed.questions.filter { $0.format == "multipleChoice" }.count, seed: shuffleSeed)
+}
 var targetIndex = 0
 var shuffled: [SourceQuestion] = []
 for question in parsed.questions {
@@ -404,6 +472,7 @@ for book in books {
 var summary: [String] = []
 summary.append("Question Markdown import summary")
 summary.append("shuffleSeed=\(shuffleSeed)")
+summary.append("shuffleMode=\(CommandLine.arguments.contains("--no-shuffle") ? "disabled" : "balanced")")
 summary.append("sourceFiles=\(sourceFiles.count)")
 summary.append("questions=\(parsed.questions.count)")
 summary.append("chapters=\(parsed.chapters.count)")

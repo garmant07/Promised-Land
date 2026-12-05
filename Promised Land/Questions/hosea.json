@@ -1,217 +1,158 @@
 [
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "hosea",
     "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… they will appoint themselves one head, and will go up from the land; for great will be the day of Jezreel.”; the second reads “He said, \"Call his name Lo-Ammi; for you are not my people, and I will not be yours.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "land Ammi"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… they will appoint themselves one head, and will go up from the ____; for great will be the day of Jezreel.” (1:11); “He said, \"Call his name Lo-; for you are not my people, and I will not be yours.” (1:9, WEB)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “Now when she had weaned Lo-Ruhamah, she conceived, and bore a son.”; verse 10 reads “Yet the number of the children of Israel will be as the sand of the sea, which can't be measured nor numbered; and it will come …”. These establish the first and second answers respectively.",
+    "lesson" : "Their marriage became a picture of God and Israel.",
     "options" : [
-      "bore; sand",
-      "bore; clay",
-      "save; sand",
-      "sand; bore"
+      "Ruth",
+      "Leah",
+      "Gomer",
+      "Hannah"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Now when she had weaned Lo-Ruhamah, she conceived, and ______ a son.” (1:8); “Yet the number of the children of Israel will be as the ______ of the sea, which can't be measured nor numbered; and it will come …” (1:10, WEB)",
-    "reference" : "Hosea 1",
+    "prompt" : "What was the name of Hosea's wife? (1:3)",
+    "reference" : "Hosea 1:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 1,
     "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "His first son was Jezreel.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Hosea's first son was named Lo-Ammi. (1:4)",
+    "reference" : "Hosea 1:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Even after warning names, God promised a new name.",
+    "options" : [
+      "living"
+    ],
+    "prompt" : "\"They will be called 'children of the ____ God.'\" (1:10)",
+    "reference" : "Hosea 1:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Hosea 1:3 uses Gomer: “So he went and took Gomer the daughter of Diblaim; and she conceived, and bore him a son.”",
+    "lesson" : "Not loved. It was a warning to Israel.",
+    "options" : [
+      "not loved",
+      "God is king",
+      "my people",
+      "peace"
+    ],
+    "prompt" : "What does the name Lo-Ruhamah mean? (1:6)",
+    "reference" : "Hosea 1:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Sand on the seashore, too many to count.",
+    "options" : [
+      "sand on the seashore",
+      "the stars",
+      "the trees of the forest",
+      "fish"
+    ],
+    "prompt" : "God promised Israel would become as many as what? (1:10)",
+    "reference" : "Hosea 1:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Israel had turned away to other gods. (Readers understand the details of Hosea's marriage in different ways.)",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Hosea's marriage was a picture of Israel's relationship with God. (1:2)",
+    "reference" : "Hosea 1:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Paul saw God's mercy reaching even the Gentiles.",
+    "options" : [
+      "Romans 9:25",
+      "Romans 1:17",
+      "Romans 5:1",
+      "Romans 15:13"
+    ],
+    "prompt" : "Where does Paul quote Hosea, \"I will call them 'my people' who are not my people\"?",
+    "reference" : "Hosea 1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Jeroboam son of Jehoash, also called Jeroboam II.",
     "options" : [
       "Ahab",
-      "Gomer",
-      "Noah",
-      "Ezekiel"
+      "Omri of Samaria",
+      "Jehu",
+      "Jeroboam"
     ],
-    "prompt" : "Which word completes “So he went and took ______ the daughter of Diblaim; and she conceived, and bore him a son.”? (1:3, WEB)",
-    "reference" : "Hosea 1",
+    "prompt" : "Which king of Israel is named at the start of the book? (1:1)",
+    "reference" : "Hosea 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… yet a little while, and I will avenge the blood of Jezreel on the house of Jehu, and will cause the kingdom of the house of …” The missing terms belong in that order.",
-    "options" : [
-      "blood Jehu"
-    ],
-    "prompt" : "Supply the missing words in order: “… yet a little while, and I will avenge the ____ of Jezreel on the house of , and will cause the kingdom of the house of …” (1:4, WEB)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The word of Yahweh that came to Hosea the son of Beeri, in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in …”",
-    "options" : [
-      "Hosea"
-    ],
-    "prompt" : "Complete the quotation: “The word of Yahweh that came to ____ the son of Beeri, in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in …” (1:1, WEB)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies mercy: “… to him, \"Call her name Lo-Ruhamah; for I will no longer have mercy on the house of Israel, that I should in any way pardon them.”",
-    "options" : [
-      "mercy",
-      "fear",
-      "truth",
-      "understanding"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… to him, \"Call her name Lo-Ruhamah; for I will no longer have ______ on the house of Israel, that I should in any way pardon them.”? (1:6, WEB)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Hosea 1:2 records: “When Yahweh spoke at the first by Hosea, Yahweh said to Hosea, \"Go, take for yourself a wife of prostitution and children of unfaithfulness; for the land commits great adultery against from Yahweh.\"”",
-    "options" : [
-      "harlotry"
-    ],
-    "prompt" : "In this paraphrase, the LORD told Hosea to take a wife of ____. (1:2)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “But I will have mercy on the house of Judah, and will save them by Yahweh their God, and will not save them by bow, nor …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “But I will have mercy on the house of Judah, and will save them by Yahweh their God, and will not save them by bow, nor …” (1:7, WEB)",
-    "reference" : "Hosea 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “… will visit on her the days of the Baals, To which she burned incense, When she decked herself with her earrings and her jewels, And went …”; verse 15 reads “… in the day when she came up out of the land of Egypt.”. These establish the first and second answers respectively.",
-    "options" : [
-      "Egypt; burned",
-      "naked; Egypt",
-      "burned; Egypt",
-      "burned; Israel"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… will visit on her the days of the Baals, To which she ______ incense, When she decked herself with her earrings and her jewels, And went …” (2:13); “… in the day when she came up out of the land of ______.” (2:15, WEB)",
-    "reference" : "Hosea 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "hosea",
     "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies wine: “… I will take back my grain in its time, And my new wine in its season, And will pluck away my wool and my flax which …”",
-    "options" : [
-      "milk",
-      "grapes",
-      "meat",
-      "wine"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… I will take back my grain in its time, And my new ______ in its season, And will pluck away my wool and my flax which …”? (2:9, WEB)",
-    "reference" : "Hosea 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… mother! Contend, for she is not my wife, Neither am I her husband; And let her put away her prostitution from her face, And her adulteries …”",
-    "options" : [
-      "husband"
-    ],
-    "prompt" : "Complete the quotation: “… mother! Contend, for she is not my wife, Neither am I her ____; And let her put away her prostitution from her face, And her adulteries …” (2:2, WEB)",
-    "reference" : "Hosea 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… she did not know that I gave her the grain, the new wine, and the oil, And multiplied to her silver and gold, which they used …” The missing terms belong in that order.",
-    "options" : [
-      "grain oil"
-    ],
-    "prompt" : "Supply the missing words in order: “… she did not know that I gave her the ____, the new wine, and the , And multiplied to her silver and gold, which they used …” (2:8, WEB)",
-    "reference" : "Hosea 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 2,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Hosea 2:5 uses water: “… will go after my lovers, Who give me my bread and my water, My wool and my flax, My oil and my drink.'”",
+    "lesson" : "A door of hope.",
     "options" : [
-      "wheat",
-      "water",
-      "olives",
-      "bread"
+      "a garden",
+      "a city",
+      "a lake of fresh water",
+      "a door of hope"
     ],
-    "prompt" : "Which word completes “… will go after my lovers, Who give me my bread and my ______, My wool and my flax, My oil and my drink.'”? (2:5, WEB)",
-    "reference" : "Hosea 2",
+    "prompt" : "God said He would make the Valley of Achor into what? (2:15)",
+    "reference" : "Hosea 2:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -219,1024 +160,1077 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Hosea 2:14 records: “\"Therefore, behold, I will allure her, And bring her into the wilderness, And speak tenderly to her.”",
+    "lesson" : "She thanked false gods for God's gifts.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The LORD said He would allure Israel and speak tenderly to her. (2:14)",
-    "reference" : "Hosea 2",
+    "prompt" : "Israel didn't realize God was the one who gave her grain, wine and oil. (2:8)",
+    "reference" : "Hosea 2:8",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "hosea",
     "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… cause all her celebrations to cease: Her feasts, her new moons, her Sabbaths, and all her solemn assemblies.”",
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "God woos His people back with love.",
     "options" : [
-      "True",
-      "False"
+      "tenderly"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… cause all her celebrations to cease: Her feasts, her new moons, her Sabbaths, and all her solemn assemblies.” (2:11, WEB)",
-    "reference" : "Hosea 2",
+    "prompt" : "\"I will lead her into the wilderness and speak ____ to her.\" (2:14)",
+    "reference" : "Hosea 2:14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “In that day I will make a covenant for them with the animals of the field, And with the birds of the sky, And with the …”; the second reads “… respond,\" says Yahweh, I will respond to the heavens, And they will respond to the earth;”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "covenant respond"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “In that day I will make a ____ for them with the animals of the field, And with the birds of the sky, And with the …” (2:18); “… respond,\" says Yahweh, I will respond to the heavens, And they will to the earth;” (2:21, WEB)",
-    "reference" : "Hosea 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 3:2 records: “So I bought her for myself for fifteen pieces of silver and a homer and a half of barley.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Hosea bought his wife back with silver and barley. (3:2)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 3:4 uses sacrifice: “… Israel shall abide many days without king, and without prince, and without sacrifice, and without sacred stone, and without ephod or idols.”",
-    "options" : [
-      "rest",
-      "sacrifice",
-      "prayer",
-      "redemption"
-    ],
-    "prompt" : "Which word completes “… Israel shall abide many days without king, and without prince, and without ______, and without sacred stone, and without ephod or idols.”? (3:4, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “I said to her, \"You shall stay with me many days. You shall not play the prostitute, and you shall not be with any other man. …” The missing terms belong in that order.",
-    "options" : [
-      "stay play"
-    ],
-    "prompt" : "Supply the missing words in order: “I said to her, \"You shall ____ with me many days. You shall not the prostitute, and you shall not be with any other man. …” (3:3, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… their king, and shall come with trembling to Yahweh and to his blessings in the last days.”; the second reads “… love a woman loved by another, and an adulteress, even as Yahweh loves the children of Israel, though they turn to other gods, and love cakes …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "blessings loves"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… their king, and shall come with trembling to Yahweh and to his ____ in the last days.” (3:5); “… love a woman loved by another, and an adulteress, even as Yahweh the children of Israel, though they turn to other gods, and love cakes …” (3:1, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 3,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Israel: “Afterward the children of Israel shall return, and seek Yahweh their God, and David their king, and shall come with trembling to Yahweh and to his …”",
+    "lesson" : "Thornbushes, so she couldn't find her way to false gods.",
     "options" : [
-      "Joshua",
-      "Israel",
-      "Nahum",
-      "Naomi"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Afterward the children of ______ shall return, and seek Yahweh their God, and David their king, and shall come with trembling to Yahweh and to his …”? (3:5, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Yahweh said to me, \"Go again, love a woman loved by another, and an adulteress, even as Yahweh loves the children of Israel, though they turn …”",
-    "options" : [
-      "love"
-    ],
-    "prompt" : "Complete the quotation: “Yahweh said to me, \"Go again, ____ a woman loved by another, and an adulteress, even as Yahweh loves the children of Israel, though they turn …” (3:1, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 4 reads “… days without king, and without prince, and without sacrifice, and without sacred stone, and without ephod or idols.”; verse 5 reads “… the children of Israel shall return, and seek Yahweh their God, and David their king, and shall come with trembling to Yahweh and to his blessings …”. These establish the first and second answers respectively.",
-    "options" : [
-      "stone; David",
-      "David; stone",
-      "stone; Zechariah",
-      "brass; David"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… days without king, and without prince, and without sacrifice, and without sacred ______, and without ephod or idols.” (3:4); “… the children of Israel shall return, and seek Yahweh their God, and ______ their king, and shall come with trembling to Yahweh and to his blessings …” (3:5, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “For the children of Israel shall abide many days without king, and without prince, and without sacrifice, and without sacred stone, and without ephod or idols.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “For the children of Israel shall abide many days without king, and without prince, and without sacrifice, and without sacred stone, and without ephod or idols.” (3:4, WEB)",
-    "reference" : "Hosea 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… the day, And the prophet will also stumble with you in the night; And I will destroy your mother.” The missing terms belong in that order.",
-    "options" : [
-      "stumble mother"
-    ],
-    "prompt" : "Supply the missing words in order: “… the day, And the prophet will also ____ with you in the night; And I will destroy your .” (4:5, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 12 reads “… their wooded idol, And answer to a stick of wood. Indeed the spirit of prostitution has led them astray, And they have been unfaithful to their …”; verse 13 reads “They sacrifice on the tops of the mountains, And burn incense on the hills, under oaks and poplars and terebinths, Because its shade is good. Therefore …”. These establish the first and second answers respectively.",
-    "options" : [
-      "sacrifice; spirit",
-      "Ephraim; sacrifice",
-      "spirit; sacrifice",
-      "spirit; curse"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… their wooded idol, And answer to a stick of wood. Indeed the ______ of prostitution has led them astray, And they have been unfaithful to their …” (4:12); “They ______ on the tops of the mountains, And burn incense on the hills, under oaks and poplars and terebinths, Because its shade is good. Therefore …” (4:13, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “It will be, like people, like priest; And I will punish them for their ways, And will repay them for their deeds.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “It will be, like people, like priest; And I will punish them for their ways, And will repay them for their deeds.” (4:9, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “There is cursing, lying, murder, stealing, and committing adultery; They break boundaries, and bloodshed causes bloodshed.”",
-    "options" : [
-      "committing"
-    ],
-    "prompt" : "Complete the quotation: “There is cursing, lying, murder, stealing, and ____ adultery; They break boundaries, and bloodshed causes bloodshed.” (4:2, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 4:3 uses land: “Therefore the land will mourn, And everyone who dwells therein will waste away. All living things in her, Even the animals of the field and the …”",
-    "options" : [
-      "field",
-      "earth",
-      "mountain",
-      "land"
-    ],
-    "prompt" : "Which word completes “Therefore the ______ will mourn, And everyone who dwells therein will waste away. All living things in her, Even the animals of the field and the …”? (4:3, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 4:6 records: “… people are destroyed for lack of knowledge. Because you have rejected knowledge, I will also reject you, That you may be no priest to me. Because you have your God's law, I will also forget your …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The LORD said His people were destroyed for lack of knowledge. (4:6)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… play the prostitute, Yet don't let Judah offend; And don't come to Gilgal, Neither go up to Beth Aven, Nor swear, 'As Yahweh lives.'”; the second reads “… drink has become sour. They play the prostitute continually. Her rulers dearly love their shameful way.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Gilgal love"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… play the prostitute, Yet don't let Judah offend; And don't come to ____, Neither go up to Beth Aven, Nor swear, 'As Yahweh lives.'” (4:15); “… drink has become sour. They play the prostitute continually. Her rulers dearly their shameful way.” (4:18, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies glory: “… they were multiplied, so they sinned against me. I will change their glory into shame.”",
-    "options" : [
-      "wrath",
-      "righteousness",
-      "glory",
-      "justice"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… they were multiplied, so they sinned against me. I will change their ______ into shame.”? (4:7, WEB)",
-    "reference" : "Hosea 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… testifies to his face. Therefore Israel and Ephraim will stumble in their iniquity. Judah also will stumble with them.” The missing terms belong in that order.",
-    "options" : [
-      "iniquity Judah"
-    ],
-    "prompt" : "Supply the missing words in order: “… testifies to his face. Therefore Israel and Ephraim will stumble in their ____. also will stumble with them.” (5:5, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… house of Israel, And give ear, house of the king! For the judgment is against you; For you have been a snare at Mizpah, And a …”",
-    "options" : [
-      "judgment"
-    ],
-    "prompt" : "Complete the quotation: “… house of Israel, And give ear, house of the king! For the ____ is against you; For you have been a snare at Mizpah, And a …” (5:1, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… remove a landmark. I will pour out my wrath on them like water.”; verse 11 reads “… is crushed in judgment; Because he is intent in his pursuit of idols.”. These establish the first and second answers respectively.",
-    "options" : [
-      "idols; water",
-      "water; idols",
-      "water; testifies",
-      "grapes; idols"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… remove a landmark. I will pour out my wrath on them like ______.” (5:10); “… is crushed in judgment; Because he is intent in his pursuit of ______.” (5:11, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies herds: “They will go with their flocks and with their herds to seek Yahweh; But they won't find him. He has withdrawn himself from them.”",
-    "options" : [
-      "princes",
-      "herds",
-      "priests",
-      "idols"
-    ],
-    "prompt" : "Which detail belongs in this passage: “They will go with their flocks and with their ______ to seek Yahweh; But they won't find him. He has withdrawn himself from them.”? (5:6, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Hosea 5:13 records: “When Ephraim saw his sickness, And Judah his wound, Then Ephraim went to Assyria, And sent to king Jareb: But he is not able to heal you, Neither will he cure you of your wound.”",
-    "options" : [
-      "Assyria"
-    ],
-    "prompt" : "In this paraphrase, when Ephraim saw his sickness, he went to ____ for help. (5:13)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… to Ephraim like a moth, And to the house of Judah like rottenness.”; the second reads “… away. I will carry off, and there will be no one to deliver.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "rottenness deliver"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… to Ephraim like a moth, And to the house of Judah like ____.” (5:12); “… away. I will carry off, and there will be no one to .” (5:14, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… trumpet in Ramah! Sound a battle cry at Beth Aven, behind you, Benjamin!” It says Benjamin, not Manasseh.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… trumpet in Ramah! Sound a battle cry at Beth Aven, behind you, Manasseh!” (5:8, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 5:3 uses Israel: “I know Ephraim, And Israel is not hidden from me; For now, Ephraim, you have played the prostitute. Israel is defiled.”",
-    "options" : [
-      "Ham",
-      "Israel",
-      "Asher",
-      "Aaron"
-    ],
-    "prompt" : "Which word completes “I know Ephraim, And ______ is not hidden from me; For now, Ephraim, you have played the prostitute. Israel is defiled.”? (5:3, WEB)",
-    "reference" : "Hosea 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “\"Come, and let us return to Yahweh; For he has torn us to pieces, And he will heal us; He has injured us, And he will …”",
-    "options" : [
-      "torn"
-    ],
-    "prompt" : "Complete the quotation: “\"Come, and let us return to Yahweh; For he has ____ us to pieces, And he will heal us; He has injured us, And he will …” (6:1, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies cut: “Therefore I have cut them to pieces with the prophets; I killed them with the words of my mouth. Your judgments are like a flash of …”",
-    "options" : [
-      "cloud",
-      "horrible",
-      "cut",
-      "house"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Therefore I have ______ them to pieces with the prophets; I killed them with the words of my mouth. Your judgments are like a flash of …”? (6:5, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 6:6 records: “For I desire mercy, and not sacrifice; And the knowledge of God more than burnt offerings.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The LORD desires steadfast love and not sacrifice. (6:6)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The contrast addresses fleeting loyalty and empty ritual. It should not be turned into a claim that the Old Testament never valued God-given worship.",
-    "options" : [
-      "Steadfast love is forbidden.",
-      "Religious ritual detached from faithful love and relationship with God.",
-      "All sacrifices were invented without any divine instruction.",
-      "God asks for ritual without any knowledge of Him."
-    ],
-    "prompt" : "What does God's preference for steadfast love and knowledge of Him over sacrifice criticize? (6:4-6)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “\"Ephraim, what shall I do to you? Judah, what shall I do to you? For your love is like a morning cloud, And like the dew …” The missing terms belong in that order.",
-    "options" : [
-      "Judah love"
-    ],
-    "prompt" : "Supply the missing words in order: “\"Ephraim, what shall I do to you? ____, what shall I do to you? For your is like a morning cloud, And like the dew …” (6:4, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “But they, like Adam, have broken the covenant. They were unfaithful to me, there.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “But they, like Adam, have broken the covenant. They were unfaithful to me, there.” (6:7, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 6:3 uses press: “Let us acknowledge Yahweh. Let us press on to know Yahweh. As surely as the sun rises, Yahweh will appear. He will come to us like …”",
-    "options" : [
-      "priests",
-      "press",
-      "fortunes",
-      "waters"
-    ],
-    "prompt" : "Which word completes “Let us acknowledge Yahweh. Let us ______ on to know Yahweh. As surely as the sun rises, Yahweh will appear. He will come to us like …”? (6:3, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Israel I have seen a horrible thing. There is prostitution in Ephraim. Israel is defiled.”; the second reads “… Judah, there is a harvest appointed for you, When I restore the fortunes of my people.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Israel fortunes"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Israel I have seen a horrible thing. There is prostitution in Ephraim. ____ is defiled.” (6:10); “… Judah, there is a harvest appointed for you, When I restore the of my people.” (6:11, WEB)",
-    "reference" : "Hosea 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… Israel, Then the iniquity of Ephraim is uncovered, Also the wickedness of Samaria; For they commit falsehood, And the thief enters in, And the gang of …”",
-    "options" : [
-      "Samaria"
-    ],
-    "prompt" : "Complete the quotation: “… Israel, Then the iniquity of Ephraim is uncovered, Also the wickedness of ____; For they commit falsehood, And the thief enters in, And the gang of …” (7:1, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “The pride of Israel testifies to his face; Yet they haven't returned to Yahweh their God, Nor sought him, for all this.”; verse 12 reads “When they go, I will spread my net on them. I will bring them down like the birds of the sky. I will chastise them, as …”. These establish the first and second answers respectively.",
-    "options" : [
-      "Israel; dough",
-      "Israel; net",
-      "Sarah; net",
-      "net; Israel"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “The pride of ______ testifies to his face; Yet they haven't returned to Yahweh their God, Nor sought him, for all this.” (7:10); “When they go, I will spread my ______ on them. I will bring them down like the birds of the sky. I will chastise them, as …” (7:12, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Strangers have devoured his strength, And he doesn't realize it. Indeed, gray hairs are here and there on him, And he doesn't realize it.” It says Strangers, not beds.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “beds have devoured his strength, And he doesn't realize it. Indeed, gray hairs are here and there on him, And he doesn't realize it.” (7:9, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies fire: “… sleeps all the night. In the morning it burns as a flaming fire.”",
-    "options" : [
-      "pancake",
-      "wait",
-      "princes",
-      "fire"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… sleeps all the night. In the morning it burns as a flaming ______.”? (7:6, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Hosea 7:14 records: “They haven't cried to me with their heart, But they howl on their beds. They assemble themselves for grain and new wine. They turn away from me.”",
-    "options" : [
-      "beds"
-    ],
-    "prompt" : "In this paraphrase, they do not cry to God from their hearts, but they wail on their ____. (7:14)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Destruction to them! For they have trespassed against me. Though I would redeem them, Yet they have spoken lies against me.”; the second reads “… of their tongue. This will be their derision in the land of Egypt.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "redeem Egypt"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Destruction to them! For they have trespassed against me. Though I would ____ them, Yet they have spoken lies against me.” (7:13); “… of their tongue. This will be their derision in the land of .” (7:16, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 7:4 uses stirring: “… all adulterers. They are burning like an oven that the baker stops stirring, From the kneading of the dough, until it is leavened.”",
-    "options" : [
-      "morning",
-      "flaming",
-      "king",
-      "stirring"
-    ],
-    "prompt" : "Which word completes “… all adulterers. They are burning like an oven that the baker stops ______, From the kneading of the dough, until it is leavened.”? (7:4, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… our king, the princes made themselves sick with the heat of wine. He joined his hand with mockers.” The missing terms belong in that order.",
-    "options" : [
-      "wine joined"
-    ],
-    "prompt" : "Supply the missing words in order: “… our king, the princes made themselves sick with the heat of ____. He his hand with mockers.” (7:5, WEB)",
-    "reference" : "Hosea 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “For they have gone up to Assyria, Like a wild donkey wandering alone. Ephraim has hired lovers for himself.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “For they have gone up to Assyria, Like a wild donkey wandering alone. Ephraim has hired lovers for himself.” (8:9, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 8:7 records: “For they sow the wind, And they will reap the whirlwind. He has no standing grain. The stalk will yield no head. If it does yield, strangers will swallow it up.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Israel had sown the wind and would reap the whirlwind. (8:7)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Israel: “For this is even from Israel! The workman made it, and it is no God; Indeed, the calf of Samaria shall be broken in pieces.”",
-    "options" : [
-      "Obadiah",
-      "Israel",
-      "Samuel",
-      "Jonah"
-    ],
-    "prompt" : "Which detail belongs in this passage: “For this is even from ______! The workman made it, and it is no God; Indeed, the calf of Samaria shall be broken in pieces.”? (8:6, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… Yahweh's house, Because they have broken my covenant, And rebelled against my law.”",
-    "options" : [
-      "law"
-    ],
-    "prompt" : "Complete the quotation: “… Yahweh's house, Because they have broken my covenant, And rebelled against my ____.” (8:1, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Let Samaria throw out his calf-idol! My anger burns against them! How long will it be before the are capable of purity?” The missing terms belong in that order.",
-    "options" : [
-      "Samaria idol"
-    ],
-    "prompt" : "Supply the missing words in order: “Let ____ throw out his calf-! My anger burns against them! How long will it be before the are capable of purity?” (8:5, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 8:4 uses kings: “They have set up kings, but not by me. They have made princes, and I didn't approve. Of their silver and their gold they have made …”",
-    "options" : [
-      "rulers",
-      "ruler",
-      "kings",
+      "a wall of stone",
+      "thornbushes",
+      "a river",
       "soldiers"
     ],
-    "prompt" : "Which word completes “They have set up ______, but not by me. They have made princes, and I didn't approve. Of their silver and their gold they have made …”? (8:4, WEB)",
-    "reference" : "Hosea 8",
+    "prompt" : "What would God use to block her path? (2:6)",
+    "reference" : "Hosea 2:6",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “But although they sold themselves among the nations, I will now gather them; and they begin to waste away because of the oppression of the king …”; verse 11 reads “Because Ephraim has multiplied altars for sinning, They became for him altars for sinning.”. These establish the first and second answers respectively.",
-    "options" : [
-      "nations; altars",
-      "strangers; altars",
-      "altars; nations",
-      "nations; nations"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “But although they sold themselves among the ______, I will now gather them; and they begin to waste away because of the oppression of the king …” (8:10); “Because Ephraim has multiplied altars for sinning, They became for him ______ for sinning.” (8:11, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “As for the sacrifices of my offerings, they sacrifice flesh and eat it; But Yahweh doesn't accept them. Now he will remember their iniquity, And punish …”; the second reads “… palaces; And Judah has multiplied fortified cities; But I will send a fire on his cities, And it will devour its fortresses.\"”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "sacrifices fire"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “As for the ____ of my offerings, they sacrifice flesh and eat it; But Yahweh doesn't accept them. Now he will remember their iniquity, And punish …” (8:13); “… palaces; And Judah has multiplied fortified cities; But I will send a on his cities, And it will devour its fortresses.\"” (8:14, WEB)",
-    "reference" : "Hosea 8",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
-    "chapter" : 9,
+    "chapter" : 2,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies sins: “… who is inspired to be insane, Because of the abundance of your sins, And because your hostility is great.”",
+    "lesson" : "My master, which in Hebrew is \"Baal.\" God wanted a relationship of love.",
     "options" : [
-      "disobedience",
-      "sins",
-      "wickedness",
-      "transgressions"
+      "my king",
+      "my master",
+      "my judge",
+      "my father"
     ],
-    "prompt" : "Which detail belongs in this passage: “… who is inspired to be insane, Because of the abundance of your ______, And because your hostility is great.”? (9:7, WEB)",
-    "reference" : "Hosea 9",
+    "prompt" : "Israel would call God \"my husband\" instead of what? (2:16)",
+    "reference" : "Hosea 2:16",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
-    "chapter" : 9,
+    "chapter" : 2,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “A prophet watches over Ephraim with my God. A fowler's snare is on all of his paths, And hostility in the house of his God.” It says fowler's, not winepress.",
+    "lesson" : "\"I will betroth you to me forever.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “A prophet watches over Ephraim with my God. A winepress snare is on all of his paths, And hostility in the house of his God.” (9:8, WEB)",
-    "reference" : "Hosea 9",
+    "prompt" : "God promised a covenant that would last only a short time. (2:19)",
+    "reference" : "Hosea 2:19",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "hosea",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 9:4 uses bread: “… be pleasing to him. Their sacrifices will be to them like the bread of mourners; All who eat of it will be polluted; For their bread …”",
-    "options" : [
-      "grain",
-      "water",
-      "salt",
-      "bread"
-    ],
-    "prompt" : "Which word completes “… be pleasing to him. Their sacrifices will be to them like the ______ of mourners; All who eat of it will be polluted; For their bread …”? (9:4, WEB)",
-    "reference" : "Hosea 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The threshing floor and the winepress won't feed them, And the new wine will fail her.”",
-    "options" : [
-      "wine"
-    ],
-    "prompt" : "Complete the quotation: “The threshing floor and the winepress won't feed them, And the new ____ will fail her.” (9:2, WEB)",
-    "reference" : "Hosea 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Ephraim, like I have seen Tyre, is planted in a pleasant place; But Ephraim will bring out his children to the killer.”; the second reads “… their deeds I will drive them out of my house! I will love them no more. All their princes are rebels.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Tyre love"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Ephraim, like I have seen ____, is planted in a pleasant place; But Ephraim will bring out his children to the killer.” (9:13); “… their deeds I will drive them out of my house! I will them no more. All their princes are rebels.” (9:15, WEB)",
-    "reference" : "Hosea 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Hosea 9:10 records: “… grapes in the wilderness. I saw your fathers as the first ripe in the fig tree at its first season; But they came to Baal Peor, and consecrated themselves to the shameful thing, And became abominable …”",
-    "options" : [
-      "wilderness"
-    ],
-    "prompt" : "In this paraphrase, the LORD said He found Israel like grapes in the ____. (9:10)",
-    "reference" : "Hosea 9",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… gone away from destruction. Egypt will gather them up. Memphis will bury them. Nettles will possess their pleasant things of silver. Thorns will be in their …” The missing terms belong in that order.",
-    "options" : [
-      "Egypt silver"
-    ],
-    "prompt" : "Supply the missing words in order: “… gone away from destruction. ____ will gather them up. Memphis will bury them. Nettles will possess their pleasant things of . Thorns will be in their …” (9:6, WEB)",
-    "reference" : "Hosea 9",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "hosea",
-    "chapter" : 9,
+    "chapter" : 2,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 11 reads “As for Ephraim, their glory will fly away like a bird. There will be no birth, none with child, and no conception.”; verse 12 reads “… will bereave them, so that not a man shall be left. Indeed, woe also to them when I depart from them!”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "glory; snare",
-      "shame; woe",
-      "glory; woe",
-      "woe; glory"
+      "1 Peter 4:8",
+      "2 Peter 1:5",
+      "1 Peter 2:10",
+      "1 John 2:1"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “As for Ephraim, their ______ will fly away like a bird. There will be no birth, none with child, and no conception.” (9:11); “… will bereave them, so that not a man shall be left. Indeed, ______ also to them when I depart from them!” (9:12, WEB)",
-    "reference" : "Hosea 9",
+    "prompt" : "Which verse quotes Hosea: \"Once you were not a people, but now you are the people of God\"?",
+    "reference" : "Hosea 2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
-    "chapter" : 10,
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Love and faithfulness, along with righteousness, justice and compassion.",
+    "options" : [
+      "power, wealth and long life",
+      "love and faithfulness",
+      "speed and strength",
+      "fame and glory"
+    ],
+    "prompt" : "Which qualities did God promise in His betrothal to His people? (2:19-20)",
+    "reference" : "Hosea 2:19-20",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The Israelites, even though they turned to other gods.",
+    "options" : [
+      "the angels",
+      "the priests",
+      "the nations",
+      "the Israelites"
+    ],
+    "prompt" : "God told Hosea to love his wife again, just as the LORD loves whom? (3:1)",
+    "reference" : "Hosea 3:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He paid fifteen shekels of silver and some barley.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Hosea bought his wife back for thirty pieces of gold. (3:2)",
+    "reference" : "Hosea 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Hope comes after the waiting.",
+    "options" : [
+      "seek"
+    ],
+    "prompt" : "\"Afterward the Israelites will return and ____ the LORD their God.\" (3:5)",
+    "reference" : "Hosea 3:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 3,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Assyria: “It also will be carried to Assyria for a present to a great king. Ephraim will receive shame, And Israel will be ashamed of his own …”",
+    "lesson" : "Fifteen shekels.",
     "options" : [
-      "Gilgal",
+      "fifteen shekels",
+      "thirty shekels",
+      "five shekels",
+      "fifty shekels"
+    ],
+    "prompt" : "How much silver did Hosea pay? (3:2)",
+    "reference" : "Hosea 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Barley, about a homer and a lethek.",
+    "options" : [
+      "wine",
+      "oil",
+      "barley",
+      "a goat"
+    ],
+    "prompt" : "Besides silver, what else did Hosea pay? (3:2)",
+    "reference" : "Hosea 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "It would be a long time of waiting.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Israel would live many days without a king or sacrifice. (3:4)",
+    "reference" : "Hosea 3:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "David's greater Son, the Messiah from David's family, whom Christians see as Jesus.",
+    "options" : [
+      "King Saul's return",
+      "David's greater Son",
+      "Hezekiah",
+      "King Jeroboam the Second"
+    ],
+    "prompt" : "Hosea lived long after David, yet speaks of \"David their king\" (3:5). What do many Christians see here?",
+    "reference" : "Hosea 3:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Hosea's costly love points to it.",
+    "options" : [
+      "Romans 1:20",
+      "Romans 3:23",
+      "Romans 12:9",
+      "Romans 5:8"
+    ],
+    "prompt" : "Which verse says God showed His love \"while we were still sinners\"?",
+    "reference" : "Hosea 3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Faithfulness, along with love and knowing God.",
+    "options" : [
+      "rain",
+      "soldiers",
+      "gold",
+      "faithfulness"
+    ],
+    "prompt" : "What did God say the land was missing? (4:1)",
+    "reference" : "Hosea 4:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "The leaders were as guilty as everyone else.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God said, \"Like people, like priests.\" (4:9)",
+    "reference" : "Hosea 4:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "They didn't know God or His ways.",
+    "options" : [
+      "knowledge"
+    ],
+    "prompt" : "\"My people are destroyed from lack of ____.\" (4:6)",
+    "reference" : "Hosea 4:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A wooden idol.",
+    "options" : [
+      "the prophets",
+      "a wooden idol",
+      "the elders",
+      "the stars of the night sky"
+    ],
+    "prompt" : "What did the people consult for advice? (4:12)",
+    "reference" : "Hosea 4:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Ephraim, which was joined to idols.",
+    "options" : [
+      "Judah",
+      "Dan",
+      "Levi",
+      "Ephraim"
+    ],
+    "prompt" : "Which tribe's name stands for Israel when God says \"leave him alone\"? (4:17)",
+    "reference" : "Hosea 4:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "They rejected knowledge and ignored God's law.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The priests taught God's law faithfully. (4:6)",
+    "reference" : "Hosea 4:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Knowing God is what Hosea's people lacked.",
+    "options" : [
+      "John 1:12",
+      "John 10:10",
+      "John 21:15",
+      "John 17:3"
+    ],
+    "prompt" : "Where did Jesus pray, \"This is eternal life: that they know you, the only true God\"?",
+    "reference" : "Hosea 4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Many of them: cursing, lying, murder, stealing and more.",
+    "options" : [
+      "many of them",
+      "only the Sabbath",
+      "only fasting",
+      "only tithing"
+    ],
+    "prompt" : "How many of God's commands were being broken in the land? (4:2)",
+    "reference" : "Hosea 4:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Egypt",
       "Assyria",
-      "Beersheba",
-      "Egypt"
+      "Judah",
+      "Babylon"
     ],
-    "prompt" : "Which detail belongs in this passage: “It also will be carried to ______ for a present to a great king. Ephraim will receive shame, And Israel will be ashamed of his own …”? (10:6, WEB)",
-    "reference" : "Hosea 10",
+    "prompt" : "Where did Ephraim go for help when it was sick? (5:13)",
+    "reference" : "Hosea 5:13",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 10,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… For it is time to seek Yahweh, Until he comes and rains righteousness on you.”; the second reads “… the fruit of lies, For you trusted in your way, in the multitude of your mighty men.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "righteousness multitude"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… For it is time to seek Yahweh, Until he comes and rains ____ on you.” (10:12); “… the fruit of lies, For you trusted in your way, in the of your mighty men.” (10:13, WEB)",
-    "reference" : "Hosea 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Their heart is divided. Now they will be found guilty. He will demolish their altars. He will destroy their sacred stones.”",
-    "options" : [
-      "heart"
-    ],
-    "prompt" : "Complete the quotation: “Their ____ is divided. Now they will be found guilty. He will demolish their altars. He will destroy their sacred stones.” (10:2, WEB)",
-    "reference" : "Hosea 10",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
-    "chapter" : 10,
-    "difficulty" : "medium",
+    "chapter" : 5,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “The high places also of Aven, the sin of Israel, will be destroyed. The thorn and the thistle will come up on their altars. They will …” It says sin, not sins.",
+    "lesson" : "\"He is not able to cure you.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “The high places also of Aven, the sins of Israel, will be destroyed. The thorn and the thistle will come up on their altars. They will …” (10:8, WEB)",
-    "reference" : "Hosea 10",
+    "prompt" : "The king of Assyria was able to heal Ephraim. (5:13)",
+    "reference" : "Hosea 5:13",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Hard times can turn people back to God.",
+    "options" : [
+      "seek"
+    ],
+    "prompt" : "\"In their misery they will earnestly ____ me.\" (5:15)",
+    "reference" : "Hosea 5:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A lion.",
+    "options" : [
+      "a bear",
+      "an eagle",
+      "a wolf",
+      "a lion"
+    ],
+    "prompt" : "God said He would be like what animal to Ephraim? (5:14)",
+    "reference" : "Hosea 5:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Admitted their guilt.",
+    "options" : [
+      "built a new temple for Him",
+      "paid taxes",
+      "admitted their guilt",
+      "won a war"
+    ],
+    "prompt" : "God said He would wait until they did what? (5:15)",
+    "reference" : "Hosea 5:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Everyone needed to hear.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Hosea warned the priests, the people and the royal house. (5:1)",
+    "reference" : "Hosea 5:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "They trapped the people instead of leading them.",
+    "options" : [
+      "Sinai",
+      "Carmel",
+      "Tabor",
+      "Zion"
+    ],
+    "prompt" : "The leaders were like a net spread on which mountain? (5:1)",
+    "reference" : "Hosea 5:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "God waits for us to come back, like the father in Jesus' story.",
+    "options" : [
+      "Luke 10:30",
+      "Luke 15:17",
+      "Luke 18:10",
+      "Luke 24:13"
+    ],
+    "prompt" : "Where does the lost son \"come to his senses\" and decide to go home?",
+    "reference" : "Hosea 5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Mercy, and knowing God more than burnt offerings.",
+    "options" : [
+      "gold",
+      "mercy",
+      "silence",
+      "songs"
+    ],
+    "prompt" : "What does God desire more than sacrifice? (6:6)",
+    "reference" : "Hosea 6:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "It didn't last.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people's love was like morning mist that disappears. (6:4)",
+    "reference" : "Hosea 6:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Keep pursuing God.",
+    "options" : [
+      "acknowledge"
+    ],
+    "prompt" : "\"Let us press on to ____ him.\" (6:3)",
+    "reference" : "Hosea 6:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The winter rains that water the earth.",
+    "options" : [
+      "a great summer storm",
+      "the winter rains",
+      "a fire",
+      "a lion"
+    ],
+    "prompt" : "The people said God would come to them like what? (6:3)",
+    "reference" : "Hosea 6:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Restore us. Some Christians hear an echo of Jesus' resurrection; others read it as Israel's revival.",
+    "options" : [
+      "restore us",
+      "judge us",
+      "leave us",
+      "test us"
+    ],
+    "prompt" : "\"On the third day he will...\" what? (6:2)",
+    "reference" : "Hosea 6:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He wanted knowledge of God more than burnt offerings.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God said He cared more about burnt offerings than about people knowing Him. (6:6)",
+    "reference" : "Hosea 6:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Matthew 9:13, when He ate with tax collectors and sinners.",
+    "options" : [
+      "Matthew 4:4",
+      "Matthew 6:9",
+      "Matthew 9:13",
+      "Matthew 28:19"
+    ],
+    "prompt" : "Where did Jesus quote \"I desire mercy, not sacrifice\"?",
+    "reference" : "Hosea 6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "(Some translations read it as the place called Adam.)",
+    "options" : [
+      "Moses",
+      "Noah",
+      "Adam",
+      "Abraham"
+    ],
+    "prompt" : "Like whom did the people break the covenant? (6:7)",
+    "reference" : "Hosea 6:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Not turned over, half-baked.",
+    "options" : [
+      "burned black on both sides",
+      "moldy",
+      "stolen",
+      "not turned over"
+    ],
+    "prompt" : "Ephraim is compared to a flat loaf that is what? (7:8)",
+    "reference" : "Hosea 7:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"His hair is sprinkled with gray, but he does not notice.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Ephraim noticed his strength was failing. (7:9)",
+    "reference" : "Hosea 7:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Flitting from nation to nation.",
+    "options" : [
+      "dove"
+    ],
+    "prompt" : "\"Ephraim is like a ____, easily deceived and senseless.\" (7:11)",
+    "reference" : "Hosea 7:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "An oven, burning with schemes.",
+    "options" : [
+      "a river",
+      "a stone",
+      "a garden",
+      "an oven"
+    ],
+    "prompt" : "The people's hearts are compared to what? (7:6)",
+    "reference" : "Hosea 7:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Egypt and Assyria, instead of God.",
+    "options" : [
+      "the cities of Moab",
+      "Edom",
+      "Egypt and Assyria",
+      "Babylon"
+    ],
+    "prompt" : "Where did Ephraim call for help, like a silly dove? (7:11)",
+    "reference" : "Hosea 7:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people cried on their beds but not to God from their hearts. (7:14)",
+    "reference" : "Hosea 7:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A faulty bow that doesn't shoot straight.",
+    "options" : [
+      "a broken sword",
+      "a dull spear",
+      "a faulty bow",
+      "a cracked shield"
+    ],
+    "prompt" : "Israel is compared to what kind of weapon? (7:16)",
+    "reference" : "Hosea 7:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Hosea saw the same problem.",
+    "options" : [
+      "Mark 3:35",
+      "Mark 9:23",
+      "Mark 13:31",
+      "Mark 7:6"
+    ],
+    "prompt" : "Where did Jesus say, \"These people honor me with their lips, but their hearts are far from me\"?",
+    "reference" : "Hosea 7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The whirlwind. Foolish choices bring bigger trouble.",
+    "options" : [
+      "rain",
+      "whirlwind",
+      "harvest",
+      "storm clouds"
+    ],
+    "prompt" : "\"They sow the wind and reap the...\" what? (8:7)",
+    "reference" : "Hosea 8:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"They set up kings without my consent.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Israel set up kings without God's approval. (8:4)",
+    "reference" : "Hosea 8:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "They trusted buildings instead of God.",
+    "options" : [
+      "Maker"
+    ],
+    "prompt" : "\"Israel has forgotten their ____ and built palaces.\" (8:14)",
+    "reference" : "Hosea 8:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A calf, made by a craftsman. \"It is not God.\"",
+    "options" : [
+      "a serpent",
+      "a statue of gold man",
+      "a calf",
+      "a pillar"
+    ],
+    "prompt" : "What idol did Samaria worship? (8:5)",
+    "reference" : "Hosea 8:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A wild donkey wandering alone.",
+    "options" : [
+      "a wild donkey",
+      "a lion",
+      "a soaring eagle",
+      "a sheep"
+    ],
+    "prompt" : "Israel went up to Assyria like what? (8:9)",
+    "reference" : "Hosea 8:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "They regarded God's laws as something foreign.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Israel treated God's laws as their greatest treasure. (8:12)",
+    "reference" : "Hosea 8:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Hosea's farming picture still teaches.",
+    "options" : [
+      "Galatians 1:10",
+      "Galatians 3:28",
+      "Galatians 6:7",
+      "Galatians 5:1"
+    ],
+    "prompt" : "Which verse says, \"A man reaps what he sows\"?",
+    "reference" : "Hosea 8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A trumpet, to sound a warning.",
+    "options" : [
+      "a cup",
+      "a trumpet",
+      "bread",
+      "a coal"
+    ],
+    "prompt" : "What did God tell Hosea to put to his lips at the start? (8:1)",
+    "reference" : "Hosea 8:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Grapes. Israel had once been a delight to God.",
+    "options" : [
+      "grapes",
+      "water",
+      "gold",
+      "a well"
+    ],
+    "prompt" : "God said finding Israel long ago was like finding what in the desert? (9:10)",
+    "reference" : "Hosea 9:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They called the prophet a fool.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people honored their prophets. (9:7)",
+    "reference" : "Hosea 9:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Yet traps were set for him.",
+    "options" : [
+      "watchman"
+    ],
+    "prompt" : "\"The prophet, along with my God, is the ____ over Ephraim.\" (9:8)",
+    "reference" : "Hosea 9:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Assyria, in exile.",
+    "options" : [
+      "Assyria",
+      "Babylon",
+      "Moab",
+      "Edom"
+    ],
+    "prompt" : "Where would Ephraim eat unclean food? (9:3)",
+    "reference" : "Hosea 9:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Baal Peor, back in Moses' time (Numbers 25).",
+    "options" : [
+      "Bethel",
+      "Gilgal",
+      "Baal Peor",
+      "the city of Dan"
+    ],
+    "prompt" : "Where did Israel turn to shameful idols long ago? (9:10)",
+    "reference" : "Hosea 9:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God said Israel would become wanderers among the nations. (9:17)",
+    "reference" : "Hosea 9:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Hosea knew that rejection too.",
+    "options" : [
+      "Mark 2:5",
+      "Mark 8:29",
+      "Mark 11:24",
+      "Mark 6:4"
+    ],
+    "prompt" : "Where did Jesus say, \"A prophet is not without honor except in his own town\"?",
+    "reference" : "Hosea 9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A maniac. They mocked God's messenger.",
+    "options" : [
+      "a hero",
+      "a king",
+      "a maniac",
+      "a saint"
+    ],
+    "prompt" : "How did the people describe the inspired prophet? (9:7)",
+    "reference" : "Hosea 9:7",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -1244,17 +1238,100 @@
     "chapter" : 10,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Hosea 10:4 uses judgment: “They make promises, swearing falsely in making covenants. Therefore judgment springs up like poisonous weeds in the furrows of the field.”",
+    "lesson" : "Righteousness, so they would reap unfailing love.",
     "options" : [
-      "words",
-      "judgment",
-      "promises",
-      "law"
+      "seeds",
+      "righteousness",
+      "golden wheat in rows",
+      "peace"
     ],
-    "prompt" : "Which word completes “They make promises, swearing falsely in making covenants. Therefore ______ springs up like poisonous weeds in the furrows of the field.”? (10:4, WEB)",
-    "reference" : "Hosea 10",
+    "prompt" : "What did God tell them to sow? (10:12)",
+    "reference" : "Hosea 10:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "More blessings led to more idols.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "As Israel grew richer, it built more altars to idols. (10:1)",
+    "reference" : "Hosea 10:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "It wasn't too late.",
+    "options" : [
+      "seek"
+    ],
+    "prompt" : "\"Break up your unplowed ground; for it is time to ____ the LORD.\" (10:12)",
+    "reference" : "Hosea 10:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A spreading vine.",
+    "options" : [
+      "a tall cedar of Lebanon",
+      "a fig tree",
+      "an olive tree",
+      "a spreading vine"
+    ],
+    "prompt" : "Israel is called what at the start of the chapter? (10:1)",
+    "reference" : "Hosea 10:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Its own strength and many warriors.",
+    "options" : [
+      "the priests",
+      "its own strength",
+      "the prophets",
+      "Egypt's mighty chariots"
+    ],
+    "prompt" : "What did Israel trust in instead of God? (10:13)",
+    "reference" : "Hosea 10:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "They reaped evil and ate the fruit of deception.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people reaped good fruit from planting wickedness. (10:13)",
+    "reference" : "Hosea 10:13",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -1262,112 +1339,69 @@
     "chapter" : 10,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… days of Gibeah. There they remained. The battle against the children of iniquity doesn't overtake them in Gibeah.”; verse 11 reads “… beautiful neck. I will set a rider on Ephraim. Judah will plow. Jacob will break his clods.”. These establish the first and second answers respectively.",
+    "lesson" : "Luke 23:30, on the way to the cross.",
     "options" : [
-      "Jacob; iniquity",
-      "idolatry; Jacob",
-      "iniquity; Jacob",
-      "iniquity; Shem"
+      "Luke 5:32",
+      "Luke 12:7",
+      "Luke 23:30",
+      "Luke 19:5"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… days of Gibeah. There they remained. The battle against the children of ______ doesn't overtake them in Gibeah.” (10:9); “… beautiful neck. I will set a rider on Ephraim. Judah will plow. ______ will break his clods.” (10:11, WEB)",
+    "prompt" : "Jesus quoted Hosea 10:8, about people calling on the mountains to \"Fall on us!\" Where?",
     "reference" : "Hosea 10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… inhabitants of Samaria will be in terror for the calves of Beth Aven; For its people will mourn over it, Along with its priests who rejoiced …” The missing terms belong in that order.",
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Beth Aven, \"house of wickedness,\" a mocking name for Bethel, \"house of God.\"",
     "options" : [
-      "Samaria priests"
+      "Dan",
+      "Beth Aven",
+      "Gilgal",
+      "Shiloh in Ephraim"
     ],
-    "prompt" : "Supply the missing words in order: “… inhabitants of ____ will be in terror for the calves of Beth Aven; For its people will mourn over it, Along with its who rejoiced …” (10:5, WEB)",
-    "reference" : "Hosea 10",
+    "prompt" : "Which town's calf idol is mentioned? (10:5)",
+    "reference" : "Hosea 10:5",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 10:1 records: “Israel is a luxuriant vine that puts forth his fruit. According to the abundance of his fruit he has multiplied his altars. As their land has prospered, they have adorned their sacred stones.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Israel was described as a vine that bears fruit for itself. (10:1)",
-    "reference" : "Hosea 10",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 11,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… love; And I was to them like those who lift up the yoke on their necks; And I bent down to him and I fed him.” The missing terms belong in that order.",
-    "options" : [
-      "love fed"
-    ],
-    "prompt" : "Supply the missing words in order: “… ____; And I was to them like those who lift up the yoke on their necks; And I bent down to him and I him.” (11:4, WEB)",
-    "reference" : "Hosea 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
     "bookID" : "hosea",
     "chapter" : 11,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Hosea 11:3 uses taught: “Yet I taught Ephraim to walk. I took them by his arms; But they didn't know that I healed them.”",
+    "lesson" : "Walk, taking them by the arms like a parent.",
     "options" : [
-      "Though",
-      "healed",
-      "unfaithful",
-      "taught"
+      "walk",
+      "read",
+      "fight",
+      "farm"
     ],
-    "prompt" : "Which word completes “Yet I ______ Ephraim to walk. I took them by his arms; But they didn't know that I healed them.”? (11:3, WEB)",
-    "reference" : "Hosea 11",
+    "prompt" : "God said He taught Ephraim to do what? (11:3)",
+    "reference" : "Hosea 11:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 11,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… from them. They sacrificed to the Baals, And burned incense to engraved images.”",
-    "options" : [
-      "images"
-    ],
-    "prompt" : "Complete the quotation: “… from them. They sacrificed to the Baals, And burned incense to engraved ____.” (11:2, WEB)",
-    "reference" : "Hosea 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 11,
-    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… from me. Though they call to the Most High, He certainly won't exalt them.”",
+    "lesson" : "\"How can I give you up, Ephraim?\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… from me. Though they call to the Most High, He certainly won't exalt them.” (11:7, WEB)",
-    "reference" : "Hosea 11",
+    "prompt" : "God said He would easily give up on Ephraim. (11:8)",
+    "reference" : "Hosea 11:8",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1375,196 +1409,273 @@
     "chapter" : 11,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "Hosea 11:1 records: “\"When Israel was a child, then I loved him, And called my son out of Egypt.”",
+    "lesson" : "God loved Israel like a child.",
     "options" : [
       "son"
     ],
-    "prompt" : "In this paraphrase, the LORD said, When Israel was a child, I loved him, and out of Egypt I called My ____. (11:1)",
-    "reference" : "Hosea 11",
+    "prompt" : "\"Out of Egypt I called my ____.\" (11:1)",
+    "reference" : "Hosea 11:1",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 11,
-    "difficulty" : "hard",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “… can I give you up, Ephraim? How can I hand you over, Israel? How can I make you like Admah? How can I make you like …”; verse 9 reads “… return to destroy Ephraim: For I am God, and not man; the Holy One in the midst of you; And I will not come in wrath.”. These establish the first and second answers respectively.",
+    "lesson" : "Kindness, \"with ties of love.\"",
     "options" : [
-      "Israel; poor",
-      "Israel; Holy",
-      "Job; Holy",
-      "Holy; Israel"
+      "iron",
+      "kindness",
+      "silver",
+      "rope"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… can I give you up, Ephraim? How can I hand you over, ______? How can I make you like Admah? How can I make you like …” (11:8); “… return to destroy Ephraim: For I am God, and not man; the ______ One in the midst of you; And I will not come in wrath.” (11:9, WEB)",
-    "reference" : "Hosea 11",
+    "prompt" : "God led them with cords of what? (11:4)",
+    "reference" : "Hosea 11:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "hosea",
     "chapter" : 11,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… walk after Yahweh, Who will roar like a lion; For he will roar, and the children will come trembling from the west.”; the second reads “… out of Egypt, And like a dove out of the land of Assyria; And I will settle them in their houses,\" says Yahweh.”. Keeping the details with their own passages gives the stated order.",
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Man. His mercy is greater than human anger.",
     "options" : [
-      "roar Assyria"
+      "king",
+      "priest",
+      "man",
+      "stranger"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… walk after Yahweh, Who will roar like a lion; For he will ____, and the children will come trembling from the west.” (11:10); “… out of Egypt, And like a dove out of the land of ; And I will settle them in their houses,\" says Yahweh.” (11:11, WEB)",
-    "reference" : "Hosea 11",
+    "prompt" : "God said, \"For I am God, and not a...\" what? (11:9)",
+    "reference" : "Hosea 11:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "hosea",
     "chapter" : 11,
     "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Egypt: “\"They won't return into the land of Egypt; But the Assyrian will be their king, Because they refused to repent.”",
+    "format" : "trueFalse",
+    "lesson" : "A tender picture of a parent with a little child.",
     "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God said He bent down to feed His people. (11:4)",
+    "reference" : "Hosea 11:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 11,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Matthew 2:15, after Jesus' family returned from Egypt.",
+    "options" : [
+      "Matthew 1:23",
+      "Matthew 3:17",
+      "Matthew 2:15",
+      "Matthew 5:17"
+    ],
+    "prompt" : "Where does Matthew apply \"Out of Egypt I called my son\" to Jesus?",
+    "reference" : "Hosea 11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 11,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Admah and Zeboyim, destroyed with Sodom (Deuteronomy 29:23).",
+    "options" : [
+      "Nineveh and Calah of Assyria",
+      "Jericho and Ai",
+      "Tyre and Sidon",
+      "Admah and Zeboyim"
+    ],
+    "prompt" : "Which two destroyed cities did God name, saying He would not treat Ephraim like them? (11:8)",
+    "reference" : "Hosea 11:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Jacob, Israel's forefather.",
+    "options" : [
+      "Jacob",
+      "Moses",
+      "David",
+      "Joseph"
+    ],
+    "prompt" : "Whose life story is used in this chapter? (12:3)",
+    "reference" : "Hosea 12:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jacob struggled with God and wept for His favor. (12:4)",
+    "reference" : "Hosea 12:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Returning to God includes patient trust.",
+    "options" : [
+      "wait"
+    ],
+    "prompt" : "\"Maintain love and justice, and ____ for your God always.\" (12:6)",
+    "reference" : "Hosea 12:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Heel.",
+    "options" : [
+      "hand",
+      "hair",
+      "robe",
+      "heel"
+    ],
+    "prompt" : "At birth, Jacob grasped his brother's what? (12:3)",
+    "reference" : "Hosea 12:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Hebron",
+      "Shechem",
+      "Bethel",
+      "Egypt"
+    ],
+    "prompt" : "Where did Jacob find God and talk with Him? (12:4)",
+    "reference" : "Hosea 12:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "They used dishonest scales and loved to cheat.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Ephraim's merchants used honest scales. (12:7)",
+    "reference" : "Hosea 12:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A prophet, meaning Moses.",
+    "options" : [
+      "king",
+      "prophet",
+      "priest",
+      "judge"
+    ],
+    "prompt" : "God says He brought Israel out of Egypt by a what? (12:13)",
+    "reference" : "Hosea 12:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 12,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Waiting on God is part of faith.",
+    "options" : [
+      "James 1:19",
+      "James 2:8",
+      "James 5:7",
+      "James 3:18"
+    ],
+    "prompt" : "Which verse tells believers to be patient like a farmer waiting for crops?",
+    "reference" : "Hosea 12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "hosea",
+    "chapter" : 13,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"You shall acknowledge no God but me.\"",
+    "options" : [
+      "the king",
       "Egypt",
-      "Edom",
-      "Canaan",
-      "Jerusalem"
+      "Him",
+      "Baal"
     ],
-    "prompt" : "Which detail belongs in this passage: “\"They won't return into the land of ______; But the Assyrian will be their king, Because they refused to repent.”? (11:5, WEB)",
-    "reference" : "Hosea 11",
+    "prompt" : "God said there is no Savior except whom? (13:4)",
+    "reference" : "Hosea 13:4",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Therefore turn to your God. Keep kindness and justice, And wait for your God continually.” The missing terms belong in that order.",
-    "options" : [
-      "kindness justice"
-    ],
-    "prompt" : "Supply the missing words in order: “Therefore turn to your God. Keep ____ and , And wait for your God continually.” (12:6, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Hosea 12:3 records: “In the womb he took his brother by the heel; And in his manhood he had power with God.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Hosea recalled that Jacob strove with God and with the angel. (12:3-4)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 12:1 uses covenant: “… the east wind. He continually multiplies lies and desolation. They make a covenant with Assyria, And oil is carried into Egypt.”",
-    "options" : [
-      "law",
-      "teaching",
-      "covenant",
-      "judgments"
-    ],
-    "prompt" : "Which word completes “… the east wind. He continually multiplies lies and desolation. They make a ______ with Assyria, And oil is carried into Egypt.”? (12:1, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "medium",
+    "chapter" : 13,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… myself wealth. In all my wealth they won't find in me any iniquity that is sin.\"” It says iniquity, not guilt.",
+    "lesson" : "They became proud and forgot God.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… myself wealth. In all my wealth they won't find in me any guilt that is sin.\"” (12:8, WEB)",
-    "reference" : "Hosea 12",
+    "prompt" : "When Israel was well fed, they became humble and grateful. (13:6)",
+    "reference" : "Hosea 13:6",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Yahweh also has a controversy with Judah, And will punish Jacob according to his ways; According to his deeds he will repay him.”",
-    "options" : [
-      "Jacob"
-    ],
-    "prompt" : "Complete the quotation: “Yahweh also has a controversy with Judah, And will punish ____ according to his ways; According to his deeds he will repay him.” (12:2, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Jacob fled into the country of Aram, And Israel served to get a wife, And for a wife he tended flocks and herds.”; the second reads “Ephraim has provoked to anger most bitterly. Therefore his blood will be left on him, And his his Lord will repay his contempt.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Israel blood"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Jacob fled into the country of Aram, And ____ served to get a wife, And for a wife he tended flocks and herds.” (12:12); “Ephraim has provoked to anger most bitterly. Therefore his will be left on him, And his his Lord will repay his contempt.” (12:14, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies defraud: “A merchant has dishonest scales in his hand. He loves to defraud.”",
-    "options" : [
-      "rich",
-      "defraud",
-      "Gilead",
-      "multiplies"
-    ],
-    "prompt" : "Which detail belongs in this passage: “A merchant has dishonest scales in his hand. He loves to ______.”? (12:7, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "hosea",
-    "chapter" : 12,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “\"But I am Yahweh your God from the land of Egypt. I will yet again make you to dwell in tents, As in the days of …”; verse 11 reads “If Gilead is wicked, Surely they are worthless. In Gilgal they sacrifice bulls. Indeed, their altars are like heaps in the furrows of the field.”. These establish the first and second answers respectively.",
-    "options" : [
-      "Gilgal; sacrifice",
-      "sacrifice; Egypt",
-      "Egypt; sacrifice",
-      "Egypt; praise"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “\"But I am Yahweh your God from the land of ______. I will yet again make you to dwell in tents, As in the days of …” (12:9); “If Gilead is wicked, Surely they are worthless. In Gilgal they ______ bulls. Indeed, their altars are like heaps in the furrows of the field.” (12:11, WEB)",
-    "reference" : "Hosea 12",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1572,14 +1683,32 @@
     "chapter" : 13,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “Now they sin more and more, And have made themselves molten images of their silver, Even idols according to their own understanding, All of them the …”",
+    "lesson" : "God has power over death.",
     "options" : [
-      "sin"
+      "death"
     ],
-    "prompt" : "Complete the quotation: “Now they ____ more and more, And have made themselves molten images of their silver, Even idols according to their own understanding, All of them the …” (13:2, WEB)",
-    "reference" : "Hosea 13",
+    "prompt" : "\"Where, O ____, are your plagues?\" (13:14)",
+    "reference" : "Hosea 13:14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 13,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The wilderness.",
+    "options" : [
+      "the wilderness",
+      "Egypt",
+      "Babylon",
+      "the land of Canaan"
+    ],
+    "prompt" : "Where did God care for Israel in a land of burning heat? (13:5)",
+    "reference" : "Hosea 13:5",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -1587,132 +1716,87 @@
     "chapter" : 13,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies devour: “… And will tear the covering of their heart. And there I will devour them like a lioness. The wild animal will tear them.”",
+    "lesson" : "Morning mist, chaff and smoke.",
     "options" : [
-      "path",
-      "exalted",
-      "plagues",
-      "devour"
+      "a river",
+      "a mountain of granite",
+      "a stone",
+      "morning mist"
     ],
-    "prompt" : "Which detail belongs in this passage: “… And will tear the covering of their heart. And there I will ______ them like a lioness. The wild animal will tear them.”? (13:8, WEB)",
-    "reference" : "Hosea 13",
+    "prompt" : "The people would vanish like what? (13:3)",
+    "reference" : "Hosea 13:3",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 13,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… he is fruitful among his brothers, an east wind will come, The breath of Yahweh coming up from the wilderness; And his spring will become dry, …”; the second reads “Samaria will bear her guilt; For she has rebelled against her God. They will fall by the sword. Their infants will be dashed in pieces, And …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "breath Samaria"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… he is fruitful among his brothers, an east wind will come, The ____ of Yahweh coming up from the wilderness; And his spring will become dry, …” (13:15); “ will bear her guilt; For she has rebelled against her God. They will fall by the sword. Their infants will be dashed in pieces, And …” (13:16, WEB)",
-    "reference" : "Hosea 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 13,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Hosea 13:14 records: “I will ransom them from the power of Sheol. I will redeem them from death! Death, where are your plagues? Sheol, where is your destruction? Compassion will be hidden from my eyes.”",
-    "options" : [
-      "destruction"
-    ],
-    "prompt" : "In this paraphrase, the LORD said, O Death, where are your plagues? O Sheol, where is your ____? (13:14)",
-    "reference" : "Hosea 13",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 13,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… your cities? And your judges, of whom you said, 'Give me a king and princes?'”; verse 13 reads “… sorrows of a travailing woman will come on him. He is an unwise son; For when it is time, he doesn't come to the opening of …”. These establish the first and second answers respectively.",
-    "options" : [
-      "king; anger",
-      "king; unwise",
-      "sons; unwise",
-      "unwise; king"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… your cities? And your judges, of whom you said, 'Give me a ______ and princes?'” (13:10); “… sorrows of a travailing woman will come on him. He is an ______ son; For when it is time, he doesn't come to the opening of …” (13:13, WEB)",
-    "reference" : "Hosea 13",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "hosea",
     "chapter" : 13,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… their pasture, so were they filled; They were filled, and their heart was exalted. Therefore they have forgotten me.” The missing terms belong in that order.",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "heart exalted"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “… their pasture, so were they filled; They were filled, and their ____ was . Therefore they have forgotten me.” (13:6, WEB)",
-    "reference" : "Hosea 13",
+    "prompt" : "God compared Himself to a bear robbed of her cubs. (13:8)",
+    "reference" : "Hosea 13:8",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "hosea",
     "chapter" : 13,
-    "difficulty" : "easy",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Hosea 13:3 uses passes: “… they will be like the morning cloud, And like the dew that passes away early, Like the chaff that is driven with the whirlwind out of …”",
+    "lesson" : "1 Corinthians 15:55, celebrating Jesus' victory over death.",
     "options" : [
-      "calves",
-      "cities",
-      "passes",
-      "images"
+      "Romans 6:9",
+      "2 Corinthians 5:1",
+      "1 Corinthians 15:55",
+      "1 Thessalonians 4:13-14"
     ],
-    "prompt" : "Which word completes “… they will be like the morning cloud, And like the dew that ______ away early, Like the chaff that is driven with the whirlwind out of …”? (13:3, WEB)",
+    "prompt" : "Where does Paul quote, \"Where, O death, is your victory? Where, O death, is your sting?\"",
     "reference" : "Hosea 13",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "hosea",
     "chapter" : 13,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Therefore am I to them like a lion; Like a leopard I will lurk by the path.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Therefore am I to them like a lion; Like a leopard I will lurk by the path.” (13:7, WEB)",
-    "reference" : "Hosea 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "hosea",
-    "chapter" : 14,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “… answer, and will take care of him. I am like a green fir tree; From me your fruit is found.\"”; verse 9 reads “… may know them? For the ways of Yahweh are right, And the righteous walk in them; But the rebellious stumble in them.”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "finds; righteous",
-      "fir; righteous",
-      "fir; obedient",
-      "righteous; fir"
+      "Molek",
+      "Baal",
+      "Dagon",
+      "Chemosh"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… answer, and will take care of him. I am like a green ______ tree; From me your fruit is found.\"” (14:8); “… may know them? For the ways of Yahweh are right, And the ______ walk in them; But the rebellious stumble in them.” (14:9, WEB)",
-    "reference" : "Hosea 14",
+    "prompt" : "Ephraim's downfall came from worshiping whom? (13:1)",
+    "reference" : "Hosea 13:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "hosea",
+    "chapter" : 14,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Return, Israel, to the LORD your God.\"",
+    "options" : [
+      "\"Return!\"",
+      "\"Fight!\"",
+      "\"Rest!\"",
+      "\"Flee!\""
+    ],
+    "prompt" : "The last chapter begins with what call? (14:1)",
+    "reference" : "Hosea 14:1",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1720,15 +1804,15 @@
     "chapter" : 14,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Hosea 14:4 records: “\"I will heal their waywardness. I will love them freely; For my anger is turned away from him.”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The LORD said He would heal their apostasy and love them freely. (14:4)",
-    "reference" : "Hosea 14",
+    "prompt" : "God said He would heal their waywardness and love them freely. (14:4)",
+    "reference" : "Hosea 14:4",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1736,62 +1820,32 @@
     "chapter" : 14,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… words with you, and return to Yahweh. Tell him, \"Forgive all our sins, And accept that which is good: So we offer like bulls our lips.”",
+    "lesson" : "The book ends with wisdom.",
     "options" : [
-      "sins"
+      "right"
     ],
-    "prompt" : "Complete the quotation: “… words with you, and return to Yahweh. Tell him, \"Forgive all our ____, And accept that which is good: So we offer like bulls our lips.” (14:2, WEB)",
-    "reference" : "Hosea 14",
+    "prompt" : "\"The ways of the LORD are ____; the righteous walk in them.\" (14:9)",
+    "reference" : "Hosea 14:9",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "hosea",
-    "chapter" : 14,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Hosea 14:3 uses mercy: “… work of our hands, 'Our gods!' For in you the fatherless finds mercy.\"”",
-    "options" : [
-      "wrath",
-      "fear",
-      "honor",
-      "mercy"
-    ],
-    "prompt" : "Which word completes “… work of our hands, 'Our gods!' For in you the fatherless finds ______.\"”? (14:3, WEB)",
-    "reference" : "Hosea 14",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "hosea",
     "chapter" : 14,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “I will be like the dew to Israel. He will blossom like the lily, And send down his roots like Lebanon.” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "The dew, bringing fresh life.",
     "options" : [
-      "Israel lily"
+      "the dew",
+      "a storm",
+      "a fire",
+      "a wall"
     ],
-    "prompt" : "Supply the missing words in order: “I will be like the dew to ____. He will blossom like the , And send down his roots like Lebanon.” (14:5, WEB)",
-    "reference" : "Hosea 14",
+    "prompt" : "God said He would be like what to Israel? (14:5)",
+    "reference" : "Hosea 14:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "hosea",
-    "chapter" : 14,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… return to Yahweh your God; For you have fallen because of your sin.”; the second reads “Who is wise, that he may understand these things? Who is prudent, that he may know them? For the ways of Yahweh are right, And the …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "sin wise"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… return to Yahweh your God; For you have fallen because of your ____.” (14:1); “Who is , that he may understand these things? Who is prudent, that he may know them? For the ways of Yahweh are right, And the …” (14:9, WEB)",
-    "reference" : "Hosea 14",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -1799,17 +1853,17 @@
     "chapter" : 14,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies spread: “His branches will spread, And his beauty will be like the olive tree, And his fragrance like Lebanon.”",
+    "lesson" : "Words: \"Forgive all our sins.\"",
     "options" : [
-      "Assyria",
-      "bulls",
-      "branches",
-      "spread"
+      "gold",
+      "sheep",
+      "incense",
+      "words"
     ],
-    "prompt" : "Which detail belongs in this passage: “His branches will ______, And his beauty will be like the olive tree, And his fragrance like Lebanon.”? (14:6, WEB)",
-    "reference" : "Hosea 14",
+    "prompt" : "What did God tell the people to bring when they returned? (14:2)",
+    "reference" : "Hosea 14:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -1817,14 +1871,50 @@
     "chapter" : 14,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “Men will dwell in his shade. They will revive like the grain, And blossom like the vine. Their fragrance will be like the wine of Lebanon.” It says grain, not fruit.",
+    "lesson" : "They said, \"Assyria cannot save us.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “Men will dwell in his shade. They will revive like the fruit, And blossom like the vine. Their fragrance will be like the wine of Lebanon.” (14:7, WEB)",
-    "reference" : "Hosea 14",
+    "prompt" : "The people said Assyria would save them. (14:3)",
+    "reference" : "Hosea 14:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "hosea",
+    "chapter" : 14,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "John 6:35",
+      "John 3:3",
+      "John 10:9",
+      "John 15:4"
+    ],
+    "prompt" : "\"Your fruitfulness comes from me\" (14:8). Where does Jesus say no branch can bear fruit by itself?",
+    "reference" : "Hosea 14:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "hosea",
+    "chapter" : 14,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A lily, with roots like the cedars of Lebanon.",
+    "options" : [
+      "a rose",
+      "a lily",
+      "a tulip",
+      "an iris"
+    ],
+    "prompt" : "Israel would blossom like what flower? (14:5)",
+    "reference" : "Hosea 14:5",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

@@ -4,15 +4,34 @@
     "bookID" : "mark",
     "chapter" : 1,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “I baptized you in water, but he will baptize you in the Holy Spirit.\"”",
+    "format" : "multipleChoice",
+    "lesson" : "To a solitary place, while it was still dark.",
     "options" : [
-      "water"
+      "To a solitary place",
+      "To the temple",
+      "To the top of a mountain",
+      "To the house of Zebedee"
     ],
-    "prompt" : "Complete the quotation: “I baptized you in ____, but he will baptize you in the Holy Spirit.\"” (1:8, WEB)",
-    "reference" : "Mark 1",
+    "prompt" : "Where did Jesus go to pray very early in the morning? (1:35)",
+    "reference" : "Mark 1:35",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Angels also attended him.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Mark says Jesus was with the wild animals during his forty days in the wilderness. (1:13)",
+    "reference" : "Mark 1:13",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -20,45 +39,32 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… in the wilderness and preaching the baptism of repentance for forgiveness of sins.”",
+    "lesson" : "This was Jesus' first message in Galilee.",
     "options" : [
-      "sins"
+      "news"
     ],
-    "prompt" : "Complete the quotation: “… in the wilderness and preaching the baptism of repentance for forgiveness of ____.” (1:4, WEB)",
-    "reference" : "Mark 1",
+    "prompt" : "\"The kingdom of God has come near. Repent and believe the good ____!\" (1:15).",
+    "reference" : "Mark 1:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "mark",
     "chapter" : 1,
     "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… so that they questioned among themselves, saying, \"What is this? A new teaching? For with authority he commands even the unclean spirits, and they obey him!\"”",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus told it to be quiet and come out.",
     "options" : [
-      "True",
-      "False"
+      "Son of David",
+      "The Holy One of God",
+      "Rabbi from Galilee",
+      "The prophet from Nazareth"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… so that they questioned among themselves, saying, \"What is this? A new teaching? For with authority he commands even the unclean spirits, and they obey him!\"” (1:27, WEB)",
-    "reference" : "Mark 1",
+    "prompt" : "What did the impure spirit in the Capernaum synagogue call Jesus? (1:24)",
+    "reference" : "Mark 1:24",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Passing along by the sea of Galilee, he saw Simon and Andrew the brother of Simon casting a net in the sea, for they were fishermen.” The missing terms belong in that order.",
-    "options" : [
-      "Galilee Simon"
-    ],
-    "prompt" : "Supply the missing words in order: “Passing along by the sea of ____, he saw Simon and Andrew the brother of casting a net in the sea, for they were fishermen.” (1:16, WEB)",
-    "reference" : "Mark 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -66,313 +72,240 @@
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Capernaum: “They went into Capernaum, and immediately on the Sabbath day he entered into the synagogue and taught.”",
+    "lesson" : "They were amazed, because he taught as one who had authority, not as the teachers of the law.",
     "options" : [
-      "Crete",
-      "Tarsus",
-      "Capernaum",
-      "Tarshish"
+      "They drove him out of town",
+      "They asked him to read from Isaiah again next week",
+      "They were amazed at his authority",
+      "They left before he finished"
     ],
-    "prompt" : "Which detail belongs in this passage: “They went into ______, and immediately on the Sabbath day he entered into the synagogue and taught.”? (1:21, WEB)",
-    "reference" : "Mark 1",
+    "prompt" : "How did the people in the synagogue react to Jesus' teaching? (1:22)",
+    "reference" : "Mark 1:22",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "mark",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 1:13 uses forty: “He was there in the wilderness forty days tempted by Satan. He was with the wild animals; and the angels were ministering to him.”",
-    "options" : [
-      "sixty",
-      "forty",
-      "eleven",
-      "five"
-    ],
-    "prompt" : "Which word completes “He was there in the wilderness ______ days tempted by Satan. He was with the wild animals; and the angels were ministering to him.”? (1:13, WEB)",
-    "reference" : "Mark 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The nearness of God's kingdom calls for repentance and belief in the good news. The announcement combines what God is doing with the response of the hearers. The course connects good news with a transformed way of living.",
-    "options" : [
-      "The kingdom makes every response unnecessary.",
-      "Good news is limited to private wealth.",
-      "Repentance is described as buying God's kingdom.",
-      "The nearness of God's kingdom calls for repentance and belief in the good news."
-    ],
-    "prompt" : "How does Jesus' announcement connect the kingdom with the response He calls for? (1:14-15)",
-    "reference" : "Mark 1",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “He went into their synagogues throughout all Galilee, preaching and casting out demons.”; the second reads “… \"See you say nothing to anybody, but go show yourself to the priest, and offer for your cleansing the things which Moses commanded, for a testimony …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "casting priest"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “He went into their synagogues throughout all Galilee, preaching and ____ out demons.” (1:39); “… \"See you say nothing to anybody, but go show yourself to the , and offer for your cleansing the things which Moses commanded, for a testimony …” (1:44, WEB)",
-    "reference" : "Mark 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The visible healing supports His claim to authority to forgive sins. Jesus explicitly connects the sign with the Son of Man's authority. The narrative joins bodily care and forgiveness rather than treating the body as inherently worthless.",
-    "options" : [
-      "The visible healing supports His claim to authority to forgive sins.",
-      "He says only bodily appearance matters.",
-      "He denies that forgiveness has any importance.",
-      "He retracts His statement about forgiveness."
-    ],
-    "prompt" : "Why does Jesus heal the paralyzed man after announcing forgiveness? (2:1-12)",
-    "reference" : "Mark 2",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 2,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… he was eating with the sinners and tax collectors, said to his disciples, \"Why is it that he eats and drinks with tax collectors and sinners?\"”",
+    "lesson" : "He said, \"See that you don't tell this to anyone.\" The man spread the news anyway (1:45).",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… he was eating with the sinners and tax collectors, said to his disciples, \"Why is it that he eats and drinks with tax collectors and sinners?\"” (2:16, WEB)",
-    "reference" : "Mark 2",
+    "prompt" : "Jesus told the man healed of leprosy to tell everyone what happened. (1:44)",
+    "reference" : "Mark 1:44",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Jesus, seeing their faith, said to the paralytic, \"Son, your sins are forgiven you.\"”",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "James and John, the sons of Zebedee, who were preparing their nets.",
     "options" : [
-      "sins"
+      "James and John",
+      "Philip and Nathanael",
+      "Matthew",
+      "Thomas and Thaddaeus"
     ],
-    "prompt" : "Complete the quotation: “Jesus, seeing their faith, said to the paralytic, \"Son, your ____ are forgiven you.\"” (2:5, WEB)",
-    "reference" : "Mark 2",
+    "prompt" : "Who did Jesus call right after Simon and Andrew? (1:19-20)",
+    "reference" : "Mark 1:19-20",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… may know that the Son of Man has authority on earth to forgive sins\"--he said to the paralytic--” The missing terms belong in that order.",
-    "options" : [
-      "authority paralytic"
-    ],
-    "prompt" : "Supply the missing words in order: “… may know that the Son of Man has ____ on earth to forgive sins\"--he said to the --” (2:10, WEB)",
-    "reference" : "Mark 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "mark",
-    "chapter" : 2,
-    "difficulty" : "easy",
+    "chapter" : 1,
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Mark 2:8 uses Jesus: “Immediately Jesus, perceiving in his spirit that they so reasoned within themselves, said to them, \"Why do you reason these things in your hearts?”",
+    "lesson" : "",
     "options" : [
-      "Jesse",
-      "Boaz",
-      "Jesus",
-      "Jeremiah"
+      "Their mother",
+      "Their uncle and cousins from the village of Bethsaida",
+      "Their father Zebedee with the hired men",
+      "Their younger brothers"
     ],
-    "prompt" : "Which word completes “Immediately ______, perceiving in his spirit that they so reasoned within themselves, said to them, \"Why do you reason these things in your hearts?”? (2:8, WEB)",
-    "reference" : "Mark 2",
+    "prompt" : "Who did James and John leave in the boat when they followed Jesus? (1:20)",
+    "reference" : "Mark 1:20",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
     "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… house of God when Abiathar was high priest, and ate the show bread, which it is not lawful to eat except for the priests, and gave …”; the second reads “He said to them, \"The Sabbath was made for man, not man for the Sabbath.”. Keeping the details with their own passages gives the stated order.",
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "They dug through the roof above Jesus and lowered the mat.",
     "options" : [
-      "bread Sabbath"
+      "Through an opening in the roof",
+      "Through a back door",
+      "They waited outside until the crowd left",
+      "Through a window"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… house of God when Abiathar was high priest, and ate the show ____, which it is not lawful to eat except for the priests, and gave …” (2:26); “He said to them, \"The was made for man, not man for the Sabbath.” (2:27, WEB)",
-    "reference" : "Mark 2",
+    "prompt" : "How did the friends get the paralyzed man to Jesus? (2:4)",
+    "reference" : "Mark 2:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "mark",
     "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Levi: “As he passed by, he saw Levi, the son of Alphaeus, sitting at the tax office, and he said to him, \"Follow me.\" And he arose …”",
-    "options" : [
-      "Nebuchadnezzar",
-      "Levi",
-      "Esther",
-      "Obadiah"
-    ],
-    "prompt" : "Which detail belongs in this passage: “As he passed by, he saw ______, the son of Alphaeus, sitting at the tax office, and he said to him, \"Follow me.\" And he arose …”? (2:14, WEB)",
-    "reference" : "Mark 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 2,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… no more room, not even around the door; and he spoke the word to them.”",
-    "options" : [
-      "word"
-    ],
-    "prompt" : "Complete the quotation: “… no more room, not even around the door; and he spoke the ____ to them.” (2:2, WEB)",
-    "reference" : "Mark 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Philip: “Andrew; Philip; Bartholomew; Matthew; Thomas; James, the son of Alphaeus; Thaddaeus; Simon the Zealot;”",
-    "options" : [
-      "Sarah",
-      "Nathanael",
-      "Philip",
-      "Malachi"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Andrew; ______; Bartholomew; Matthew; Thomas; James, the son of Alphaeus; Thaddaeus; Simon the Zealot;”? (3:18, WEB)",
-    "reference" : "Mark 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 24 reads “If a kingdom is divided against itself, that kingdom cannot stand.”; verse 27 reads “… enter into the house of the strong man to plunder, unless he first binds the strong man; and then he will plunder his house.”. These establish the first and second answers respectively.",
-    "options" : [
-      "first; kingdom",
-      "kingdom; first",
-      "Jerusalem; first",
-      "kingdom; seventeen"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “If a ______ is divided against itself, that kingdom cannot stand.” (3:24); “… enter into the house of the strong man to plunder, unless he ______ binds the strong man; and then he will plunder his house.” (3:27, WEB)",
-    "reference" : "Mark 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “James the son of Zebedee; John, the brother of James, and he surnamed them Boanerges, which means, Sons of Thunder;” The missing terms belong in that order.",
-    "options" : [
-      "John James"
-    ],
-    "prompt" : "Supply the missing words in order: “James the son of Zebedee; ____, the brother of , and he surnamed them Boanerges, which means, Sons of Thunder;” (3:17, WEB)",
-    "reference" : "Mark 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “The scribes who came down from Jerusalem said, \"He has Beelzebul,\" and, \"By the prince of the demons he casts out the demons.\"”",
+    "lesson" : "Levi was sitting at the tax collector's booth.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “The scribes who came down from Jerusalem said, \"He has Beelzebul,\" and, \"By the prince of the demons he casts out the demons.\"” (3:22, WEB)",
-    "reference" : "Mark 3",
+    "prompt" : "Jesus called Levi while Levi was fishing on the lake. (2:14)",
+    "reference" : "Mark 2:14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “but whoever may blaspheme against the Holy Spirit never has forgiveness, but is guilty of an eternal sin\"”; the second reads “… those who sat around him, he said, \"Behold, my mother and my brothers!”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "forgiveness brothers"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “but whoever may blaspheme against the Holy Spirit never has ____, but is guilty of an eternal sin\"” (3:29); “… those who sat around him, he said, \"Behold, my mother and my !” (3:34, WEB)",
-    "reference" : "Mark 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 3:8 uses Jordan: “from Jerusalem, from Idumaea, beyond the Jordan, and those from around Tyre and Sidon. A great multitude, hearing what great things he did, came to him.”",
-    "options" : [
-      "Thessalonica",
-      "Jordan",
-      "Judah",
-      "Nineveh"
-    ],
-    "prompt" : "Which word completes “from Jerusalem, from Idumaea, beyond the ______, and those from around Tyre and Sidon. A great multitude, hearing what great things he did, came to him.”? (3:8, WEB)",
-    "reference" : "Mark 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 3,
+    "chapter" : 2,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The verse reads, “He said to them, \"Is it lawful on the Sabbath day to do good, or to do harm? To save a life, or to kill?\" But …”",
+    "lesson" : "Only Mark records this saying.",
     "options" : [
       "Sabbath"
     ],
-    "prompt" : "Complete the quotation: “He said to them, \"Is it lawful on the ____ day to do good, or to do harm? To save a life, or to kill?\" But …” (3:4, WEB)",
-    "reference" : "Mark 3",
+    "prompt" : "\"The Sabbath was made for man, not man for the ____\" (2:27).",
+    "reference" : "Mark 2:27",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They could not get near Jesus because of the crowd.",
+    "options" : [
+      "Two",
+      "Six",
+      "Twelve",
+      "Four"
+    ],
+    "prompt" : "How many men carried the paralyzed man? (2:3)",
+    "reference" : "Mark 2:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Levi is called Matthew in Matthew 9:9.",
+    "options" : [
+      "Zebedee",
+      "Zechariah",
+      "Alphaeus",
+      "Cleopas"
+    ],
+    "prompt" : "Who was Levi's father? (2:14)",
+    "reference" : "Mark 2:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "The new piece would pull away and make the tear worse.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said no one sews a patch of unshrunk cloth on an old garment. (2:21)",
+    "reference" : "Mark 2:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "David, when he and his companions were hungry (1 Samuel 21:1-6).",
+    "options" : [
+      "Samuel",
+      "Elijah",
+      "David",
+      "Solomon"
+    ],
+    "prompt" : "Jesus reminded the Pharisees about which Old Testament figure eating the consecrated bread? (2:25-26)",
+    "reference" : "Mark 2:25-26",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The wine would burst the skins, so new wine goes into new wineskins.",
+    "options" : [
+      "Old wineskins",
+      "Clay jars from the potter",
+      "New wineskins",
+      "Stone pots"
+    ],
+    "prompt" : "Jesus said no one pours new wine into what? (2:22)",
+    "reference" : "Mark 2:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "He told the man, \"Stretch out your hand.\"",
+    "options" : [
+      "Healed a man's shriveled hand",
+      "Read from Isaiah",
+      "Drove out the money changers and the dove sellers",
+      "Taught about fasting"
+    ],
+    "prompt" : "What did Jesus do in the synagogue on the Sabbath in this chapter? (3:5)",
+    "reference" : "Mark 3:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He also gave them authority to drive out demons (3:15).",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus appointed the Twelve so that they might be with him and be sent out to preach. (3:14)",
+    "reference" : "Mark 3:14",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -380,310 +313,410 @@
     "chapter" : 3,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the sea with his disciples, and a great multitude followed him from Galilee, from Judea,”",
+    "lesson" : "Jesus answered the claim that he worked by Satan's power.",
     "options" : [
-      "Galilee"
+      "stand"
     ],
-    "prompt" : "Complete the quotation: “… the sea with his disciples, and a great multitude followed him from ____, from Judea,” (3:7, WEB)",
-    "reference" : "Mark 3",
+    "prompt" : "\"If a house is divided against itself, that house cannot ____\" (3:25).",
+    "reference" : "Mark 3:25",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Boanerges, which means \"sons of thunder.\"",
+    "options" : [
+      "Sons of Light",
+      "Fishers of people from the lake shore",
+      "Pillars of the church",
+      "Boanerges, Sons of Thunder"
+    ],
+    "prompt" : "What name did Jesus give James and John? (3:17)",
+    "reference" : "Mark 3:17",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “and it happened, as he sowed, some seed fell by the road, and the birds came and devoured it.”",
-    "options" : [
-      "seed"
-    ],
-    "prompt" : "Complete the quotation: “and it happened, as he sowed, some ____ fell by the road, and the birds came and devoured it.” (4:4, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 4,
+    "chapter" : 3,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies cares: “and the cares of this age, and the deceitfulness of riches, and the lusts of other things entering in choke the word, and it becomes unfruitful.”",
+    "lesson" : "They said, \"He is out of his mind.\" Crowds were so large he could not even eat (3:20).",
     "options" : [
-      "bears",
-      "cares",
-      "seeds",
-      "It's"
+      "They said he was out of his mind",
+      "They thought he needed rest after being ill for weeks",
+      "He owed money in Nazareth",
+      "Herod was searching for him"
     ],
-    "prompt" : "Which detail belongs in this passage: “and the ______ of this age, and the deceitfulness of riches, and the lusts of other things entering in choke the word, and it becomes unfruitful.”? (4:19, WEB)",
-    "reference" : "Mark 4",
+    "prompt" : "Why did Jesus' family go to take charge of him? (3:21)",
+    "reference" : "Mark 3:21",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 4,
+    "chapter" : 3,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “He said to them, \"Take heed what you hear. With whatever measure you measure, it will be measured to you, and more will be given to …” It says whatever, not deceitfulness.",
+    "lesson" : "They were watching to see if he would heal on the Sabbath.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “He said to them, \"Take heed what you hear. With deceitfulness measure you measure, it will be measured to you, and more will be given to …” (4:24, WEB)",
-    "reference" : "Mark 4",
+    "prompt" : "Jesus was angry and deeply distressed at the stubborn hearts of those watching him. (3:5)",
+    "reference" : "Mark 3:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 4:12 uses sins: “… hear, and not understand; lest perhaps they should turn again, and their sins should be forgiven them.'\"”",
-    "options" : [
-      "idolatry",
-      "wickedness",
-      "violence",
-      "sins"
-    ],
-    "prompt" : "Which word completes “… hear, and not understand; lest perhaps they should turn again, and their ______ should be forgiven them.'\"”? (4:12, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “There arose a great wind storm, and the waves beat into the boat, so much that the boat was already filled.”; the second reads “He awoke, and rebuked the wind, and said to the sea, \"Peace! Be still!\" The wind ceased, and there was a great calm.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "beat Peace"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “There arose a great wind storm, and the waves ____ into the boat, so much that the boat was already filled.” (4:37); “He awoke, and rebuked the wind, and said to the sea, \"! Be still!\" The wind ceased, and there was a great calm.” (4:39, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 28 reads “… earth bears fruit: first the blade, then the ear, then the full grain in the ear.”; verse 32 reads “… when it is sown, grows up, and becomes greater than all the herbs, and puts out great branches, so that the birds of the sky can …”. These establish the first and second answers respectively.",
-    "options" : [
-      "herbs; grain",
-      "honey; herbs",
-      "grain; less",
-      "grain; herbs"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… earth bears fruit: first the blade, then the ear, then the full ______ in the ear.” (4:28); “… when it is sown, grows up, and becomes greater than all the ______, and puts out great branches, so that the birds of the sky can …” (4:32, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… yielded fruit, growing up and increasing. Some brought forth thirty times, some sixty times, and some one hundred times as much.\"”",
-    "options" : [
-      "sixty"
-    ],
-    "prompt" : "Complete the quotation: “… yielded fruit, growing up and increasing. Some brought forth thirty times, some ____ times, and some one hundred times as much.\"” (4:8, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… by the road, where the word is sown; and when they have heard, immediately Satan comes, and takes away the word which has been sown in …” The missing terms belong in that order.",
-    "options" : [
-      "sown takes"
-    ],
-    "prompt" : "Supply the missing words in order: “… by the road, where the word is ____; and when they have heard, immediately Satan comes, and away the word which has been sown in …” (4:15, WEB)",
-    "reference" : "Mark 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Those who saw it declared to them how it happened to him who was possessed by demons, and about the pigs.” The missing terms belong in that order.",
-    "options" : [
-      "declared pigs"
-    ],
-    "prompt" : "Supply the missing words in order: “Those who saw it ____ to them how it happened to him who was possessed by demons, and about the .” (5:16, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… a loud voice, he said, \"What have I to do with you, Jesus, you Son of the Most High God? I adjure you by God, don't …”",
-    "options" : [
-      "Jesus"
-    ],
-    "prompt" : "Complete the quotation: “… a loud voice, he said, \"What have I to do with you, ____, you Son of the Most High God? I adjure you by God, don't …” (5:7, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “A certain woman, who had an issue of blood for twelve years,”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “A certain woman, who had an issue of blood for twelve years,” (5:25, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “because he had been often bound with fetters and chains, and the chains had been torn apart by him, and the fetters broken in pieces. Nobody …”",
-    "options" : [
-      "chains"
-    ],
-    "prompt" : "Complete the quotation: “because he had been often bound with fetters and ____, and the chains had been torn apart by him, and the fetters broken in pieces. Nobody …” (5:4, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “He allowed no one to follow him, except Peter, James, and John the brother of James.”; the second reads “Immediately the girl rose up, and walked, for she was twelve years old. They were amazed with great amazement.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "James twelve"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “He allowed no one to follow him, except Peter, ____, and John the brother of James.” (5:37); “Immediately the girl rose up, and walked, for she was years old. They were amazed with great amazement.” (5:42, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 5:13 uses thousand: “… came out and entered into the pigs. The herd of about two thousand rushed down the steep bank into the sea, and they were drowned in …”",
-    "options" : [
-      "nine",
-      "first",
-      "five",
-      "thousand"
-    ],
-    "prompt" : "Which word completes “… came out and entered into the pigs. The herd of about two ______ rushed down the steep bank into the sea, and they were drowned in …”? (5:13, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies gathered: “… over in the boat to the other side, a great multitude was gathered to him; and he was by the sea.”",
-    "options" : [
-      "gathered",
-      "touched",
-      "healed",
-      "declared"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… over in the boat to the other side, a great multitude was ______ to him; and he was by the sea.”? (5:21, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 29 reads “… flow of her blood was dried up, and she felt in her body that she was healed of her affliction.”; verse 34 reads “He said to her, \"Daughter, your faith has made you well. Go in peace, and be cured of your disease.\"”. These establish the first and second answers respectively.",
-    "options" : [
-      "suffered; faith",
-      "body; faith",
-      "body; strictly",
-      "faith; body"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… flow of her blood was dried up, and she felt in her ______ that she was healed of her affliction.” (5:29); “He said to her, \"Daughter, your ______ has made you well. Go in peace, and be cured of your disease.\"” (5:34, WEB)",
-    "reference" : "Mark 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 37 reads “… something to eat.\" They asked him, \"Shall we go and buy two hundred denarii worth of bread, and give them something to eat?\"”; verse 43 reads “They took up twelve baskets full of broken pieces and also of the fish.”. These establish the first and second answers respectively.",
-    "options" : [
-      "hundred; thousand",
-      "hundred; twelve",
-      "tenth; twelve",
-      "twelve; hundred"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… something to eat.\" They asked him, \"Shall we go and buy two ______ denarii worth of bread, and give them something to eat?\"” (6:37); “They took up ______ baskets full of broken pieces and also of the fish.” (6:43, WEB)",
-    "reference" : "Mark 6",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "mark",
-    "chapter" : 6,
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Up on a mountainside, where he called those he wanted.",
+    "options" : [
+      "Into the temple",
+      "Into a boat",
+      "Up on a mountainside",
+      "Into Simon's house in Capernaum"
+    ],
+    "prompt" : "Where did Jesus go to call and appoint the Twelve? (3:13)",
+    "reference" : "Mark 3:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus warned about blasphemy against the Holy Spirit (3:29).",
+    "options" : [
+      "Legion",
+      "A spirit of Elijah",
+      "The spirit of Herod",
+      "Beelzebul"
+    ],
+    "prompt" : "By whom did the teachers of the law say Jesus was possessed? (3:22)",
+    "reference" : "Mark 3:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Sleeping on a cushion in the stern. The disciples woke him.",
+    "options" : [
+      "Praying at the front of the boat",
+      "Sleeping on a cushion",
+      "Rowing with the disciples",
+      "Watching the waves"
+    ],
+    "prompt" : "What was Jesus doing in the boat when the storm came up? (4:38)",
+    "reference" : "Mark 4:38",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "A lamp goes on its stand, so what is hidden will be brought into the open.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said a lamp should be put under a bowl or a bed. (4:21)",
+    "reference" : "Mark 4:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The wind died down and it was completely calm.",
+    "options" : [
+      "still"
+    ],
+    "prompt" : "Jesus said to the waves, \"Quiet! Be ____!\" (4:39).",
+    "reference" : "Mark 4:39",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 4,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies king: “The king was exceedingly sorry, but for the sake of his oaths, and of his dinner guests, he didn't wish to refuse her.”",
+    "lesson" : "It sprouts and grows, though he does not know how. Only Mark tells this parable.",
     "options" : [
-      "princes",
-      "daughters",
-      "king",
-      "brother"
+      "Only when he waters it daily",
+      "Because he guards it at night",
+      "Though he does not know how",
+      "Only in rich soil near the river"
     ],
-    "prompt" : "Which detail belongs in this passage: “The ______ was exceedingly sorry, but for the sake of his oaths, and of his dinner guests, he didn't wish to refuse her.”? (6:26, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "In the parable of the growing seed, how does the seed grow? (4:26-27)",
+    "reference" : "Mark 4:26-27",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Who is this? Even the wind and the waves obey him! They were terrified.",
+    "options" : [
+      "Who is this? Even the wind and the waves obey him!",
+      "Teacher, why did you wait so long to help us when we were drowning?",
+      "Should we turn back to Capernaum before another storm comes?",
+      "Lord, will you teach us to command the wind and the sea too?"
+    ],
+    "prompt" : "What did the disciples ask after Jesus calmed the storm? (4:41)",
+    "reference" : "Mark 4:41",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "It is the smallest seed but becomes the largest of garden plants.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said the mustard seed grows into the smallest of all garden plants. (4:31-32)",
+    "reference" : "Mark 4:31-32",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "As soon as they hear it, Satan comes and takes away the word sown in them.",
+    "options" : [
+      "It is choked by thorns",
+      "It springs up quickly, then withers in the hot sun",
+      "It produces thirty times what was sown",
+      "Satan comes and takes the word away"
+    ],
+    "prompt" : "In Jesus' explanation of the sower, what happens to the seed along the path? (4:15)",
+    "reference" : "Mark 4:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Measured, and even more. Jesus told them to consider carefully what they hear.",
+    "options" : [
+      "given back",
+      "measured",
+      "returned",
+      "multiplied"
+    ],
+    "prompt" : "\"With the measure you use, it will be ______ to you\" (4:24).",
+    "reference" : "Mark 4:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Legion, \"for we are many.\"",
+    "options" : [
+      "Legion",
+      "Beelzebul",
+      "Abaddon",
+      "Nephilim"
+    ],
+    "prompt" : "What name did the impure spirit give when Jesus asked? (5:9)",
+    "reference" : "Mark 5:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Only Mark gives the number.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "About two thousand pigs rushed down the bank into the lake. (5:13)",
+    "reference" : "Mark 5:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Messengers had just said his daughter was dead.",
+    "options" : [
+      "believe"
+    ],
+    "prompt" : "Jesus told Jairus, \"Don't be afraid; just ____\" (5:36).",
+    "reference" : "Mark 5:36",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She stood up and began to walk around.",
+    "options" : [
+      "Seven",
+      "Ten",
+      "Twelve",
+      "Fifteen"
+    ],
+    "prompt" : "How old was Jairus's daughter? (5:42)",
+    "reference" : "Mark 5:42",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Talitha koum, which means \"Little girl, I say to you, get up!\"",
+    "options" : [
+      "Talitha koum",
+      "Ephphatha",
+      "Eloi, Eloi",
+      "Abba, Father"
+    ],
+    "prompt" : "What words did Jesus say to the girl? (5:41)",
+    "reference" : "Mark 5:41",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Jesus told him to go home and tell his family how much the Lord had done for him.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus let the man freed from the demons come with him in the boat. (5:18-19)",
+    "reference" : "Mark 5:18-19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "In the Decapolis, the region of ten cities. All the people were amazed.",
+    "options" : [
+      "In Jerusalem",
+      "In Capernaum",
+      "In the towns of Judea and Samaria",
+      "In the Decapolis"
+    ],
+    "prompt" : "Where did the healed man tell what Jesus had done for him? (5:20)",
+    "reference" : "Mark 5:20",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "She had spent all she had on doctors and only grown worse (5:26).",
+    "options" : [
+      "Eighteen years",
+      "Seven years",
+      "Twelve years",
+      "Thirty-eight years"
+    ],
+    "prompt" : "How long had the woman who touched Jesus' cloak been bleeding? (5:25)",
+    "reference" : "Mark 5:25",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Two by two, with authority over impure spirits.",
+    "options" : [
+      "Two by two",
+      "One by one",
+      "In groups of twelve",
+      "With seventy others"
+    ],
+    "prompt" : "How did Jesus send out the Twelve? (6:7)",
+    "reference" : "Mark 6:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He could not do many miracles there, except heal a few sick people. He was amazed at their lack of faith.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus did many miracles in his hometown. (6:5)",
+    "reference" : "Mark 6:5",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -691,29 +724,50 @@
     "chapter" : 6,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The verse reads, “Isn't this the carpenter, the son of Mary, and brother of James, Joses, Judas, and Simon? Aren't his sisters here with us?\" They were offended at …”",
+    "lesson" : "Jesus added, among his relatives and in his own home.",
     "options" : [
-      "Mary"
+      "town"
     ],
-    "prompt" : "Complete the quotation: “Isn't this the carpenter, the son of ____, and brother of James, Joses, Judas, and Simon? Aren't his sisters here with us?\" They were offended at …” (6:3, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "\"A prophet is not without honor except in his own ____\" (6:4).",
+    "reference" : "Mark 6:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They were to wear sandals but not an extra shirt (6:9).",
+    "options" : [
+      "Bread and a bag",
+      "Only a staff",
+      "Money in their belts",
+      "Two tunics"
+    ],
+    "prompt" : "What did Jesus tell the Twelve to take for the journey? (6:8)",
+    "reference" : "Mark 6:8",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
     "chapter" : 6,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “for Herod feared John, knowing that he was a righteous and holy man, and kept him safe. When he heard him, he did many things, and …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "John, whom he had beheaded, raised from the dead. Others thought he was Elijah or a prophet (6:15).",
     "options" : [
-      "John holy"
+      "John the Baptist, raised from the dead",
+      "Elijah, returned from heaven in fire",
+      "A prophet from long ago",
+      "A spy sent by Rome"
     ],
-    "prompt" : "Supply the missing words in order: “for Herod feared ____, knowing that he was a righteous and man, and kept him safe. When he heard him, he did many things, and …” (6:20, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "When Herod heard about Jesus, who did he think Jesus was? (6:16)",
+    "reference" : "Mark 6:16",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -721,1157 +775,1266 @@
     "chapter" : 6,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “He said to them, \"You come apart into a deserted place, and rest awhile.\" For there were many coming and going, and they had no leisure …”",
+    "lesson" : "They sat on the green grass.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “He said to them, \"You come apart into a deserted place, and rest awhile.\" For there were many coming and going, and they had no leisure …” (6:31, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "Before the feeding, the people sat down in groups of hundreds and fifties. (6:40)",
+    "reference" : "Mark 6:40",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
     "chapter" : 6,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… distressed in rowing, for the wind was contrary to them, about the fourth watch of the night he came to them, walking on the sea, and …”; the second reads “Wherever he entered, into villages, or into cities, or into the country, they laid the sick in the marketplaces, and begged him that they might touch …”. Keeping the details with their own passages gives the stated order.",
+    "format" : "multipleChoice",
+    "lesson" : "He saw them straining at the oars against the wind.",
     "options" : [
-      "fourth country"
+      "Shortly before dawn",
+      "Just after sunset",
+      "At midnight",
+      "Around the third hour of the night"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… distressed in rowing, for the wind was contrary to them, about the ____ watch of the night he came to them, walking on the sea, and …” (6:48); “Wherever he entered, into villages, or into cities, or into the , they laid the sick in the marketplaces, and begged him that they might touch …” (6:56, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "When did Jesus come to the disciples walking on the lake? (6:48)",
+    "reference" : "Mark 6:48",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
     "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Their hearts were hardened.",
+    "options" : [
+      "The loaves",
+      "The parables",
+      "The Sabbath",
+      "The temple tax"
+    ],
+    "prompt" : "Mark says the disciples were amazed because they had not understood about what? (6:52)",
+    "reference" : "Mark 6:52",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Food goes into the stomach, not the heart.",
+    "options" : [
+      "All foods clean",
+      "All days holy",
+      "All the law fulfilled",
+      "All people forgiven"
+    ],
+    "prompt" : "Mark says that when Jesus taught about what defiles a person, he declared what? (7:19)",
+    "reference" : "Mark 7:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "The child was lying on the bed, and the demon was gone.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The Syrophoenician woman went home and found her daughter healed. (7:29-30)",
+    "reference" : "Mark 7:29-30",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 7,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… they should take nothing for their journey, except a staff only: no bread, no wallet, no money in their purse,”",
+    "lesson" : "The deaf man's ears were opened and he spoke plainly.",
     "options" : [
-      "bread"
+      "opened"
     ],
-    "prompt" : "Complete the quotation: “… they should take nothing for their journey, except a staff only: no ____, no wallet, no money in their purse,” (6:8, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "Jesus said, \"Ephphatha!\" which means \"Be ____!\" (7:34).",
+    "reference" : "Mark 7:34",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "mark",
-    "chapter" : 6,
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Then he spit and touched the man's tongue.",
+    "options" : [
+      "Mud",
+      "Oil",
+      "His fingers",
+      "A cloth soaked in water"
+    ],
+    "prompt" : "What did Jesus put into the deaf man's ears? (7:33)",
+    "reference" : "Mark 7:33",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Corban, meaning devoted to God. Jesus said this nullified the word of God (7:13).",
+    "options" : [
+      "Hallel",
+      "Corban",
+      "Shema",
+      "Hosanna"
+    ],
+    "prompt" : "What word did people use to avoid helping their parents with their money? (7:11)",
+    "reference" : "Mark 7:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "These things defile a person, not unwashed hands.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said evil thoughts come from inside, out of a person's heart. (7:21)",
+    "reference" : "Mark 7:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The region of the Decapolis, near the Sea of Galilee.",
+    "options" : [
+      "Samaria",
+      "Judea",
+      "The villages around Jerusalem",
+      "The Decapolis"
+    ],
+    "prompt" : "In what region did Jesus heal the deaf man who could hardly talk? (7:31)",
+    "reference" : "Mark 7:31",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He even makes the deaf hear and the mute speak.",
+    "options" : [
+      "He has done everything well",
+      "We have never seen a prophet like Elijah",
+      "This man must be from God's temple",
+      "He is a danger to the people"
+    ],
+    "prompt" : "What did the people say after the deaf man was healed? (7:37)",
+    "reference" : "Mark 7:37",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 8,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Mark 6:14 uses Herod: “King Herod heard this, for his name had become known, and he said, \"John the Baptizer has risen from the dead, and therefore these powers are …”",
+    "lesson" : "They also had a few small fish.",
+    "options" : [
+      "Five",
+      "Twelve",
+      "Two",
+      "Seven"
+    ],
+    "prompt" : "How many loaves did the disciples have when Jesus fed the four thousand? (8:5)",
+    "reference" : "Mark 8:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "After the first touch the man saw dimly. After the second, he saw everything clearly.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus healed the blind man at Bethsaida all at once with a single touch. (8:23-25)",
+    "reference" : "Mark 8:23-25",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Jesus said this to the crowd and his disciples.",
+    "options" : [
+      "cross"
+    ],
+    "prompt" : "\"Whoever wants to be my disciple must deny themselves and take up their ____ and follow me\" (8:34).",
+    "reference" : "Mark 8:34",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Bright light only",
+      "The faces of his family standing nearby and crying for joy",
+      "People who looked like trees walking around",
+      "Shadows on the ground"
+    ],
+    "prompt" : "What did the blind man see after Jesus first touched him? (8:24)",
+    "reference" : "Mark 8:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Get behind me, Satan! You do not have in mind the concerns of God.",
+    "options" : [
+      "Blessed are you",
+      "Feed my lambs",
+      "Get behind me, Satan!",
+      "Your faith has saved you"
+    ],
+    "prompt" : "What did Jesus say to Peter after Peter rebuked him? (8:33)",
+    "reference" : "Mark 8:33",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He sighed deeply and said no sign would be given to this generation.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "When the Pharisees asked for a sign from heaven, Jesus gave them one. (8:11-12)",
+    "reference" : "Mark 8:11-12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "On the way to the villages around Caesarea Philippi.",
+    "options" : [
+      "Near Caesarea Philippi",
+      "In Bethsaida",
+      "In Capernaum",
+      "On the road down to Jericho"
+    ],
+    "prompt" : "Where were they when Peter said, \"You are the Messiah\"? (8:27-29)",
+    "reference" : "Mark 8:27-29",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The disciples thought he was talking about bread.",
+    "options" : [
+      "The Sadducees and Herod",
+      "The Romans",
+      "The Pharisees and Herod",
+      "The scribes"
+    ],
+    "prompt" : "In Mark, Jesus warned his disciples about the yeast of whom? (8:15)",
+    "reference" : "Mark 8:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "This is my Son, whom I love. Listen to him! Jesus later told them to tell no one until he had risen (9:9).",
+    "options" : [
+      "This is my Son, whom I love. Listen to him!",
+      "This is my servant Moses, who will lead you out of slavery",
+      "Go down and tell everyone what you have seen today",
+      "Build shelters here, for this is holy ground forever"
+    ],
+    "prompt" : "What did the voice from the cloud say at the transfiguration? (9:7)",
+    "reference" : "Mark 9:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Jesus then freed his son from the spirit.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The boy's father said, \"I do believe; help me overcome my unbelief!\" (9:24)",
+    "reference" : "Mark 9:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Jesus said this to the boy's father.",
+    "options" : [
+      "believes"
+    ],
+    "prompt" : "\"Everything is possible for one who ____\" (9:23).",
+    "reference" : "Mark 9:23",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus said anyone who wants to be first must be the very last and servant of all (9:35).",
+    "options" : [
+      "Who would pay the tax",
+      "Where to stay that night",
+      "Whether to go to Jerusalem",
+      "Who was the greatest"
+    ],
+    "prompt" : "What did the disciples argue about on the road? (9:34)",
+    "reference" : "Mark 9:34",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Some manuscripts add \"and fasting.\"",
+    "options" : [
+      "Prayer",
+      "Fasting for forty days",
+      "Calling on Elijah",
+      "Laying on of hands"
+    ],
+    "prompt" : "Jesus said this kind of spirit can come out only by what? (9:29)",
+    "reference" : "Mark 9:29",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He said, \"Do not stop him,\" for whoever is not against us is for us (9:40).",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus told the disciples to stop a man who was driving out demons in his name. (9:38-39)",
+    "reference" : "Mark 9:38-39",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "They will certainly not lose their reward.",
+    "options" : [
+      "Not lose their reward",
+      "Be counted among the twelve",
+      "Receive a hundred times as much",
+      "Inherit the land"
+    ],
+    "prompt" : "Jesus said anyone who gives you a cup of water in his name will do what? (9:41)",
+    "reference" : "Mark 9:41",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Salty. Jesus told them to have salt among themselves and be at peace with each other.",
+    "options" : [
+      "pure",
+      "useful",
+      "salty",
+      "white"
+    ],
+    "prompt" : "\"Salt is good, but if it loses its saltiness, how can you make it ______ again?\" (9:50)",
+    "reference" : "Mark 9:50",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Bartimaeus, the son of Timaeus.",
+    "options" : [
+      "Simon the Leper",
+      "Bartimaeus",
+      "Lazarus",
+      "Malchus"
+    ],
+    "prompt" : "What was the name of the blind beggar outside Jericho? (10:46)",
+    "reference" : "Mark 10:46",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He was indignant and said, \"Let the little children come to me.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus was pleased when the disciples turned away the people bringing children. (10:13-14)",
+    "reference" : "Mark 10:13-14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "",
+    "options" : [
+      "serve, and to give his life as a ransom for many"
+    ],
+    "prompt" : "\"For even the Son of Man did not come to be served, but to ____\" (10:45).",
+    "reference" : "Mark 10:45",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus looked at him and loved him. Only Mark records this.",
+    "options" : [
+      "He turned away",
+      "He looked at him and loved him",
+      "He laughed",
+      "He asked the man to sit down and eat with him"
+    ],
+    "prompt" : "What did Jesus do just before telling the rich man to sell everything? (10:21)",
+    "reference" : "Mark 10:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "To sit at his right and his left in his glory.",
+    "options" : [
+      "To sit at his right and left in his glory",
+      "To be given the keys of the kingdom of heaven forever",
+      "To call down fire on a village",
+      "To lead the disciples when Jesus went away"
+    ],
+    "prompt" : "What did James and John ask Jesus for? (10:37)",
+    "reference" : "Mark 10:37",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He answered, \"Rabbi, I want to see.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus asked Bartimaeus, \"What do you want me to do for you?\" (10:51)",
+    "reference" : "Mark 10:51",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The cup I drink, and be baptized with his baptism. He was speaking of his suffering.",
+    "options" : [
+      "The water of life",
+      "The new wine",
+      "The cup I drink",
+      "The bitter herbs"
+    ],
+    "prompt" : "Jesus asked James and John if they could drink what? (10:38)",
+    "reference" : "Mark 10:38",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 10,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He jumped to his feet and came to Jesus.",
+    "options" : [
+      "His staff",
+      "His begging bowl",
+      "His cloak",
+      "His sandals"
+    ],
+    "prompt" : "What did Bartimaeus throw aside when Jesus called him? (10:50)",
+    "reference" : "Mark 10:50",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Tied in the village ahead, a colt no one had ever ridden.",
+    "options" : [
+      "In the courtyard of the high priest",
+      "At the temple gate",
+      "By the Jordan",
+      "Tied in the village ahead"
+    ],
+    "prompt" : "Where did Jesus say the disciples would find the colt? (11:2)",
+    "reference" : "Mark 11:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They shouted, \"Hosanna!\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "People spread their cloaks and branches on the road as Jesus rode in. (11:8)",
+    "reference" : "Mark 11:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "He said this when they saw the withered fig tree.",
+    "options" : [
+      "God"
+    ],
+    "prompt" : "Jesus said to his disciples, \"Have faith in ____\" (11:22).",
+    "reference" : "Mark 11:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Bethany, with the Twelve.",
+    "options" : [
+      "Jericho",
+      "Emmaus",
+      "Bethany",
+      "Bethlehem"
+    ],
+    "prompt" : "Where did Jesus go to stay after visiting the temple that evening? (11:11)",
+    "reference" : "Mark 11:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "So that your Father in heaven may forgive you your sins.",
+    "options" : [
+      "Others will see you",
+      "Your prayers will be heard by everyone in the temple",
+      "You will be rewarded on earth",
+      "Your Father may forgive you your sins"
+    ],
+    "prompt" : "Jesus said to forgive when you stand praying so that what will happen? (11:25)",
+    "reference" : "Mark 11:25",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Jesus answered with a question of his own.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The chief priests asked Jesus by what authority he was doing these things. (11:28)",
+    "reference" : "Mark 11:28",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "They would not answer, so Jesus did not tell them either (11:33).",
+    "options" : [
+      "Moses'",
+      "John's",
+      "Elijah's",
+      "Peter's"
+    ],
+    "prompt" : "Jesus asked the leaders whose baptism was from heaven or of human origin? (11:30)",
+    "reference" : "Mark 11:30",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 11,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He quoted Isaiah 56:7.",
+    "options" : [
+      "All nations",
+      "The priests",
+      "Israel alone",
+      "The Levites and singers"
+    ],
+    "prompt" : "Jesus said God's house would be called a house of prayer for whom? (11:17)",
+    "reference" : "Mark 11:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Two very small copper coins, worth only a few cents.",
+    "options" : [
+      "A silver coin",
+      "A gold coin",
+      "Two very small copper coins",
+      "A full day's wage from her work in the market"
+    ],
+    "prompt" : "What did the poor widow put into the temple treasury? (12:42)",
+    "reference" : "Mark 12:42",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He said she put in more than all the others, because she gave all she had to live on.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said the widow gave less than everyone else. (12:43)",
+    "reference" : "Mark 12:43",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "It is the second greatest commandment.",
+    "options" : [
+      "yourself"
+    ],
+    "prompt" : "\"Love your neighbor as ____\" (12:31).",
+    "reference" : "Mark 12:31",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "It is only for the priests and Levites who serve in the temple courts",
+      "It cannot be done by anyone who has ever broken the Sabbath",
+      "It is more important than all burnt offerings and sacrifices",
+      "It matters less than keeping the food laws of Moses carefully"
+    ],
+    "prompt" : "What did the teacher of the law say about loving God and neighbor? (12:33)",
+    "reference" : "Mark 12:33",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "After that, no one dared ask him any more questions.",
+    "options" : [
+      "Go and do likewise",
+      "You are a hypocrite",
+      "You must first sell everything and give the money to the poor",
+      "You are not far from the kingdom of God"
+    ],
+    "prompt" : "What did Jesus say to that teacher of the law? (12:34)",
+    "reference" : "Mark 12:34",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He warned the crowd to watch out for them.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus praised the teachers of the law for their long robes and important seats. (12:38-39)",
+    "reference" : "Mark 12:38-39",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A vineyard, with a wall, a winepress and a watchtower.",
+    "options" : [
+      "A field of wheat",
+      "An olive grove",
+      "A vineyard",
+      "A fig orchard"
+    ],
+    "prompt" : "In the parable of the tenants, what did the man plant? (12:1)",
+    "reference" : "Mark 12:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 12,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He pointed to God speaking to Moses at the burning bush (12:26).",
+    "options" : [
+      "The faithful",
+      "The priests",
+      "The living",
+      "The prophets"
+    ],
+    "prompt" : "Jesus told the Sadducees that God is not the God of the dead but of whom? (12:27)",
+    "reference" : "Mark 12:27",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Look, Teacher! What massive stones! What magnificent buildings!\"",
+    "options" : [
+      "What massive stones!",
+      "It needs repairs",
+      "It is too small for the crowds",
+      "It will stand forever, like the hills around it"
+    ],
+    "prompt" : "What did one of the disciples say as they left the temple? (13:1)",
+    "reference" : "Mark 13:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He said it must first be preached to all nations.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said the gospel must first be preached only to Israel. (13:10)",
+    "reference" : "Mark 13:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Jesus repeated the call to watch.",
+    "options" : [
+      "alert"
+    ],
+    "prompt" : "\"Be on guard! Be ____! You do not know when that time will come\" (13:33).",
+    "reference" : "Mark 13:33",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They should not worry beforehand about what to say.",
+    "options" : [
+      "The apostles",
+      "An angel",
+      "The elders",
+      "The Holy Spirit"
+    ],
+    "prompt" : "Who did Jesus say would speak through believers when they are arrested? (13:11)",
+    "reference" : "Mark 13:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Peter, James, John and Andrew, on the Mount of Olives.",
+    "options" : [
+      "Matthew, Thomas, Philip and Thaddaeus",
+      "Judas, Simon, James and Bartholomew",
+      "Mary, Martha, Lazarus and Peter",
+      "Peter, James, John and Andrew"
+    ],
+    "prompt" : "Which four disciples asked Jesus privately about these things? (13:3)",
+    "reference" : "Mark 13:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Christians read the timeline of this chapter in different ways.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Jesus said no one knows the day or hour, not even the Son, but only the Father. (13:32)",
+    "reference" : "Mark 13:32",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "His servants, each with their assigned task, and he told the doorkeeper to keep watch.",
+    "options" : [
+      "His neighbors",
+      "His sons",
+      "The city guards",
+      "His servants"
+    ],
+    "prompt" : "In Jesus' story, whom did the man leaving home put in charge? (13:34)",
+    "reference" : "Mark 13:34",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 13,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The fig tree. When its leaves come out, you know summer is near.",
+    "options" : [
+      "The olive",
+      "The cedar",
+      "The palm",
+      "The fig"
+    ],
+    "prompt" : "Jesus told them to learn a lesson from which tree? (13:28)",
+    "reference" : "Mark 13:28",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "An alabaster jar of very expensive perfume made of pure nard.",
+    "options" : [
+      "An alabaster jar",
+      "A clay pot",
+      "A silver cup",
+      "A wooden box of spices"
+    ],
+    "prompt" : "What did the woman at Bethany break open to pour perfume on Jesus? (14:3)",
+    "reference" : "Mark 14:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They said it could have been sold for more than a year's wages and given to the poor.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Some said the perfume was worth very little. (14:5)",
+    "reference" : "Mark 14:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "\"Yet not what I will, but what you will.\"",
+    "options" : [
+      "cup"
+    ],
+    "prompt" : "\"Abba, Father, everything is possible for you. Take this ____ from me\" (14:36).",
+    "reference" : "Mark 14:36",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He asked Peter, \"Couldn't you keep watch for one hour?\"",
+    "options" : [
+      "The disciples praying",
+      "The disciples sleeping",
+      "Judas waiting alone",
+      "Soldiers at the gate"
+    ],
+    "prompt" : "What did Jesus find when he came back from praying in Gethsemane? (14:37)",
+    "reference" : "Mark 14:37",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A young man who had been following Jesus. Only Mark tells this, and he does not name him.",
+    "options" : [
+      "Peter",
+      "John",
+      "Joseph of Arimathea",
+      "A young man"
+    ],
+    "prompt" : "Who fled naked, leaving his linen garment behind, when Jesus was arrested? (14:51-52)",
+    "reference" : "Mark 14:51-52",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Many testified falsely, but their statements did not agree.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The witnesses who spoke against Jesus did not agree with each other. (14:56)",
+    "reference" : "Mark 14:56",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus had said Peter would disown him before the rooster crowed twice (14:30).",
+    "options" : [
+      "Twice",
+      "Once",
+      "Three times",
+      "Seven times"
+    ],
+    "prompt" : "In Mark's account, how many times did the rooster crow? (14:72)",
+    "reference" : "Mark 14:72",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 14,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"I am,\" and he spoke of the Son of Man coming on the clouds of heaven.",
+    "options" : [
+      "I am only a teacher",
+      "I am",
+      "My kingdom is not of this world",
+      "Why do you ask me?"
+    ],
+    "prompt" : "What did Jesus answer when the high priest asked, \"Are you the Messiah?\" (14:61-62)",
+    "reference" : "Mark 14:61-62",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "mark",
+    "chapter" : 15,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Pilate then had Jesus flogged and handed him over.",
     "options" : [
       "Simon",
-      "Gad",
-      "Herod",
-      "Sergius"
+      "Joseph",
+      "Barabbas",
+      "Judas the Galilean"
     ],
-    "prompt" : "Which word completes “King ______ heard this, for his name had become known, and he said, \"John the Baptizer has risen from the dead, and therefore these powers are …”? (6:14, WEB)",
-    "reference" : "Mark 6",
+    "prompt" : "Which prisoner did Pilate release to please the crowd? (15:15)",
+    "reference" : "Mark 15:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 7,
+    "chapter" : 15,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “He answered them, \"Well did Isaiah prophesy of you hypocrites, as it is written, 'This people honors me with their lips, But their heart is far …”",
-    "options" : [
-      "Isaiah"
-    ],
-    "prompt" : "Complete the quotation: “He answered them, \"Well did ____ prophesy of you hypocrites, as it is written, 'This people honors me with their lips, But their heart is far …” (7:6, WEB)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Moral defilement cannot be explained merely by external contact or food. Jesus names inner sources of evil actions. The emphasis belongs to His dispute about purity and does not make outward conduct morally unimportant.",
-    "options" : [
-      "Actions such as theft and deceit are morally neutral.",
-      "External ritual guarantees a faithful heart.",
-      "Every desire is automatically good.",
-      "Moral defilement cannot be explained merely by external contact or food."
-    ],
-    "prompt" : "What is the point of Jesus' account of what comes from the human heart? (7:14-23)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “There is nothing from outside of the man, that going into him can defile him; but the things which proceed out of the man are those …” The missing terms belong in that order.",
-    "options" : [
-      "outside defile"
-    ],
-    "prompt" : "Supply the missing words in order: “There is nothing from ____ of the man, that going into him can him; but the things which proceed out of the man are those …” (7:15, WEB)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 7:10 uses death: “… who speaks evil of father or mother, let him be put to death.'”",
-    "options" : [
-      "inheritance",
-      "death",
-      "redemption",
-      "life"
-    ],
-    "prompt" : "Which word completes “… who speaks evil of father or mother, let him be put to ______.'”? (7:10, WEB)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “covetings, wickedness, deceit, lustful desires, an evil eye, blasphemy, pride, and foolishness.” It says desires, not Pharisees.",
+    "lesson" : "They mocked him as king of the Jews.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “covetings, wickedness, deceit, lustful Pharisees, an evil eye, blasphemy, pride, and foolishness.” (7:22, WEB)",
-    "reference" : "Mark 7",
+    "prompt" : "The soldiers put a purple robe and a crown of thorns on Jesus. (15:17)",
+    "reference" : "Mark 15:17",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 7,
+    "chapter" : 15,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… don't eat unless they wash their hands and forearms, holding to the tradition of the elders.”",
+    "lesson" : "It was posted on the cross.",
     "options" : [
-      "tradition"
+      "JEWS"
     ],
-    "prompt" : "Complete the quotation: “… don't eat unless they wash their hands and forearms, holding to the ____ of the elders.” (7:3, WEB)",
-    "reference" : "Mark 7",
+    "prompt" : "The written charge against Jesus read: \"THE KING OF THE ____\" (15:26).",
+    "reference" : "Mark 15:26",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies understanding: “He said to them, \"Are you thus without understanding also? Don't you perceive that whatever goes into the man from outside can't defile him,”",
-    "options" : [
-      "understanding",
-      "hope",
-      "knowledge",
-      "love"
-    ],
-    "prompt" : "Which detail belongs in this passage: “He said to them, \"Are you thus without ______ also? Don't you perceive that whatever goes into the man from outside can't defile him,”? (7:18, WEB)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “He took him aside from the multitude, privately, and put his fingers into his ears, and he spat, and touched his tongue.”; the second reads “They were astonished beyond measure, saying, \"He has done all things well. He makes even the deaf hear, and the mute speak!\"”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "multitude measure"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “He took him aside from the ____, privately, and put his fingers into his ears, and he spat, and touched his tongue.” (7:33); “They were astonished beyond , saying, \"He has done all things well. He makes even the deaf hear, and the mute speak!\"” (7:37, WEB)",
-    "reference" : "Mark 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies five: “When I broke the five loaves among the five thousand, how many baskets full of broken pieces did you take up?\" They told him, \"Twelve.\"”",
-    "options" : [
-      "three",
-      "nineteen",
-      "five",
-      "forty"
-    ],
-    "prompt" : "Which detail belongs in this passage: “When I broke the ______ loaves among the five thousand, how many baskets full of broken pieces did you take up?\" They told him, \"Twelve.\"”? (8:19, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… loaves. Having given thanks, he broke them, and gave them to his disciples to serve, and they served the multitude.”",
-    "options" : [
-      "disciples"
-    ],
-    "prompt" : "Complete the quotation: “… loaves. Having given thanks, he broke them, and gave them to his ____ to serve, and they served the multitude.” (8:6, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 8:10 uses boat: “Immediately he entered into the boat with his disciples, and came into the region of Dalmanutha.”",
-    "options" : [
-      "Bethsaida",
-      "boat",
-      "blind",
-      "turning"
-    ],
-    "prompt" : "Which word completes “Immediately he entered into the ______ with his disciples, and came into the region of Dalmanutha.”? (8:10, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “They forgot to take bread; and they didn't have more than one loaf in the boat with them.” The missing terms belong in that order.",
-    "options" : [
-      "bread didn't"
-    ],
-    "prompt" : "Supply the missing words in order: “They forgot to take ____; and they have more than one loaf in the boat with them.” (8:14, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “But he, turning around, and seeing his disciples, rebuked Peter, and said, \"Get behind me, Satan! For you have in mind not the things of God, …”; the second reads “… Man also will be ashamed of him, when he comes in the glory of his Father with the holy angels.\"”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Peter glory"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “But he, turning around, and seeing his disciples, rebuked ____, and said, \"Get behind me, Satan! For you have in mind not the things of God, …” (8:33); “… Man also will be ashamed of him, when he comes in the of his Father with the holy angels.\"” (8:38, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… have compassion on the multitude, because they have stayed with me now three days, and have nothing to eat.”",
-    "options" : [
-      "three"
-    ],
-    "prompt" : "Complete the quotation: “… have compassion on the multitude, because they have stayed with me now ____ days, and have nothing to eat.” (8:2, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… brought him out of the village. When he had spit on his eyes, and laid his hands on him, he asked him if he saw anything.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… brought him out of the village. When he had spit on his eyes, and laid his hands on him, he asked him if he saw anything.” (8:23, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 27 reads “Jesus went out, with his disciples, into the villages of Caesarea Philippi. On the way he asked his disciples, \"Who do men say that I am?\"”; verse 31 reads “… must suffer many things, and be rejected by the elders, the chief priests, and the scribes, and be killed, and after three days rise again.”. These establish the first and second answers respectively.",
-    "options" : [
-      "priests; Caesarea",
-      "Caesarea; mother",
-      "Caesarea; priests",
-      "Bethsaida; priests"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Jesus went out, with his disciples, into the villages of ______ Philippi. On the way he asked his disciples, \"Who do men say that I am?\"” (8:27); “… must suffer many things, and be rejected by the elders, the chief ______, and the scribes, and be killed, and after three days rise again.” (8:31, WEB)",
-    "reference" : "Mark 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies tears: “Immediately the father of the child cried out with tears, \"I believe. Help my unbelief!\"”",
-    "options" : [
-      "tears",
-      "wastes",
-      "arms",
-      "throws"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Immediately the father of the child cried out with ______, \"I believe. Help my unbelief!\"”? (9:24, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… he foams at the mouth, and grinds his teeth, and wastes away. I asked your disciples to cast it out, and they weren't able.\"” The missing terms belong in that order.",
-    "options" : [
-      "wastes disciples"
-    ],
-    "prompt" : "Supply the missing words in order: “… he foams at the mouth, and grinds his teeth, and ____ away. I asked your to cast it out, and they weren't able.\"” (9:18, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… he had come into the house, his disciples asked him privately, \"Why couldn't we cast it out?\"” It says couldn't, not kept.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… he had come into the house, his disciples asked him privately, \"Why kept we cast it out?\"” (9:28, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “As they were coming down from the mountain, he charged them that they should tell no one what things they had seen, until after the Son …”",
-    "options" : [
-      "charged"
-    ],
-    "prompt" : "Complete the quotation: “As they were coming down from the mountain, he ____ them that they should tell no one what things they had seen, until after the Son …” (9:9, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 9:12 uses Elijah: “He said to them, \"Elijah indeed comes first, and restores all things. How is it written about the Son of Man, that he should suffer many …”",
-    "options" : [
-      "Jesus",
-      "Jeremiah",
-      "Philip",
-      "Elijah"
-    ],
-    "prompt" : "Which word completes “He said to them, \"______ indeed comes first, and restores all things. How is it written about the Son of Man, that he should suffer many …”? (9:12, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 33 reads “He came to Capernaum, and when he was in the house he asked them, \"What were you arguing among yourselves on the way?\"”; verse 38 reads “John said to him, \"Teacher, we saw someone who doesn't follow us casting out demons in your name; and we forbade him, because he doesn't follow …”. These establish the first and second answers respectively.",
-    "options" : [
-      "Caesarea; John",
-      "Capernaum; Gamaliel",
-      "Capernaum; John",
-      "John; Capernaum"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “He came to ______, and when he was in the house he asked them, \"What were you arguing among yourselves on the way?\"” (9:33); “______ said to him, \"Teacher, we saw someone who doesn't follow us casting out demons in your name; and we forbade him, because he doesn't follow …” (9:38, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… than having your two hands to go into Gehenna, into the unquenchable fire,”; the second reads “For everyone will be salted with fire, and every sacrifice will be seasoned with salt.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "fire sacrifice"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… than having your two hands to go into Gehenna, into the unquenchable ____,” (9:43); “For everyone will be salted with fire, and every will be seasoned with salt.” (9:49, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “After six days Jesus took with him Peter, James, and John, and brought them up onto a high mountain privately by themselves, and he was changed …”",
-    "options" : [
-      "Peter"
-    ],
-    "prompt" : "Complete the quotation: “After six days Jesus took with him ____, James, and John, and brought them up onto a high mountain privately by themselves, and he was changed …” (9:2, WEB)",
-    "reference" : "Mark 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Greatness among them takes the form of service, following His own self-giving mission. Jesus contrasts their community with rulers who dominate. The course's account of church life likewise centers servanthood rather than status or control.",
-    "options" : [
-      "Greatness among them takes the form of service, following His own self-giving mission.",
-      "Disciples should copy domineering rulers.",
-      "Serving others prevents anyone from following Jesus.",
-      "Status is the only sign of faithfulness."
-    ],
-    "prompt" : "How does Jesus redefine greatness in response to the disciples' ambition? (10:35-45)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “and the two will become one flesh,' so that they are no longer two, but one flesh.”",
-    "options" : [
-      "two"
-    ],
-    "prompt" : "Complete the quotation: “and the ____ will become one flesh,' so that they are no longer two, but one flesh.” (10:8, WEB)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 35 reads “James and John, the sons of Zebedee, came near to him, saying, \"Teacher, we want you to do for us whatever we will ask.\"”; verse 39 reads “… the cup that I drink, and you shall be baptized with the baptism that I am baptized with;”. These establish the first and second answers respectively.",
-    "options" : [
-      "John; Jericho",
-      "baptism; John",
-      "Jesus; baptism",
-      "John; baptism"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “James and ______, the sons of Zebedee, came near to him, saying, \"Teacher, we want you to do for us whatever we will ask.\"” (10:35); “… the cup that I drink, and you shall be baptized with the ______ that I am baptized with;” (10:39, WEB)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 10:14 uses Kingdom: “… the little children to come to me! Don't forbid them, for the Kingdom of God belongs to such as these.”",
-    "options" : [
-      "youth",
-      "sight",
-      "indeed",
-      "Kingdom"
-    ],
-    "prompt" : "Which word completes “… the little children to come to me! Don't forbid them, for the ______ of God belongs to such as these.”? (10:14, WEB)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 10,
+    "chapter" : 15,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “You know the commandments: 'Do not murder,' 'Do not commit adultery,' 'Do not steal,' 'Do not give false testimony,' 'Do not defraud,' 'Honor your father and …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "Mark's first readers may have known them.",
     "options" : [
-      "commandments testimony"
+      "Lazarus and his two sisters",
+      "James and John",
+      "Peter and Andrew",
+      "Alexander and Rufus"
     ],
-    "prompt" : "Supply the missing words in order: “You know the ____: 'Do not murder,' 'Do not commit adultery,' 'Do not steal,' 'Do not give false ,' 'Do not defraud,' 'Honor your father and …” (10:19, WEB)",
-    "reference" : "Mark 10",
+    "prompt" : "Simon of Cyrene was the father of whom? (15:21)",
+    "reference" : "Mark 15:21",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 15,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"My God, my God, why have you forsaken me?\" from Psalm 22:1.",
+    "options" : [
+      "Talitha koum",
+      "Ephphatha",
+      "Abba, Father, take this cup",
+      "Eloi, Eloi, lema sabachthani?"
+    ],
+    "prompt" : "Which Aramaic words did Jesus cry out on the cross? (15:34)",
+    "reference" : "Mark 15:34",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “They said, \"Moses allowed a certificate of divorce to be written, and to divorce her.\"”",
-    "options" : [
-      "Moses"
-    ],
-    "prompt" : "Complete the quotation: “They said, \"____ allowed a certificate of divorce to be written, and to divorce her.\"” (10:4, WEB)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 10,
+    "chapter" : 15,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… children, and land, with persecutions; and in the age to come eternal life.”",
+    "lesson" : "He was a member of the Council waiting for the kingdom of God.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… children, and land, with persecutions; and in the age to come eternal life.” (10:30, WEB)",
-    "reference" : "Mark 10",
+    "prompt" : "Joseph of Arimathea went boldly to Pilate and asked for Jesus' body. (15:43)",
+    "reference" : "Mark 15:43",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies disciples: “The disciples were amazed at his words. But Jesus answered again, \"Children, how hard is it for those who trust in riches to enter into the …”",
-    "options" : [
-      "scribes",
-      "Pharisees",
-      "rulers",
-      "disciples"
-    ],
-    "prompt" : "Which detail belongs in this passage: “The ______ were amazed at his words. But Jesus answered again, \"Children, how hard is it for those who trust in riches to enter into the …”? (10:24, WEB)",
-    "reference" : "Mark 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Seeing a fig tree afar off having leaves, he came to see if perhaps he might find anything on it. When he came to it, he …” The missing terms belong in that order.",
-    "options" : [
-      "Seeing fig"
-    ],
-    "prompt" : "Supply the missing words in order: “____ a tree afar off having leaves, he came to see if perhaps he might find anything on it. When he came to it, he …” (11:13, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies temple: “They came to Jerusalem, and Jesus entered into the temple, and began to throw out those who sold and those who bought in the temple, and …”",
-    "options" : [
-      "tower",
-      "table",
-      "lampstand",
-      "temple"
-    ],
-    "prompt" : "Which detail belongs in this passage: “They came to Jerusalem, and Jesus entered into the ______, and began to throw out those who sold and those who bought in the temple, and …”? (11:15, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “They brought the young donkey to Jesus, and threw their garments on it, and Jesus sat on it.”",
-    "options" : [
-      "Jesus"
-    ],
-    "prompt" : "Complete the quotation: “They brought the young donkey to ____, and threw their garments on it, and Jesus sat on it.” (11:7, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 23 reads “… taken up and cast into the sea,' and doesn't doubt in his heart, but believes that what he says is happening; he shall have whatever he …”; verse 25 reads “… that your Father, who is in heaven, may also forgive you your transgressions.”. These establish the first and second answers respectively.",
-    "options" : [
-      "hand; transgressions",
-      "heart; transgressions",
-      "transgressions; heart",
-      "heart; iniquity"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… taken up and cast into the sea,' and doesn't doubt in his ______, but believes that what he says is happening; he shall have whatever he …” (11:23); “… that your Father, who is in heaven, may also forgive you your ______.” (11:25, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “The chief priests and the scribes heard it, and sought how they might destroy him. For they feared him, because all the multitude was astonished at …” It says priests, not daughters.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “The chief daughters and the scribes heard it, and sought how they might destroy him. For they feared him, because all the multitude was astonished at …” (11:18, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 11:10 uses David: “Blessed is the kingdom of our father David that is coming in the name of the Lord! Hosanna in the highest!\"”",
-    "options" : [
-      "David",
-      "Hannah",
-      "Thaddaeus",
-      "Lazarus"
-    ],
-    "prompt" : "Which word completes “Blessed is the kingdom of our father ______ that is coming in the name of the Lord! Hosanna in the highest!\"”? (11:10, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “and said to them, \"Go your way into the village that is opposite you. Immediately as you enter into it, you will find a young donkey …”",
-    "options" : [
-      "way"
-    ],
-    "prompt" : "Complete the quotation: “and said to them, \"Go your ____ into the village that is opposite you. Immediately as you enter into it, you will find a young donkey …” (11:2, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 11,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Jesus said to them, \"I will ask you one question. Answer me, and I will tell you by what authority I do these things.”; the second reads “If we should say, 'From men'\"--they feared the people, for all held John to really be a prophet.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "ask John"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Jesus said to them, \"I will ____ you one question. Answer me, and I will tell you by what authority I do these things.” (11:29); “If we should say, 'From men'\"--they feared the people, for all held to really be a prophet.” (11:32, WEB)",
-    "reference" : "Mark 11",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Jesus answered them, \"Render to Caesar the things that are Caesar's, and to God the things that are God's.\" They marveled greatly at him.” The missing terms belong in that order.",
-    "options" : [
-      "Jesus Caesar's"
-    ],
-    "prompt" : "Supply the missing words in order: “____ answered them, \"Render to Caesar the things that are , and to God the things that are God's.\" They marveled greatly at him.” (12:17, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “Again, he sent another servant to them; and they threw stones at him, wounded him in the head, and sent him away shamefully treated.”",
-    "options" : [
-      "servant"
-    ],
-    "prompt" : "Complete the quotation: “Again, he sent another ____ to them; and they threw stones at him, wounded him in the head, and sent him away shamefully treated.” (12:4, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… dead, that they are raised; haven't you read in the book of Moses, about the Bush, how God spoke to him, saying, 'I am the God …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… dead, that they are raised; haven't you read in the book of Moses, about the Bush, how God spoke to him, saying, 'I am the God …” (12:26, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… teaching he said to them, \"Beware of the scribes, who like to walk in long robes, and to get greetings in the marketplaces,”; the second reads “A poor widow came, and she cast in two small brass coins, which equal a quadrans coin.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "walk brass"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… teaching he said to them, \"Beware of the scribes, who like to ____ in long robes, and to get greetings in the marketplaces,” (12:38); “A poor widow came, and she cast in two small coins, which equal a quadrans coin.” (12:42, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 12:12 uses parable: “… but they feared the multitude; for they perceived that he spoke the parable against them. They left him, and went away.”",
-    "options" : [
-      "seize",
-      "parable",
-      "strength",
-      "synagogues"
-    ],
-    "prompt" : "Which word completes “… but they feared the multitude; for they perceived that he spoke the ______ against them. They left him, and went away.”? (12:12, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 30 reads “you shall love the Lord your God with all your heart, and with all your soul, and with all your mind, and with all your strength.' …”; verse 33 reads “… neighbor as himself, is more important than all whole burnt offerings and sacrifices.\"”. These establish the first and second answers respectively.",
-    "options" : [
-      "anger; sacrifices",
-      "love; sacrifices",
-      "love; marvelous",
-      "sacrifices; love"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “you shall ______ the Lord your God with all your heart, and with all your soul, and with all your mind, and with all your strength.' …” (12:30); “… neighbor as himself, is more important than all whole burnt offerings and ______.\"” (12:33, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies second: “The second took her, and died, leaving no children behind him. The third likewise;”",
-    "options" : [
-      "nine",
-      "third",
-      "sixteen",
-      "second"
-    ],
-    "prompt" : "Which detail belongs in this passage: “The ______ took her, and died, leaving no children behind him. The third likewise;”? (12:21, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 12,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… among themselves, 'This is the heir. Come, let's kill him, and the inheritance will be ours.'”",
-    "options" : [
-      "inheritance"
-    ],
-    "prompt" : "Complete the quotation: “… among themselves, 'This is the heir. Come, let's kill him, and the ____ will be ours.'” (12:7, WEB)",
-    "reference" : "Mark 12",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Stay alert and watch rather than claim to know the unknown time. Jesus distinguishes the call to readiness from possession of a date. Interpretations of the surrounding events differ, but the command to watch is explicit.",
-    "options" : [
-      "Assume no one can be called to account.",
-      "Calculate a date and suspend all ordinary duties.",
-      "Stay alert and watch rather than claim to know the unknown time.",
-      "Treat uncertainty as permission for indifference."
-    ],
-    "prompt" : "What response to uncertainty is repeated near the chapter's end? (13:28-37)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “But when you see the abomination of desolation, spoken of by Daniel the prophet, standing where it ought not (let the reader understand), then let those …” The missing terms belong in that order.",
-    "options" : [
-      "Daniel standing"
-    ],
-    "prompt" : "Supply the missing words in order: “But when you see the abomination of desolation, spoken of by ____ the prophet, where it ought not (let the reader understand), then let those …” (13:14, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 13:11 uses Spirit: “… that hour. For it is not you who speak, but the Holy Spirit.”",
-    "options" : [
-      "standing",
-      "midnight",
-      "Spirit",
-      "deliver"
-    ],
-    "prompt" : "Which word completes “… that hour. For it is not you who speak, but the Holy ______.”? (13:11, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 25 reads “the stars will be falling from the sky, and the powers that are in the heavens will be shaken.”; verse 28 reads “… tree, learn this parable. When the branch has now become tender, and puts forth its leaves, you know that the summer is near;”. These establish the first and second answers respectively.",
-    "options" : [
-      "powers; clouds",
-      "puts; powers",
-      "puts; puts",
-      "powers; puts"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “the stars will be falling from the sky, and the ______ that are in the heavens will be shaken.” (13:25); “… tree, learn this parable. When the branch has now become tender, and ______ forth its leaves, you know that the summer is near;” (13:28, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “For nation will rise against nation, and kingdom against kingdom. There will be earthquakes in various places. There will be famines and troubles. These things are …”",
-    "options" : [
-      "nation"
-    ],
-    "prompt" : "Complete the quotation: “For ____ will rise against nation, and kingdom against kingdom. There will be earthquakes in various places. There will be famines and troubles. These things are …” (13:8, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… and will show signs and wonders, that they may lead astray, if possible, even the chosen ones.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… and will show signs and wonders, that they may lead astray, if possible, even the chosen ones.” (13:22, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies never: “… from the beginning of the creation which God created until now, and never will be.”",
-    "options" : [
-      "never",
-      "picked",
-      "Holy",
-      "doors"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… from the beginning of the creation which God created until now, and ______ will be.”? (13:19, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 13,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “As he sat on the Mount of Olives opposite the temple, Peter, James, John, and Andrew asked him privately,”",
-    "options" : [
-      "Peter"
-    ],
-    "prompt" : "Complete the quotation: “As he sat on the Mount of Olives opposite the temple, ____, James, John, and Andrew asked him privately,” (13:3, WEB)",
-    "reference" : "Mark 13",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies James: “He took with him Peter, James, and John, and began to be greatly troubled and distressed.”",
-    "options" : [
-      "Micah",
-      "Matthew",
-      "James",
-      "Rhoda"
-    ],
-    "prompt" : "Which detail belongs in this passage: “He took with him Peter, ______, and John, and began to be greatly troubled and distressed.”? (14:33, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 47 reads “… one of those who stood by drew his sword, and struck the servant of the high priest, and cut off his ear.”; verse 55 reads “… and the whole council sought witnesses against Jesus to put him to death, and found none.”. These establish the first and second answers respectively.",
-    "options" : [
-      "servant; thanksgiving",
-      "servant; death",
-      "death; servant",
-      "servants; death"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… one of those who stood by drew his sword, and struck the ______ of the high priest, and cut off his ear.” (14:47); “… and the whole council sought witnesses against Jesus to put him to ______, and found none.” (14:55, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Mark 14:18 uses Jesus: “As they sat and were eating, Jesus said, \"Most assuredly I tell you, one of you will betray me -- he who eats with me.\"”",
-    "options" : [
-      "Diotrephes",
-      "Gallio",
-      "Jesus",
-      "Ananias"
-    ],
-    "prompt" : "Which word completes “As they sat and were eating, ______ said, \"Most assuredly I tell you, one of you will betray me -- he who eats with me.\"”? (14:18, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… will be made to stumble because of me tonight, for it is written, 'I will strike the shepherd, and the sheep will be scattered.'” The missing terms belong in that order.",
-    "options" : [
-      "tonight shepherd"
-    ],
-    "prompt" : "Supply the missing words in order: “… will be made to stumble because of me ____, for it is written, 'I will strike the , and the sheep will be scattered.'” (14:27, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “While he was at Bethany, in the house of Simon the leper, as he sat at the table, a woman came having an alabaster jar of …”",
-    "options" : [
-      "Bethany"
-    ],
-    "prompt" : "Complete the quotation: “While he was at ____, in the house of Simon the leper, as he sat at the table, a woman came having an alabaster jar of …” (14:3, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Jesus said, \"I AM. You will see the Son of Man sitting at the right hand of Power, and coming with the clouds of the sky.\"”; the second reads “… it. After a little while again those who stood by said to Peter, \"You truly are one of them, for you are a Galilean, and your …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "sitting Peter"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Jesus said, \"I AM. You will see the Son of Man ____ at the right hand of Power, and coming with the clouds of the sky.\"” (14:62); “… it. After a little while again those who stood by said to , \"You truly are one of them, for you are a Galilean, and your …” (14:70, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “On the first day of unleavened bread, when they sacrificed the Passover, his disciples asked him, \"Where do you want us to go and make ready …”",
-    "options" : [
-      "bread"
-    ],
-    "prompt" : "Complete the quotation: “On the first day of unleavened ____, when they sacrificed the Passover, his disciples asked him, \"Where do you want us to go and make ready …” (14:12, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 14,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… third time, and said to them, \"Sleep on now, and take your rest. It is enough. The hour has come. Behold, the Son of Man is …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… third time, and said to them, \"Sleep on now, and take your rest. It is enough. The hour has come. Behold, the Son of Man is …” (14:41, WEB)",
-    "reference" : "Mark 14",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "mark",
     "chapter" : 15,
-    "difficulty" : "easy",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Mark 15:15 uses Pilate: “Pilate, wishing to please the multitude, released Barabbas to them, and handed over Jesus, when he had flogged him, to be crucified.”",
+    "lesson" : "The centurion who stood in front of Jesus and saw how he died.",
     "options" : [
-      "Israel",
-      "Rachel",
       "Pilate",
-      "Euodia"
+      "A thief",
+      "The centurion",
+      "Joseph of Arimathea"
     ],
-    "prompt" : "Which word completes “______, wishing to please the multitude, released Barabbas to them, and handed over Jesus, when he had flogged him, to be crucified.”? (15:15, WEB)",
-    "reference" : "Mark 15",
+    "prompt" : "Who said, \"Surely this man was the Son of God!\"? (15:39)",
+    "reference" : "Mark 15:39",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 15,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “There was one called Barabbas, bound with those who had made insurrection, men who in the insurrection had committed murder.”",
-    "options" : [
-      "men"
-    ],
-    "prompt" : "Complete the quotation: “There was one called Barabbas, bound with those who had made insurrection, ____ who in the insurrection had committed murder.” (15:7, WEB)",
-    "reference" : "Mark 15",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 15,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “They clothed him with purple, and weaving a crown of thorns, they put it on him.” The missing terms belong in that order.",
-    "options" : [
-      "clothed thorns"
-    ],
-    "prompt" : "Supply the missing words in order: “They ____ him with purple, and weaving a crown of , they put it on him.” (15:17, WEB)",
-    "reference" : "Mark 15",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1879,213 +2042,153 @@
     "chapter" : 15,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 32 reads “Let the Christ, the King of Israel, now come down from the cross, that we may see and believe him.\" Those who were crucified with him …”; verse 36 reads “… it to him to drink, saying, \"Let him be. Let's see whether Elijah comes to take him down.\"”. These establish the first and second answers respectively.",
+    "lesson" : "Mary Magdalene, Mary the mother of James and Joses, and Salome.",
     "options" : [
-      "Israel; Elijah",
-      "Elijah; Israel",
-      "Israel; Abel",
-      "Peter; Elijah"
+      "Mary Magdalene and Salome",
+      "Martha and Mary of Bethany",
+      "Elizabeth and Anna from the temple courts",
+      "Joanna and Susanna"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Let the Christ, the King of ______, now come down from the cross, that we may see and believe him.\" Those who were crucified with him …” (15:32); “… it to him to drink, saying, \"Let him be. Let's see whether ______ comes to take him down.\"” (15:36, WEB)",
-    "reference" : "Mark 15",
+    "prompt" : "Which women watched from a distance? (15:40)",
+    "reference" : "Mark 15:40",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 16,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Spices, so they might anoint Jesus' body.",
+    "options" : [
+      "Spices",
+      "Linen cloths",
+      "Flowers",
+      "Oil lamps"
+    ],
+    "prompt" : "What did the women bring to the tomb? (16:1)",
+    "reference" : "Mark 16:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 16,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "The very large stone had been rolled away.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "When the women arrived, the stone was still in place. (16:4)",
+    "reference" : "Mark 16:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "mark",
+    "chapter" : 16,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "\"See the place where they laid him.\"",
+    "options" : [
+      "here"
+    ],
+    "prompt" : "\"He has risen! He is not ____\" (16:6).",
+    "reference" : "Mark 16:6",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "mark",
-    "chapter" : 15,
+    "chapter" : 16,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies cross: “… Alexander and Rufus, to go with them, that he might bear his cross.”",
+    "lesson" : "He was sitting on the right side.",
     "options" : [
-      "always",
-      "garments",
-      "cross",
-      "scribes"
+      "A purple robe",
+      "Armor",
+      "A white robe",
+      "A crown"
     ],
-    "prompt" : "Which detail belongs in this passage: “… Alexander and Rufus, to go with them, that he might bear his ______.”? (15:21, WEB)",
-    "reference" : "Mark 15",
+    "prompt" : "What was the young man in the tomb wearing? (16:5)",
+    "reference" : "Mark 16:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 15,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “Immediately in the morning the chief priests, with the elders and scribes, and the whole council, held a consultation, and bound Jesus, and carried him away, …”",
-    "options" : [
-      "priests"
-    ],
-    "prompt" : "Complete the quotation: “Immediately in the morning the chief ____, with the elders and scribes, and the whole council, held a consultation, and bound Jesus, and carried him away, …” (15:1, WEB)",
-    "reference" : "Mark 15",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 15,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “There were also women watching from afar, among whom were both Mary Magdalene, and Mary the mother of James the less and of Joses, and Salome;”; the second reads “… bought a linen cloth, and taking him down, wound him in the linen cloth, and laid him in a tomb which had been cut out of …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Mary linen"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “There were also women watching from afar, among whom were both ____ Magdalene, and Mary the mother of James the less and of Joses, and Salome;” (15:40); “… bought a linen cloth, and taking him down, wound him in the cloth, and laid him in a tomb which had been cut out of …” (15:46, WEB)",
-    "reference" : "Mark 15",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 15,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “With him they crucified two robbers; one on his right hand, and one on his left.” It says two, not thirteen.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “With him they crucified thirteen robbers; one on his right hand, and one on his left.” (15:27, WEB)",
-    "reference" : "Mark 15",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "mark",
     "chapter" : 16,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Distinguish the resurrection announcement in verses 1-8 from the disputed status of verses 9-20. Major Bible editions flag the longer ending because significant early witnesses lack it. Its distinctive signs should not alone establish a practice such as deliberately handling deadly snakes.",
-    "options" : [
-      "Read the signs as a command to seek danger.",
-      "Distinguish the resurrection announcement in verses 1-8 from the disputed status of verses 9-20.",
-      "Ignore every manuscript note as if all copies are identical.",
-      "Assume the resurrection announcement occurs only after verse 9."
-    ],
-    "prompt" : "How should a reader handle the manuscript note attached to the longer ending? (16:1-20)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 16,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 2 reads “Very early on the first day of the week, they came to the tomb when the sun had risen.”; verse 3 reads “… themselves, \"Who will roll away the stone from the door of the tomb for us?\"”. These establish the first and second answers respectively.",
-    "options" : [
-      "tomb; first",
-      "first; tomb",
-      "first; stone",
-      "fourth; tomb"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Very early on the ______ day of the week, they came to the tomb when the sun had risen.” (16:2); “… themselves, \"Who will roll away the stone from the door of the ______ for us?\"” (16:3, WEB)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 16,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… out, and fled from the tomb, for trembling and astonishment had come on them. They said nothing to anyone; for they were afraid.” The missing terms belong in that order.",
-    "options" : [
-      "fled afraid"
-    ],
-    "prompt" : "Supply the missing words in order: “… out, and ____ from the tomb, for trembling and astonishment had come on them. They said nothing to anyone; for they were .” (16:8, WEB)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "mark",
-    "chapter" : 16,
-    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Mark 16:6 uses Jesus: “He said to them, \"Don't be amazed. You seek Jesus, the Nazarene, who has been crucified. He has risen. He is not here. Behold, the place …”",
+    "lesson" : "\"Go, tell his disciples and Peter.\"",
     "options" : [
-      "Boaz",
-      "Jesus",
-      "Dorcas",
-      "Onesimus"
-    ],
-    "prompt" : "Which word completes “He said to them, \"Don't be amazed. You seek ______, the Nazarene, who has been crucified. He has risen. He is not here. Behold, the place …”? (16:6, WEB)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 16,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the tomb, they saw a young man sitting on the right side, dressed in a white robe, and they were amazed.”",
-    "options" : [
-      "dressed"
-    ],
-    "prompt" : "Complete the quotation: “… the tomb, they saw a young man sitting on the right side, ____ in a white robe, and they were amazed.” (16:5, WEB)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 16,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… it was very big. Looking up, they saw that the stone was rolled back.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… it was very big. Looking up, they saw that the stone was rolled back.” (16:4, WEB)",
-    "reference" : "Mark 16",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "mark",
-    "chapter" : 16,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “When the Sabbath was past, Mary Magdalene, and Mary the mother of James, and Salome, bought spices, that they might come and anoint him.”",
-    "options" : [
+      "John",
+      "Peter",
+      "Thomas",
       "James"
     ],
-    "prompt" : "Complete the quotation: “When the Sabbath was past, Mary Magdalene, and Mary the mother of ____, and Salome, bought spices, that they might come and anoint him.” (16:1, WEB)",
-    "reference" : "Mark 16",
+    "prompt" : "Which disciple did the young man mention by name? (16:7)",
+    "reference" : "Mark 16:7",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "mark",
     "chapter" : 16,
     "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies disciples: “But go, tell his disciples and Peter, 'He goes before you into Galilee. There you will see him, as he said to you.'\"”",
+    "format" : "trueFalse",
+    "lesson" : "They said nothing to anyone, because they were afraid. The earliest manuscripts end here; verses 9-20 appear in others, and scholars discuss which ending is original.",
     "options" : [
-      "disciples",
-      "spices",
-      "Jesus",
-      "goes"
+      "True",
+      "False"
     ],
-    "prompt" : "Which detail belongs in this passage: “But go, tell his ______ and Peter, 'He goes before you into Galilee. There you will see him, as he said to you.'\"”? (16:7, WEB)",
-    "reference" : "Mark 16",
+    "prompt" : "In 16:8, the women ran and told everyone right away. (16:8)",
+    "reference" : "Mark 16:8",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "mark",
+    "chapter" : 16,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Joyful, calm and ready to sing",
+      "Trembling and bewildered",
+      "Angry",
+      "Proud"
+    ],
+    "prompt" : "How did the women feel as they fled from the tomb? (16:8)",
+    "reference" : "Mark 16:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "mark",
+    "chapter" : 16,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"There you will see him, just as he told you.\"",
+    "options" : [
+      "Jerusalem",
+      "Bethany",
+      "Emmaus",
+      "Galilee"
+    ],
+    "prompt" : "Where did the young man say Jesus was going ahead of them? (16:7)",
+    "reference" : "Mark 16:7",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

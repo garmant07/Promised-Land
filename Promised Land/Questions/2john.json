@@ -1,36 +1,37 @@
 [
   {
+    "answer" : 2,
+    "bookID" : "2john",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman law",
+      "Temple gold",
+      "Truth",
+      "Caesar's name"
+    ],
+    "prompt" : "John says he loves the chosen lady and her children in what? (1:1)",
+    "reference" : "2 John 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
     "answer" : 0,
     "bookID" : "2john",
     "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “This is love, that we should walk according to his commandments. This is the commandment, even as you heard from the beginning, that you should walk …” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "commandments commandment"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “This is love, that we should walk according to his ____. This is the , even as you heard from the beginning, that you should walk …” (1:6, WEB)",
-    "reference" : "2 John 1",
+    "prompt" : "John says he has great joy in finding some of her children walking in the truth. (1:4)",
+    "reference" : "2 John 1:4",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "2john",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Love and truth are held together, and hospitality must not become support for teaching that rejects the confessed Christ. The warning concerns a specific kind of teacher and message. It is not a general command to be cruel to strangers or to people from a different ethnicity.",
-    "options" : [
-      "Love requires endorsing every teaching equally.",
-      "The instruction is a ban on helping any stranger in need.",
-      "Truth is declared irrelevant to the community's life.",
-      "Love and truth are held together, and hospitality must not become support for teaching that rejects the confessed Christ."
-    ],
-    "prompt" : "How does the refusal to support deceiving teachers relate to the letter's command to love? (1:4-11)",
-    "reference" : "2 John 1",
-    "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -38,14 +39,50 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The verse reads, “Grace, mercy, and peace will be with us, from God the Father, and from the Lord Jesus Christ, the Son of the Father, in truth and …”",
+    "lesson" : "",
     "options" : [
-      "Grace"
+      "beginning"
     ],
-    "prompt" : "Complete the quotation: “____, mercy, and peace will be with us, from God the Father, and from the Lord Jesus Christ, the Son of the Father, in truth and …” (1:3, WEB)",
-    "reference" : "2 John 1",
+    "prompt" : "John says to love one another, as we have heard from the ____. (1:5)",
+    "reference" : "2 John 1:5",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2john",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman robes",
+      "Temple dust",
+      "Caesar's purple",
+      "The flesh"
+    ],
+    "prompt" : "John says many deceivers have gone into the world, not acknowledging Jesus Christ as coming in what? (1:7)",
+    "reference" : "2 John 1:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2john",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman tax",
+      "Temple dues",
+      "Caesar's bond",
+      "God"
+    ],
+    "prompt" : "John says anyone who runs ahead and does not abide in the teaching of Christ does not have what? (1:9)",
+    "reference" : "2 John 1:9",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -53,30 +90,15 @@
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “Whoever transgresses and doesn't remain in the teaching of Christ, doesn't have God. He who remains in the teaching, the same has both the Father and …” It says doesn't, not commandment.",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “Whoever transgresses and commandment remain in the teaching of Christ, doesn't have God. He who remains in the teaching, the same has both the Father and …” (1:9, WEB)",
-    "reference" : "2 John 1",
+    "prompt" : "John says he would rather write with ink and paper than speak face to face. (1:12)",
+    "reference" : "2 John 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2john",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… rejoice greatly that I have found some of your children walking in truth, even as we have been commanded by the Father.”",
-    "options" : [
-      "truth"
-    ],
-    "prompt" : "Complete the quotation: “… rejoice greatly that I have found some of your children walking in ____, even as we have been commanded by the Father.” (1:4, WEB)",
-    "reference" : "2 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -84,52 +106,34 @@
     "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… doesn't bring this teaching, don't receive him into your house, and don't welcome him,”; verse 12 reads “… to come to you, and to speak face to face, that our joy may be made full.”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "receive; joy",
-      "welcome; joy",
-      "welcome; honor",
-      "joy; welcome"
+      "Roman wine",
+      "Complete",
+      "Temple feast",
+      "Caesar's crown"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… doesn't bring this teaching, don't receive him into your house, and don't ______ him,” (1:10); “… to come to you, and to speak face to face, that our ______ may be made full.” (1:12, WEB)",
-    "reference" : "2 John 1",
+    "prompt" : "John hopes to visit so that their joy may be what? (1:12)",
+    "reference" : "2 John 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 3,
+    "answer" : 2,
     "bookID" : "2john",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Christ: “… have gone out into the world, those who don't confess that Jesus Christ came in the flesh. This is the deceiver and the Antichrist.”",
+    "lesson" : "",
     "options" : [
-      "Simeon",
-      "Adam",
-      "Zerubbabel",
-      "Christ"
+      "Caesar",
+      "Herod's household",
+      "Your elect sister",
+      "Pilate's family"
     ],
-    "prompt" : "Which detail belongs in this passage: “… have gone out into the world, those who don't confess that Jesus ______ came in the flesh. This is the deceiver and the Antichrist.”? (1:7, WEB)",
-    "reference" : "2 John 1",
+    "prompt" : "John sends greetings from the children of whom? (1:13)",
+    "reference" : "2 John 1:13",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "2john",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "2 John 1:5 uses love: “… new commandment, but that which we had from the beginning, that we love one another.”",
-    "options" : [
-      "honor",
-      "love",
-      "hope",
-      "justice"
-    ],
-    "prompt" : "Which word completes “… new commandment, but that which we had from the beginning, that we ______ one another.”? (1:5, WEB)",
-    "reference" : "2 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

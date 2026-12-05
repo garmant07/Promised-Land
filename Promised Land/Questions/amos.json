@@ -1,102 +1,21 @@
 [
   {
-    "answer" : 3,
-    "bookID" : "amos",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies deliver: “… away its punishment; Because they carried away captive the whole community, To deliver them up to Edom;”",
-    "options" : [
-      "Jerusalem",
-      "wall",
-      "Rabbah",
-      "deliver"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… away its punishment; Because they carried away captive the whole community, To ______ them up to Edom;”? (1:6, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… says Yahweh: \"For three transgressions of the children of Ammon, yes, for four, I will not turn away its punishment; Because they have ripped open the …”; the second reads “But I will kindle a fire in the wall of Rabbah, And it will devour its palaces, With shouting in the day of battle, With a …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "four fire"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… says Yahweh: \"For three transgressions of the children of Ammon, yes, for ____, I will not turn away its punishment; Because they have ripped open the …” (1:13); “But I will kindle a in the wall of Rabbah, And it will devour its palaces, With shouting in the day of battle, With a …” (1:14, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "amos",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “Thus says Yahweh: \"For three transgressions of Tyre, yes, for four, I will not turn away its punishment; Because they delivered up the whole community to …”; verse 11 reads “Thus says Yahweh: \"For three transgressions of Edom, yes, for four, I will not turn away its punishment; Because he pursued his brother with the sword, …”. These establish the first and second answers respectively.",
-    "options" : [
-      "iniquities; Edom",
-      "transgressions; Jericho",
-      "Edom; transgressions",
-      "transgressions; Edom"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Thus says Yahweh: \"For three ______ of Tyre, yes, for four, I will not turn away its punishment; Because they delivered up the whole community to …” (1:9); “Thus says Yahweh: \"For three transgressions of ______, yes, for four, I will not turn away its punishment; Because he pursued his brother with the sword, …” (1:11, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “He said: \"Yahweh will roar from Zion, And utter his voice from Jerusalem; And the pastures of the shepherds will mourn, And the top of Carmel …”",
-    "options" : [
-      "Zion"
-    ],
-    "prompt" : "Complete the quotation: “He said: \"Yahweh will roar from ____, And utter his voice from Jerusalem; And the pastures of the shepherds will mourn, And the top of Carmel …” (1:2, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
+    "answer" : 2,
     "bookID" : "amos",
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Amos 1:3 uses Gilead: “… four, I will not turn away its punishment; Because they have threshed Gilead with threshing instruments of iron;”",
+    "lesson" : "Shepherd, from the town of Tekoa.",
     "options" : [
-      "Zion",
-      "Persia",
-      "Edom",
-      "Gilead"
+      "priest",
+      "soldier",
+      "shepherd",
+      "royal scribe"
     ],
-    "prompt" : "Which word completes “… four, I will not turn away its punishment; Because they have threshed ______ with threshing instruments of iron;”? (1:3, WEB)",
-    "reference" : "Amos 1",
+    "prompt" : "What was Amos's job before he prophesied? (1:1)",
+    "reference" : "Amos 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “I will break the bar of Damascus, And cut off the inhabitant from the valley of Aven, And him who holds the scepter from the house …” The missing terms belong in that order.",
-    "options" : [
-      "Damascus Aven"
-    ],
-    "prompt" : "Supply the missing words in order: “I will break the bar of ____, And cut off the inhabitant from the valley of , And him who holds the scepter from the house …” (1:5, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -104,77 +23,118 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Amos 1:1 records: “… Amos, who was among the herdsmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years …”",
+    "lesson" : "The earthquake was remembered for a long time (Zechariah 14:5).",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "Amos was among the shepherds of Tekoa. (1:1)",
-    "reference" : "Amos 1",
+    "prompt" : "Amos's message came two years before an earthquake. (1:1)",
+    "reference" : "Amos 1:1",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Like a lion.",
+    "options" : [
+      "roars"
+    ],
+    "prompt" : "\"The LORD ____ from Zion and thunders from Jerusalem.\" (1:2)",
+    "reference" : "Amos 1:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"For three sins, even for four.\" Their sins had piled up.",
+    "options" : [
+      "\"Woe to you, proud nation\"",
+      "\"Hear this word, all you people\"",
+      "\"For three sins, even four\"",
+      "\"Behold\""
+    ],
+    "prompt" : "What repeated phrase begins each message to the nations? (1:3)",
+    "reference" : "Amos 1:3",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "amos",
     "chapter" : 1,
     "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… off the inhabitant from Ashdod, And him who holds the scepter from Ashkelon; And I will turn my hand against Ekron; And the remnant of the …” It says Ashkelon, not Edom.",
+    "format" : "multipleChoice",
+    "lesson" : "Damascus, the capital of Aram.",
     "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… off the inhabitant from Ashdod, And him who holds the scepter from Edom; And I will turn my hand against Ekron; And the remnant of the …” (1:8, WEB)",
-    "reference" : "Amos 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “And they lay themselves down beside every altar on clothes taken in pledge; And in the house of their God they drink the wine of those …” It says altar, not lamp.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “And they lay themselves down beside every lamp on clothes taken in pledge; And in the house of their God they drink the wine of those …” (2:8, WEB)",
-    "reference" : "Amos 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “But I will send a fire on Moab, And it will devour the palaces of Kerioth; And Moab will die with tumult, with shouting, and with …”",
-    "options" : [
-      "Moab"
-    ],
-    "prompt" : "Complete the quotation: “But I will send a fire on ____, And it will devour the palaces of Kerioth; And Moab will die with tumult, with shouting, and with …” (2:2, WEB)",
-    "reference" : "Amos 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Amos 2:1 records: “Thus says Yahweh: \"For three transgressions of Moab, yes, for four, I will not turn away its punishment; Because he burned the bones of the king of Edom into lime;”",
-    "options" : [
+      "Gaza",
+      "Damascus",
+      "Tyre on the coast",
       "Edom"
     ],
-    "prompt" : "In this paraphrase, the LORD said He would not revoke the punishment for Moab for burning the bones of the king of ____. (2:1)",
-    "reference" : "Amos 2",
+    "prompt" : "Which city is the first one judged? (1:3)",
+    "reference" : "Amos 1:3",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He was one of the shepherds of Tekoa.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Amos came from Jerusalem's royal palace. (1:1)",
+    "reference" : "Amos 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Edom, whose \"brother\" was Israel.",
+    "options" : [
+      "Ammon",
+      "Edom",
+      "Moab",
+      "Gaza"
+    ],
+    "prompt" : "Which nation was condemned for pursuing his brother with a sword? (1:11)",
+    "reference" : "Amos 1:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Uzziah king of Judah and Jeroboam king of Israel.",
+    "options" : [
+      "Ahab and Jehoshaphat",
+      "David and Saul",
+      "Hezekiah and Hoshea",
+      "Uzziah and Jeroboam"
+    ],
+    "prompt" : "Which two kings reigned when Amos prophesied? (1:1)",
+    "reference" : "Amos 1:1",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -182,198 +142,154 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Amos 2:4 uses law: “… I will not turn away its punishment; Because they have rejected Yahweh's law, And have not kept his statutes, And their lies have led them astray, …”",
+    "lesson" : "A pair of sandals. They treated people as if they were worth almost nothing.",
     "options" : [
-      "teaching",
-      "judgment",
-      "law",
-      "statutes"
+      "a sheep",
+      "a loaf of fresh bread",
+      "a pair of sandals",
+      "a coin"
     ],
-    "prompt" : "Which word completes “… I will not turn away its punishment; Because they have rejected Yahweh's ______, And have not kept his statutes, And their lies have led them astray, …”? (2:4, WEB)",
-    "reference" : "Amos 2",
+    "prompt" : "Israel sold the needy for what? (2:6)",
+    "reference" : "Amos 2:6",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Judah rejected the law of the LORD.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Judah was praised for keeping God's law. (2:4)",
+    "reference" : "Amos 2:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Money mattered more than people.",
+    "options" : [
+      "silver"
+    ],
+    "prompt" : "\"They sell the innocent for ____.\" (2:6)",
+    "reference" : "Amos 2:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Drink wine, breaking their vow to God.",
+    "options" : [
+      "fight",
+      "fast",
+      "drink wine",
+      "leave"
+    ],
+    "prompt" : "What did Israel make the Nazirites do? (2:12)",
+    "reference" : "Amos 2:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Not to prophesy.",
+    "options" : [
+      "to go home",
+      "not to prophesy",
+      "to pray more",
+      "to write it down"
+    ],
+    "prompt" : "What did Israel tell the prophets? (2:12)",
+    "reference" : "Amos 2:12",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "amos",
     "chapter" : 2,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… Yahweh: \"For three transgressions of Israel, yes, for four, I will not turn away its punishment; Because they have sold the righteous for silver, And the …” The missing terms belong in that order.",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "transgressions righteous"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “… Yahweh: \"For three ____ of Israel, yes, for four, I will not turn away its punishment; Because they have sold the for silver, And the …” (2:6, WEB)",
-    "reference" : "Amos 2",
+    "prompt" : "God reminded Israel that He led them forty years in the wilderness. (2:10)",
+    "reference" : "Amos 2:10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "amos",
     "chapter" : 2,
-    "difficulty" : "medium",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies justice: “… dust of the earth on the head of the poor, And deny justice to the oppressed; And a man and his father use the same maiden, …”",
+    "lesson" : "Cedars, and as strong as oaks. God had fought for Israel.",
     "options" : [
-      "wrath",
-      "truth",
-      "fear",
-      "justice"
+      "towers",
+      "giants",
+      "mountains",
+      "cedars"
     ],
-    "prompt" : "Which detail belongs in this passage: “… dust of the earth on the head of the poor, And deny ______ to the oppressed; And a man and his father use the same maiden, …”? (2:7, WEB)",
-    "reference" : "Amos 2",
+    "prompt" : "The Amorites God destroyed were as tall as what? (2:9)",
+    "reference" : "Amos 2:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 2,
     "bookID" : "amos",
     "chapter" : 2,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… brought you up out of the land of Egypt, And led you forty years in the wilderness, To possess the land of the Amorite.”; verse 11 reads “I raised up some of your sons for prophets, And some of your young men for Nazirites. Isn't this true, You children of Israel?\" says Yahweh.”. These establish the first and second answers respectively.",
+    "lesson" : "James shares Amos's concern.",
     "options" : [
-      "two; raised",
-      "forty; raised",
-      "raised; forty",
-      "forty; destroyed"
+      "James 1:5",
+      "James 4:17",
+      "James 2:6",
+      "James 5:20"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… brought you up out of the land of Egypt, And led you ______ years in the wilderness, To possess the land of the Amorite.” (2:10); “I ______ up some of your sons for prophets, And some of your young men for Nazirites. Isn't this true, You children of Israel?\" says Yahweh.” (2:11, WEB)",
+    "prompt" : "Which verse scolds people for dishonoring the poor?",
     "reference" : "Amos 2",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… you in your place, As a cart crushes that is full of grain.”; the second reads “… swift of foot won't escape; Neither shall he who rides the horse deliver himself;”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "grain deliver"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… you in your place, As a cart crushes that is full of ____.” (2:13); “… swift of foot won't escape; Neither shall he who rides the horse himself;” (2:15, WEB)",
-    "reference" : "Amos 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “\"Indeed they don't know to do right,\" says Yahweh, \"Who hoard plunder and loot in their palaces.\"”; verse 11 reads “… overrun the land; And he will pull down your strongholds, And your fortresses will be plundered.\"”. These establish the first and second answers respectively.",
-    "options" : [
-      "Indeed; fortresses",
-      "fortresses; Indeed",
-      "Indeed; sins",
-      "roared; fortresses"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “\"______ they don't know to do right,\" says Yahweh, \"Who hoard plunder and loot in their palaces.\"” (3:10); “… overrun the land; And he will pull down your strongholds, And your ______ will be plundered.\"” (3:11, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Thus says Yahweh: \"As the shepherd rescues out of the mouth of the lion two legs, Or a piece of an ear, So shall the children …”; the second reads “\"For in the day that I visit the transgressions of Israel on him, I will also visit the altars of Bethel; And the horns of the …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "shepherd transgressions"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Thus says Yahweh: \"As the ____ rescues out of the mouth of the lion two legs, Or a piece of an ear, So shall the children …” (3:12); “\"For in the day that I visit the of Israel on him, I will also visit the altars of Bethel; And the horns of the …” (3:14, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… of the earth. Therefore I will punish you for all of your sins.\"”",
-    "options" : [
-      "sins"
-    ],
-    "prompt" : "Complete the quotation: “… of the earth. Therefore I will punish you for all of your ____.\"” (3:2, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… the land of Egypt, And say, \"Assemble yourselves on the mountains of Samaria, And see what unrest is in her, And what oppression is among them.\"” It says Samaria, not Gilgal.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… the land of Egypt, And say, \"Assemble yourselves on the mountains of Gilgal, And see what unrest is in her, And what oppression is among them.\"” (3:9, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 3:4 uses den: “… he has no prey? Does a young lion cry out of his den, If he has caught nothing?”",
-    "options" : [
-      "den",
-      "palaces",
-      "rescued",
-      "agreed"
-    ],
-    "prompt" : "Which word completes “… he has no prey? Does a young lion cry out of his ______, If he has caught nothing?”? (3:4, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "amos",
     "chapter" : 3,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies happen: “… alarm sound in a city, Without the people being afraid? Does evil happen to a city, And Yahweh hasn't done it?”",
+    "lesson" : "Agreed to do so.",
     "options" : [
-      "walk",
-      "altars",
-      "happen",
-      "loot"
+      "a map",
+      "a horse",
+      "agreed",
+      "money"
     ],
-    "prompt" : "Which detail belongs in this passage: “… alarm sound in a city, Without the people being afraid? Does evil ______ to a city, And Yahweh hasn't done it?”? (3:6, WEB)",
-    "reference" : "Amos 3",
+    "prompt" : "\"Do two walk together unless they have...\" what? (3:3)",
+    "reference" : "Amos 3:3",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… a bird fall in a trap on the earth, Where no snare is set for him? Does a snare spring up from the ground, When there …” The missing terms belong in that order.",
-    "options" : [
-      "bird ground"
-    ],
-    "prompt" : "Supply the missing words in order: “… a ____ fall in a trap on the earth, Where no snare is set for him? Does a snare spring up from the , When there …” (3:5, WEB)",
-    "reference" : "Amos 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -381,540 +297,767 @@
     "chapter" : 3,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Amos 3:7 records: “Surely the Lord Yahweh will do nothing, Unless he reveals his secret to his servants the prophets.”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "Amos said the LORD does nothing without revealing His secret to His servants the prophets. (3:7)",
+    "prompt" : "God said He does nothing without revealing His plan to His prophets. (3:7)",
+    "reference" : "Amos 3:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "When God speaks, it matters.",
+    "options" : [
+      "fear"
+    ],
+    "prompt" : "\"The lion has roared—who will not ____?\" (3:8)",
+    "reference" : "Amos 3:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Ivory.",
+    "options" : [
+      "ivory",
+      "gold",
+      "pearls",
+      "cedar"
+    ],
+    "prompt" : "What were some of the rich people's houses decorated with? (3:15)",
+    "reference" : "Amos 3:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He'd punish them for their sins. Being chosen meant being responsible.",
+    "options" : [
+      "He'd punish them",
+      "they were safe",
+      "they'd get rich",
+      "they'd rule all"
+    ],
+    "prompt" : "Because God had chosen Israel, what did He say? (3:2)",
+    "reference" : "Amos 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "He reveals His plans to His servants the prophets.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God never tells His prophets what He plans. (3:7)",
+    "reference" : "Amos 3:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Luke 12:48, like Amos 3:2.",
+    "options" : [
+      "Luke 12:48",
+      "Luke 6:38",
+      "Luke 9:23",
+      "Luke 18:27"
+    ],
+    "prompt" : "Where did Jesus say, \"From everyone who has been given much, much will be demanded\"?",
     "reference" : "Amos 3",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Leg bones, or a piece of an ear. Only a little of Israel would be left.",
+    "options" : [
+      "a whole lamb",
+      "a goat",
+      "leg bones",
+      "a calf"
+    ],
+    "prompt" : "What did the shepherd rescue from the lion's mouth? (3:12)",
+    "reference" : "Amos 3:12",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "amos",
     "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Yet you have not returned to me.\"",
+    "options" : [
+      "\"you are forgiven, go in peace\"",
+      "\"rest in peace\"",
+      "\"you did not return\"",
+      "\"now you are safe\""
+    ],
+    "prompt" : "What phrase follows each of God's warnings? (4:6-11)",
+    "reference" : "Amos 4:6-11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people returned to God after the drought. (4:8)",
+    "reference" : "Amos 4:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Time to face God.",
+    "options" : [
+      "meet"
+    ],
+    "prompt" : "\"Prepare to ____ your God, Israel.\" (4:12)",
+    "reference" : "Amos 4:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 4,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies bread: “… given you cleanness of teeth in all your cities, And lack of bread in every town; Yet you haven't returned to me,\" says Yahweh.”",
+    "lesson" : "Bashan, a region known for well-fed cattle.",
     "options" : [
-      "grain",
-      "milk",
+      "Egypt",
+      "Gilead",
+      "Moab",
+      "Bashan"
+    ],
+    "prompt" : "The rich women who oppressed the poor were called cows of where? (4:1)",
+    "reference" : "Amos 4:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Bethel, where they worshiped without changing their lives.",
+    "options" : [
+      "Jerusalem",
+      "Shiloh",
+      "Hebron",
+      "Bethel"
+    ],
+    "prompt" : "Which place did Amos sarcastically tell them to go to and sin? (4:4)",
+    "reference" : "Amos 4:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Still, they didn't return.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God sent locusts to eat their gardens and vineyards. (4:9)",
+    "reference" : "Amos 4:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Five times.",
+    "options" : [
+      "two",
+      "three",
+      "seven",
+      "five"
+    ],
+    "prompt" : "How many times does \"yet you have not returned to me\" appear? (4:6-11)",
+    "reference" : "Amos 4:6-11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The LORD God Almighty is His name.",
+    "options" : [
+      "Baal",
+      "the LORD",
+      "the sun god",
+      "the king of Assyria"
+    ],
+    "prompt" : "Who forms the mountains and creates the wind? (4:13)",
+    "reference" : "Amos 4:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "River, and righteousness like a never-failing stream.",
+    "options" : [
+      "river",
+      "wheel",
+      "storm",
+      "wave"
+    ],
+    "prompt" : "\"Let justice roll on like a...\" what? (5:24)",
+    "reference" : "Amos 5:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God said, \"Seek me and live.\" (5:4)",
+    "reference" : "Amos 5:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "\"Hate evil, love good\" (5:15).",
+    "options" : [
+      "good"
+    ],
+    "prompt" : "\"Seek ____, not evil, that you may live.\" (5:14)",
+    "reference" : "Amos 5:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The Pleiades and Orion.",
+    "options" : [
+      "the Great Bear and its cubs",
+      "the Milky Way",
+      "the Pleiades and Orion",
+      "the North Star"
+    ],
+    "prompt" : "Which star groups does Amos say God made? (5:8)",
+    "reference" : "Amos 5:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A bear, and then being bitten by a snake. No escape.",
+    "options" : [
+      "a wolf",
+      "a bear",
+      "a soldier",
+      "a flood"
+    ],
+    "prompt" : "The day of the LORD is like running from a lion only to meet what? (5:19)",
+    "reference" : "Amos 5:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"I hate, I despise your religious festivals.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "God loved their religious festivals even though they did evil. (5:21)",
+    "reference" : "Amos 5:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Dr. Martin Luther King Jr., in his \"I Have a Dream\" speech.",
+    "options" : [
+      "Abraham Lincoln",
+      "John Wesley",
+      "Dr. King",
+      "Billy Graham"
+    ],
+    "prompt" : "Who famously quoted \"let justice roll on like a river\" in 1963?",
+    "reference" : "Amos 5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Bethel and Gilgal, along with Beersheba.",
+    "options" : [
+      "Zion and Jerusalem",
+      "Egypt and Assyria",
+      "Bethel and Gilgal",
+      "Moab and Edom"
+    ],
+    "prompt" : "Which places did God tell them not to seek? (5:5)",
+    "reference" : "Amos 5:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The complacent, who felt secure and comfortable.",
+    "options" : [
+      "the complacent",
+      "the poor",
+      "the prophets of Bethel",
+      "the farmers"
+    ],
+    "prompt" : "Who did Amos say \"woe\" to? (6:1)",
+    "reference" : "Amos 6:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They didn't grieve over the ruin of Joseph.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The rich were grieving over Israel's coming ruin. (6:6)",
+    "reference" : "Amos 6:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Comfortable and careless.",
+    "options" : [
+      "complacent"
+    ],
+    "prompt" : "\"Woe to you who are ____ in Zion.\" (6:1)",
+    "reference" : "Amos 6:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Ivory.",
+    "options" : [
+      "ivory",
+      "gold",
+      "silver",
+      "cedar"
+    ],
+    "prompt" : "What were the rich people's beds inlaid with? (6:4)",
+    "reference" : "Amos 6:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Go into exile, first among the captives.",
+    "options" : [
+      "go into exile",
+      "become kings",
+      "get richer",
+      "be honored at every feast"
+    ],
+    "prompt" : "What would happen first to those living in luxury? (6:7)",
+    "reference" : "Amos 6:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "They had turned justice into poison. (6:12)",
+    "reference" : "Amos 6:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Foolish choices. Twisting justice made as little sense as racing horses on rocks.",
+    "options" : [
+      "foolish choices",
+      "horse care",
+      "war plans",
+      "how to build roads"
+    ],
+    "prompt" : "Amos asked, \"Do horses run on rocky crags?\" What was his point? (6:12)",
+    "reference" : "Amos 6:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Luke 12:16-21. Like Amos 6, it warns against trusting comfort.",
+    "options" : [
+      "Luke 10:25",
+      "Luke 15:11",
+      "Luke 12:16",
+      "Luke 19:1"
+    ],
+    "prompt" : "Where did Jesus tell the parable of the rich fool?",
+    "reference" : "Amos 6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "A plumb line, held by the Lord beside a wall.",
+    "options" : [
+      "a plumb line",
+      "a basket of ripe summer fruit",
+      "a sword",
+      "a scroll"
+    ],
+    "prompt" : "What did Amos see in his third vision? (7:7)",
+    "reference" : "Amos 7:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"This will not happen,\" the LORD said.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "When Amos prayed, God relented about the locusts. (7:3)",
+    "reference" : "Amos 7:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Amos pleaded for his people.",
+    "options" : [
+      "forgive"
+    ],
+    "prompt" : "\"Sovereign LORD, ____! How can Jacob survive? He is so small!\" (7:2)",
+    "reference" : "Amos 7:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Amaziah, the priest of Bethel.",
+    "options" : [
+      "Pashhur",
+      "Amaziah",
+      "Eli",
+      "Zadok"
+    ],
+    "prompt" : "Which priest told Amos to go back to Judah? (7:10-12)",
+    "reference" : "Amos 7:10-12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Tending sycamore-fig trees.",
+    "options" : [
+      "fishing",
+      "building",
+      "trading cloth in the market",
+      "tending fig trees"
+    ],
+    "prompt" : "Besides shepherding, what else did Amos do? (7:14)",
+    "reference" : "Amos 7:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"I was neither a prophet nor the son of a prophet.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Amos said he had trained as a prophet from his youth. (7:14)",
+    "reference" : "Amos 7:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "If a wall is straight. God was measuring whether Israel was upright.",
+    "options" : [
+      "a wall's weight",
+      "if a wall is straight",
+      "the heat of the sun",
+      "how deep the water is"
+    ],
+    "prompt" : "What does a plumb line show? (7:7-8)",
+    "reference" : "Amos 7:7-8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "amos",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Amos's prayers made a difference (7:3, 6).",
+    "options" : [
+      "James 1:2",
+      "James 2:19",
+      "James 5:16",
+      "James 4:2"
+    ],
+    "prompt" : "Which verse says, \"The prayer of a righteous person is powerful and effective\"?",
+    "reference" : "Amos 7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "amos",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Ripe fruit. Israel was ripe for judgment.",
+    "options" : [
       "bread",
-      "wheat"
+      "fish",
+      "stones",
+      "ripe fruit"
     ],
-    "prompt" : "Which detail belongs in this passage: “… given you cleanness of teeth in all your cities, And lack of ______ in every town; Yet you haven't returned to me,\" says Yahweh.”? (4:6, WEB)",
-    "reference" : "Amos 4",
+    "prompt" : "What did Amos see in a basket? (8:1)",
+    "reference" : "Amos 8:1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “So two or three cities staggered to one city to drink water, And were not satisfied: Yet you haven't returned to me,\" says Yahweh.”; verse 9 reads “… vineyards; And your fig trees and your olive trees have the swarming locust devoured: Yet you haven't returned to me,\" says Yahweh.”. These establish the first and second answers respectively.",
-    "options" : [
-      "grapes; locust",
-      "water; proclaim",
-      "water; locust",
-      "locust; water"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “So two or three cities staggered to one city to drink ______, And were not satisfied: Yet you haven't returned to me,\" says Yahweh.” (4:8); “… vineyards; And your fig trees and your olive trees have the swarming ______ devoured: Yet you haven't returned to me,\" says Yahweh.” (4:9, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Offer a sacrifice of thanksgiving of that which is leavened, And proclaim free will offerings and brag about them: For this pleases you, you children of …” The missing terms belong in that order.",
-    "options" : [
-      "sacrifice thanksgiving"
-    ],
-    "prompt" : "Supply the missing words in order: “Offer a ____ of of that which is leavened, And proclaim free will offerings and brag about them: For this pleases you, you children of …” (4:5, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 4:4 uses Gilgal: “\"Go to Bethel, and sin; To Gilgal, and sin more. Bring your sacrifices every morning, Your tithes every three days,”",
-    "options" : [
-      "Babylon",
-      "Tarshish",
-      "Gilgal",
-      "Jordan"
-    ],
-    "prompt" : "Which word completes “\"Go to Bethel, and sin; To ______, and sin more. Bring your sacrifices every morning, Your tithes every three days,”? (4:4, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Amos 4:12 records: “\"Therefore thus will I do to you, Israel; Because I will do this to you, Prepare to meet your God, Israel.”",
-    "options" : [
-      "God"
-    ],
-    "prompt" : "In this paraphrase, amos said, Prepare to meet your ____, O Israel. (4:12)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “\"I also have withheld the rain from you, When there were yet three months to the harvest; And I caused it to rain on one city, …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “\"I also have withheld the rain from you, When there were yet three months to the harvest; And I caused it to rain on one city, …” (4:7, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Gomorrah, And you were like a burning stick plucked out of the fire; Yet you haven't returned to me,\" says Yahweh.”; the second reads “… And declares to man what is his thought; Who makes the morning darkness, And treads on the high places of the Earth: Yahweh, the God of …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "fire darkness"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Gomorrah, And you were like a burning stick plucked out of the ____; Yet you haven't returned to me,\" says Yahweh.” (4:11); “… And declares to man what is his thought; Who makes the morning , And treads on the high places of the Earth: Yahweh, the God of …” (4:13, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… on the mountain of Samaria, who oppress the poor, who crush the needy, who tell their lords, \"Bring, and let us drink.\"”",
-    "options" : [
-      "needy"
-    ],
-    "prompt" : "Complete the quotation: “… on the mountain of Samaria, who oppress the poor, who crush the ____, who tell their lords, \"Bring, and let us drink.\"” (4:1, WEB)",
-    "reference" : "Amos 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… fallen; She shall rise no more. She is cast down on her land; There is no one to raise her up.\"”",
-    "options" : [
-      "land"
-    ],
-    "prompt" : "Complete the quotation: “… fallen; She shall rise no more. She is cast down on her ____; There is no one to raise her up.\"” (5:2, WEB)",
-    "reference" : "Amos 5",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "medium",
+    "chapter" : 8,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “For I know how many your offenses, And how great are your sins-- You who afflict the just, Who take a bribe, And who turn aside …” It says sins, not rebellion.",
+    "lesson" : "They couldn't wait for it to end so they could sell again.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “For I know how many your offenses, And how great are your rebellion-- You who afflict the just, Who take a bribe, And who turn aside …” (5:12, WEB)",
-    "reference" : "Amos 5",
+    "prompt" : "The merchants loved the Sabbath and couldn't wait for it. (8:5)",
+    "reference" : "Amos 8:5",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The call for justice to roll like waters exposes a contradiction between ritual and conduct. The criticism is not an argument that music itself is evil.",
-    "options" : [
-      "Their worship is separated from justice and righteousness.",
-      "The people have been too just toward the poor.",
-      "The passage calls for more ritual while preserving injustice.",
-      "God condemns all sound as inherently sinful."
-    ],
-    "prompt" : "Why does God reject the people's festivals and songs in this passage? (5:21-24)",
-    "reference" : "Amos 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 5,
+    "chapter" : 8,
     "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Amos 5:14 records: “Seek good, and not evil, That you may live; And so Yahweh, the God of hosts, will be with you, As you say.”",
+    "format" : "fillInBlank",
+    "lesson" : "The worst famine of all.",
     "options" : [
-      "True",
-      "False"
+      "words"
     ],
-    "prompt" : "Amos said, \"Seek good, and not evil, that you may live.\" (5:14)",
-    "reference" : "Amos 5",
+    "prompt" : "\"A famine... of hearing the ____ of the LORD.\" (8:11)",
+    "reference" : "Amos 8:11",
     "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 5:5 uses Beersheba: “But don't seek Bethel, Nor enter into Gilgal, And don't pass to Beersheba: For Gilgal shall surely go into captivity, And Bethel shall come to nothing.”",
-    "options" : [
-      "Damascus",
-      "Zion",
-      "Jericho",
-      "Beersheba"
-    ],
-    "prompt" : "Which word completes “But don't seek Bethel, Nor enter into Gilgal, And don't pass to ______: For Gilgal shall surely go into captivity, And Bethel shall come to nothing.”? (5:5, WEB)",
-    "reference" : "Amos 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies wheat: “… as you trample on the poor, And take taxes from him of wheat: You have built houses of hewn stone, But you will not dwell in …”",
-    "options" : [
-      "corn",
-      "wheat",
-      "olives",
-      "grapes"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… as you trample on the poor, And take taxes from him of ______: You have built houses of hewn stone, But you will not dwell in …”? (5:11, WEB)",
-    "reference" : "Amos 5",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "amos",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 16 reads “… say in all the streets, 'Alas! Alas!' And they will call the farmer to mourning, And those who are skillful in lamentation to wailing.”; verse 19 reads “… into the house and leaned his hand on the wall, And a snake bit him.”. These establish the first and second answers respectively.",
-    "options" : [
-      "farmer; wall",
-      "morning; snake",
-      "farmer; snake",
-      "snake; farmer"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… say in all the streets, 'Alas! Alas!' And they will call the ______ to mourning, And those who are skillful in lamentation to wailing.” (5:16); “… into the house and leaned his hand on the wall, And a ______ bit him.” (5:19, WEB)",
-    "reference" : "Amos 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 5,
+    "chapter" : 8,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Seek him who made the Pleiades and Orion, And turns the shadow of death into the morning, And makes the day dark with night; Who calls …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "Dishonest scales, to cheat buyers.",
     "options" : [
-      "Pleiades death"
+      "honest weights",
+      "fair prices",
+      "dishonest scales",
+      "gold coins from Egypt"
     ],
-    "prompt" : "Supply the missing words in order: “Seek him who made the ____ and Orion, And turns the shadow of into the morning, And makes the day dark with night; Who calls …” (5:8, WEB)",
-    "reference" : "Amos 5",
+    "prompt" : "What did the dishonest merchants use? (8:5)",
+    "reference" : "Amos 8:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Amos 6:1 records: “Woe to those who are at ease in Zion, And to those who are secure on the mountain of Samaria, The notable men of the chief of the nations, To whom the house of Israel come!”",
-    "options" : [
-      "Zion"
-    ],
-    "prompt" : "In this paraphrase, woe to those who are at ease in ____. (6:1)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… a man's relative carries him, even he who burns him, to bring bodies out of the house, and asks him who is in the innermost parts …”; verse 9 reads “It will happen, if there remain ten men in one house, That they shall die.”. These establish the first and second answers respectively.",
-    "options" : [
-      "fortresses; ten",
-      "bodies; first",
-      "bodies; ten",
-      "ten; bodies"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… a man's relative carries him, even he who burns him, to bring ______ out of the house, and asks him who is in the innermost parts …” (6:10); “It will happen, if there remain ______ men in one house, That they shall die.” (6:9, WEB)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 6,
+    "chapter" : 8,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… on the strings of a harp; Who invent for themselves instruments of music, like David;” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "At noon, darkening the earth in broad daylight.",
     "options" : [
-      "instruments David"
+      "at dawn",
+      "at night",
+      "at noon",
+      "at harvest"
     ],
-    "prompt" : "Supply the missing words in order: “… on the strings of a harp; Who invent for themselves ____ of music, like ;” (6:5, WEB)",
-    "reference" : "Amos 6",
+    "prompt" : "God said He would make the sun go down when? (8:9)",
+    "reference" : "Amos 8:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "amos",
-    "chapter" : 6,
+    "chapter" : 8,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… abhor the pride of Jacob, And detest his fortresses. Therefore I will deliver up the city with all that is in it.”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… abhor the pride of Jacob, And detest his fortresses. Therefore I will deliver up the city with all that is in it.” (6:8, WEB)",
-    "reference" : "Amos 6",
+    "prompt" : "The merchants bought the poor for silver and the needy for sandals. (8:6)",
+    "reference" : "Amos 8:6",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… oxen? But you have turned justice into poison, And the fruit of righteousness into bitterness;”; the second reads “For, behold, I will raise up against you a nation, house of Israel,\" Says Yahweh, the God of hosts; \"And they will afflict you from the …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "righteousness nation"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… oxen? But you have turned justice into poison, And the fruit of ____ into bitterness;” (6:12); “For, behold, I will raise up against you a , house of Israel,\" Says Yahweh, the God of hosts; \"And they will afflict you from the …” (6:14, WEB)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Joseph: “… the best oils; But they are not grieved for the affliction of Joseph.”",
-    "options" : [
-      "Lot",
-      "Naomi",
-      "Joseph",
-      "Caleb"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… the best oils; But they are not grieved for the affliction of ______.”? (6:6, WEB)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 6:4 uses stretch: “Who lie on beds of ivory, And stretch themselves on their couches, And eat the lambs out of the flock, And the calves out of the …”",
-    "options" : [
-      "stretch",
-      "turned",
-      "fruit",
-      "anoint"
-    ],
-    "prompt" : "Which word completes “Who lie on beds of ivory, And ______ themselves on their couches, And eat the lambs out of the flock, And the calves out of the …”? (6:4, WEB)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… they better than these kingdoms? Or is their border greater than your border?”",
-    "options" : [
-      "border"
-    ],
-    "prompt" : "Complete the quotation: “… they better than these kingdoms? Or is their border greater than your ____?” (6:2, WEB)",
-    "reference" : "Amos 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 7:4 uses judgment: “… the Lord Yahweh showed me and, behold, the Lord Yahweh called for judgment by fire; and it dried up the great deep, and would have devoured …”",
-    "options" : [
-      "promises",
-      "covenant",
-      "judgment",
-      "promise"
-    ],
-    "prompt" : "Which word completes “… the Lord Yahweh showed me and, behold, the Lord Yahweh called for ______ by fire; and it dried up the great deep, and would have devoured …”? (7:4, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Amos 7:14 records: “Then Amos answered Amaziah, \"I was no prophet, neither was I a prophet's son; but I was a herdsman, and a farmer of sycamore trees;”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Amos said he was a herdsman and a dresser of sycamore figs. (7:14)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “The high places of Isaac will be desolate, the sanctuaries of Israel will be laid waste; and I will rise against the house of Jeroboam with …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “The high places of Isaac will be desolate, the sanctuaries of Israel will be laid waste; and I will rise against the house of Jeroboam with …” (7:9, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “Then Amaziah the priest of Beth El sent to Jeroboam king of Israel, saying, \"Amos has conspired against you in the midst of the house of …”; verse 12 reads “… seer, go, flee away into the land of Judah, and there eat bread, and prophesy there:”. These establish the first and second answers respectively.",
-    "options" : [
-      "servants; bread",
-      "priest; grapes",
-      "bread; priest",
-      "priest; bread"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Then Amaziah the ______ of Beth El sent to Jeroboam king of Israel, saying, \"Amos has conspired against you in the midst of the house of …” (7:10); “… seer, go, flee away into the land of Judah, and there eat ______, and prophesy there:” (7:12, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “but don't prophesy again any more at Bethel; for it is the king's sanctuary, and it is a royal house!\"”; the second reads “… therefore listen to the word of Yahweh: 'You say, Don't prophesy against Israel, and don't preach against the house of Isaac.'”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Bethel Israel"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “but don't prophesy again any more at ____; for it is the king's sanctuary, and it is a royal house!\"” (7:13); “… therefore listen to the word of Yahweh: 'You say, Don't prophesy against , and don't preach against the house of Isaac.'” (7:16, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… he showed me and, behold, the Lord stood beside a wall made by a plumb line, with a plumb line in his hand.” The missing terms belong in that order.",
-    "options" : [
-      "stood plumb"
-    ],
-    "prompt" : "Supply the missing words in order: “… he showed me and, behold, the Lord ____ beside a wall made by a plumb line, with a line in his hand.” (7:7, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Amos: “Yahweh said to me, \"Amos, what do you see?\" I said, \"A plumb line.\" Then the Lord said, \"Behold, I will set a plumb line in …”",
-    "options" : [
-      "Sarai",
-      "Amos",
-      "Haggai",
-      "Elisha"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Yahweh said to me, \"______, what do you see?\" I said, \"A plumb line.\" Then the Lord said, \"Behold, I will set a plumb line in …”? (7:8, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… land, then I said, \"Lord Yahweh, forgive, I beg you! How could Jacob stand? For he is small.\"”",
-    "options" : [
-      "Jacob"
-    ],
-    "prompt" : "Complete the quotation: “… land, then I said, \"Lord Yahweh, forgive, I beg you! How could ____ stand? For he is small.\"” (7:2, WEB)",
-    "reference" : "Amos 7",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -922,129 +1065,53 @@
     "chapter" : 8,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… go down at noon, And I will darken the earth in the clear day.”; verse 10 reads “I will turn your feasts into mourning, And all your songs into lamentation; And I will make you wear sackcloth on all your bodies, And baldness …”. These establish the first and second answers respectively.",
+    "lesson" : "God's word is the food Amos warned they'd lose.",
     "options" : [
-      "Sabbath; songs",
-      "clear; sweepings",
-      "clear; songs",
-      "songs; clear"
+      "Matthew 5:6",
+      "Matthew 6:11",
+      "Matthew 4:4",
+      "Matthew 7:7"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… go down at noon, And I will darken the earth in the ______ day.” (8:9); “I will turn your feasts into mourning, And all your ______ into lamentation; And I will make you wear sackcloth on all your bodies, And baldness …” (8:10, WEB)",
+    "prompt" : "Where did Jesus say, \"Man shall not live on bread alone, but on every word that comes from the mouth of God\"?",
     "reference" : "Amos 8",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… it will be stirred up and sink again, like the River of Egypt.” It says Egypt, not Samaria.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… it will be stirred up and sink again, like the River of Samaria.” (8:8, WEB)",
-    "reference" : "Amos 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 8:4 uses poor: “… this, you who desire to swallow up the needy, And cause the poor of the land to fail,”",
-    "options" : [
-      "merciful",
-      "poor",
-      "innocent",
-      "righteous"
-    ],
-    "prompt" : "Which word completes “… this, you who desire to swallow up the needy, And cause the ______ of the land to fail,”? (8:4, WEB)",
-    "reference" : "Amos 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Amos 8:1 records: “Thus the Lord Yahweh showed me: behold, a basket of summer fruit.”",
-    "options" : [
-      "summer"
-    ],
-    "prompt" : "In this paraphrase, amos saw a basket of ____ fruit, a sign that the end had come. (8:1-2)",
-    "reference" : "Amos 8",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies needy: “That we may buy the poor for silver, And the needy for a pair of shoes, And sell the sweepings with the wheat?'\"”",
-    "options" : [
-      "bitter",
-      "needy",
-      "wander",
-      "place"
-    ],
-    "prompt" : "Which detail belongs in this passage: “That we may buy the poor for silver, And the ______ for a pair of shoes, And sell the sweepings with the wheat?'\"”? (8:6, WEB)",
-    "reference" : "Amos 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The songs of the temple will be wailings in that day,\" says the Lord Yahweh. \"The dead bodies will be many. In every place they will …”",
-    "options" : [
-      "temple"
-    ],
-    "prompt" : "Complete the quotation: “The songs of the ____ will be wailings in that day,\" says the Lord Yahweh. \"The dead bodies will be many. In every place they will …” (8:3, WEB)",
-    "reference" : "Amos 8",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "amos",
     "chapter" : 8,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… I will send a famine in the land, Not a famine of bread, Nor a thirst for water, But of hearing the words of Yahweh.”; the second reads “… who swear by the sin of Samaria, And say, 'As your god, Dan, lives;' And, 'As the way of Beersheba lives;' They will fall, and never …”. Keeping the details with their own passages gives the stated order.",
+    "format" : "multipleChoice",
+    "lesson" : "The end had come. In Hebrew, \"ripe fruit\" sounds like \"end.\"",
     "options" : [
-      "bread Dan"
+      "the end had come",
+      "a great harvest was coming",
+      "a feast day",
+      "a new king"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… I will send a famine in the land, Not a famine of ____, Nor a thirst for water, But of hearing the words of Yahweh.” (8:11); “… who swear by the sin of Samaria, And say, 'As your god, , lives;' And, 'As the way of Beersheba lives;' They will fall, and never …” (8:14, WEB)",
-    "reference" : "Amos 8",
+    "prompt" : "What did the basket of ripe fruit mean? (8:2)",
+    "reference" : "Amos 8:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "amos",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… 'When will the new moon be gone, that we may sell grain? And the Sabbath, that we may market wheat, Making the ephah small, and the …” The missing terms belong in that order.",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Shelter, sometimes translated \"tent.\"",
     "options" : [
-      "grain Sabbath"
+      "crown",
+      "shelter",
+      "sword",
+      "harp"
     ],
-    "prompt" : "Supply the missing words in order: “… 'When will the new moon be gone, that we may sell ____? And the , that we may market wheat, Making the ephah small, and the …” (8:5, WEB)",
-    "reference" : "Amos 8",
+    "prompt" : "God promised to restore David's fallen what? (9:11)",
+    "reference" : "Amos 9:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1052,15 +1119,15 @@
     "chapter" : 9,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Amos 9:11 records: “In that day I will raise up the tent of David who is fallen, and close up its breaches, and I will raise up its ruins, and I will build it as in the days of …”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The LORD said He would raise up the fallen booth of David. (9:11)",
-    "reference" : "Amos 9",
+    "prompt" : "God said no one could hide from Him, even in the depths. (9:2-3)",
+    "reference" : "Amos 9:2-3",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -1068,96 +1135,66 @@
     "chapter" : 9,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “I saw the Lord standing beside the altar, and he said, \"Strike the tops of the pillars, that the thresholds may shake; and break them in …”",
+    "lesson" : "The book ends with hope.",
     "options" : [
-      "altar"
+      "uprooted"
     ],
-    "prompt" : "Complete the quotation: “I saw the Lord standing beside the ____, and he said, \"Strike the tops of the pillars, that the thresholds may shake; and break them in …” (9:1, WEB)",
-    "reference" : "Amos 9",
+    "prompt" : "\"I will plant Israel in their own land, never again to be ____.\" (9:15)",
+    "reference" : "Amos 9:15",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… reaper, And the one treading grapes him who sows seed; And sweet wine will drip from the mountains, And flow from the hills.”; the second reads “I will bring back the captivity of my people Israel, And they will rebuild the ruined cities, and inhabit them; and they will plant vineyards, and …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "wine Israel"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… reaper, And the one treading grapes him who sows seed; And sweet ____ will drip from the mountains, And flow from the hills.” (9:13); “I will bring back the captivity of my people , And they will rebuild the ruined cities, and inhabit them; and they will plant vineyards, and …” (9:14, WEB)",
-    "reference" : "Amos 9",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "amos",
     "chapter" : 9,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “For the Lord, Yahweh of Hosts, is he who touches the land and it melts, and all who dwell in it will mourn; and it will …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "A sieve, and not a pebble would fall to the ground.",
     "options" : [
-      "touches land"
+      "a sieve",
+      "a basket",
+      "a jar",
+      "a cart"
     ],
-    "prompt" : "Supply the missing words in order: “For the Lord, Yahweh of Hosts, is he who ____ the and it melts, and all who dwell in it will mourn; and it will …” (9:5, WEB)",
-    "reference" : "Amos 9",
+    "prompt" : "God would shake Israel like grain in what? (9:9)",
+    "reference" : "Amos 9:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
+    "bookID" : "amos",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The reaper. Harvest would barely end before planting began.",
+    "options" : [
+      "the shepherd",
+      "the reaper",
+      "the king",
+      "the priest"
+    ],
+    "prompt" : "The harvest would be so big that the plowman would overtake whom? (9:13)",
+    "reference" : "Amos 9:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
     "bookID" : "amos",
     "chapter" : 9,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… the earth; except that I will not utterly destroy the house of Jacob,\" says Yahweh.”",
+    "lesson" : "It ends with a promise of restoration.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… the earth; except that I will not utterly destroy the house of Jacob,\" says Yahweh.” (9:8, WEB)",
-    "reference" : "Amos 9",
+    "prompt" : "The book of Amos ends with judgment and no hope. (9:11-15)",
+    "reference" : "Amos 9:11-15",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "amos",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Amos 9:3 uses sight: “… and take them out there; and though they be hid from my sight in the bottom of the sea, there I will command the serpent, and …”",
-    "options" : [
-      "sifted",
-      "dwell",
-      "land",
-      "sight"
-    ],
-    "prompt" : "Which word completes “… and take them out there; and though they be hid from my ______ in the bottom of the sea, there I will command the serpent, and …”? (9:3, WEB)",
-    "reference" : "Amos 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "amos",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies surface: “… for the waters of the sea, and pours them out on the surface of the earth; Yahweh is his name.”",
-    "options" : [
-      "surface",
-      "ruined",
-      "Hosts",
-      "wine"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… for the waters of the sea, and pours them out on the ______ of the earth; Yahweh is his name.”? (9:6, WEB)",
-    "reference" : "Amos 9",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -1165,16 +1202,34 @@
     "chapter" : 9,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… command, and I will sift the house of Israel among all the nations, as grain is sifted in a sieve, yet not the least kernel will …”; verse 10 reads “All the sinners of my people will die by the sword, who say, 'Evil won't overtake nor meet us.'”. These establish the first and second answers respectively.",
+    "lesson" : "Acts 15:16-17. James saw Gentiles coming to God as part of rebuilding David's tent.",
     "options" : [
-      "nations; seek",
-      "nations; die",
-      "die; nations",
-      "pours; die"
+      "Acts 2:38",
+      "Acts 15:16",
+      "Acts 9:4",
+      "Acts 17:22"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… command, and I will sift the house of Israel among all the ______, as grain is sifted in a sieve, yet not the least kernel will …” (9:9); “All the sinners of my people will ______ by the sword, who say, 'Evil won't overtake nor meet us.'” (9:10, WEB)",
+    "prompt" : "Where did James quote Amos 9:11-12 at the Jerusalem council?",
     "reference" : "Amos 9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "amos",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "By the altar.",
+    "options" : [
+      "by the altar",
+      "on a mountain",
+      "on the wall",
+      "at the gate"
+    ],
+    "prompt" : "Where was the Lord standing in Amos's last vision? (9:1)",
+    "reference" : "Amos 9:1",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

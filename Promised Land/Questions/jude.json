@@ -1,36 +1,70 @@
 [
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "jude",
     "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… these speak evil of whatever things they don't know. What they understand naturally, like the creatures without reason, in these things are they destroyed.” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "",
     "options" : [
-      "naturally like"
+      "Roman soldiers",
+      "James",
+      "Herod's son",
+      "Pilate's"
     ],
-    "prompt" : "Supply the missing words in order: “… these speak evil of whatever things they don't know. What they understand ____, the creatures without reason, in these things are they destroyed.” (1:10, WEB)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude calls himself a brother of whom? (1:1)",
+    "reference" : "Jude 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "jude",
     "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Believers are to build themselves up in faith while showing discerning mercy toward those in danger or doubt. Jude's severe warnings do not remove the call to mercy. Its use of traditional material elsewhere in the letter also requires attention to the specific argument rather than automatic endorsement of every external source.",
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "Believers are to build themselves up in faith while showing discerning mercy toward those in danger or doubt.",
-      "Every doubter is to be treated with contempt.",
-      "The community is told never to attend to its own faith.",
-      "Mercy means abandoning every concern for truth."
+      "True",
+      "False"
     ],
-    "prompt" : "How are firmness and mercy joined near the end of the letter? (1:17-23)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude says the Lord rescued the people out of Egypt and later destroyed those who did not believe. (1:5)",
+    "reference" : "Jude 1:5",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "jude",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "",
+    "options" : [
+      "love"
+    ],
+    "prompt" : "Jude says mercy, peace and ____ be yours in abundance. (1:2)",
+    "reference" : "Jude 1:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "jude",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman dungeon cells",
+      "Eternal chains",
+      "Temple vaults",
+      "Caesar's jail"
+    ],
+    "prompt" : "Jude says the angels who did not stay in their position are kept in what until judgment? (1:6)",
+    "reference" : "Jude 1:6",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -38,51 +72,33 @@
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies water: “… they feast with you, shepherds who without fear feed themselves; clouds without water, carried along by winds; autumn leaves without fruit, twice dead, plucked up by …”",
+    "lesson" : "",
     "options" : [
-      "bread",
-      "flour",
-      "barley",
-      "water"
+      "Roman emperors",
+      "Temple priests",
+      "Caesar's heirs",
+      "The Lord"
     ],
-    "prompt" : "Which detail belongs in this passage: “… they feast with you, shepherds who without fear feed themselves; clouds without ______, carried along by winds; autumn leaves without fruit, twice dead, plucked up by …”? (1:12, WEB)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude says Enoch prophesied about the Lord coming with his holy myriads. Who is coming? (1:14)",
+    "reference" : "Jude 1:14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
-    "bookID" : "jude",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Jude 1:7 uses fire: “… flesh, are set forth as an example, suffering the punishment of eternal fire.”",
-    "options" : [
-      "like",
-      "fire",
-      "rebellion",
-      "remember"
-    ],
-    "prompt" : "Which word completes “… flesh, are set forth as an example, suffering the punishment of eternal ______.”? (1:7, WEB)",
-    "reference" : "Jude 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
+    "answer" : 0,
     "bookID" : "jude",
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “to execute judgment on all, and to convict all the ungodly of all their works of ungodliness which they have done in an ungodly way, and …” It says judgment, not commandment.",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “to execute commandment on all, and to convict all the ungodly of all their works of ungodliness which they have done in an ungodly way, and …” (1:15, WEB)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude says Michael the archangel argued with the devil about the body of Moses. (1:9)",
+    "reference" : "Jude 1:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -90,46 +106,34 @@
     "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 17 reads “… you, beloved, remember the words which have been spoken before by the apostles of our Lord Jesus Christ.”; verse 20 reads “But you, beloved, keep building up yourselves on your most holy faith, praying in the Holy Spirit.”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "mockers; holy",
-      "holy; apostles",
-      "apostles; holy",
-      "apostles; obedient"
+      "Roman winds",
+      "Temple breezes",
+      "Winds",
+      "Caesar's rains"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… you, beloved, remember the words which have been spoken before by the ______ of our Lord Jesus Christ.” (1:17); “But you, beloved, keep building up yourselves on your most ______ faith, praying in the Holy Spirit.” (1:20, WEB)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude describes some people as waterless clouds, carried along by what? (1:12)",
+    "reference" : "Jude 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 3,
     "bookID" : "jude",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… constrained to write to you exhorting you to contend earnestly for the faith which was once for all delivered to the saints.”",
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
     "options" : [
-      "faith"
+      "Roman roads",
+      "Temple walls",
+      "Caesar's laws",
+      "Faith"
     ],
-    "prompt" : "Complete the quotation: “… constrained to write to you exhorting you to contend earnestly for the ____ which was once for all delivered to the saints.” (1:3, WEB)",
-    "reference" : "Jude 1",
+    "prompt" : "Jude says we should build ourselves up in our most holy what? (1:20)",
+    "reference" : "Jude 1:20",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "jude",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… that the Lord, having saved a people out of the land of Egypt, afterward destroyed those who didn't believe.”",
-    "options" : [
-      "Egypt"
-    ],
-    "prompt" : "Complete the quotation: “… that the Lord, having saved a people out of the land of ____, afterward destroyed those who didn't believe.” (1:5, WEB)",
-    "reference" : "Jude 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

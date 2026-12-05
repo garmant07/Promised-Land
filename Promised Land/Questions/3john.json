@@ -1,87 +1,37 @@
 [
   {
-    "answer" : 0,
-    "bookID" : "3john",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Gaius supports fellow workers, while Diotrephes seeks preeminence and blocks their welcome. The contrast exposes how personal control can harm a community's mission. The course's warnings about ego-driven leadership help explain why status and faithful service are not the same.",
-    "options" : [
-      "Gaius supports fellow workers, while Diotrephes seeks preeminence and blocks their welcome.",
-      "Gaius is condemned for all care of traveling workers.",
-      "The letter treats personal preeminence as the highest Christian virtue.",
-      "Diotrephes is praised for expelling hospitable believers."
-    ],
-    "prompt" : "What contrast between Gaius and Diotrephes shapes the letter's account of hospitality? (1:5-12)",
-    "reference" : "3 John 1",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "3john",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Diotrephes: “I wrote to the assembly, but Diotrephes, who loves to be first among them, doesn't accept what we say.”",
-    "options" : [
-      "Esau",
-      "Eve",
-      "Luke",
-      "Diotrephes"
-    ],
-    "prompt" : "Which detail belongs in this passage: “I wrote to the assembly, but ______, who loves to be first among them, doesn't accept what we say.”? (1:9, WEB)",
-    "reference" : "3 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "3john",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… have testified about your love before the assembly. You will do well to send them forward on their journey in a manner worthy of God,” The missing terms belong in that order.",
-    "options" : [
-      "love manner"
-    ],
-    "prompt" : "Supply the missing words in order: “… have testified about your ____ before the assembly. You will do well to send them forward on their journey in a worthy of God,” (1:6, WEB)",
-    "reference" : "3 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "3john",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “The elder to Gaius the beloved, whom I love in truth.”",
-    "options" : [
-      "truth"
-    ],
-    "prompt" : "Complete the quotation: “The elder to Gaius the beloved, whom I love in ____.” (1:1, WEB)",
-    "reference" : "3 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
     "answer" : 2,
     "bookID" : "3john",
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "3 John 1:5 uses faithful: “Beloved, you do a faithful work in whatever you accomplish for those who are brothers and strangers.”",
+    "lesson" : "",
     "options" : [
-      "righteous",
-      "humble",
-      "faithful",
-      "clean"
+      "Roman citizen",
+      "Temple elder",
+      "The beloved",
+      "Caesar's friend"
     ],
-    "prompt" : "Which word completes “Beloved, you do a ______ work in whatever you accomplish for those who are brothers and strangers.”? (1:5, WEB)",
-    "reference" : "3 John 1",
+    "prompt" : "John calls Gaius what? (1:1)",
+    "reference" : "3 John 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "3john",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "John says he has no greater joy than to hear that his children walk in the truth. (1:4)",
+    "reference" : "3 John 1:4",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -89,14 +39,84 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… greatly, when brothers came and testified about your truth, even as you walk in truth.”",
+    "lesson" : "",
     "options" : [
-      "walk"
+      "health"
     ],
-    "prompt" : "Complete the quotation: “… greatly, when brothers came and testified about your truth, even as you ____ in truth.” (1:3, WEB)",
-    "reference" : "3 John 1",
+    "prompt" : "John prays that all may go well with Gaius and that he may be in good ____. (1:2)",
+    "reference" : "3 John 1:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "3john",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "The brothers",
+      "Caesar",
+      "Herod",
+      "The Roman army"
+    ],
+    "prompt" : "John says Gaius is faithful in whatever he does for whom? (1:5)",
+    "reference" : "3 John 1:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "3john",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Diotrephes",
+      "Caesar's agent",
+      "Gaius",
+      "Demetrius"
+    ],
+    "prompt" : "John names the man who loves to be first among them. (1:9)",
+    "reference" : "3 John 1:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "3john",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "John says Demetrius has a good testimony from everyone and from the truth itself. (1:12)",
+    "reference" : "3 John 1:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "3john",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "God",
+      "Roman things",
+      "Temple things",
+      "Caesar's things"
+    ],
+    "prompt" : "John says whoever does evil has not seen whom? (1:11)",
+    "reference" : "3 John 1:11",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -104,32 +124,16 @@
     "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 12 reads “Demetrius has the testimony of all, and of the truth itself; yes, we also testify, and you know that our testimony is true.”; verse 14 reads “but I hope to see you soon, and we will speak face to face. Peace be to you. The friends greet you. Greet the friends by …”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "counsel; hope",
-      "hope; testimony",
-      "testimony; understanding",
-      "testimony; hope"
+      "The Roman guards",
+      "The Temple priests",
+      "Caesar's household",
+      "The friends"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Demetrius has the ______ of all, and of the truth itself; yes, we also testify, and you know that our testimony is true.” (1:12); “but I ______ to see you soon, and we will speak face to face. Peace be to you. The friends greet you. Greet the friends by …” (1:14, WEB)",
-    "reference" : "3 John 1",
+    "prompt" : "John says the friends there send their greetings. Which group sends greetings? (1:14)",
+    "reference" : "3 John 1:14",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "3john",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… his deeds which he does, unjustly accusing us with wicked words. Not content with this, neither does he himself receive the brothers, and those who would, …” It says content, not Beloved.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… his deeds which he does, unjustly accusing us with wicked words. Not Beloved with this, neither does he himself receive the brothers, and those who would, …” (1:10, WEB)",
-    "reference" : "3 John 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]
