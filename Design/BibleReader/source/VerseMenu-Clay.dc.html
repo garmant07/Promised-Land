@@ -20,7 +20,7 @@ button{cursor:pointer}
 </div>
 <div style="padding: 14px 28px 0; font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7">
 <p style="margin: 0; color: #D9B8A6"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">1</sup> In the beginning God created the heavens and the earth. <sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">2</sup> And the earth was waste and void; and darkness was upon the face of the deep: and the Spirit of God moved upon the face of the waters.</p>
-<p style="margin: 14px -10px; padding: 10px; border-radius: 16px; background: #7E4D3E; box-shadow: 0 8px 24px rgba(40,20,10,0.18); color: #FBEFE2"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: #FFDDC9">3</sup> <span style="background: {{verseBg}}; color: {{verseFg}}; border-radius: 4px; padding: 1px 2px">And God said, Let there be light: and there was light.</span></p>
+<p style="margin: 14px -10px; padding: 10px; border-radius: 16px; background: #7E4D3E; box-shadow: 0 8px 24px rgba(40,20,10,0.18); color: #FBEFE2"><span style="background: {{verseBg}}; color: {{verseFg}}; border-radius: 5px; padding: 2px 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800; color: {{verseNum}}">3</sup> And God said, Let there be light: and there was light.</span></p>
 <p style="margin: 0; color: #D9B8A6"><sup style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 11px; font-weight: 800">4</sup> And God saw the light, that it was good: and God divided the light from the darkness.</p>
 </div>
 <div role="menu" aria-label="Verse actions for Genesis 1:3" style="position: absolute; left: 16px; right: 16px; top: 372px; border-radius: 28px; background: #3B2417; color: #FBEFE2; padding: 14px 12px 8px; box-shadow: 0 10px 30px rgba(40,20,10,0.3)">
@@ -74,12 +74,13 @@ const tune = (base, theme) => {
 const show = (base, theme) => { const p = PRESETS.find((x) => x.base === base); return p ? p[theme] : tune(base, theme); };
 
 const theme = 'clay';
+const ACCENT_NUM = '#FFDDC9';
 const s = this.state || {};
 const picked = s.picked === undefined ? null : s.picked;
 const list = PRESETS.map((p) => ({ base: p.base, name: p.name })).concat([{ base: '#2C7F8A', name: 'Your colour, teal' }]);
 const verseBg = picked ? show(picked, theme) : 'transparent';
 return {
-verseBg, verseFg: picked ? TEXT[theme] : 'inherit',
+verseBg, verseFg: picked ? TEXT[theme] : 'inherit', verseNum: picked ? TEXT[theme] : ACCENT_NUM,
 swatches: list.map((c) => {
  const on = picked === c.base;
  return {

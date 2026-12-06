@@ -1288,6 +1288,35 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     reopen the saved chapter and open an unsaved one; check the ASV banner and Stay on ASV/Retry.
     Recheck the picker with missing keys and the ESV link in Settings About before release.
 
+159. **Stage 31 ESV launch crash and its fix.** `ESVChapterCache.init` did file work (reading the
+    cache folder and trimming it) and crashed at launch when the folder was empty or missing. The
+    fix: nothing touches files in `init`; trimming to the 500-verse cap happens only inside `save`;
+    the folder listing is safe (a missing or empty folder is an empty list, never an error). Test
+    `esvEmptyCacheFolder` in `OnlineTranslationTests.swift` covers it. Saved chapters, reading
+    history and the cap itself are unchanged.
+
+## Round: Verse actions and highlights (stage 32) (5 Dec 2026)
+
+160. **Verse actions, Marker highlights, SchemaV6.** Press and hold a verse (0.4 s) opens the lifted-card
+    menu: colours, sliders button, Copy, Share, Note. The held verse is found with TextKit at the row's
+    width (like the scroll targets in `ReaderVerseLocation`); a press never touches the gate, counts
+    or the verse counter. Highlights are `VerseHighlight` records (book, chapter, verse, base hex,
+    translation, date) in **SchemaV6** (lightweight, additive; test opens a V5 store). The colour list
+    (hidden presets, up to 6 own colours) and the "Same highlights in every translation" switch (default
+    on) are `@AppStorage` (`highlights.*`); no CloudKit. On: the newest highlight shows whatever the
+    translation, and removing clears the verse everywhere (an older colour would otherwise reappear).
+    Off: only this translation's highlights show and removal affects only it. Display colour is picked
+    per theme at draw time; custom colours follow the HlPicker script (tested to 7:1 on all themes).
+    Rows now know the verse they continue (`PassageRow.inheritedVerse`), so a poetry line without a number
+    highlights with its verse. Note saves a normal journal page (verse quoted first, verse range set) only
+    on Save. Save image needed `NSPhotoLibraryAddUsageDescription` in `Info.plist`.
+    Not in this stage: highlights/notes in the Library, Search in the menu. Differences from the mockups:
+    marker corners are square (TextKit), and the drop capital's first letter on verse 1 is not highlighted.
+    Verification: 469 tests, 468 pass; the one failure is the known citation-corpus expectation. Simulator
+    (iPhone 17, iOS 27.2, Cream, Psalm 23 verse 6): menu, highlight across wrapped poetry lines, remove,
+    colour sheet, Share card, Note sheet and Cancel were seen working. NOT checked: Clay/Night, John 3,
+    switching translation, VoiceOver action, Psalm 119 smoothness, real device.
+
 ## Before monetizing
 
 - These online translations are used under free non-commercial terms (Rome, 5 Dec 2026). Before
@@ -1300,6 +1329,100 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   restrictions, 500 verses per request (or half a book, with exceptions for one-/two-chapter books),
   and throttling at 5,000/day, 1,000/hour and 60/minute. Preserve all required notices and esv.org
   links; never publish/share the access key. Source: https://api.esv.org/.
+
+161. **Stage 32 polish: marker strokes, note mark, menu position (HlPolish, VerseMenu).**
+    - Every Bible paragraph and poetry line is now drawn by TextKit (`HangingLine` / `DropCapTextView`),
+      not SwiftUI `Text`, so a highlight can be a rounded stroke: 5 pt corners, 2 pt above and below,
+      3 pt either side, one stroke per line, at least 3 pt of air between two verses on the same line.
+      Strokes are drawn past the text column (`readerBleed` cancels that in layout), so highlighting
+      never moves any text. Verse numbers sit inside their stroke in dark ink; on poetry lines the first
+      stroke reaches back over the gutter number. A highlighted verse 1 puts a 10 pt rounded tile behind
+      the big first letter and turns it `#2B1A10`. The big-letter column is now 6 pt wider (always).
+    - Note mark: no schema change was needed. `JournalEntry` already stores `bookID`, `chapter`,
+      `verseStart` and `verseEnd` (SchemaV5) and Note already fills them in. The reader reads them
+      with a live `@Query`, so deleting the page removes the mark. Tap on the icon is found by
+      measuring the row (`ReaderVerseLocation.noteMark`); several notes open a short list.
+    - Press and hold is now read by a UIKit recogniser inside the text view. The two zero-distance
+      SwiftUI `DragGesture`s that used to record the touch are gone. Quick tap = Deep dive; a hold
+      never also counts as a tap (`ReaderPressTracker.isHoldTouch`).
+    - The first-use tip shows the first time the menu opens, then never again, at the bottom
+      (20 pt sides, 30 pt up). The card sits where the verse was with the menu directly under it, above
+      only when there is no room.
+    - `jump(to:)` no longer calls `scrollTo` once the reader has started a swipe (possible cause of the
+      reported jump back to the end of Psalm 23; not reproduced, see the stage report).
+
+162. **Stage 32 final pass (5 Dec 2026).** The big-letter tile is 46 × 58 pt at 19 pt body
+    text, scaled with the body size and centred on the existing letter; toggling a highlight does not
+    move text. The colour-sheet sample now uses the reader's rounded TextKit strokes, including the
+    dark verse number, as the lifted menu verse already does. The hold recognizer permits the reader's
+    scroll pan simultaneously: the same held finger can dismiss the menu and scroll. Accessibility
+    combines each passage row before attaching verse/note actions, and the menu supports Escape.
+    Empty lazy-stack visibility samples no longer reset the counter to verse 1 while layout settles.
+
+    Verification: final Xcode build passed. Final full suite on iPhone 17 / iOS 27.2 Simulator:
+    407 tests, 406 passed, one known QuestionCitationTests.entireCorpus failure (two expectations).
+    Including parameterized runs: 471 passed, one failed; no skips or runtime warnings in the result bundle.
+    V5→V6 migration, note storage, highlights and existing reading-gate/counter tests passed.
+    No schema, reading history, signing, key handling or design-source changes in this pass.
+
+    Performance: main versus final stage, iPhone 17e / iOS 27.2 Simulator, ASV, Cream, serif,
+    19 pt reader setting, empty in-memory store. Disposable source copies in /tmp/pl32-validation
+    mount the real ChapterReaderView after a one-second launch settling delay. Opening is measured
+    from requesting the chapter through the second display-link callback after the loaded reader
+    appears (includes chapter load and layout, excludes island/navigation presentation). Existing
+    PerfProbe and debugAutoScroll run the same three-second down/back animations in both copies;
+    mean fps is the mean of the one-second SCROLL-window readings, worst gap is the largest
+    display-link gap in those readings. Peak memory is task_vm_info.phys_footprint sampled each frame,
+    from reader appearance through the end of the run. PerfProbe is enabled in Release ONLY in the
+    disposable copies; shipped Release instrumentation is unchanged. These are representative
+    individual runs, not statistical benchmarks or physical-device measurements.
+    Default = system Large; AX XXXL = accessibilityExtraExtraExtraLarge, confirmed in runtime logs.
+    Both main and stage use fixed reader fonts, so the largest system setting does not enlarge Bible
+    text; the app's own text-size control is separate. This pre-existing limitation was not expanded
+    into a Dynamic Type redesign. Each cell below is **main → stage**.
+
+| Build | System text size | Chapter | Open ms | Mean fps | Worst gap ms | Peak MiB |
+|---|---|---|---|---|---|---|
+| Debug | Default | Psalm 119 | 179 → 190 | 58.4 → 58.6 | 66.7 → 66.7 | 34.8 → 35.7 |
+| Debug | Default | Genesis 1 | 172 → 150 | 59.6 → 59.6 | 49.5 → 33.4 | 69.0 → 60.6 |
+| Debug | Default | John 3 | 149 → 137 | 59.1 → 59.3 | 50.0 → 50.0 | 69.2 → 64.1 |
+| Debug | AX XXXL | Psalm 119 | 167 → 165 | 58.7 → 58.4 | 66.7 → 50.0 | 35.0 → 36.1 |
+| Debug | AX XXXL | Genesis 1 | 184 → 142 | 59.6 → 59.4 | 33.4 → 33.3 | 69.1 → 61.0 |
+| Debug | AX XXXL | John 3 | 132 → 153 | 59.3 → 59.6 | 50.0 → 49.9 | 69.5 → 64.3 |
+| Release | Default | Psalm 119 | 174 → 165 | 59.3 → 58.9 | 50.0 → 50.0 | 34.2 → 35.4 |
+| Release | Default | Genesis 1 | 132 → 128 | 59.6 → 59.7 | 33.3 → 33.3 | 68.9 → 60.4 |
+| Release | Default | John 3 | 149 → 127 | 59.1 → 59.4 | 50.0 → 50.0 | 68.9 → 63.9 |
+| Release | AX XXXL | Psalm 119 | 130 → 157 | 59.1 → 58.7 | 50.0 → 50.0 | 34.7 → 35.7 |
+| Release | AX XXXL | Genesis 1 | 144 → 157 | 59.9 → 59.4 | 33.3 → 33.4 | 69.0 → 60.6 |
+| Release | AX XXXL | John 3 | 126 → 165 | 59.6 → 59.3 | 50.0 → 50.0 | 69.2 → 63.9 |
+
+    The initial, earlier stage build had one 333.3 ms Debug/AX Psalm 119 gap; the final repeat was
+    50 ms, with no comparable Release hitch. It was not reproduced or attributed to a cause.
+    Time Profiler could not attach by Simulator process name or host PID, so no profiler diagnosis
+    is claimed. Additional paired statistical repeats were not completed. Final measured scrolling
+    is at parity within these runs; Psalm peak memory is about 1 MiB higher and prose is 5–8 MiB lower.
+    Worst opening difference is +39 ms (Release/AX John 3); individual opening times vary, so this
+    does not establish a statistically significant regression. ASV gate word counts match main:
+    Psalm 119 = 2,444; Genesis 1 = 785; John 3 = 771. Rendering never changes ChapterText.words.
+
+    Runtime on iPhone 17 / iOS 27.2 Simulator: hold then drag dismissed the menu and scrolled in
+    one motion; colour preview and lifted highlighted verse showed rounded strokes with dark numbers;
+    John 3 counter stayed 36/36 and Psalm 23 stayed 6/6 in repeated bottom-overscroll snapshots;
+    a 2.5-second Finish hold completed Psalm 23. Snapshots cannot exclude a transient flash between
+    captures. VoiceOver was actually enabled: Note, Done, the colour switch and the “Your note” editor
+    responded to focus/double-tap; unsaved typing was cancelled. Scripture accessibility labels remain
+    ordinary verse text, without attachment replacement characters. Speech audio and custom-actions
+    rotor invocation could not be verified with the available interaction tools. VoiceOver restored off.
+
+    NOTICED BUT NOT FIXED: John 3 saved verse 6 opens at verse 6 but the counter settles to 1/36;
+    reproduced on main as well as stage. “From the start” did not move text in the stage Simulator
+    check; main comparison for that button remains unverified. Reader Dynamic Type limitation above
+    predates this stage. Compared with the short-verse mockups, long lifted verses use a scrollable
+    card capped at 36% of available height, and overflowing colour swatches scroll horizontally.
+    No new REVIEW items or Remove-before-release code: measurement harnesses live outside the repo.
+    iPhone follow-up: check saved-position/From-the-start behaviour, bottom counter during repeated
+    overscroll, hold→drag, highlight/remove without text movement, tile at different reader sizes,
+    and VoiceOver Actions rotor → Verse actions / Your note plus normal highlighted-verse speech.
 
 ## Remove before release
 
@@ -1332,3 +1455,5 @@ Everything above is compiled only in DEBUG builds, so Release is unaffected even
 - **Scheme launch arguments:** in the shared `Promised Land.xcscheme` (Run → Arguments), untick or
   delete `-seedAll` and `-openPlace genesis`, and set the Run build configuration back to
   Release (see note 145).
+- DEBUG only: the `-seedHighlights` launch argument in `DebugSeed.swift` (Genesis 1:1–4 highlighted,
+  a note on verse 3), and `-resetProgress` now also clears verse highlights.

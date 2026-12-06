@@ -18,6 +18,39 @@ struct ReaderLoadingView: View {
     }
 }
 
+/// Where the current touch began: in the row, and in the reader. Plain stored values, not
+/// observed, so following a touch never redraws the chapter.
+/// The reader's own coordinate space, so a press can be placed on screen.
+private let readerCoordinateSpace = "reader"
+
+/// Press and hold, as UIKit reports it from the text itself (so scrolling is never held up by a
+/// SwiftUI drag), and the tap-versus-hold bookkeeping.
+@MainActor
+final class ReaderPressTracker {
+    /// Called when a hold on a row's text begins: the row, the point in the text, and in the window.
+    var onHold: ((Int, CGPoint, CGPoint) -> Void)?
+    /// A hold is down, or ended a moment ago: lifting the finger is not a tap.
+    private(set) var holdActive = false
+    private var holdEndedAt = Date.distantPast
+    var isHoldTouch: Bool { holdActive || Date.now.timeIntervalSince(holdEndedAt) < 0.35 }
+
+    func holdBegan(row: Int, textPoint: CGPoint, windowPoint: CGPoint) {
+        holdActive = true
+        onHold?(row, textPoint, windowPoint)
+    }
+    func holdEnded() { holdActive = false; holdEndedAt = .now }
+    /// The finger that opened the menu has moved on (a drag): the menu closes.
+    var onHoldDragged: (() -> Void)?
+}
+
+private struct ReaderPressKey: EnvironmentKey { static let defaultValue: ReaderPressTracker? = nil }
+extension EnvironmentValues {
+    var readerPress: ReaderPressTracker? {
+        get { self[ReaderPressKey.self] }
+        set { self[ReaderPressKey.self] = newValue }
+    }
+}
+
 @MainActor
 final class ReaderEndTracker {
     private(set) var fired = false
@@ -92,6 +125,13 @@ struct ContinuousReaderView<Footer: View>: View {
     @AppStorage(ReaderSettings.verseNumbers) private var showVerseNumbers = true
     @AppStorage(ReaderSettings.headings) private var showHeadings = true
     @AppStorage(ReaderSettings.italics) private var showItalics = true
+    @AppStorage(HighlightSettings.everyTranslation) private var everyTranslation = true
+    @AppStorage(HighlightSettings.hiddenPresets) private var hiddenPresetsRaw = ""
+    @AppStorage(HighlightSettings.customColours) private var customColoursRaw = ""
+    @AppStorage("highlights.tipSeen") private var highlightTipSeen = false
+    @Environment(\.modelContext) private var modelContext
+    /// Journal pages that remember a verse (made from Note). Live, so deleting a page removes its mark.
+    @Query(filter: #Predicate<JournalEntry> { $0.verseStart != nil }) private var verseNotes: [JournalEntry]
     @State private var controlsVisible = true
     @State private var scrollTracker = ReaderScrollTracker()
     @State private var visibleVerse = 1
@@ -104,6 +144,20 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var highlightedVerse: Int?
     @State private var jumping = false
     @State private var welcomeVerse: Int?
+    /// Verse actions: the verse held, the colours showing on this chapter's verses (base hex), and
+    /// the screens the menu opens. None of this touches reading counts or the gate.
+    @State private var verseMenu: VerseActionTarget?
+    @State private var marks: [Int: String] = [:]
+    @State private var showsColours = false
+    @State private var shareTarget: VerseActionTarget?
+    @State private var noteTarget: VerseActionTarget?
+    @State private var notesRoute: VerseNotesRoute?
+    /// Whether this opening of the menu shows the first-use tip (decided when it opens).
+    @State private var menuShowsTip = false
+    @State private var press = ReaderPressTracker()
+    /// Where the reader sits in the window, to turn a hold's window position into reader coordinates.
+    @State private var readerOrigin = CGPoint.zero
+    @State private var scrollWidth: CGFloat = 0
 
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
     private var fontChoice: ReaderFontChoice { ReaderFontChoice(rawValue: fontRaw) ?? .serif }
@@ -118,6 +172,14 @@ struct ContinuousReaderView<Footer: View>: View {
         let style = PassageStyle(theme: theme, size: textSize, fontChoice: fontChoice,
                                  showNumbers: showVerseNumbers, showItalics: showItalics,
                                  welcomeHighlight: welcomeVerse)
+        let notes = chapterNotes
+        let _ = press.onHold = { rowID, textPoint, windowPoint in
+            guard rows.indices.contains(rowID) else { return }
+            let row = rows[rowID]
+            openVerseMenu(row: row, style: style, dropCap: row.id == dropCapIndex, noteVerses: row.noteVerses(in: notes),
+                          textPoint: textPoint, windowPoint: windowPoint)
+        }
+        let _ = press.onHoldDragged = { dismissVerseMenu() }
         ZStack {
             theme.page.ignoresSafeArea()
             ScrollViewReader { proxy in
@@ -127,14 +189,39 @@ struct ContinuousReaderView<Footer: View>: View {
                         readerHeading.id("reader-top")
                         ForEach(rows) { row in
                             PassageBlockView(block: row.block, style: style, dropCap: row.id == dropCapIndex,
-                                             highlightedVerse: highlightedVerse)
+                                             highlightedVerse: highlightedVerse, inheritedVerse: row.inheritedVerse,
+                                             marks: rowMarks(row), noteVerses: row.noteVerses(in: notes), rowID: row.id)
                                 .equatable()
                                 .padding(.top, PassageLayout.topPadding(blocks, index: row.id))
                                 .contentShape(Rectangle())
-                                .onTapGesture {
+                                .onTapGesture(coordinateSpace: .local) { location in
+                                    // A hold that opened the menu never counts as a tap.
+                                    guard !press.isHoldTouch else { return }
+                                    let noteVerses = row.noteVerses(in: notes)
+                                    if let verse = ReaderVerseLocation.noteMark(row: row, style: style, dropCap: row.id == dropCapIndex,
+                                                                                 width: max(1, scrollWidth - 56),
+                                                                                 point: CGPoint(x: location.x, y: location.y - PassageLayout.topPadding(blocks, index: row.id)),
+                                                                                 noteVerses: noteVerses) {
+                                        openNotes(verse: verse, notes: notes)
+                                        return
+                                    }
                                     guard let number = row.block.firstVerse,
                                           let verse = text.verses.first(where: { $0.number == number }) else { return }
                                     onDeepDive(verse)
+                                
+                                }
+                                .accessibilityElement(children: .combine)
+                                .accessibilityActions {
+                                    ForEach(row.noteVerses(in: notes), id: \.self) { number in
+                                        Button(row.noteVerses(in: notes).count > 1 ? "Your note, verse \(number)" : "Your note") {
+                                            openNotes(verse: number, notes: notes)
+                                        }
+                                    }
+                                    ForEach(row.shownVerses, id: \.self) { number in
+                                        Button(row.shownVerses.count > 1 ? "Verse actions, verse \(number)" : "Verse actions") {
+                                            openVerseMenu(row: row, style: style, dropCap: row.id == dropCapIndex, verse: number)
+                                        }
+                                    }
                                 }
                                 .onScrollVisibilityChange(threshold: 0.1) { isVisible in
                                     if isVisible && row.id == rows.count - 1 {
@@ -155,6 +242,9 @@ struct ContinuousReaderView<Footer: View>: View {
                     .padding(.bottom, 28)
                 }
                 .scrollIndicators(.hidden)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+                    if width.isFinite, width > 0, abs(width - scrollWidth) > 0.5 { scrollWidth = width }
+                }
                 .safeAreaPadding(ReaderScrollLayout.contentInsets(controlsVisible: controlsVisible))
                 .onScrollGeometryChange(for: ReaderScrollSample.self) { geometry in
                     ReaderScrollSample(offsetBucket: Int((geometry.contentOffset.y + geometry.contentInsets.top) / 2))
@@ -164,6 +254,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onScrollPhaseChange { _, newPhase, context in
                     scrollPhase = newPhase
                     if newPhase == .interacting {
+                        dismissVerseMenu()
                         dismissWelcome()
                         scrollTracker.previousOffsetBucket = Int((context.geometry.contentOffset.y + context.geometry.contentInsets.top) / 2)
                         scrollTracker.directionalTravel = 0
@@ -208,7 +299,14 @@ struct ContinuousReaderView<Footer: View>: View {
             }
             StatusBarFade(color: theme.page, extra: controlsVisible ? 52 : 0)
             if controlsVisible { controls.transition(.opacity) }
+            if let target = verseMenu { verseActionOverlay(target) }
         }
+        .coordinateSpace(.named(readerCoordinateSpace))
+        .environment(\.readerPress, press)
+        .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin in
+            if origin.x.isFinite, origin.y.isFinite { readerOrigin = origin }
+        }
+        .task(id: marksKey) { refreshMarks() }
         .foregroundStyle(theme.text)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showsChapters) {
@@ -218,10 +316,108 @@ struct ContinuousReaderView<Footer: View>: View {
             }
         }
         .sheet(isPresented: $showsMore) { ReaderFormattingView() }
+        .sheet(isPresented: $showsColours) { HighlightColoursSheet(theme: theme) }
+        .sheet(item: $shareTarget) { VerseShareSheet(target: $0) }
+        .sheet(item: $noteTarget) { VerseNoteSheet(target: $0, book: book, chapter: text.chapter, theme: theme) }
+        .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme) }
         .onChange(of: showsQuick, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsMore, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsChapters, initial: true) { _, _ in updateCovered() }
+        .onChange(of: showsColours) { _, _ in updateCovered() }
+        .onChange(of: shareTarget) { _, _ in updateCovered() }
+        .onChange(of: noteTarget) { _, _ in updateCovered() }
+        .onChange(of: notesRoute?.id) { _, _ in updateCovered() }
         .onDisappear { isCovered = false }
+    }
+
+    // MARK: Verse actions and highlights
+
+    private var marksKey: String { "\(book.id).\(text.chapter).\(text.translation).\(everyTranslation)" }
+
+    /// Display colours (for the current theme) of the highlighted verses inside one block.
+    private func rowMarks(_ row: PassageRow) -> [Int: String] {
+        guard !marks.isEmpty else { return [:] }
+        var result: [Int: String] = [:]
+        for verse in row.shownVerses {
+            if let base = marks[verse] { result[verse] = HighlightPalette.display(base: base, theme: theme) }
+        }
+        return result
+    }
+
+    private func refreshMarks() {
+        let records = HighlightStore.records(in: modelContext, bookID: book.id, chapter: text.chapter)
+        marks = HighlightStore.visible(records, translation: text.translation, everyTranslation: everyTranslation)
+    }
+
+    /// Journal pages about this chapter's verses, by the verse their note mark sits after.
+    private var chapterNotes: [Int: [JournalEntry]] {
+        var result: [Int: [JournalEntry]] = [:]
+        for entry in verseNotes where entry.bookID == book.id && entry.chapter == text.chapter {
+            guard let start = entry.verseStart else { continue }
+            result[entry.verseEnd ?? start, default: []].append(entry)
+        }
+        return result
+    }
+
+    private func openNotes(verse: Int, notes: [Int: [JournalEntry]]) {
+        guard let entries = notes[verse], !entries.isEmpty else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        notesRoute = VerseNotesRoute(verse: verse, reference: VerseQuote.reference(bookID: book.id, bookName: book.name,
+                                                                                  chapter: text.chapter, verse: verse),
+                                     entries: entries)
+    }
+
+    /// Opens the verse menu. A real hold passes where the finger is (in the text and in the window);
+    /// VoiceOver passes the verse and no position.
+    private func openVerseMenu(row: PassageRow, style: PassageStyle, dropCap: Bool, verse: Int? = nil, noteVerses: [Int] = [],
+                               textPoint: CGPoint? = nil, windowPoint: CGPoint? = nil) {
+        var number = verse
+        var rect: CGRect?
+        if verse == nil {
+            // A real press: find the verse under the finger, and where it is on screen.
+            guard let textPoint, let windowPoint else { return }
+            guard let found = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: max(1, scrollWidth - 56),
+                                                      textPoint: textPoint, noteVerses: noteVerses) else { return }
+            let reader = CGPoint(x: windowPoint.x - readerOrigin.x, y: windowPoint.y - readerOrigin.y)
+            number = found.hit.verse
+            rect = found.hit.rect.offsetBy(dx: reader.x - found.rowPoint.x, dy: reader.y - found.rowPoint.y)
+        }
+        guard let number, let verseText = text.verses.first(where: { $0.number == number }) else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        let target = VerseActionTarget(verse: number, text: verseText.text,
+                                       reference: VerseQuote.reference(bookID: book.id, bookName: book.name, chapter: text.chapter, verse: number),
+                                       translation: text.translation, rect: rect)
+        // The first-use tip shows the first time the menu opens, and never again.
+        menuShowsTip = !highlightTipSeen
+        highlightTipSeen = true
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.16)) { verseMenu = target }
+    }
+
+    private func dismissVerseMenu() {
+        guard verseMenu != nil else { return }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) { verseMenu = nil }
+    }
+
+    private func verseActionOverlay(_ target: VerseActionTarget) -> some View {
+        VerseActionOverlay(
+            target: target, theme: theme, size: textSize, fontChoice: fontChoice,
+            swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
+            current: marks[target.verse], showsTip: menuShowsTip,
+            onColour: { base in
+                if let updated = try? HighlightStore.toggle(in: modelContext, bookID: book.id, chapter: text.chapter,
+                                                            verse: target.verse, colorHex: base, translation: text.translation,
+                                                            everyTranslation: everyTranslation) {
+                    marks = updated
+                }
+            },
+            onManage: { showsColours = true },
+            onCopy: {
+                UIPasteboard.general.string = target.copyText
+                dismissVerseMenu()
+            },
+            onShare: { dismissVerseMenu(); shareTarget = target },
+            onNote: { dismissVerseMenu(); noteTarget = target },
+            onDismiss: dismissVerseMenu)
     }
 
     private func open(in blocks: [PassageBlock], proxy: ScrollViewProxy) {
@@ -253,6 +449,8 @@ struct ContinuousReaderView<Footer: View>: View {
         Task {
             defer { jumping = false }
             try? await Task.sleep(for: .milliseconds(120))
+            // A swipe during the jump wins: the reader must never pull itself back to the verse.
+            guard scrollPhase != .interacting else { return }
             // Rows are identified by their offset in the ForEach; the lazy stack can only reach
             // rows it hasn't drawn yet by that identity.
             let id = index
@@ -260,6 +458,7 @@ struct ContinuousReaderView<Footer: View>: View {
             proxy.scrollTo(id, anchor: anchor)
             // The lazy stack only estimates rows it hasn't drawn; once they are laid out, settle again.
             try? await Task.sleep(for: .milliseconds(250))
+            guard scrollPhase != .interacting, scrollPhase != .decelerating else { return }
             proxy.scrollTo(ReaderVerseAnchorID(verse: verse), anchor: .top)
             try? await Task.sleep(for: .milliseconds(80))
             visibleVerse = blocks[index].firstVerse ?? verse
@@ -280,7 +479,9 @@ struct ContinuousReaderView<Footer: View>: View {
         }
     }
 
-    private func updateCovered() { isCovered = showsQuick || showsMore || showsChapters }
+    private func updateCovered() {
+        isCovered = showsQuick || showsMore || showsChapters || showsColours || shareTarget != nil || noteTarget != nil || notesRoute != nil
+    }
 
     /// Focus mode waits for a deliberate change of direction. Rubber-band movement at either
     /// edge is ignored, so a bounce never flashes the controls.
@@ -327,6 +528,9 @@ struct ContinuousReaderView<Footer: View>: View {
     }
 
     private func updateVisibleVerse(visibleRows: [Int], rows: [PassageRow]) {
+        // Lazy layout can briefly report no targets while settling at the bottom. Keep the
+        // last reading position until a real row (or the finish area) supplies the next one.
+        guard !visibleRows.isEmpty || endAreaVisible else { return }
         let next = ReaderVerseCounter.verse(
             visibleRows: visibleRows,
             rows: rows,
@@ -492,8 +696,27 @@ enum PassageLayout {
     }
 
     static func rows(for blocks: [PassageBlock]) -> [PassageRow] {
-        blocks.enumerated().map { PassageRow(id: $0.offset, block: $0.element) }
+        // A poetry line or paragraph can carry on a verse begun in an earlier block, so each row
+        // knows which verse it starts inside.
+        var current: Int?
+        var rows = blocks.enumerated().map { index, block in
+            let numbers = block.runs.compactMap(\.verse)
+            let row = PassageRow(id: index, block: block, inheritedVerse: current, verses: numbers)
+            if let last = numbers.last { current = last }
+            return row
+        }
+        // A verse's note mark goes after its last word, so each row needs to know whether its last
+        // verse carries on into the next block of text.
+        for index in rows.indices {
+            guard let last = rows[index].shownVerses.last,
+                  let next = rows[(index + 1)...].first(where: { !$0.shownVerses.isEmpty }) else { continue }
+            rows[index].continuesLastVerse = next.continuedVerse == last
+        }
+        return rows
     }
+
+    /// Blocks that hold Bible text (headings, Selah and the like never take a highlight).
+    static func isScripture(_ kind: String) -> Bool { proseKinds.contains(kind) || poetryKinds.contains(kind) }
 
     /// The first block of running text, only when it starts the chapter (verse 1).
     static func dropCapIndex(in blocks: [PassageBlock]) -> Int? {
@@ -526,6 +749,34 @@ enum PassageLayout {
 struct PassageRow: Identifiable, Equatable {
     let id: Int
     let block: PassageBlock
+    /// The verse this block continues, when it starts part-way through one.
+    var inheritedVerse: Int? = nil
+    /// Every verse number that starts in this block.
+    var verses: [Int] = []
+    /// True when the last verse shown here carries on into the next block of text.
+    var continuesLastVerse = false
+
+    /// The verse this block picks up from an earlier block, if it starts part-way through one.
+    var continuedVerse: Int? {
+        guard PassageLayout.isScripture(block.kind) else { return nil }
+        let first = block.runs.first { $0.verse != nil || $0.displayedText != nil }
+        return first?.verse == nil ? inheritedVerse : nil
+    }
+
+    /// The verses whose text appears in this block, in order (including a continued one).
+    var shownVerses: [Int] {
+        guard PassageLayout.isScripture(block.kind) else { return [] }
+        return (continuedVerse.map { [$0] } ?? []) + verses
+    }
+
+    /// Verses with a note whose last word is in this block (where the note mark goes).
+    func noteVerses(in notes: [Int: [JournalEntry]]) -> [Int] {
+        guard !notes.isEmpty else { return [] }
+        return shownVerses.enumerated().compactMap { offset, verse in
+            guard notes[verse] != nil, !(continuesLastVerse && offset == shownVerses.count - 1) else { return nil }
+            return verse
+        }
+    }
 }
 
 extension PassageBlock {
@@ -559,9 +810,10 @@ struct PassagePiece: Equatable {
 
     /// Joins runs with single spaces: a space before each verse number, none after it, and none
     /// before punctuation. `hiding` drops one verse number (the drop capital's).
-    static func pieces(for runs: [PassageRun], showNumbers: Bool, showItalics: Bool, hiding hiddenVerse: Int? = nil) -> [PassagePiece] {
+    static func pieces(for runs: [PassageRun], showNumbers: Bool, showItalics: Bool, hiding hiddenVerse: Int? = nil,
+                       startingVerse: Int? = nil) -> [PassagePiece] {
         var pieces: [PassagePiece] = []
-        var verse: Int?
+        var verse = startingVerse
         var afterNumber = false
         for run in runs {
             if let number = run.verse {
@@ -606,6 +858,14 @@ private struct PassageBlockView: View, Equatable {
     let style: PassageStyle
     let dropCap: Bool
     let highlightedVerse: Int?
+    /// The verse this block starts inside (a poetry line or paragraph that continues a verse).
+    var inheritedVerse: Int? = nil
+    /// Display colour (hex) per verse for the reader's highlights, only for verses in this block.
+    var marks: [Int: String] = [:]
+    /// Verses in this block that get a note mark after their last word.
+    var noteVerses: [Int] = []
+    /// The row this block is, so a hold on its text can say where it happened.
+    var rowID = -1
 
     private var theme: ReaderTheme { style.theme }
     private var size: Double { style.size }
@@ -639,14 +899,19 @@ private struct PassageBlockView: View, Equatable {
 
     @ViewBuilder private var prose: some View {
         let pieces = PassagePiece.pieces(for: block.runs, showNumbers: style.showNumbers, showItalics: style.showItalics,
-                                         hiding: dropCap ? block.firstVerse : nil)
+                                         hiding: dropCap ? block.firstVerse : nil, startingVerse: inheritedVerse)
         if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
-            DropCapitalParagraph(letter: drop.letter, pieces: drop.rest, style: style, highlightedVerse: highlightedVerse)
+            DropCapitalParagraph(letter: drop.letter, pieces: drop.rest, style: style, highlightedVerse: highlightedVerse,
+                                 marks: marks, noteVerses: noteVerses, firstVerse: block.firstVerse, rowID: rowID)
+                .readerBleed()
                 .accessibilityElement()
                 .accessibilityLabel(drop.letter + drop.rest.map(\.string).joined())
         } else {
-            PassageText.text(pieces, style: style, highlightedVerse: highlightedVerse)
-                .lineSpacing(style.lineSpacing).fixedSize(horizontal: false, vertical: true)
+            HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: nil,
+                        hangingIndent: 0, marks: marks, noteVerses: noteVerses, rowID: rowID)
+                .readerBleed()
+                .accessibilityElement()
+                .accessibilityLabel(pieces.map(\.string).joined())
                 .padding(.leading, block.kind == "pi" ? 16 : 0)
         }
     }
@@ -654,25 +919,32 @@ private struct PassageBlockView: View, Equatable {
     /// Poetry lines and verse-by-verse: the verse number sits in a narrow column at the left.
     private var gutterLine: some View {
         let verse = block.firstVerse
-        let pieces = PassagePiece.pieces(for: block.runs, showNumbers: style.showNumbers, showItalics: style.showItalics, hiding: verse)
+        let pieces = PassagePiece.pieces(for: block.runs, showNumbers: style.showNumbers, showItalics: style.showItalics, hiding: verse,
+                                         startingVerse: inheritedVerse)
         // TextKit views have no SwiftUI baseline, so the number is placed from the font metrics:
         // its baseline a little above the line's first baseline.
         let numberFont = ReaderFonts.uiUIFont(style.numberSize, weight: .black)
         let numberTop = style.bodyFont.ascender - numberFont.ascender - style.numberRaise * 0.5
-        return HStack(alignment: .top, spacing: 0) {
-            if style.showNumbers {
-                Text(verse.map(String.init) ?? " ")
-                    .font(ReaderFonts.ui(style.numberSize, weight: .black)).foregroundStyle(theme.accent)
-                    .padding(.top, max(0, numberTop))
-                    .frame(width: 26, alignment: .leading)
-                    .accessibilityHidden(verse == nil)
-            }
+        let column: CGFloat = style.showNumbers ? 26 : 0
+        // A highlighted verse's stroke runs back over its number, which sits in the gutter.
+        let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse)
+        let numberInk = marks[verse ?? 0] != nil ? Color(hex: HighlightPalette.ink) : theme.accent
+        return ZStack(alignment: .topLeading) {
             // Wrapped parts of a poetry line hang further in, so they don't read as new lines.
-            HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: verse,
-                        hangingIndent: block.kind == "verse" ? 0 : 22)
+            HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: verse ?? inheritedVerse,
+                        hangingIndent: block.kind == "verse" ? 0 : 22, marks: marks, noteVerses: noteVerses,
+                        leadingReach: numberInside ? column + indent : 0, rowID: rowID)
+                .readerBleed(reach: numberInside ? column + indent : 0)
                 .accessibilityElement()
                 .accessibilityLabel(pieces.map(\.string).joined())
-                .padding(.leading, indent)
+                .padding(.leading, column + indent)
+            if style.showNumbers {
+                Text(verse.map(String.init) ?? " ")
+                    .font(ReaderFonts.ui(style.numberSize, weight: .black)).foregroundStyle(numberInk)
+                    .padding(.top, max(0, numberTop))
+                    .frame(width: column, alignment: .leading)
+                    .accessibilityHidden(verse == nil)
+            }
         }
     }
 
@@ -699,39 +971,51 @@ private struct PassageBlockView: View, Equatable {
     private var joinedText: String { block.runs.compactMap(\.displayedText).joined(separator: " ") }
 }
 
-/// Builds the styled string for a passage, for SwiftUI `Text` and for TextKit (the drop capital paragraph).
+extension View {
+    /// Cancels the room `DropCapTextView` reaches past its text, so layout is the same as the text alone.
+    func readerBleed(reach: CGFloat = 0) -> some View {
+        padding(.leading, -(DropCapTextView.sideBleed + reach)).padding(.trailing, -DropCapTextView.sideBleed)
+            .padding(.vertical, -DropCapTextView.verticalBleed)
+    }
+}
+
+/// Builds the styled string for a passage, for TextKit (every Bible paragraph and poetry line).
 enum PassageText {
-    static func text(_ pieces: [PassagePiece], style: PassageStyle, highlightedVerse: Int?, verseForAll: Int? = nil) -> Text {
-        var result = AttributedString()
-        for piece in pieces {
-            var part = AttributedString(piece.string)
-            switch piece.kind {
-            case .number:
-                part.font = ReaderFonts.ui(style.numberSize, weight: .black)
-                part.foregroundColor = style.theme.accent
-                part.baselineOffset = style.numberRaise
-            case .text(let italic):
-                part.font = ReaderFonts.bible(style.size, choice: style.fontChoice, italic: italic)
-                part.foregroundColor = style.theme.text
-            case .space:
-                part.font = ReaderFonts.bible(style.size, choice: style.fontChoice)
-            }
-            if let highlightedVerse, (piece.verse ?? verseForAll) == highlightedVerse, piece.kind != .space {
-                part.backgroundColor = style.highlight
-                if let ink = style.highlightInk { part.foregroundColor = ink }
-            }
-            result.append(part)
+    /// Marker strokes (`HlPolish`): the fill colour of a highlighted verse, and which verse it is, so
+    /// two neighbouring verses of the same colour still get separate strokes.
+    static let strokeKey = NSAttributedString.Key("readerStroke")
+    static let strokeVerseKey = NSAttributedString.Key("readerStrokeVerse")
+    /// Extra room after the space in front of a verse number, so a highlight's rounded end never
+    /// touches the next verse's highlight.
+    static let numberGap: CGFloat = 3
+
+    /// The stroke colour a verse shows, if it has one: the brief jump highlight, or the reader's marker.
+    static func fill(style: PassageStyle, highlightedVerse: Int?, marks: [Int: String], verse: Int?) -> UIColor? {
+        guard let verse else { return nil }
+        if verse == highlightedVerse { return UIColor(style.highlight) }
+        return marks[verse].map { UIColor(Color(hex: $0)) }
+    }
+
+    /// For each verse in `verses`, the index of its last text piece: the note mark goes right after it.
+    static func noteMarkPieces(_ pieces: [PassagePiece], verses: [Int], verseForAll: Int? = nil) -> [Int: Int] {
+        guard !verses.isEmpty else { return [:] }
+        var result: [Int: Int] = [:]
+        for (index, piece) in pieces.enumerated() {
+            guard case .text = piece.kind, let verse = piece.verse ?? verseForAll, verses.contains(verse) else { continue }
+            result[verse] = index
         }
-        return Text(result)
+        return Dictionary(uniqueKeysWithValues: result.map { ($0.value, $0.key) })
     }
 
     static func attributed(_ pieces: [PassagePiece], style: PassageStyle, highlightedVerse: Int?,
-                           verseForAll: Int? = nil, hangingIndent: CGFloat = 0) -> NSAttributedString {
+                           verseForAll: Int? = nil, hangingIndent: CGFloat = 0,
+                           marks: [Int: String] = [:], noteVerses: [Int] = []) -> NSAttributedString {
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = style.lineSpacing
         paragraph.headIndent = hangingIndent
         let result = NSMutableAttributedString()
-        for piece in pieces {
+        let notes = noteMarkPieces(pieces, verses: noteVerses, verseForAll: verseForAll)
+        for (index, piece) in pieces.enumerated() {
             var attributes: [NSAttributedString.Key: Any] = [.paragraphStyle: paragraph]
             switch piece.kind {
             case .number:
@@ -743,12 +1027,25 @@ enum PassageText {
                 attributes[.foregroundColor] = UIColor(style.theme.text)
             case .space:
                 attributes[.font] = style.bodyFont
+                attributes[.kern] = numberGap
             }
-            if let highlightedVerse, (piece.verse ?? verseForAll) == highlightedVerse, piece.kind != .space {
-                attributes[.backgroundColor] = UIColor(style.highlight)
-                if let ink = style.highlightInk { attributes[.foregroundColor] = UIColor(ink) }
+            let verse = piece.verse ?? verseForAll
+            if piece.kind != .space, let fill = fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: verse) {
+                attributes[strokeKey] = fill
+                attributes[strokeVerseKey] = verse ?? 0
+                // Highlighted words and their verse number are always dark ink.
+                if verse == highlightedVerse {
+                    if let ink = style.highlightInk { attributes[.foregroundColor] = UIColor(ink) }
+                } else {
+                    attributes[.foregroundColor] = UIColor(Color(hex: HighlightPalette.ink))
+                }
             }
             result.append(NSAttributedString(string: piece.string, attributes: attributes))
+            if let verse = notes[index] {
+                let mark = NSMutableAttributedString(attachment: NoteMarkIcon.attachment(verse: verse, color: UIColor(style.theme.accent)))
+                mark.addAttributes([.paragraphStyle: paragraph, .font: style.bodyFont], range: NSRange(location: 0, length: mark.length))
+                result.append(mark)
+            }
         }
         return result
     }
@@ -756,50 +1053,77 @@ enum PassageText {
 
 /// The chapter's first paragraph: a large accent letter at the top left. Only the lines beside it
 /// wrap around it (a TextKit exclusion path); the rest of the paragraph uses the full width. The
-/// letter's baseline sits on the second line's baseline.
+/// letter's baseline sits on the second line's baseline. When verse 1 is highlighted the letter gets a
+/// matching rounded tile and turns dark ink.
 private struct DropCapitalParagraph: UIViewRepresentable {
     let letter: String
     let pieces: [PassagePiece]
     let style: PassageStyle
     let highlightedVerse: Int?
+    var marks: [Int: String] = [:]
+    var noteVerses: [Int] = []
+    /// The chapter's first verse, whose highlight the tile follows.
+    var firstVerse: Int?
+    var rowID = -1
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
     func updateUIView(_ view: DropCapTextView, context: Context) {
-        view.configure(letter: letter, text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse),
-                       letterColor: UIColor(style.theme.dropCap), bodyFont: style.bodyFont)
+        view.listen(row: rowID, press: context.environment.readerPress)
+        let tile = PassageText.fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: firstVerse)
+        view.configure(letter: letter,
+                       text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse, marks: marks, noteVerses: noteVerses),
+                       letterColor: tile == nil ? UIColor(style.theme.dropCap) : UIColor(Color(hex: HighlightPalette.ink)),
+                       bodyFont: style.bodyFont, tile: tile)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: DropCapTextView, context: Context) -> CGSize? {
-        let width = proposal.width ?? 340
-        return CGSize(width: width, height: uiView.height(forWidth: width))
+        uiView.size(forProposedWidth: proposal.width ?? 340)
     }
 }
 
-/// A poetry line (or a verse, verse by verse) laid out by TextKit, so wrapped parts can hang.
-private struct HangingLine: UIViewRepresentable {
+/// A paragraph or poetry line laid out by TextKit, so wrapped parts can hang and highlights can be
+/// rounded strokes. The view reaches a little past the text on every side to draw them.
+struct HangingLine: UIViewRepresentable {
     let pieces: [PassagePiece]
     let style: PassageStyle
     let highlightedVerse: Int?
     let verse: Int?
     let hangingIndent: CGFloat
+    var marks: [Int: String] = [:]
+    var noteVerses: [Int] = []
+    /// How far the first line's stroke reaches left to take in a verse number sitting beside the text.
+    var leadingReach: CGFloat = 0
+    var rowID = -1
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
     func updateUIView(_ view: DropCapTextView, context: Context) {
+        view.listen(row: rowID, press: context.environment.readerPress)
         view.configure(letter: nil, text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse,
-                                                                  verseForAll: verse, hangingIndent: hangingIndent),
-                       letterColor: .clear, bodyFont: style.bodyFont)
+                                                                  verseForAll: verse, hangingIndent: hangingIndent,
+                                                                  marks: marks, noteVerses: noteVerses),
+                       letterColor: .clear, bodyFont: style.bodyFont, leadingReach: leadingReach)
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: DropCapTextView, context: Context) -> CGSize? {
-        let width = proposal.width ?? 340
-        return CGSize(width: width, height: uiView.height(forWidth: width))
+        uiView.size(forProposedWidth: proposal.width ?? 340)
     }
 }
 
-/// TextKit text for the reader: the drop capital paragraph (with `letter`) and hanging poetry lines.
-final class DropCapTextView: UIView {
+/// TextKit text for the reader: the drop capital paragraph (with `letter`), prose paragraphs and
+/// hanging poetry lines.
+///
+/// Highlights are drawn here as marker strokes (`HlPolish`): each line of a highlighted verse is its
+/// own rounded rectangle, 5 pt corners, 2 pt above and below and 3 pt either side of the words, so
+/// there is air between lines and between verses. The view is bigger than its text by `bleed` so the
+/// strokes can reach past the text column; SwiftUI cancels that with negative padding (`readerBleed`).
+final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
+    /// How far past the text the view reaches (left and right, top and bottom).
+    static let sideBleed: CGFloat = 8
+    static let verticalBleed: CGFloat = 4
+    static let strokePadX: CGFloat = 3, strokePadY: CGFloat = 2, strokeRadius: CGFloat = 5, tileRadius: CGFloat = 10
+
     private let storage = NSTextStorage()
     private let layoutManager = NSLayoutManager()
     private let container = NSTextContainer(size: .zero)
@@ -811,13 +1135,28 @@ final class DropCapTextView: UIView {
     private var configuredLetter: String?
     private var configuredText = NSAttributedString()
     private var configuredLetterColor = UIColor.clear
+    private var configuredTile: UIColor?
+    private var leadingReach: CGFloat = 0
+    private var rowID = -1
+    private var holdStart = CGPoint.zero
+    private weak var press: ReaderPressTracker?
+
+    private var bleedLeft: CGFloat { Self.sideBleed + leadingReach }
+    private var bleedRight: CGFloat { Self.sideBleed }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
         backgroundColor = .clear
         isOpaque = false
-        isUserInteractionEnabled = false
         contentMode = .redraw
+        // Press and hold is read here, in UIKit, so it works alongside the scroll view instead of
+        // competing with it.
+        let hold = UILongPressGestureRecognizer(target: self, action: #selector(holdChanged(_:)))
+        hold.minimumPressDuration = 0.4
+        hold.allowableMovement = 10
+        hold.cancelsTouchesInView = false
+        hold.delegate = self
+        addGestureRecognizer(hold)
         container.lineFragmentPadding = 0
         layoutManager.addTextContainer(container)
         storage.addLayoutManager(layoutManager)
@@ -827,14 +1166,51 @@ final class DropCapTextView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(letter: String?, text: NSAttributedString, letterColor: UIColor, bodyFont: UIFont) {
+    func listen(row: Int, press: ReaderPressTracker?) {
+        rowID = row
+        self.press = press
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        // Keep the original touch in the reader's pan recognizer after a hold opens the menu.
+        // It can then dismiss the menu and scroll without lifting the finger.
+        guard let scroll = otherGestureRecognizer.view as? UIScrollView,
+              otherGestureRecognizer === scroll.panGestureRecognizer else { return false }
+        return isDescendant(of: scroll)
+    }
+
+    @objc private func holdChanged(_ recognizer: UILongPressGestureRecognizer) {
+        switch recognizer.state {
+        case .began:
+            holdStart = recognizer.location(in: nil)
+            let point = recognizer.location(in: self)
+            press?.holdBegan(row: rowID, textPoint: CGPoint(x: point.x - bleedLeft, y: point.y - Self.verticalBleed),
+                             windowPoint: recognizer.location(in: nil))
+        case .changed:
+            let point = recognizer.location(in: nil)
+            if holdStart == .zero { holdStart = point }
+            if hypot(point.x - holdStart.x, point.y - holdStart.y) > 14 { press?.onHoldDragged?() }
+        case .ended, .cancelled, .failed:
+            holdStart = .zero
+            press?.holdEnded()
+        default: break
+        }
+    }
+
+    func configure(letter: String?, text: NSAttributedString, letterColor: UIColor, bodyFont: UIFont,
+                   tile: UIColor? = nil, leadingReach: CGFloat = 0) {
         guard letter != configuredLetter
                 || !configuredText.isEqual(to: text)
                 || letterColor != configuredLetterColor
+                || tile != configuredTile
+                || leadingReach != self.leadingReach
                 || self.bodyFont != bodyFont else { return }
         configuredLetter = letter
         configuredText = text.copy() as? NSAttributedString ?? text
         configuredLetterColor = letterColor
+        configuredTile = tile
+        self.leadingReach = leadingReach
         self.bodyFont = bodyFont
         storage.setAttributedString(text)
         letterLabel.text = letter
@@ -852,6 +1228,12 @@ final class DropCapTextView: UIView {
         let height = ceil(max(used.maxY, letterFrame.maxY))
         cachedHeights[width] = height
         return height
+    }
+
+    /// The size SwiftUI should give this view when offered `width` (which already includes the bleed).
+    func size(forProposedWidth width: CGFloat) -> CGSize {
+        let textWidth = max(1, width - bleedLeft - bleedRight)
+        return CGSize(width: width, height: height(forWidth: textWidth) + 2 * Self.verticalBleed)
     }
 
     /// Lays out once without the letter to find the first two baselines, sizes the letter so its
@@ -884,7 +1266,8 @@ final class DropCapTextView: UIView {
         letterLabel.font = letterFont
         let letterWidth = ceil(((letterLabel.text ?? "") as NSString).size(withAttributes: [.font: letterFont]).width)
         letterFrame = CGRect(x: 0, y: second - letterFont.ascender, width: letterWidth, height: letterFont.lineHeight)
-        container.exclusionPaths = [UIBezierPath(rect: CGRect(x: 0, y: 0, width: letterWidth + 10, height: secondBottom - 1))]
+        // Room for the letter's tile (it reaches 8 pt either side of the letter) and 5 pt of air before the text.
+        container.exclusionPaths = [UIBezierPath(rect: CGRect(x: 0, y: 0, width: letterWidth + 16, height: secondBottom - 1))]
         layoutManager.ensureLayout(for: container)
     }
 
@@ -897,17 +1280,129 @@ final class DropCapTextView: UIView {
         return offset.isFinite ? max(0, offset) : 0
     }
 
+    /// The character under a point (in this view's coordinates) once laid out at `width`.
+    func characterIndex(at point: CGPoint, width: CGFloat) -> Int? {
+        guard width.isFinite, width > 0, storage.length > 0 else { return nil }
+        layout(forWidth: width)
+        let index = layoutManager.characterIndex(for: point, in: container, fractionOfDistanceBetweenInsertionPoints: nil)
+        return min(max(0, index), storage.length - 1)
+    }
+
+    /// The area covered by a run of characters, in this view's coordinates.
+    func boundingRect(characters range: NSRange, width: CGFloat) -> CGRect {
+        guard width.isFinite, width > 0, storage.length > 0, range.length > 0 else { return .zero }
+        layout(forWidth: width)
+        let glyphs = layoutManager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+        var union = CGRect.null
+        layoutManager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0),
+                                              in: container) { rect, _ in union = union.union(rect) }
+        return union.isNull ? .zero : union
+    }
+
+    /// Where each note icon sits (text coordinates), with the verse it belongs to.
+    func noteMarkRects(width: CGFloat) -> [(verse: Int, rect: CGRect)] {
+        guard width.isFinite, width > 0, storage.length > 0 else { return [] }
+        layout(forWidth: width)
+        var result: [(verse: Int, rect: CGRect)] = []
+        storage.enumerateAttribute(.attachment, in: NSRange(location: 0, length: storage.length)) { value, range, _ in
+            guard let mark = value as? NoteMarkAttachment else { return }
+            let glyph = layoutManager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+            var rect = layoutManager.boundingRect(forGlyphRange: glyph, in: container)
+            // Only the icon itself, not the 4 pt of air in front of it.
+            rect.origin.x += NoteMarkIcon.leadingGap
+            rect.size.width = NoteMarkIcon.side
+            result.append((mark.verse, rect))
+        }
+        return result
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
-        layout(forWidth: bounds.width)
-        letterLabel.frame = letterFrame
+        layout(forWidth: max(1, bounds.width - bleedLeft - bleedRight))
+        letterLabel.frame = letterFrame.offsetBy(dx: bleedLeft, dy: Self.verticalBleed)
     }
 
     override func draw(_ rect: CGRect) {
-        layout(forWidth: bounds.width)
+        layout(forWidth: max(1, bounds.width - bleedLeft - bleedRight))
         let range = layoutManager.glyphRange(for: container)
-        layoutManager.drawBackground(forGlyphRange: range, at: .zero)
-        layoutManager.drawGlyphs(forGlyphRange: range, at: .zero)
+        let origin = CGPoint(x: bleedLeft, y: Self.verticalBleed)
+        drawTile(at: origin)
+        drawStrokes(at: origin)
+        layoutManager.drawGlyphs(forGlyphRange: range, at: origin)
+    }
+
+    // MARK: Marker strokes
+
+    /// The rounded tile behind a highlighted big first letter (10 pt corners).
+    private func drawTile(at origin: CGPoint) {
+        guard let tile = configuredTile, letterFrame != .zero else { return }
+        let font = letterLabel.font ?? bodyFont
+        let baseline = letterFrame.minY + font.ascender
+        let scale = bodyFont.pointSize / 19
+        // HlPolish proportions, centred on the existing letter: highlighting never reflows text.
+        let rect = CGRect(x: letterFrame.midX - 23 * scale,
+                          y: baseline - font.capHeight / 2 - 29 * scale,
+                          width: 46 * scale, height: 58 * scale)
+            .offsetBy(dx: origin.x, dy: origin.y)
+        tile.setFill()
+        UIBezierPath(roundedRect: rect, cornerRadius: Self.tileRadius).fill()
+    }
+
+    /// One rounded stroke per line of each highlighted verse, never touching the next one.
+    private func drawStrokes(at origin: CGPoint) {
+        guard storage.length > 0 else { return }
+        let string = storage.string as NSString
+        var strokes: [(rect: CGRect, colour: UIColor, line: CGFloat)] = []
+        let full = NSRange(location: 0, length: storage.length)
+        storage.enumerateAttribute(PassageText.strokeVerseKey, in: full) { value, run, _ in
+            guard value != nil, let colour = storage.attribute(PassageText.strokeKey, at: run.location, effectiveRange: nil) as? UIColor else { return }
+            let glyphs = layoutManager.glyphRange(forCharacterRange: trimmed(run, in: string), actualCharacterRange: nil)
+            guard glyphs.length > 0 else { return }
+            layoutManager.enumerateLineFragments(forGlyphRange: glyphs) { fragment, _, _, fragmentGlyphs, _ in
+                let part = NSIntersectionRange(fragmentGlyphs, glyphs)
+                guard part.length > 0 else { return }
+                let characters = self.layoutManager.characterRange(forGlyphRange: part, actualGlyphRange: nil)
+                let kept = self.trimmed(characters, in: string)
+                guard kept.length > 0 else { return }
+                let keptGlyphs = self.layoutManager.glyphRange(forCharacterRange: kept, actualCharacterRange: nil)
+                let box = self.layoutManager.boundingRect(forGlyphRange: keptGlyphs, in: self.container)
+                let baseline = fragment.minY + self.layoutManager.location(forGlyphAt: keptGlyphs.location).y
+                var left = box.minX
+                // A verse number in the gutter beside the first line belongs to the same stroke.
+                if self.leadingReach > 0, fragmentGlyphs.location == 0, keptGlyphs.location == fragmentGlyphs.location { left = -self.leadingReach }
+                let top = baseline - self.bodyFont.ascender - Self.strokePadY
+                let height = self.bodyFont.ascender - self.bodyFont.descender + 2 * Self.strokePadY
+                strokes.append((CGRect(x: left - Self.strokePadX, y: top, width: box.maxX - left + 2 * Self.strokePadX, height: height),
+                                colour, fragment.minY))
+            }
+        }
+        // Keep a small gap where one verse's stroke ends and the next begins on the same line.
+        let minGap: CGFloat = 3
+        for index in strokes.indices.dropFirst() where strokes[index].line == strokes[index - 1].line {
+            let gap = strokes[index].rect.minX - strokes[index - 1].rect.maxX
+            guard gap < minGap else { continue }
+            let trim = (minGap - gap) / 2
+            strokes[index - 1].rect.size.width -= trim
+            strokes[index].rect.origin.x += trim
+            strokes[index].rect.size.width -= trim
+        }
+        for stroke in strokes {
+            stroke.colour.setFill()
+            UIBezierPath(roundedRect: stroke.rect.offsetBy(dx: origin.x, dy: origin.y), cornerRadius: Self.strokeRadius).fill()
+        }
+    }
+
+    /// `range` without the spaces and line breaks at either end.
+    private func trimmed(_ range: NSRange, in string: NSString) -> NSRange {
+        var start = range.location, end = NSMaxRange(range)
+        while start < end, isBlank(string.character(at: start)) { start += 1 }
+        while end > start, isBlank(string.character(at: end - 1)) { end -= 1 }
+        return NSRange(location: start, length: end - start)
+    }
+
+    private func isBlank(_ unit: unichar) -> Bool {
+        guard let scalar = Unicode.Scalar(unit) else { return false }
+        return CharacterSet.whitespacesAndNewlines.contains(scalar)
     }
 }
 
@@ -1524,5 +2019,132 @@ enum ReaderVerseLocation {
         view.configure(letter: letter, text: PassageText.attributed(pieces, style: style, highlightedVerse: nil),
                        letterColor: .clear, bodyFont: style.bodyFont)
         return view.lineOffset(character: character, width: max(1, width - (block.kind == "pi" ? 16 : 0)))
+    }
+}
+
+/// Which verse a press landed on, and where that verse sits inside its block.
+struct ReaderVerseHit: Equatable {
+    let verse: Int
+    /// The verse's area in the block's own coordinates.
+    let rect: CGRect
+}
+
+extension ReaderVerseLocation {
+    /// A row laid out the way it is shown, for finding what a touch landed on.
+    private struct Measured {
+        let view: DropCapTextView
+        let pieces: [PassagePiece]
+        let origin: CGPoint
+        let textWidth: CGFloat
+        let verses: [Int]
+        let noteVerses: [Int]
+        /// Offset of each piece's first character, counting the note icons put in the text.
+        let offsets: [Int]
+    }
+
+    private static func measure(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, noteVerses: [Int]) -> Measured? {
+        guard width.isFinite, width > 0, PassageLayout.isScripture(row.block.kind) else { return nil }
+        let block = row.block
+        let gutter = ["q1", "q2", "q3", "verse"].contains(block.kind)
+        var pieces = PassagePiece.pieces(for: block.runs, showNumbers: style.showNumbers, showItalics: style.showItalics,
+                                         hiding: dropCap ? block.firstVerse : (gutter ? block.firstVerse : nil),
+                                         startingVerse: row.inheritedVerse)
+        var letter: String?
+        if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
+            letter = drop.letter
+            pieces = drop.rest
+        }
+        let verses = row.shownVerses
+        guard let only = verses.first else { return nil }
+        var textOrigin = CGPoint.zero
+        var textWidth = width
+        if gutter {
+            let indent: CGFloat = switch block.kind {
+            case "q2": 22
+            case "q3": 44
+            case "q1": block.firstVerse == nil ? 22 : 0
+            default: 0
+            }
+            let number: CGFloat = style.showNumbers ? 26 : 0
+            textOrigin.x = number + indent
+            textWidth = max(1, width - number - indent)
+        } else if block.kind == "pi" {
+            textOrigin.x = 16
+            textWidth = max(1, width - 16)
+        }
+        let view = DropCapTextView()
+        view.configure(letter: letter, text: PassageText.attributed(pieces, style: style, highlightedVerse: nil,
+                                                                    verseForAll: gutter ? only : nil, hangingIndent: gutter && block.kind != "verse" ? 22 : 0,
+                                                                    noteVerses: noteVerses),
+                       letterColor: .clear, bodyFont: style.bodyFont)
+        let notes = PassageText.noteMarkPieces(pieces, verses: noteVerses, verseForAll: gutter ? only : nil)
+        var offsets: [Int] = []
+        var offset = 0
+        for (index, piece) in pieces.enumerated() {
+            offsets.append(offset)
+            offset += piece.string.utf16.count + (notes[index] == nil ? 0 : 1)
+        }
+        return Measured(view: view, pieces: pieces, origin: textOrigin, textWidth: textWidth, verses: verses,
+                        noteVerses: noteVerses, offsets: offsets)
+    }
+
+    /// Finds the verse under `point` (in the block's coordinates) for a block that is `width` wide.
+    /// Poetry and verse-by-verse lines hold one verse; prose is measured with TextKit, the same way
+    /// the scroll targets above are.
+    static func hit(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, point: CGPoint,
+                    noteVerses: [Int] = []) -> ReaderVerseHit? {
+        guard let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses),
+              let only = measured.verses.first else { return nil }
+        let view = measured.view
+        let textOrigin = measured.origin, textWidth = measured.textWidth
+        let local = CGPoint(x: point.x - textOrigin.x, y: point.y - textOrigin.y)
+        if measured.verses.count == 1 {
+            let height = view.height(forWidth: textWidth)
+            return ReaderVerseHit(verse: only, rect: CGRect(x: 0, y: 0, width: width, height: max(1, height)))
+        }
+        guard let character = view.characterIndex(at: local, width: textWidth) else { return nil }
+        // Walk the pieces to find the verse owning that character.
+        var hitVerse = only
+        var ranges: [Int: NSRange] = [:]
+        for (index, piece) in measured.pieces.enumerated() {
+            let offset = measured.offsets[index]
+            let length = piece.string.utf16.count
+            if let verse = piece.verse {
+                if case .text = piece.kind {
+                    if let existing = ranges[verse] {
+                        ranges[verse] = NSRange(location: existing.location, length: offset + length - existing.location)
+                    } else {
+                        ranges[verse] = NSRange(location: offset, length: length)
+                    }
+                }
+                if character >= offset && character < offset + length { hitVerse = verse }
+            }
+        }
+        guard let range = ranges[hitVerse] else { return nil }
+        var rect = view.boundingRect(characters: range, width: textWidth)
+        rect.origin.x += textOrigin.x
+        rect.origin.y += textOrigin.y
+        return ReaderVerseHit(verse: hitVerse, rect: rect)
+    }
+
+    /// `hit` for a press reported in the text's own coordinates (UIKit). Also returns the same point in
+    /// the row's coordinates, to place the verse on screen.
+    static func hit(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, textPoint: CGPoint,
+                    noteVerses: [Int] = []) -> (hit: ReaderVerseHit, rowPoint: CGPoint)? {
+        guard let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return nil }
+        let rowPoint = CGPoint(x: textPoint.x + measured.origin.x, y: textPoint.y + measured.origin.y)
+        guard let found = hit(row: row, style: style, dropCap: dropCap, width: width, point: rowPoint, noteVerses: noteVerses) else { return nil }
+        return (found, rowPoint)
+    }
+
+    /// The verse whose note icon `point` (in the block's coordinates) lands on, with a finger-sized
+    /// target around the 15 pt icon.
+    static func noteMark(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, point: CGPoint,
+                         noteVerses: [Int]) -> Int? {
+        guard !noteVerses.isEmpty,
+              let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return nil }
+        let local = CGPoint(x: point.x - measured.origin.x, y: point.y - measured.origin.y)
+        return measured.view.noteMarkRects(width: measured.textWidth)
+            .first { $0.rect.insetBy(dx: -12, dy: -12).contains(local) }?.verse
     }
 }

@@ -225,9 +225,24 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 
 - **Press and hold a verse** → the verse lifts on a card and a menu appears: highlight colours on
   top (with a sliders button at the end), then Copy, Share, Note. (Search joins the menu in stage 33.)
+  A long verse's lifted card scrolls inside a card capped at 36% of the screen height; when a reader has
+  more colours than fit, the colour row scrolls sideways.
 - Tap a colour to highlight; the chosen colour shows ✕ and tapping it again removes the highlight.
 - **Highlight style: Marker** (option B). Solid colour behind the words; highlighted words are
   always dark ink **`#2B1A10`**, in every theme.
+- **Marker strokes** (`HlPolish`, chosen 5 Dec): every line of a highlight is its own rounded stroke
+  (5 pt corners, 2 pt above/below and 3 pt left/right padding), shorter than the line so there is air
+  between lines, and a small gap where one verse's highlight ends and the next begins. Never full-line
+  square blocks, never touching. The verse number sits **inside** its verse's highlight, in dark ink.
+  The text never moves when highlighted: the stroke reaches 3 pt past the words on each side (agreed
+  5 Dec; the mockup's CSS padding nudges the text, the app doesn't). The colour sheet preview and the
+  lifted verse in the menu use the same strokes.
+- **Big first letter:** when verse 1 is highlighted, the drop capital gets a matching rounded tile
+  (10 pt corners) behind it and turns dark ink. Tile proportions as in `HlPolish`: 46 × 58 pt at 19 pt body
+  text, scaling with text size.
+- **Note mark:** a verse with a journal note shows a small note icon right after its last word, in the
+  theme accent colour. Tapping it opens that note; with several notes on the verse, a short list (date +
+  first line) to pick from. VoiceOver: "Your note".
 
 | Colour | Stored base | Cream shows | Clay and Night show |
 |---|---|---|---|
@@ -248,7 +263,8 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
   either way without losing anything; when it's on and a verse has highlights from several
   translations, the most recent one shows.
 - **Note** opens the journal (`ReflectWrite`) in that book's notebook with the verse and reference quoted
-  at the top; saving makes an ordinary journal page. Highlights and notes don't appear in the Library yet.
+  at the top; saving makes an ordinary journal page that remembers its verse (for the note mark). Highlights and notes don't appear in the Library yet.
+- Deep dive (tap a verse) is left as it is for now; how it opens is decided later.
 - Search-word highlights in results and the "Welcome back" verse use Wheat with the same rule.
 - **Share** opens a verse card (`ShareCard`, three card styles). **Copy** copies with the reference
   and translation.

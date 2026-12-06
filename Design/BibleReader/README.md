@@ -175,6 +175,7 @@ and Bricolage Grotesque (everything else).
 | `HlWash.png` | A · Soft wash (not chosen) |  |
 | `HlMarker.png` | B · Marker (chosen) |  |
 | `HlUnderline.png` | C · Underline band (not chosen) |  |
+| `HlPolish.png` | Highlights next to each other · marker strokes (chosen), drop capital tile, note mark |  |
 | `HlPicker.png` | Highlight colours · make your own · Cream | yes |
 | `HlPicker-Clay.png` | Highlight colours · make your own · Clay | yes |
 | `HlPicker-Night.png` | Highlight colours · make your own · Night | yes |

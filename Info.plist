@@ -6,6 +6,8 @@
 	<string>$(API_BIBLE_KEY)</string>
 	<key>ESVAPIKey</key>
 	<string>$(ESV_API_KEY)</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Promised Land saves a verse card to your photos when you tap Save image.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Literata_18pt-Regular.ttf</string>

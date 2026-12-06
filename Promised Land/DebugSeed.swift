@@ -32,6 +32,7 @@ enum PreviewData {
 ///   -seed ruth:1-4 genesis:1 john:15*3 quiz:ruth memo:ruth journal:ruth.1   (*3 = read three times)
 ///   -openReading <book:chapter>          open reading at a chapter on launch
 ///   -openLibrary / -openReflection book:ch   open the journal library or a reflection card
+///   -seedHighlights                      Genesis 1:1-4 highlighted, a note on verse 3
 ///   -seedAll <n>                         read every chapter n times (crowns, throne room)
 enum DebugSeed {
     static func apply(to context: ModelContext) {
@@ -44,12 +45,26 @@ enum DebugSeed {
             UserDefaults.standard.removeObject(forKey: StorageKeys.journeysCompleted)
             UserDefaults.standard.removeObject(forKey: StorageKeys.throneRevealed)
             try? context.delete(model: JournalEntry.self)
+            try? context.delete(model: VerseHighlight.self)
         }
         if args.contains("-skipOnboarding") {
             UserDefaults.standard.set(true, forKey: StorageKeys.hasOnboarded)
         }
         if args.contains("-replayFirstJourney") {
             FirstJourneyStore.replay()
+        }
+        // "-seedHighlights" marks Genesis 1:1-4 in four colours and adds a note on verse 3 (for checking the reader).
+        if args.contains("-seedHighlights") {
+            let marked = HighlightStore.records(in: context, bookID: "genesis", chapter: 1)
+            for (verse, hex) in [(1, "E9B949"), (2, "6FB2C2"), (3, "A98BD1"), (4, "9DB36A")] where marked.isEmpty {
+                _ = try? HighlightStore.toggle(in: context, bookID: "genesis", chapter: 1, verse: verse, colorHex: hex,
+                                               translation: "ASV", everyTranslation: true)
+            }
+            let hasNote = ((try? context.fetch(FetchDescriptor<JournalEntry>())) ?? []).contains { $0.bookID == "genesis" && $0.verseStart == 3 }
+            if !hasNote, let notebook = try? JournalStore.preferredNotebook(in: context, bookID: "genesis") {
+                _ = try? JournalStore.save(in: context, notebook: notebook, text: "“And God said, Let there be light”\n— Genesis 1:3 ASV\n\nLight comes first.",
+                                           bookID: "genesis", chapter: 1, verseStart: 3, verseEnd: 3)
+            }
         }
         // "-seedAll 2" reads every chapter of the Bible twice (for crowns and the throne room).
         if let i = args.firstIndex(of: "-seedAll"), i + 1 < args.count, let times = Int(args[i + 1]) {
