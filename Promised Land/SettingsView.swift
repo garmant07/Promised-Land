@@ -77,8 +77,9 @@ struct SettingsView: View {
                     #endif
 
                     section("About") {
-                        Text("The American Standard Version (1901, public domain) is built in and works offline. NIV, NLT and CSB come from API.Bible; their chapters load when you open them, are kept on this device, and show the translation's copyright notice.")
+                        Text("ASV, KJV and BSB are built in and work offline. ESV comes from Crossway; NIV, NLT and CSB come from API.Bible.")
                             .foregroundStyle(Color.secondaryText)
+                        BibleTranslationNoticesView()
                         Text("Only Bible text is downloaded. Your reading, island and journal stay on this device, with no account, and everything else works offline. Your journal is private: it never leaves your phone. \"Reset all progress\" clears reading only; journal entries are kept.")
                             .foregroundStyle(Color.secondaryText)
                         Text("Reader typefaces: Literata and Bricolage Grotesque, licensed under the SIL Open Font License 1.1. Licence files are included with the app.")

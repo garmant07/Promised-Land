@@ -114,7 +114,7 @@ struct QuestionVerseEvidence {
                 let text = passage.flatMap { $0.bookID == span.bookID && $0.chapter == chapter ? $0 : nil }
                     ?? service.cachedChapter(bookID: span.bookID, chapter: chapter, translation: translation)
                 return text?.verses.filter { span.contains(chapter: chapter, verse: $0.number) }
-                    .map { "\($0.number) \($0.text)" } ?? []
+                    .map { "\($0.number) \($0.text) (\(text?.translation ?? "ASV"))" } ?? []
             }
         }
         return Self(citation: citation, text: quotes.joined(separator: "\n"), heading: "Not quite. Here's where it is:")
@@ -134,12 +134,12 @@ struct QuestionVerseEvidence {
                 } else if let saved = service.cachedChapter(bookID: span.bookID, chapter: chapter, translation: translation) {
                     text = saved
                 } else {
-                    // Open only the explicitly cited passage, one chapter at a time.
-                    text = try? await service.chapter(bookID: span.bookID, chapter: chapter, translation: translation)
+                    // Built-in ASV only: displaying a quote never makes a network request.
+                    text = try? await service.chapter(bookID: span.bookID, chapter: chapter, translation: .asv)
                 }
                 for verse in text?.verses ?? [] where span.contains(chapter: chapter, verse: verse.number) {
                     let key = "\(span.bookID).\(chapter).\(verse.number)"
-                    if shown.insert(key).inserted { quotes.append("\(verse.number) \(verse.text)") }
+                    if shown.insert(key).inserted { quotes.append("\(verse.number) \(verse.text) (\(text?.translation ?? "ASV"))") }
                 }
             }
         }

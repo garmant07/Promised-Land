@@ -4,6 +4,8 @@
 <dict>
 	<key>APIBibleKey</key>
 	<string>$(API_BIBLE_KEY)</string>
+	<key>ESVAPIKey</key>
+	<string>$(ESV_API_KEY)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Literata_18pt-Regular.ttf</string>

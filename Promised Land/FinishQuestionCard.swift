@@ -119,6 +119,10 @@ private struct FinishVerseEvidence: View {
             if !text.isEmpty {
                 Text(text).font(ReaderFonts.bible(16, choice: .serif)).lineSpacing(6)
                     .textSelection(.enabled)
+                if text.contains("(ESV)") {
+                    Link("ESV · esv.org", destination: URL(string: "https://www.esv.org")!)
+                        .font(ReaderFonts.ui(13)).foregroundStyle(theme.accent)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

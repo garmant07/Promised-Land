@@ -6,6 +6,9 @@ struct MemoriseView: View {
     let landmark: Landmark
     let learning: BookLearning
 
+    @Environment(\.bibleService) private var bible
+    private var translation = TranslationChoice()
+
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.closeReading) private var closeReading
@@ -23,7 +26,12 @@ struct MemoriseView: View {
     @State private var pool: [Chip] = []
     @State private var wrongChip: Int?
 
-    private var verse: MemoryVerse { learning.memoryVerse }
+    private var quote: SavedVerseQuote? {
+        SavedVerseQuote.resolve(reference: learning.memoryVerse.reference, service: bible, translation: translation.current)
+    }
+    private var verse: MemoryVerse {
+        MemoryVerse(reference: learning.memoryVerse.reference, text: quote?.text ?? learning.memoryVerse.text)
+    }
     private var words: [String] { verse.words }
 
     var body: some View {
@@ -166,7 +174,7 @@ struct MemoriseView: View {
                 .font(.system(.title3, design: .serif))
                 .foregroundStyle(Color.bodyText)
                 .lineSpacing(4)
-            Text(verse.reference)
+            Text("\(verse.reference) · \(quote?.translation ?? "ASV")")
                 .font(.subheadline)
                 .foregroundStyle(Color.secondaryText)
         }

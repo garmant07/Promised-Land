@@ -10,6 +10,8 @@ struct ObjectInsightCard: View {
     @Query private var quizzes: [QuizPass]
     @Query private var verses: [VerseMemorised]
     @Query private var journal: [JournalEntry]
+    @Environment(\.bibleService) private var bible
+    private var translation = TranslationChoice()
     @Environment(\.dismiss) private var dismiss
 
     @State private var takingQuiz = false
@@ -152,8 +154,9 @@ struct ObjectInsightCard: View {
     private func memorised(_ insight: ObjectInsight) -> some View {
         section("Memorised") {
             if let verse = insight.memorised {
-                if let text = verse.text {
-                    Text("\u{201C}\(text)\u{201D}")
+                let quote = SavedVerseQuote.resolve(reference: verse.reference, service: bible, translation: translation.current)
+                if let text = quote?.text ?? verse.text {
+                    Text("\u{201C}\(text)\u{201D} (\(quote?.translation ?? "ASV"))")
                         .font(.system(.body, design: .serif).italic())
                         .foregroundStyle(Color.bodyText)
                 }

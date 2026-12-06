@@ -29,7 +29,7 @@ final class LocalBibleService: BibleService {
 
     func cachedChapter(bookID: String, chapter: Int, translation: BibleTranslation?) -> ChapterText? {
         guard let translation = localTranslation(translation) else { return nil }
-        return loadChapter(bookID: bookID, chapter: chapter, translation: translation, loadsBook: false)
+        return loadChapter(bookID: bookID, chapter: chapter, translation: translation, loadsBook: true)
     }
 
     func hasText(bookID: String, chapter: Int) -> Bool {
@@ -74,20 +74,23 @@ final class LocalBibleService: BibleService {
 final class RoutedBibleService: BibleService {
     private let local: LocalBibleService
     let api: APIBibleService
+    let esv: ESVService
 
-    init(local: LocalBibleService, api: APIBibleService) {
+    init(local: LocalBibleService, api: APIBibleService, esv: ESVService? = nil) {
         self.local = local
         self.api = api
+        self.esv = esv ?? ESVService(key: nil, fallback: local)
     }
 
     static func fromBundle(_ bundle: Bundle = .main) -> RoutedBibleService {
         let local = LocalBibleService(bundle: bundle)
-        return RoutedBibleService(local: local, api: APIBibleService.fromBundle(bundle, fallback: local))
+        return RoutedBibleService(local: local, api: APIBibleService.fromBundle(bundle, fallback: local),
+                                  esv: ESVService.fromBundle(bundle, fallback: local))
     }
 
-    var isLive: Bool { api.isLive }
-    var translations: [BibleTranslation] { local.translations + api.translations }
-    var unavailableTranslations: [BibleTranslation] { api.unavailableTranslations }
+    var isLive: Bool { api.isLive || esv.isLive }
+    var translations: [BibleTranslation] { local.translations + esv.translations + api.translations }
+    var unavailableTranslations: [BibleTranslation] { esv.unavailableTranslations + api.unavailableTranslations }
     func prepare() async { await api.prepare() }
 
     func chapter(bookID: String, chapter: Int, translation: BibleTranslation?) async throws -> ChapterText {
@@ -95,6 +98,7 @@ final class RoutedBibleService: BibleService {
         if selected.isBuiltIn {
             return try await local.chapter(bookID: bookID, chapter: chapter, translation: selected)
         }
+        if selected == .esv { return try await esv.chapter(bookID: bookID, chapter: chapter, translation: selected) }
         return try await api.chapter(bookID: bookID, chapter: chapter, translation: selected)
     }
 
@@ -103,6 +107,7 @@ final class RoutedBibleService: BibleService {
         if selected.isBuiltIn {
             return local.cachedChapter(bookID: bookID, chapter: chapter, translation: selected)
         }
+        if selected == .esv { return esv.cachedChapter(bookID: bookID, chapter: chapter, translation: selected) }
         return api.cachedChapter(bookID: bookID, chapter: chapter, translation: selected)
     }
 

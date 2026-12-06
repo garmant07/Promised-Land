@@ -109,23 +109,18 @@ struct APIBibleServiceTests {
         #expect(!APIBibleService(key: nil).isLive)
     }
 
-    @Test("First run finds NIV, NLT and CSB by abbreviation; one that isn't on the plan is hidden")
-    func lookUpTranslations() async throws {
+    @Test("Online choices use key availability and prepare never calls the directory")
+    func fixedTranslations() async {
         let s = make()
         await s.service.prepare()
-        #expect(s.service.translations == [.niv, .csb])
-        #expect(s.service.unavailableTranslations == [.nlt])
-        #expect(s.service.directory?.ids[.csb] == "ccc-csb-01")
-        let request = try #require(s.transport.requests.first)
-        #expect(request.value(forHTTPHeaderField: "api-key") == "test-key")
-        #expect(request.url?.host() == "rest.api.bible")
-        #expect(request.url?.path() == "/v1/bibles")
-        // Saved: preparing again doesn't ask again.
-        await s.service.prepare()
-        #expect(s.transport.requests.count == 1)
+        #expect(s.service.translations == [.niv, .nlt, .csb])
+        #expect(s.service.unavailableTranslations.isEmpty)
+        #expect(s.transport.requests.isEmpty)
+        let missing = make(key: nil)
+        #expect(missing.service.unavailableTranslations == [.niv, .nlt, .csb])
     }
 
-    @Test("A chapter is fetched once as plain text without notes, then read from the cache")
+    @Test("A chapter requests JSON without notes, then reads from the cache")
     func fetchThenCache() async throws {
         let s = make()
         let first = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
@@ -134,31 +129,31 @@ struct APIBibleServiceTests {
         #expect(first.verses[0].text == "Now there was a Pharisee, a man named Nicodemus.")
         #expect(first.copyright.contains("Biblica"))
         let request = try #require(s.transport.requests.last)
-        #expect(request.url?.path() == "/v1/bibles/aaa-niv-01/chapters/JHN.3")
+        #expect(request.url?.path() == "/v1/bibles/78a9f6124f344018-01/chapters/JHN.3")
         let query = Dictionary(uniqueKeysWithValues: URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!
             .queryItems!.map { ($0.name, $0.value ?? "") })
-        #expect(query["content-type"] == "text")
+        #expect(query["content-type"] == "json")
         #expect(query["include-notes"] == "false")
         #expect(query["include-verse-numbers"] == "true")
 
         let again = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
         #expect(again.origin == .cache)
         #expect(again.verses == first.verses)
-        // The bibles lookup and one chapter: nothing else was downloaded.
-        #expect(s.transport.requests.count == 2)
-        #expect(s.usage.calls(in: s.clock.now) == 2)
+        // One chapter only; no directory request or prefetch.
+        #expect(s.transport.requests.count == 1)
+        #expect(s.usage.calls(in: s.clock.now) == 1)
         #expect(s.service.cache.count == 1)
         #expect(s.service.cachedChapter(bookID: "john", chapter: 3, translation: .niv)?.verses.count == 3)
     }
 
-    @Test("A cached chapter older than 30 days is refreshed when online, and kept when offline")
+    @Test("A cached chapter older than 30 days is refreshed online and replaced with ASV offline")
     func staleRefresh() async throws {
         let s = make()
         _ = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
         s.clock.now += 31 * 24 * 3600
         s.transport.offline = true
         let offline = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
-        #expect(offline.origin == .staleCache)
+        #expect(offline.origin == .bundled && offline.translation == "ASV")
         s.transport.offline = false
         let refreshed = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
         #expect(refreshed.origin == .live)
@@ -170,59 +165,28 @@ struct APIBibleServiceTests {
         #expect(s.transport.requests.count == before)
     }
 
-    @Test("Offline with nothing cached: the bundled sample if there is one, otherwise 'offline'")
+    @Test("Offline with nothing cached uses the configured ASV fallback")
     func offlineNoCache() async throws {
         let s = make()
         await s.service.prepare()
         s.transport.offline = true
         let genesis = try await s.service.chapter(bookID: "genesis", chapter: 1, translation: .niv)
         #expect(genesis.origin == .bundled && genesis.translation == "ASV")
-        await #expect(throws: BibleError.offline) {
+        await #expect(throws: BibleError.noText) {
             try await s.service.chapter(bookID: "obadiah", chapter: 1, translation: .niv)
         }
     }
 
-    @Test("Rate limits, bad keys and translations not on the plan give clear errors")
+    @Test("Server errors and rate limits show ASV without hiding a keyed translation")
     func httpErrors() async throws {
-        let s = make()
-        await s.service.prepare()
-        s.transport.route("/chapters/JHN.3", status: 429, body: "{}", headers: ["Retry-After": "120"])
-        await #expect(throws: BibleError.rateLimited(retryAfter: 120)) {
-            try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
+        for status in [401, 403, 404, 429, 500] {
+            let s = make()
+            s.transport.route("/chapters/JHN.3", status: status, body: "{}")
+            let result = try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
+            #expect(result.translation == "ASV")
+            #expect(result.origin == .bundled)
+            #expect(s.service.translations == [.niv, .nlt, .csb])
         }
-        s.transport.route("/chapters/JHN.3", status: 401, body: "{}")
-        await #expect(throws: BibleError.badKey) {
-            try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
-        }
-        // What API.Bible really answers for a wrong key (checked against the live API): a 403.
-        s.transport.route("/chapters/JHN.3", status: 403,
-                          body: #"{"statusCode": 403, "error": "Forbidden", "message": "Invalid API key"}"#)
-        await #expect(throws: BibleError.badKey) {
-            try await s.service.chapter(bookID: "john", chapter: 3, translation: .niv)
-        }
-        #expect(s.service.translations == [.niv, .csb])
-        s.transport.route("/chapters/JHN.3", status: 403,
-                          body: #"{"statusCode": 403, "error": "Forbidden", "message": "Bible not available on your plan"}"#)
-        await #expect(throws: BibleError.notOnPlan) {
-            try await s.service.chapter(bookID: "john", chapter: 3, translation: .csb)
-        }
-        // CSB isn't on this plan after all: it's hidden.
-        #expect(s.service.translations == [.niv])
-        #expect(BibleError.rateLimited(retryAfter: 120).message.contains("2 minutes"))
-        #expect(BibleError.offline.title == "Connect to the internet to load this chapter")
-        #expect(BibleError.offline.canRetry && !BibleError.badKey.canRetry)
-    }
-
-    @Test("A bad key shows as a bad key even when the first-run lookup is already under way")
-    func badKeyDuringLookup() async {
-        let s = make()
-        s.transport.route("/bibles", status: 403, body: #"{"statusCode": 403, "error": "Forbidden", "message": "Invalid API key"}"#)
-        async let first: Void = s.service.prepare()
-        await #expect(throws: BibleError.badKey) {
-            try await s.service.chapter(bookID: "john", chapter: 3, translation: nil)
-        }
-        await first
-        #expect(s.service.translations.isEmpty)
     }
 
     @Test("Without a key, the bundled sample is used and nothing is requested")
@@ -313,9 +277,9 @@ struct LocalBibleServiceTests {
     func sourceText() async throws {
         let service = LocalBibleService()
         let expected: [(BibleTranslation, String, String, String, String)] = [
-            (.asv, "In the beginning God created the heavens and the earth.", "Jehovah is my shepherd; I shall not want.", "For God so loved the world, that he gave his only begotten Son, that whosoever believeth on him should not perish, but have eternal life.", "American Standard Version (1901). Public domain."),
-            (.kjv, "In the beginning God created the heaven and the earth.", "The LORD is my shepherd; I shall not want.", "¶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "King James Version. Public domain."),
-            (.bsb, "In the beginning God created the heavens and the earth.", "The LORD is my shepherd; I shall not want.", "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.", "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee."),
+            (.asv, "In the beginning God created the heavens and the earth.", "Jehovah is my shepherd; I shall not want.", "For God so loved the world, that he gave his only begotten Son, that whosoever believeth on him should not perish, but have eternal life.", "ASV · Public domain"),
+            (.kjv, "In the beginning God created the heaven and the earth.", "The LORD is my shepherd; I shall not want.", "¶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "KJV · Public domain"),
+            (.bsb, "In the beginning God created the heavens and the earth.", "The LORD is my shepherd; I shall not want.", "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.", "BSB · Public domain"),
         ]
 
         for (translation, genesisText, psalmText, johnText, notice) in expected {
@@ -338,7 +302,7 @@ struct LocalBibleServiceTests {
         let service = RoutedBibleService(local: local, api: api)
 
         for translation in TranslationCatalog.builtIn {
-            #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: translation) == nil)
+            #expect(local.cachedChapter(bookID: "obadiah", chapter: 1, translation: translation)?.translation == translation.abbreviation)
             let text = try await service.chapter(bookID: "obadiah", chapter: 1, translation: translation)
             #expect(text.translation == translation.abbreviation)
             #expect(text.origin == .bundled)

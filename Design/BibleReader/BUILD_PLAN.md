@@ -1,6 +1,6 @@
 # Bible Reader — Build Plan
 
-Nine stages. Each stage is one branch and one merge, so any stage can be undone on its own.
+Ten stages. Each stage is one branch and one merge, so any stage can be undone on its own.
 Stage numbers continue from the app's earlier stages (last was 25).
 
 ## How every stage runs
@@ -28,7 +28,8 @@ Stage numbers continue from the app's earlier stages (last was 25).
 | 31 | `stage-31-online-translations` | **ESV, NIV, NLT and CSB**, online, under free non-commercial terms: ESV through Crossway's ESV API, the other three through the existing API.Bible service. Formatted text in the new reader, the translation picker, offline fallback to ASV, saved-copy rules (API.Bible 30-day refresh; ESV at most 500 verses), copyright notices and the esv.org link. Reuses Prayerfully's working services. | `Translations`, `Offline`, `FmtSettings` |
 | 32 | `stage-32-verse-actions` | Press-and-hold verse menu, Marker highlights with the theme rule, highlight picker with custom colours, copy, note, share card. New stored data (highlights) needs a new schema version and a migration test. | `VerseMenu`, `HlMarker`, `HlPicker`, `ShareCard` |
 | 33 | `stage-33-search` | Word search in Go to, results, no results, first-time tips. | `Jump`, `SearchResults`, `NoResults`, `FirstTips` |
-| 34 | `stage-34-reader-polish` | Full pass on a real iPhone: all three themes on every screen, Dynamic Type, VoiceOver, Reduce Motion, speed on long chapters (Psalm 119), memory. Also: the island strip above reading pushed inside other sheets (journey map, Insight Card, profile journey); quiz quotes labelled WEB while reading ASV; bundle the prophet art once Tyler confirms. Fixes only. | All |
+| 34 | `stage-34-ipad` | **iPad support.** Turn iPad back on (`TARGETED_DEVICE_FAMILY = "1,2"`) with every orientation and Split View / Slide Over working, as App Store validation requires. iPad layouts for the island, reader, Library and book pages, sheets and celebrations, following the iPad mockups (drawn and approved by Rome before this stage). Check an App Store archive validates. Only with Rome's go-ahead (see AGENTS.md platform rule). | iPad mockups (to be drawn) |
+| 35 | `stage-35-reader-polish` | Full pass on a real iPhone and iPad: all three themes on every screen, Dynamic Type, VoiceOver, Reduce Motion, speed on long chapters (Psalm 119), memory. Also: the island strip above reading pushed inside other sheets (journey map, Insight Card, profile journey); quiz quotes labelled WEB while reading ASV; bundle the prophet art once Tyler confirms. Fixes only. | All |
 
 ## Things Rome provides along the way
 
@@ -37,4 +38,5 @@ Stage numbers continue from the app's earlier stages (last was 25).
 - Before stage 27: Literata and Bricolage Grotesque `.ttf` files from fonts.google.com.
 - Before stage 28: book illustrations as they're drawn (placeholder until then).
 - Before stage 31: Promised Land's own API keys — a free ESV API key (api.esv.org) and a free API.Bible Starter app key with ESV not included and NIV, NLT, CSB selected — in `Secrets.xcconfig` (never committed).
+- Before stage 34: approve the iPad mockups (portrait, landscape, Split View).
 - Before monetizing: upgrade the translation licences (Crossway, Biblica, API.Bible Pro).

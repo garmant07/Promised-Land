@@ -97,7 +97,7 @@ struct ChapterFinishTests {
                                   copyright: "Test", fetched: .now)
         let evidence = QuestionVerseEvidence.resolve(question: question(), passage: passage, service: mock, translation: .bsb)
         #expect(evidence.citation.firstRoute.verse == 3)
-        #expect(evidence.text == "3 And God said, “Let there be light,” and there was light.")
+        #expect(evidence.text == "3 And God said, “Let there be light,” and there was light. (BSB)")
         #expect(mock.requests == 0)
     }
 

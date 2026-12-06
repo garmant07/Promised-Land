@@ -6,7 +6,7 @@ import SwiftUI
 
 /// One translation. Add a public-domain Bible by importing its files and adding one catalog entry.
 nonisolated struct BibleTranslation: RawRepresentable, CaseIterable, Identifiable, Codable, Hashable, Sendable {
-    enum Source: Hashable, Sendable { case bundled(folder: String), apiBible }
+    enum Source: Hashable, Sendable { case bundled(folder: String), apiBible, esv }
 
     let rawValue: String
 
@@ -33,6 +33,7 @@ nonisolated struct BibleTranslation: RawRepresentable, CaseIterable, Identifiabl
     static let asv = BibleTranslation(known: "ASV")
     static let kjv = BibleTranslation(known: "KJV")
     static let bsb = BibleTranslation(known: "BSB")
+    static let esv = BibleTranslation(known: "ESV")
     static let niv = BibleTranslation(known: "NIV")
     static let nlt = BibleTranslation(known: "NLT")
     static let csb = BibleTranslation(known: "CSB")
@@ -42,7 +43,8 @@ nonisolated struct BibleTranslation: RawRepresentable, CaseIterable, Identifiabl
     var abbreviation: String { rawValue }
     var name: String { definition.name }
     var source: Source { definition.source }
-    var chapterNotice: String { definition.chapterNotice }
+    var chapterNotice: String { BibleNotices.notice(for: self) }
+    var publisher: String { BibleNotices.publisher(for: self) }
     var isBuiltIn: Bool { if case .bundled = source { true } else { false } }
 
     private var definition: TranslationCatalog.Entry {
@@ -60,21 +62,22 @@ nonisolated enum TranslationCatalog {
         let name: String
         let abbreviation: String
         let source: BibleTranslation.Source
-        let chapterNotice: String
     }
 
     static let entries: [Entry] = [
-        Entry(name: "American Standard Version", abbreviation: "ASV", source: .bundled(folder: "ASV"),
-              chapterNotice: "American Standard Version (1901). Public domain."),
-        Entry(name: "King James Version", abbreviation: "KJV", source: .bundled(folder: "KJV"),
-              chapterNotice: "King James Version. Public domain."),
-        Entry(name: "Berean Standard Bible", abbreviation: "BSB", source: .bundled(folder: "BSB"),
-              chapterNotice: "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, OpenBible.com, and the Berean Bible Translation Committee."),
-        Entry(name: "New International Version", abbreviation: "NIV", source: .apiBible, chapterNotice: ""),
-        Entry(name: "New Living Translation", abbreviation: "NLT", source: .apiBible, chapterNotice: ""),
-        Entry(name: "Christian Standard Bible", abbreviation: "CSB", source: .apiBible, chapterNotice: ""),
+        Entry(name: "American Standard Version", abbreviation: "ASV", source: .bundled(folder: "ASV")),
+        Entry(name: "King James Version", abbreviation: "KJV", source: .bundled(folder: "KJV")),
+        Entry(name: "Berean Standard Bible", abbreviation: "BSB", source: .bundled(folder: "BSB")),
+        Entry(name: "English Standard Version", abbreviation: "ESV", source: .esv),
+        Entry(name: "New International Version", abbreviation: "NIV", source: .apiBible),
+        Entry(name: "New Living Translation", abbreviation: "NLT", source: .apiBible),
+        Entry(name: "Christian Standard Bible", abbreviation: "CSB", source: .apiBible),
     ]
 
+    static let apiIDs: [BibleTranslation: String] = [
+        .niv: "78a9f6124f344018-01", .nlt: "d6e14a625393b4da-01", .csb: "a556c5305ee15c3f-01"
+    ]
+    static var online: [BibleTranslation] { BibleTranslation.allCases.filter { !$0.isBuiltIn } }
     static var builtIn: [BibleTranslation] { BibleTranslation.allCases.filter(\.isBuiltIn) }
     static var apiBible: [BibleTranslation] { BibleTranslation.allCases.filter { $0.source == .apiBible } }
 }
@@ -86,11 +89,11 @@ nonisolated struct ChapterText: Codable, Equatable, Sendable {
     /// The translation abbreviation.
     let translation: String
     let verses: [Verse]
-    /// A source title such as a Psalm superscription. API translations do not provide this yet.
+    /// A source title such as a Psalm superscription.
     let title: String?
-    /// Source paragraphs, poetry and headings. API translations do not provide this yet.
+    /// Source paragraphs, poetry, headings and styled verse runs.
     let layout: [PassageBlock]?
-    /// Shown at the bottom of the chapter (from the API response for live text).
+    /// Central publisher notice, also used in Settings → About.
     let copyright: String
     /// When it was downloaded (cached chapters older than `ChapterCache.maxAge` are refreshed).
     let fetched: Date
@@ -228,7 +231,7 @@ protocol BibleService: AnyObject, Sendable {
     var translations: [BibleTranslation] { get }
     /// Translations looked for but not on the API plan.
     var unavailableTranslations: [BibleTranslation] { get }
-    /// First run: looks up the Bible ids of the translations (no-op once known).
+    /// Prepares the service without requesting text; fixed online IDs need no lookup.
     func prepare() async
     /// A chapter, from a built-in resource, the cache or the network.
     func chapter(bookID: String, chapter: Int, translation: BibleTranslation?) async throws -> ChapterText

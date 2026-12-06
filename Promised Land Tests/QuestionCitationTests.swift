@@ -34,7 +34,7 @@ struct QuestionCitationTests {
                                   verses: (1...6).map { Verse(number: $0, text: "Selected translation verse \($0)") },
                                   copyright: "Test", fetched: .now)
         let evidence = await QuestionVerseEvidence.load(question: question, passage: passage, service: mock, translation: .bsb)
-        #expect(evidence.text == "3 Selected translation verse 3\n4 Selected translation verse 4\n5 Selected translation verse 5")
+        #expect(evidence.text == "3 Selected translation verse 3 (BSB)\n4 Selected translation verse 4 (BSB)\n5 Selected translation verse 5 (BSB)")
         #expect(evidence.citation.firstRoute.verse == 3)
         #expect(mock.requests == 0)
     }

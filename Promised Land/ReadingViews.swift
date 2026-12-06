@@ -362,7 +362,7 @@ private struct ChapterReaderContent: View {
                                      isRead: { number in displayedBook.id == book.id && bookReads.contains { $0.chapterNumber == number && $0.checked } },
                                      readCount: { number in displayedBook.id == book.id ? chapterCounts[number, default: 0] : 0 },
                                      isCovered: $readerCovered,
-                                     isOfflineFallback: text.origin == .bundled && bible.isLive && text.translation != translation.current?.abbreviation,
+                                     isOfflineFallback: text.origin == .bundled && text.translation != translation.current?.abbreviation,
                                      retry: { Task { if reviewingOtherChapter { await loadReview() } else { await load() } } },
                                      stayOnFallback: { translation.select(.asv) },
                                      navigate: navigate,
@@ -370,7 +370,7 @@ private struct ChapterReaderContent: View {
                                      reviewJump: reviewJump,
                                      onDeepDive: { verse in
                                          if let dive = DeepDiveData.entry(bookID: displayedBook.id, chapter: text.chapter, verse: verse.number) {
-                                             deepDive = (dive, verse.text)
+                                             deepDive = (dive, verse.text + " (" + text.translation + ")")
                                          }
                                      }, onReachedEnd: { if !reviewingOtherChapter { session.markReachedEnd() } }) {
                     if reviewRoute != nil {
@@ -528,13 +528,17 @@ private struct ChapterReaderContent: View {
             switch text.origin {
             case .staleCache:
                 Label("Saved copy (couldn't refresh it just now)", systemImage: "clock.arrow.circlepath")
-            case .bundled where bible.isLive && text.translation != translation.current?.abbreviation:
+            case .bundled where text.translation != translation.current?.abbreviation:
                 Label("You're offline: showing the built-in ASV", systemImage: "wifi.slash")
             default:
                 EmptyView()
             }
-            Text(text.copyright)
+            Text(BibleTranslation(rawValue: text.translation)?.chapterNotice ?? text.copyright)
                 .multilineTextAlignment(.center)
+            if text.translation == "ESV" {
+                Link("ESV · esv.org", destination: URL(string: "https://www.esv.org")!)
+                    .foregroundStyle(readerTheme.accent)
+            }
         }
         .font(.caption2)
         .foregroundStyle(readerTheme.secondary)

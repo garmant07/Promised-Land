@@ -15,26 +15,18 @@ struct TranslationMenu: View {
     private var choice = TranslationChoice()
     var readerTheme: ReaderTheme? = nil
 
+    @State private var showingPicker = false
+
     var body: some View {
-        if choice.available.count > 1, let current = choice.current {
-            Menu {
-                ForEach(choice.available) { t in
-                    Button { choice.select(t) } label: {
-                        let title = t.isBuiltIn ? "\(t.name) · Built in · works offline" : t.name
-                        if t == current { Label(title, systemImage: "checkmark") } else { Text(title) }
-                    }
-                }
-            } label: {
-                Text(current.abbreviation)
-                    .font(readerTheme == nil ? .footnote.weight(.bold) : ReaderFonts.ui(15, weight: .semibold))
-                    .padding(.horizontal, 10)
-                    .frame(minWidth: 44, minHeight: 32)
-                    .background(readerTheme?.chip ?? Color.sand, in: Capsule())
-            }
-            .tint(readerTheme?.secondary ?? Color.primaryBrown)
-            .accessibilityLabel("Translation: \(current.name)")
-            .accessibilityHint("Choose another translation")
+        Button { showingPicker = true } label: {
+            Text(choice.current?.abbreviation ?? "ASV")
+                .font(readerTheme == nil ? .footnote.weight(.bold) : ReaderFonts.ui(15, weight: .semibold))
+                .padding(.horizontal, 10).frame(minWidth: 44, minHeight: 32)
+                .background(readerTheme?.chip ?? Color.sand, in: Capsule())
         }
+        .tint(readerTheme?.secondary ?? Color.primaryBrown)
+        .accessibilityLabel("Translation, \(choice.current?.name ?? "ASV")")
+        .sheet(isPresented: $showingPicker) { TranslationPickerView(theme: readerTheme ?? .cream) }
     }
 }
 
@@ -97,12 +89,12 @@ struct BibleTextSettingsSection: View {
                     .foregroundStyle(Color.secondaryText)
             }
             if !service.unavailableTranslations.isEmpty {
-                Text("\(service.unavailableTranslations.map(\.abbreviation).formatted(.list(type: .and))) isn't included in this app's Bible text plan.")
+                Text("\(service.unavailableTranslations.map(\.abbreviation).formatted(.list(type: .and))) · Coming soon.")
                     .font(.footnote)
                     .foregroundStyle(Color.secondaryText)
             }
             if service.isLive {
-                Text("Chapters load from API.Bible when you open them and are kept on this device, so you can read them again offline.")
+                Text("Online chapters load only when you open them. Recent chapters work offline; older saved copies may need the internet.")
                     .font(.footnote)
                     .foregroundStyle(Color.secondaryText)
             }

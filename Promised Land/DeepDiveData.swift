@@ -93,6 +93,9 @@ struct DeepDiveSheet: View {
                     Text("\u{201C}\(verseText)\u{201D}")
                         .font(.system(.body, design: .serif).italic())
                         .foregroundStyle(Color.secondaryText)
+                    if verseText.hasSuffix("(ESV)") {
+                        Link("ESV · esv.org", destination: URL(string: "https://www.esv.org")!)
+                    }
                     section("Context") { Text(dive.context) }
                     section("Genre") { Text(dive.genre) }
                     section("Key words") { chips(dive.keyWords) }

@@ -1230,7 +1230,82 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     the complete save/result/reveal flow were not exercised. No physical iPhone 11 / SE or Release
     runtime flow was measured. No new REVIEW items or biblical content were added.
 
+## Round: Online translations (stage 31) (5 Dec 2026)
+
+155. **Fixed online sources and key availability.** ESV uses Crossway's HTML passage endpoint;
+    NIV (`78a9f6124f344018-01`, the NIV11 edition), NLT (`d6e14a625393b4da-01`) and CSB
+    (`a556c5305ee15c3f-01`) use API.Bible JSON. These IDs were verified against Rome's directory
+    response; the runtime `/bibles` lookup is removed by owner instruction, superseding note 49's
+    original discovery approach. `Config.xcconfig` includes the ignored Secrets file. Info.plist
+    forwards API_BIBLE_KEY as APIBibleKey and ESV_API_KEY as ESVAPIKey. Keys are never logged.
+    A key makes its online translations available without a network call; without a key they show
+    Coming soon in the grouped picker. ASV remains the default. No schema or stored-choice key changed.
+
+156. **Formatting, notices and quotes.** API JSON nodes map paragraphs, poetry, headings, Psalm
+    titles and words of Jesus to stage 26 runs. Unknown metadata is ignored; CSB's literal # line
+    markers are removed. ESV HTML maps headings/paragraphs/indented lines/Psalm titles/Jesus spans;
+    its API footnotes and both copyright options are disabled. Jesus text uses existing j runs and
+    styling, with no new red-letter setting. Central notices live in BibleNotices; every chapter
+    and Settings About use them, with ESV's esv.org link. The notices use Crossway's API terms and
+    API.Bible publisher notices (CSB expanded to Holman's full 2017 credit line). References:
+    https://api.esv.org/ and https://csbible.com/wp-content/uploads/2018/03/CSB_Pew_Bible_2nd_Printing.pdf.
+    Look for, question evidence, deep dives, reading suggestions and memorising views label the
+    actual translation. SavedVerseQuote performs no network requests; an unsaved choice uses ASV.
+    Memorised history still stores the same reference, never a new ESV snippet. The existing share
+    card shares island art/stats, not verses; the verse share-card feature remains stage 32.
+
+157. **Saved-copy rules replace the old indefinite stale fallback.** API.Bible chapters are fresh
+    for less than 30 days. Expired copies are removed on access and refreshed on opening; any failure
+    shows ASV with the generalized offline banner. Fresh chapters never refetch. ESVChapterCache
+    is the sole persistent ESV text cache, capped at 500 verses across all chapters; it removes the
+    least-recently-opened chapters before saving and persists recency across launches. Online text
+    never prefetches. URLSession uses an ephemeral configuration so HTTP responses do not create a
+    second disk text cache. Built-in cachedChapter can load its book resource from disk, still using
+    the three-book memory cache, so quotes always have an offline ASV fallback. Reading gate rules,
+    counts, rereads, crowns, richness, island and journal persistence are unchanged.
+
+158. **Stage 31 verification.** Final Xcode Build Project including test targets succeeds. Full
+    test plan: 455 tests, 454 passed, one failed. All Stage 31 tests pass (eight saved response
+    fixtures, paragraph/poetry/Jesus mapping, request options, cache reuse/expiry, ASV fallback with
+    no key/network, persistent 500-verse LRU cap and quote labels/no HTTP). The only failure is the
+    known untouched citation-corpus expectation: 8,994 parsed / 518 fallbacks versus 9,416 / 96.
+    First full run also exposed array-valued API metadata and old quote-label test expectations;
+    those Stage 31 failures were fixed before the final run. A focused intermediate run passed 19/19.
+    Simulator Debug, iPhone 17 / iOS 27.2: John 3 and Psalm 23 in ESV/NIV/NLT/CSB, each in Cream,
+    Clay and Night (24 combinations). All four chapter notices were checked; ESV's link opened
+    esv.org in Safari. NIV → NLT through Aa → More → Translation retained the same passage around
+    verses 12–13. The grouped picker displays publishers/checkmarks; its final accessibility rows
+    expose names/abbreviations and selected traits, with mutually exclusive button actions.
+    CSB Psalm 23's source # markers were found during this pass and fixed in the mapper; a fresh
+    iPhone 18 Pro / iOS 27.2 run confirmed the corrected chapter without altering saved progress.
+    DEBUG -bibleOffline verified cached NIV John 3 and ESV Psalm 23 stay in their translation,
+    while uncached NIV/ESV John 5 show ASV with the correct banner and retry/stay buttons. This
+    blocks Bible requests; it does not disable the Simulator/host network interface. Genuine device
+    airplane mode, physical iPhone 11/SE, Release runtime, missing-key picker UI and expired-cache
+    UI were not exercised; missing keys/expiry are covered by unit tests. No chapter completion,
+    reset-progress, schema, signing or shared-scheme change was made. No new REVIEW items.
+    On a real phone, open an online chapter, switch translation mid-passage, then use airplane mode:
+    reopen the saved chapter and open an unsaved one; check the ASV banner and Stay on ASV/Retry.
+    Recheck the picker with missing keys and the ESV link in Settings About before release.
+
+## Before monetizing
+
+- These online translations are used under free non-commercial terms (Rome, 5 Dec 2026). Before
+  ads, subscriptions, in-app purchases or a price, Rome must obtain a Crossway licence for ESV,
+  a Biblica licence for NIV, and API.Bible Pro for NLT/CSB. Recheck publisher terms before launch.
+- API.Bible has one shared 5,000-call monthly allowance across all users. The DEBUG usage counter
+  is per installation, not an aggregate quota service. Cache fresh chapters, refresh at 30 days,
+  and never prefetch/download whole books. Server errors and exhausted quotas fall back to ASV.
+- Crossway allows at most 500 verses in local storage; general API terms also mention half-book
+  restrictions, 500 verses per request (or half a book, with exceptions for one-/two-chapter books),
+  and throttling at 5,000/day, 1,000/hour and 60/minute. Preserve all required notices and esv.org
+  links; never publish/share the access key. Source: https://api.esv.org/.
+
 ## Remove before release
+
+- **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
+  `Bible/APIBibleService.swift` before release. It blocks only Bible HTTP requests; it never changes
+  the network interface, reading history or stored progress.
 
 - **Stage 30 review harness:** remove `Promised Land/Debug/Stage30Preview.swift` and its DEBUG-only
   branches in `MyApp.swift` (`-stage30Screens`, `-stage30Case`, `-stage30Clean`). It opens its own

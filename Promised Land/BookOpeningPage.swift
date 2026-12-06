@@ -173,7 +173,9 @@ struct BookOpeningPage: View {
                         HStack {
                             Text(referenceLabel(overview))
                             Spacer()
-                            Text(quote.translation)
+                            if quote.translation == "ESV" {
+                                Link("ESV", destination: URL(string: "https://www.esv.org")!)
+                            } else { Text(quote.translation) }
                         }
                         .font(ReaderFonts.ui(13, weight: .black))
                     }
@@ -280,17 +282,10 @@ struct BookOpeningPage: View {
 
     private func loadKeyVerse() async {
         guard let overview, let location = overview.verse.chapterAndVerse else { return }
-        let selected = translation.current ?? .asv
-        if let loaded = try? await bible.chapter(bookID: book.id, chapter: location.chapter, translation: selected),
-           let verse = loaded.verses.first(where: { $0.number == location.verse }),
-           loaded.translation.caseInsensitiveCompare(selected.abbreviation) == .orderedSame || selected.isBuiltIn {
-            quote = KeyVerseQuote(text: verse.text, translation: loaded.translation)
-            return
-        }
-        if let fallback = try? await bible.chapter(bookID: book.id, chapter: location.chapter, translation: .asv),
-           let verse = fallback.verses.first(where: { $0.number == location.verse }) {
-            quote = KeyVerseQuote(text: verse.text, translation: "ASV")
-        }
+        let reference = "\(book.name) \(location.chapter):\(location.verse)"
+        if let saved = SavedVerseQuote.resolve(reference: reference, service: bible, translation: translation.current) {
+            quote = KeyVerseQuote(text: saved.text, translation: saved.translation)
+        } else { quote = nil }
     }
 
     private func referenceLabel(_ overview: BookOverview) -> String {

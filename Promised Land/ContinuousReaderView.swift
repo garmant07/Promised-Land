@@ -362,12 +362,14 @@ struct ContinuousReaderView<Footer: View>: View {
         .padding(.bottom, 20)
     }
 
+    private var selectedTranslation: String { UserDefaults.standard.string(forKey: StorageKeys.bibleTranslation) ?? "ASV" }
+
     private var offlineBanner: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("You're offline", systemImage: "wifi.slash").font(ReaderFonts.ui(18, weight: .black)).foregroundStyle(theme.accent)
-            Text("The selected translation needs the internet, so this is the built-in ASV. Your reading still counts.").font(ReaderFonts.ui(15)).foregroundStyle(theme.secondary)
+            Text("The \(selectedTranslation) needs the internet, so this is the built-in ASV. Your reading still counts.").font(ReaderFonts.ui(15)).foregroundStyle(theme.secondary)
             HStack {
-                Button("Try again", action: retry).buttonStyle(ReaderPillButtonStyle(theme: theme, filled: true))
+                Button("Try \(selectedTranslation) again", action: retry).buttonStyle(ReaderPillButtonStyle(theme: theme, filled: true))
                 Button("Stay on ASV", action: stayOnFallback).buttonStyle(ReaderPillButtonStyle(theme: theme, filled: false))
             }
         }
@@ -1059,6 +1061,7 @@ struct ReaderSwitchStyle: ToggleStyle {
 // MARK: - Text layout sheet (FmtSettings)
 
 private struct ReaderFormattingView: View {
+    @State private var showingTranslation = false
     private var translation = TranslationChoice()
     @Environment(\.dismiss) private var dismiss
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
@@ -1089,13 +1092,7 @@ private struct ReaderFormattingView: View {
                 settingRow("Verse numbers", isOn: $numbers)
                 settingRow("Supplied words in italics", detail: "Words the translators added for sense", isOn: $italics)
                 settingRow("Section headings", detail: "Where the translation has them, like the BSB", isOn: $headings)
-                Menu {
-                    ForEach(translation.available) { item in
-                        Button { translation.select(item) } label: {
-                            if item == translation.current { Label(item.name, systemImage: "checkmark") } else { Text(item.name) }
-                        }
-                    }
-                } label: {
+                Button { showingTranslation = true } label: {
                     HStack(spacing: 6) {
                         Text("Translation").foregroundStyle(theme.text)
                         Spacer()
@@ -1106,6 +1103,7 @@ private struct ReaderFormattingView: View {
                     .padding(.horizontal, 16).frame(minHeight: 52)
                     .background(theme.card, in: RoundedRectangle(cornerRadius: 18))
                 }
+                .sheet(isPresented: $showingTranslation) { TranslationPickerView(theme: theme) }
                 .accessibilityLabel("Translation, \(translation.current?.name ?? "ASV")")
             }
             .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 20)
@@ -1414,18 +1412,8 @@ struct GoToView: View {
         }
     }
 
-    @ViewBuilder private var translationChip: some View {
-        let label = Text(translation.current?.abbreviation ?? "ASV").font(ReaderFonts.ui(15, weight: .black))
-            .padding(.horizontal, 16).frame(height: 44).background(theme.chip, in: Capsule())
-        if translation.available.count > 1 {
-            Menu {
-                ForEach(translation.available) { item in Button(item.name) { translation.select(item) } }
-            } label: { label }
-            .accessibilityLabel("Translation, \(translation.current?.name ?? "ASV")")
-        } else {
-            label.accessibilityLabel("Translation, \(translation.current?.name ?? "ASV")")
-        }
-    }
+    private var translationChip: some View { TranslationMenu(readerTheme: theme) }
+
 }
 
 private struct BookJumpRow: View {
