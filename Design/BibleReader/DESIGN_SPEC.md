@@ -183,6 +183,10 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 - **A chapter's read count = the number of different days it was read** (checked reads, the reader's
   local calendar day). Reading it again the same day is welcome but doesn't add to the count. Every read
   is still saved as today; only the counting changes.
+- **Rome's decisions (5 Dec):** the once-a-day rule applies only to reads made after the exact moment this
+  version first runs; earlier reads count exactly as before. Each feature keeps today's choice of which reads it
+  counts (crowns and journeys include old unchecked reads; richness and volumes count checked reads only) —
+  Stage 30 doesn't change that, so nobody's existing progress moves.
 - Rereads earn **richness and crown progress**, never extra volumes (volumes already count first reads only).
 - Chapter tiles everywhere (chapter sheet, Go to, book page field) take their colour from that count. Each
   tile also shows dots for its read count (a star at Harvest):
@@ -209,8 +213,9 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 - **Read again the same day** (`RereadToday`): for a reread that doesn't count, the tile stays, "Read again
   today", "Rereads grow a chapter once a day. Come back tomorrow…", "Already counted today…", then Next and
   See my field. No volume, richness or crown change.
-- **Book finished** (`BookDone`) and **A character joins** (`CharacterUnlock`) hand off to the existing
-  book-complete and character-journey unlock (rarity shows the character's real rarity: Common, Rare,
+- **Book finished** (`BookDone`) shows in the reader, in place of Chapter read, when the final chapter of a book
+  counts. It **replaces** the island's old "Place complete" banner (one celebration); See the garden plays the
+  island reveal. **A character joins** (`CharacterUnlock`) restyles the existing character-journey unlock (rarity shows the character's real rarity: Common, Rare,
   Legendary). Celebration screens are dark in every theme (§1 book-page browns).
 
 ## 8. Verse actions and highlights (`VerseMenu*`, `HlMarker`, `HlPicker*`)
