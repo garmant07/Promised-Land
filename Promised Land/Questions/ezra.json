@@ -1,52 +1,21 @@
 [
   {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… he sojourns, let the men of his place help him with silver, and with gold, and with goods, and with animals, besides the freewill-offering for the …” The missing terms belong in that order.",
-    "options" : [
-      "silver gold"
-    ],
-    "prompt" : "Supply the missing words in order: “… he sojourns, let the men of his place help him with ____, and with , and with goods, and with animals, besides the freewill-offering for the …” (1:4, WEB)",
-    "reference" : "Ezra 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… silver, with gold, with goods, and with animals, and with precious things, besides all that was willingly offered.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… silver, with gold, with goods, and with animals, and with precious things, besides all that was willingly offered.” (1:6, WEB)",
-    "reference" : "Ezra 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
     "answer" : 1,
     "bookID" : "ezra",
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Ezra 1:3 uses Jerusalem: “… of Yahweh, the God of Israel (he is God), which is in Jerusalem.”",
+    "lesson" : "He moved the heart of a foreign king to keep his promise to his people.",
     "options" : [
-      "Jordan",
-      "Jerusalem",
-      "Bethel",
-      "Damascus"
+      "Daniel",
+      "The LORD",
+      "Mordecai",
+      "His queen"
     ],
-    "prompt" : "Which word completes “… of Yahweh, the God of Israel (he is God), which is in ______.”? (1:3, WEB)",
-    "reference" : "Ezra 1",
+    "prompt" : "Who moved the heart of Cyrus to send the exiles home? (1:1)",
+    "reference" : "Ezra 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -54,66 +23,15 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Ezra 1:1 records: “… king of Persia, that the word of Yahweh by the mouth of Jeremiah might be accomplished, Yahweh stirred up the spirit of Cyrus king of Persia, so that he made a proclamation throughout all his kingdom, …”",
+    "lesson" : "He said the God of heaven had appointed him to build it.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The LORD stirred up the spirit of Cyrus king of Persia. (1:1)",
-    "reference" : "Ezra 1",
+    "prompt" : "Cyrus ordered the temple in Jerusalem to be rebuilt (1:2-3).",
+    "reference" : "Ezra 1:2-3",
     "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Benjamin: “Then rose up the heads of fathers' houses of Judah and Benjamin, and the priests, and the Levites, even all whose spirit God had stirred to …”",
-    "options" : [
-      "Rachel",
-      "Benjamin",
-      "Zophar",
-      "Dan"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Then rose up the heads of fathers' houses of Judah and ______, and the priests, and the Levites, even all whose spirit God had stirred to …”? (1:5, WEB)",
-    "reference" : "Ezra 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “This is the number of them: thirty platters of gold, one thousand platters of silver, twenty-nine knives,”; the second reads “thirty bowls of gold, silver bowls of a second sort four hundred and ten, and other vessels one thousand.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "thirty four"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “This is the number of them: ____ platters of gold, one thousand platters of silver, twenty-nine knives,” (1:9); “thirty bowls of gold, silver bowls of a second sort hundred and ten, and other vessels one thousand.” (1:10, WEB)",
-    "reference" : "Ezra 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 7 reads “Also Cyrus the king brought forth the vessels of the house of Yahweh, which Nebuchadnezzar had brought forth out of Jerusalem, and had put in the …”; verse 8 reads “… of Mithredath the treasurer, and numbered them to Sheshbazzar, the prince of Judah.”. These establish the first and second answers respectively.",
-    "options" : [
-      "Cyrus; Judah",
-      "Cyrus; Esau",
-      "Judah; Cyrus",
-      "Hannah; Judah"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Also ______ the king brought forth the vessels of the house of Yahweh, which Nebuchadnezzar had brought forth out of Jerusalem, and had put in the …” (1:7); “… of Mithredath the treasurer, and numbered them to Sheshbazzar, the prince of ______.” (1:8, WEB)",
-    "reference" : "Ezra 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -121,1191 +39,1354 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “Thus says Cyrus king of Persia, All the kingdoms of the earth has Yahweh, the God of heaven, given me; and he has charged me to …”",
+    "lesson" : "The return began inside people before it began on the road.",
     "options" : [
-      "Persia"
+      "heart"
     ],
-    "prompt" : "Complete the quotation: “Thus says Cyrus king of ____, All the kingdoms of the earth has Yahweh, the God of heaven, given me; and he has charged me to …” (1:2, WEB)",
+    "prompt" : "Those who went up to rebuild were \"everyone whose ____ God had moved\" (1:5).",
+    "reference" : "Ezra 1:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He had said the exile would last seventy years and then God would bring them back (Jeremiah 29:10).",
+    "options" : [
+      "Elijah's",
+      "Jeremiah's",
+      "Amos's",
+      "Samuel's"
+    ],
+    "prompt" : "Whose words were being fulfilled by Cyrus's decree? (1:1)",
+    "reference" : "Ezra 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Nebuchadnezzar had carried them off, and now 5,400 gold and silver pieces went home (1:11).",
+    "options" : [
+      "The stolen temple articles",
+      "The original ark of the covenant",
+      "Solomon's ivory throne",
+      "David's royal crown"
+    ],
+    "prompt" : "What did Cyrus give back to the Jews? (1:7)",
+    "reference" : "Ezra 1:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Gave silver, gold and goods, plus freewill offerings. It echoes how Israel left Egypt with gifts (Exodus 12:35-36).",
+    "options" : [
+      "Built them strong wagons",
+      "Traveled along with them",
+      "Sent soldiers along to guard them",
+      "Gave silver, gold and goods"
+    ],
+    "prompt" : "How did their neighbors help the people going back? (1:6)",
+    "reference" : "Ezra 1:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Even a powerful king who didn't know God carried out God's plan.",
+    "options" : [
+      "Cyrus worshiped only God",
+      "God rules over history",
+      "Isaiah lived in Persia",
+      "Prophecy is just guessing"
+    ],
+    "prompt" : "Isaiah 44:28 calls Cyrus God's \"shepherd\" who would say of Jerusalem, \"Let it be rebuilt.\" What does that show?",
     "reference" : "Ezra 1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies forty: “The children of Kiriath Arim, Chephirah, and Beeroth, seven hundred forty-three.”",
-    "options" : [
-      "fourth",
-      "forty",
-      "fifteen",
-      "two"
-    ],
-    "prompt" : "Which detail belongs in this passage: “The children of Kiriath Arim, Chephirah, and Beeroth, seven hundred ______-three.”? (2:25, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “The children of Lod, Hadid, and Ono, seven hundred twenty-five.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “The children of Lod, Hadid, and Ono, seven hundred twenty-five.” (2:33, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “The children of Hashum, two hundred Twenty-three.” The missing terms belong in that order.",
-    "options" : [
-      "Twenty three"
-    ],
-    "prompt" : "Supply the missing words in order: “The children of Hashum, two hundred ____-.” (2:19, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “The children of Solomon's servants: the children of Sotai, the children of Hassophereth, the children of Peruda,”; the second reads “Of the children of the priests: the children of Habaiah, the children of Hakkoz, the children of Barzillai, who took a wife of the daughters of …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "servants priests"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “The children of Solomon's ____: the children of Sotai, the children of Hassophereth, the children of Peruda,” (2:55); “Of the children of the : the children of Habaiah, the children of Hakkoz, the children of Barzillai, who took a wife of the daughters of …” (2:61, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ezra 2:1 records: “… children of the province, who went up out of the captivity of those who had been carried away, whom Nebuchadnezzar the king of Babylon had carried away to Babylon, and who returned to Jerusalem and Judah, …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Ezra 2 lists the families of exiles who returned to Jerusalem and Judah. (2:1)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 40 reads “… Levites: the children of Jeshua and Kadmiel, of the children of Hodaviah, seventy-four.”; verse 47 reads “the children of Giddel, the children of Gahar, the children of Reaiah,”. These establish the first and second answers respectively.",
-    "options" : [
-      "four; Azmaveth",
-      "four; Giddel",
-      "Giddel; four",
-      "ninth; Giddel"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… Levites: the children of Jeshua and Kadmiel, of the children of Hodaviah, seventy-______.” (2:40); “the children of ______, the children of Gahar, the children of Reaiah,” (2:47, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The children of Shephatiah, three hundred seventy-two.”",
-    "options" : [
-      "seventy"
-    ],
-    "prompt" : "Complete the quotation: “The children of Shephatiah, three hundred ____-two.” (2:4, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "ezra",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 2:12 uses thousand: “The children of Azgad, one thousand two hundred twenty-two.”",
-    "options" : [
-      "sixty",
-      "eleven",
-      "fifth",
-      "thousand"
-    ],
-    "prompt" : "Which word completes “The children of Azgad, one ______ two hundred twenty-two.”? (2:12, WEB)",
-    "reference" : "Ezra 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 3,
+    "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “Now in the second year of their coming to the house of God at Jerusalem, in the second month, began Zerubbabel the son of Shealtiel, and …”; verse 10 reads “… builders laid the foundation of the temple of Yahweh, they set the priests in their clothing with trumpets, and the Levites the sons of Asaph with …”. These establish the first and second answers respectively.",
+    "lesson" : "Works in you to will and to act. \"It is God who works in you to will and to act in order to fulfill his good purpose.\"",
     "options" : [
-      "seven; priests",
-      "second; priests",
-      "second; shepherds",
-      "priests; second"
+      "Waits for you to start",
+      "Forces you to obey him",
+      "Leaves you on your own",
+      "Works in you to will"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Now in the ______ year of their coming to the house of God at Jerusalem, in the second month, began Zerubbabel the son of Shealtiel, and …” (3:8); “… builders laid the foundation of the temple of Yahweh, they set the ______ in their clothing with trumpets, and the Levites the sons of Asaph with …” (3:10, WEB)",
-    "reference" : "Ezra 3",
+    "prompt" : "Only those \"whose heart God had moved\" went home (1:5). What does Philippians 2:13 say God does in his people?",
+    "reference" : "Ezra 1:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “When the seventh month was come, and the children of Israel were in the cities, the people gathered themselves together as one man to Jerusalem.”",
-    "options" : [
-      "seventh"
-    ],
-    "prompt" : "Complete the quotation: “When the ____ month was come, and the children of Israel were in the cities, the people gathered themselves together as one man to Jerusalem.” (3:1, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies temple: “… they to offer burnt offerings to Yahweh: but the foundation of the temple of Yahweh was not yet laid.”",
-    "options" : [
-      "throne",
-      "temple",
-      "tent",
-      "house"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… they to offer burnt offerings to Yahweh: but the foundation of the ______ of Yahweh was not yet laid.”? (3:6, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… Joppa, according to the grant that they had of Cyrus king of Persia.” It says Persia, not Jordan.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… Joppa, according to the grant that they had of Cyrus king of Jordan.” (3:7, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “and afterward the continual burnt-offering, and the offerings of the new moons, and of all the set feasts of Yahweh that were consecrated, and of everyone …” The missing terms belong in that order.",
-    "options" : [
-      "burnt offering"
-    ],
-    "prompt" : "Supply the missing words in order: “and afterward the continual ____-, and the offerings of the new moons, and of all the set feasts of Yahweh that were consecrated, and of everyone …” (3:5, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… saying, For he is good, for his loving kindness endures forever toward Israel. All the people shouted with a great shout, when they praised Yahweh, because …”; the second reads “… their eyes, wept with a loud voice; and many shouted aloud for joy:”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Israel joy"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… saying, For he is good, for his loving kindness endures forever toward ____. All the people shouted with a great shout, when they praised Yahweh, because …” (3:11); “… their eyes, wept with a loud voice; and many shouted aloud for :” (3:12, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 3:4 uses offerings: “… feast of tents, as it is written, and offered the daily burnt offerings by number, according to the ordinance, as the duty of every day required;”",
-    "options" : [
-      "deliverance",
-      "offerings",
-      "death",
-      "curse"
-    ],
-    "prompt" : "Which word completes “… feast of tents, as it is written, and offered the daily burnt ______ by number, according to the ordinance, as the duty of every day required;”? (3:4, WEB)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ezra 3:2 records: “… of Jozadak, and his brothers the priests, and Zerubbabel the son of Shealtiel, and his brothers, and built the altar of the God of Israel, to offer burnt offerings thereon, as it is written in the …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The altar was rebuilt before the temple foundation was laid. (3:2-3)",
-    "reference" : "Ezra 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “There have been mighty kings also over Jerusalem, who have ruled over all the country beyond the River; and tribute, custom, and toll, was paid to …”; the second reads “… to cause these men to cease, and that this city not be built, until a decree shall be made by me.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "kings built"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “There have been mighty ____ also over Jerusalem, who have ruled over all the country beyond the River; and tribute, custom, and toll, was paid to …” (4:20); “… to cause these men to cease, and that this city not be , until a decree shall be made by me.” (4:21, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Samaria: “… great and noble Osnappar brought over, and set in the city of Samaria, and in the rest of the country beyond the River, and so forth.”",
-    "options" : [
-      "Samaria",
-      "Tarshish",
-      "Goshen",
-      "Hebron"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… great and noble Osnappar brought over, and set in the city of ______, and in the rest of the country beyond the River, and so forth.”? (4:10, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 4:5 uses Darius: “… the days of Cyrus king of Persia, even until the reign of Darius king of Persia.”",
-    "options" : [
-      "Simeon",
-      "Ithamar",
-      "Malachi",
-      "Darius"
-    ],
-    "prompt" : "Which word completes “… the days of Cyrus king of Persia, even until the reign of ______ king of Persia.”? (4:5, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ezra 4:4 records: “Then the people of the land weakened the hands of the people of Judah, and troubled them in building,”",
-    "options" : [
-      "discourage"
-    ],
-    "prompt" : "In this paraphrase, the people of the land tried to ____ the people of Judah from building. (4:4)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… of Artaxerxes wrote Bishlam, Mithredath, Tabeel, and the rest of his companions, to Artaxerxes king of Persia; and the writing of the letter was written in …” The missing terms belong in that order.",
-    "options" : [
-      "rest Persia"
-    ],
-    "prompt" : "Supply the missing words in order: “… of Artaxerxes wrote Bishlam, Mithredath, Tabeel, and the ____ of his companions, to Artaxerxes king of ; and the writing of the letter was written in …” (4:7, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 14 reads “… to see the king's dishonor, therefore have we sent and informed the king;”; verse 17 reads “… in Samaria, and in the rest of the country beyond the River: Peace, and so forth.”. These establish the first and second answers respectively.",
-    "options" : [
-      "Peace; king",
-      "king; wrath",
-      "daughters; Peace",
-      "king; Peace"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… to see the king's dishonor, therefore have we sent and informed the ______;” (4:14); “… in Samaria, and in the rest of the country beyond the River: ______, and so forth.” (4:17, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… to Yahweh, the God of Israel, as king Cyrus the king of Persia has commanded us.”",
-    "options" : [
-      "Persia"
-    ],
-    "prompt" : "Complete the quotation: “… to Yahweh, the God of Israel, as king Cyrus the king of ____ has commanded us.” (4:3, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… the Jews who came up from you are come to us to Jerusalem; they are building the rebellious and the bad city, and have finished the …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… the Jews who came up from you are come to us to Jerusalem; they are building the rebellious and the bad city, and have finished the …” (4:12, WEB)",
-    "reference" : "Ezra 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 5:3 uses companions: “… to them Tattenai, the governor beyond the River, and Shetharbozenai, and their companions, and said thus to them, Who gave you a decree to build this …”",
-    "options" : [
-      "Darius",
-      "companions",
-      "goes",
-      "king's"
-    ],
-    "prompt" : "Which word completes “… to them Tattenai, the governor beyond the River, and Shetharbozenai, and their ______, and said thus to them, Who gave you a decree to build this …”? (5:3, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “The gold and silver vessels also of the house of God, which Nebuchadnezzar took out of the temple that was in Jerusalem, and brought into the …”; the second reads “… and laid the foundations of the house of God which is in Jerusalem: and since that time even until now has it been in building, and …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Nebuchadnezzar Jerusalem"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “The gold and silver vessels also of the house of God, which ____ took out of the temple that was in Jerusalem, and brought into the …” (5:14); “… and laid the foundations of the house of God which is in : and since that time even until now has it been in building, and …” (5:16, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies king: “… companions the Apharsachites, who were beyond the River, sent to Darius the king;”",
-    "options" : [
-      "shepherds",
-      "sister",
-      "rulers",
-      "king"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… companions the Apharsachites, who were beyond the River, sent to Darius the ______;”? (5:6, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… eye of their God was on the elders of the Jews, and they did not make them cease, until the matter should come to Darius, and …” The missing terms belong in that order.",
-    "options" : [
-      "eye Darius"
-    ],
-    "prompt" : "Supply the missing words in order: “… ____ of their God was on the elders of the Jews, and they did not make them cease, until the matter should come to , and …” (5:5, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… it known to the king, that we went into the province of Judah, to the house of the great God, which is built with great stones, …” It says Judah, not Eli.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… it known to the king, that we went into the province of Eli, to the house of the great God, which is built with great stones, …” (5:8, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ezra 5:2 records: “Then rose up Zerubbabel the son of Shealtiel, and Jeshua the son of Jozadak, and began to build the house of God which is at Jerusalem; and with them were the prophets of God, helping them.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Zerubbabel and Jeshua resumed building the house of God in Jerusalem. (5:2)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Now the prophets, Haggai the prophet, and Zechariah the son of Iddo, prophesied to the Jews who were in Judah and Jerusalem; in the name of …”",
-    "options" : [
-      "Haggai"
-    ],
-    "prompt" : "Complete the quotation: “Now the prophets, ____ the prophet, and Zechariah the son of Iddo, prophesied to the Jews who were in Judah and Jerusalem; in the name of …” (5:1, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 11 reads “Thus they returned us answer, saying, We are the servants of the God of heaven and earth, and are building the house that was built these …”; verse 13 reads “But in the first year of Cyrus king of Babylon, Cyrus the king made a decree to build this house of God.”. These establish the first and second answers respectively.",
-    "options" : [
-      "servants; first",
-      "first; servants",
-      "father; first",
-      "servants; forty"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Thus they returned us answer, saying, We are the ______ of the God of heaven and earth, and are building the house that was built these …” (5:11); “But in the ______ year of Cyrus king of Babylon, Cyrus the king made a decree to build this house of God.” (5:13, WEB)",
-    "reference" : "Ezra 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ezra 6:3 records: “… the king made a decree: Concerning the house of God at Jerusalem, let the house be built, the place where they offer sacrifices, and let the foundations of it be strongly laid; the height of it …”",
-    "options" : [
-      "Cyrus"
-    ],
-    "prompt" : "In this paraphrase, king Darius found the decree of ____ and confirmed the building. (6:3)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 6:4 uses three: “with three courses of great stones, and a course of new timber: and let the expenses be given out of the king's house.”",
-    "options" : [
-      "three",
-      "thirteen",
-      "twenty",
-      "fourth"
-    ],
-    "prompt" : "Which word completes “with ______ courses of great stones, and a course of new timber: and let the expenses be given out of the king's house.”? (6:4, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… pulled out from his house, and let him be lifted up and fastened thereon; and let his house be made a dunghill for this:”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… pulled out from his house, and let him be lifted up and fastened thereon; and let his house be made a dunghill for this:” (6:11, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Now therefore, Tattenai, governor beyond the River, Shetharbozenai, and your companions the Apharsachites, who are beyond the River, be you far from there:” The missing terms belong in that order.",
-    "options" : [
-      "governor beyond"
-    ],
-    "prompt" : "Supply the missing words in order: “Now therefore, Tattenai, ____ the River, Shetharbozenai, and your companions the Apharsachites, who are beyond the River, be you far from there:” (6:6, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “They set the priests in their divisions, and the Levites in their courses, for the service of God, which is at Jerusalem; as it is written …”; the second reads “… pure: and they killed the Passover for all the children of the captivity, and for their brothers the priests, and for themselves.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "priests captivity"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “They set the ____ in their divisions, and the Levites in their courses, for the service of God, which is at Jerusalem; as it is written …” (6:18); “… pure: and they killed the Passover for all the children of the , and for their brothers the priests, and for themselves.” (6:20, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… found at Achmetha, in the palace that is in the province of Media, a scroll, and therein was thus written for a record:”",
-    "options" : [
-      "Media"
-    ],
-    "prompt" : "Complete the quotation: “… found at Achmetha, in the palace that is in the province of ____, a scroll, and therein was thus written for a record:” (6:2, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies wine: “… lambs, for burnt offerings to the God of heaven; also wheat, salt, wine, and oil, according to the word of the priests who are at Jerusalem, …”",
-    "options" : [
-      "barley",
-      "wheat",
-      "salt",
-      "wine"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… lambs, for burnt offerings to the God of heaven; also wheat, salt, ______, and oil, according to the word of the priests who are at Jerusalem, …”? (6:9, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “… Tattenai, the governor beyond the River, Shetharbozenai, and their companions, because that Darius the king had sent, did accordingly with all diligence.”; verse 16 reads “… of the captivity, kept the dedication of this house of God with joy.”. These establish the first and second answers respectively.",
-    "options" : [
-      "joy; Darius",
-      "Darius; joy",
-      "Daniel; joy",
-      "Darius; understanding"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… Tattenai, the governor beyond the River, Shetharbozenai, and their companions, because that ______ the king had sent, did accordingly with all diligence.” (6:13); “… of the captivity, kept the dedication of this house of God with ______.” (6:16, WEB)",
-    "reference" : "Ezra 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Now after these things, in the reign of Artaxerxes king of Persia, Ezra the son of Seraiah, the son of Azariah, the son of Hilkiah,”",
-    "options" : [
-      "Ezra"
-    ],
-    "prompt" : "Complete the quotation: “Now after these things, in the reign of Artaxerxes king of Persia, ____ the son of Seraiah, the son of Azariah, the son of Hilkiah,” (7:1, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… a decree, that all those of the people of Israel, and their priests and the Levites, in my realm, who are minded of their own free …” It says priests, not fathers.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… a decree, that all those of the people of Israel, and their fathers and the Levites, in my realm, who are minded of their own free …” (7:13, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 7:5 uses Phinehas: “the son of Abishua, the son of Phinehas, the son of Eleazar, the son of Aaron the chief priest;”",
-    "options" : [
-      "Nahum",
-      "Naphtali",
-      "Enoch",
-      "Phinehas"
-    ],
-    "prompt" : "Which word completes “the son of Abishua, the son of ______, the son of Eleazar, the son of Aaron the chief priest;”? (7:5, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ezra 7:6 records: “… up from Babylon: and he was a ready scribe in the law of Moses, which Yahweh, the God of Israel, had given; and the king granted him all his request, according to the hand of Yahweh …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Ezra was a scribe skilled in the Law of Moses. (7:6)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 16 reads “and all the silver and gold that you shall find in all the province of Babylon, with the freewill-offering of the people, and of the priests, …”; verse 20 reads “… which you shall have occasion to bestow, bestow it out of the king's treasure-house.”. These establish the first and second answers respectively.",
-    "options" : [
-      "copper; king's",
-      "silver; king's",
-      "king's; silver",
-      "silver; servants"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “and all the ______ and gold that you shall find in all the province of Babylon, with the freewill-offering of the people, and of the priests, …” (7:16); “… which you shall have occasion to bestow, bestow it out of the ______ treasure-house.” (7:20, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies statutes: “… scribe of the words of the commandments of Yahweh, and of his statutes to Israel:”",
-    "options" : [
-      "commandments",
-      "statutes",
-      "law",
-      "promise"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… scribe of the words of the commandments of Yahweh, and of his ______ to Israel:”? (7:11, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… first month began he to go up from Babylon; and on the first day of the fifth month came he to Jerusalem, according to the good …” The missing terms belong in that order.",
-    "options" : [
-      "Babylon fifth"
-    ],
-    "prompt" : "Supply the missing words in order: “… first month began he to go up from ____; and on the first day of the month came he to Jerusalem, according to the good …” (7:9, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… to one hundred measures of wheat, and to one hundred baths of wine, and to one hundred baths of oil, and salt without prescribing how much.”; the second reads “You, Ezra, after the wisdom of your God who is in your hand, appoint magistrates and judges, who may judge all the people who are beyond …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "wine wisdom"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… to one hundred measures of wheat, and to one hundred baths of ____, and to one hundred baths of oil, and salt without prescribing how much.” (7:22); “You, Ezra, after the of your God who is in your hand, appoint magistrates and judges, who may judge all the people who are beyond …” (7:25, WEB)",
-    "reference" : "Ezra 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 20 reads “… David and the princes had given for the service of the Levites, two hundred and twenty Nethinim: all of them were mentioned by name.”; verse 25 reads “and weighed to them the silver, and the gold, and the vessels, even the offering for the house of our God, which the king, and his …”. These establish the first and second answers respectively.",
-    "options" : [
-      "silver; two",
-      "two; dust",
-      "six; silver",
-      "two; silver"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… David and the princes had given for the service of the Levites, ______ hundred and twenty Nethinim: all of them were mentioned by name.” (8:20); “and weighed to them the ______, and the gold, and the vessels, even the offering for the house of our God, which the king, and his …” (8:25, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Of the sons of Shecaniah, of the sons of Parosh, Zechariah; and with him were reckoned by genealogy of the males one hundred fifty.”",
-    "options" : [
-      "Zechariah"
-    ],
-    "prompt" : "Complete the quotation: “Of the sons of Shecaniah, of the sons of Parosh, ____; and with him were reckoned by genealogy of the males one hundred fifty.” (8:3, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ezra 8:21 records: “Then I proclaimed a fast there, at the river Ahava, that we might humble ourselves before our God, to seek of him a straight way for us, and for our little ones, and for all our …”",
-    "options" : [
-      "Ahava"
-    ],
-    "prompt" : "In this paraphrase, ezra proclaimed a fast at the river of ____. (8:21)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… said to them, You are holy to Yahweh, and the vessels are holy; and the silver and the gold are a freewill-offering to Yahweh, the God …”; the second reads “Then we departed from the river Ahava on the twelfth day of the first month, to go to Jerusalem: and the hand of our God was …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "holy twelfth"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… said to them, You are holy to Yahweh, and the vessels are ____; and the silver and the gold are a freewill-offering to Yahweh, the God …” (8:28); “Then we departed from the river Ahava on the day of the first month, to go to Jerusalem: and the hand of our God was …” (8:31, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… the sons of Shelomith, the son of Josiphiah; and with him one hundred sixty males.” The missing terms belong in that order.",
-    "options" : [
-      "hundred sixty"
-    ],
-    "prompt" : "Supply the missing words in order: “… the sons of Shelomith, the son of Josiphiah; and with him one ____ males.” (8:10, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “I sent them forth to Iddo the chief at the place Casiphia; and I told them what they should tell Iddo, and his brothers the Nethinim, …” It says Casiphia, not straight.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “I sent them forth to Iddo the chief at the place straight; and I told them what they should tell Iddo, and his brothers the Nethinim, …” (8:17, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 8:6 uses Jonathan: “Of the sons of Adin, Ebed the son of Jonathan; and with him fifty males.”",
-    "options" : [
-      "Adam",
-      "Abram",
-      "Nehemiah",
-      "Jonathan"
-    ],
-    "prompt" : "Which word completes “Of the sons of Adin, Ebed the son of ______; and with him fifty males.”? (8:6, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "ezra",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Eliphelet: “… sons of Adonikam, who were the last; and these are their names: Eliphelet, Jeuel, and Shemaiah; and with them sixty males.”",
-    "options" : [
-      "straight",
-      "Levite",
-      "Eliphelet",
-      "exile"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… sons of Adonikam, who were the last; and these are their names: ______, Jeuel, and Shemaiah; and with them sixty males.”? (8:13, WEB)",
-    "reference" : "Ezra 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… and eat the good of the land, and leave it for an inheritance to your children forever.”; the second reads “shall we again break your commandments, and join in affinity with the peoples that do these abominations? would not you be angry with us until you …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "inheritance commandments"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… and eat the good of the land, and leave it for an ____ to your children forever.” (9:12); “shall we again break your , and join in affinity with the peoples that do these abominations? would not you be angry with us until you …” (9:14, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies priests: “… this day; and for our iniquities have we, our kings, and our priests, been delivered into the hand of the kings of the lands, to the …”",
-    "options" : [
-      "sisters",
-      "prophet",
-      "sister",
-      "priests"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… this day; and for our iniquities have we, our kings, and our ______, been delivered into the hand of the kings of the lands, to the …”? (9:7, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ezra 9:1 records: “… to me, saying, The people of Israel, and the priests and the Levites, have not separated themselves from the peoples of the lands, doing according to their abominations, even of the Canaanites, the Hittites, the Perizzites, …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Ezra was grieved when he learned that some Israelites had married foreign wives. (9:1-3)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… to me everyone who trembled at the words of the God of Israel, because of the trespass of them of the captivity; and I sat confounded …”",
-    "options" : [
-      "Israel"
-    ],
-    "prompt" : "Complete the quotation: “… to me everyone who trembled at the words of the God of ____, because of the trespass of them of the captivity; and I sat confounded …” (9:4, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… a remnant to escape, and to give us a nail in his holy place, that our God may lighten our eyes, and give us a little …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… a remnant to escape, and to give us a nail in his holy place, that our God may lighten our eyes, and give us a little …” (9:8, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… I am ashamed and blush to lift up my face to you, my God; for our iniquities are increased over our head, and our guiltiness is …” The missing terms belong in that order.",
-    "options" : [
-      "face iniquities"
-    ],
-    "prompt" : "Supply the missing words in order: “… I am ashamed and blush to lift up my ____ to you, my God; for our are increased over our head, and our guiltiness is …” (9:6, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 9,
+    "chapter" : 2,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Ezra 9:5 uses offering: “At the evening offering I arose up from my humiliation, even with my garment and my robe torn; and I fell on my knees, and spread …”",
-    "options" : [
-      "rest",
-      "praise",
-      "life",
-      "offering"
-    ],
-    "prompt" : "Which word completes “At the evening ______ I arose up from my humiliation, even with my garment and my robe torn; and I fell on my knees, and spread …”? (9:5, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… but has extended loving kindness to us in the sight of the kings of Persia, to give us a reviving, to set up the house of …”; verse 11 reads “which you have commanded by your servants the prophets, saying, The land, to which you go to possess it, is an unclean land through the uncleanness …”. These establish the first and second answers respectively.",
-    "options" : [
-      "kings; servants",
-      "kings; soldiers",
-      "fathers; servants",
-      "servants; kings"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… but has extended loving kindness to us in the sight of the ______ of Persia, to give us a reviving, to set up the house of …” (9:9); “which you have commanded by your ______ the prophets, saying, The land, to which you go to possess it, is an unclean land through the uncleanness …” (9:11, WEB)",
-    "reference" : "Ezra 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Of the sons of Harim: Maaseiah, and Elijah, and Shemaiah, and Jehiel, and Uzziah.” It says Elijah, not Darius.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Of the sons of Harim: Maaseiah, and Darius, and Shemaiah, and Jehiel, and Uzziah.” (10:21, WEB)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ezra 10:11 records: “Now therefore make confession to Yahweh, the God of your fathers, and do his pleasure; and separate yourselves from the peoples of the land, and from the foreign women.”",
-    "options" : [
-      "wives"
-    ],
-    "prompt" : "In this paraphrase, the people agreed to separate from their foreign ____. (10:11-12)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… commandment of our God; and let it be done according to the law.”",
-    "options" : [
-      "law"
-    ],
-    "prompt" : "Complete the quotation: “… commandment of our God; and let it be done according to the ____.” (10:3, WEB)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "It must be read beside the larger biblical witness, including Ruth and God's welcome of foreigners. It is not a general claim that mixed ethnicity makes a marriage sinful.",
-    "options" : [
-      "Every interethnic marriage is forbidden in every setting.",
-      "The book denies that foreigners can worship God.",
-      "The narrative concerns covenant unfaithfulness in the returned community and presents a difficult historical response.",
-      "No covenant concerns appear in Ezra."
-    ],
-    "prompt" : "What context is necessary when reading the community's separation from foreign wives? (10:1-17; 9:1-2)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 25 reads “… the sons of Parosh: Ramiah, and Izziah, and Malchijah, and Mijamin, and Eleazar, and Malchijah, and Benaiah.”; verse 30 reads “… of Pahath-moab: Adna, and Chelal, Benaiah, Maaseiah, Mattaniah, Bezalel, and Binnui, and Manasseh.”. These establish the first and second answers respectively.",
-    "options" : [
-      "Eleazar; Nahum",
-      "Leah; Manasseh",
-      "Eleazar; Manasseh",
-      "Manasseh; Eleazar"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… the sons of Parosh: Ramiah, and Izziah, and Malchijah, and Mijamin, and ______, and Malchijah, and Benaiah.” (10:25); “… of Pahath-moab: Adna, and Chelal, Benaiah, Maaseiah, Mattaniah, Bezalel, and Binnui, and ______.” (10:30, WEB)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ezra 10:8 uses three: “and that whoever didn't come within three days, according to the counsel of the princes and the elders, all his substance should be forfeited, and himself …”",
-    "options" : [
-      "seven",
-      "forty",
-      "thousand",
-      "three"
-    ],
-    "prompt" : "Which word completes “and that whoever didn't come within ______ days, according to the counsel of the princes and the elders, all his substance should be forfeited, and himself …”? (10:8, WEB)",
-    "reference" : "Ezra 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ezra",
-    "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Ezra: “The children of the captivity did so. Ezra the priest, with certain heads of fathers' houses, after their fathers' houses, and all of them by their …”",
+    "lesson" : "Zerubbabel, from David's family line. Jeshua was the high priest.",
     "options" : [
       "Ezra",
-      "Hezekiah",
-      "Enoch",
-      "Obed"
+      "Daniel",
+      "Zerubbabel",
+      "Mordecai"
     ],
-    "prompt" : "Which detail belongs in this passage: “The children of the captivity did so. ______ the priest, with certain heads of fathers' houses, after their fathers' houses, and all of them by their …”? (10:16, WEB)",
-    "reference" : "Ezra 10",
+    "prompt" : "Who led the returning exiles along with Jeshua? (2:2)",
+    "reference" : "Ezra 2:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "The whole company was 42,360, plus over 7,000 servants and 200 singers.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "More than 42,000 people returned, not counting their servants (2:64-65).",
+    "reference" : "Ezra 2:64-65",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "No one forced them. They gave because they wanted to.",
+    "options" : [
+      "freewill"
+    ],
+    "prompt" : "Some heads of families gave ____ offerings to rebuild the house of God on its site (2:68).",
+    "reference" : "Ezra 2:68",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They had to wait until a priest could ask God using the Urim and Thummim (2:63).",
+    "options" : [
+      "Their family records were missing",
+      "They had broken the Sabbath laws",
+      "They refused to leave Babylon",
+      "They were too old to serve"
+    ],
+    "prompt" : "Why were some priests kept from serving? (2:62)",
+    "reference" : "Ezra 2:62",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Ordinary people who made the hard trip home were remembered by name.",
+    "options" : [
+      "To fill up the empty scroll",
+      "Each family mattered to God",
+      "Only for Persian tax records",
+      "To shame the families who stayed"
+    ],
+    "prompt" : "Why might a long list of family names be in the Bible? (2:1-61)",
+    "reference" : "Ezra 2:1-61",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Compare 2 Corinthians 8:12: the gift is judged by what a person has.",
+    "options" : [
+      "Exactly one tenth each",
+      "Only what the king required",
+      "According to their ability",
+      "Only after it was finished"
+    ],
+    "prompt" : "How did the families give toward the rebuilding? (2:69)",
+    "reference" : "Ezra 2:69",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "An endless life, \"the power of an indestructible life.\" His priesthood never needs a family list.",
+    "options" : [
+      "An endless life",
+      "A long family record",
+      "Payment to the king",
+      "A vote of the people"
+    ],
+    "prompt" : "Priests without family records had to wait (2:62-63). Hebrews 7:16 says Jesus became a priest not by family line but by what?",
+    "reference" : "Ezra 2:62-63",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Just as these families were recorded, God keeps a record of everyone who belongs to him.",
+    "options" : [
+      "God knows each name",
+      "Names don't matter to God",
+      "Only priests have records",
+      "Lists are just for armies"
+    ],
+    "prompt" : "Revelation 21:27 says only those written in the Lamb's book of life will enter God's city. How does Ezra 2 echo that?",
+    "reference" : "Ezra 2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The altar, so they could offer sacrifices as the Law of Moses said.",
+    "options" : [
+      "The city wall",
+      "Their own houses",
+      "The altar",
+      "A governor's palace"
+    ],
+    "prompt" : "What did the returned exiles build first, before the temple foundation? (3:2)",
+    "reference" : "Ezra 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Fear didn't stop them from worshiping.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "They built the altar even though they were afraid of the peoples around them (3:3).",
+    "reference" : "Ezra 3:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The same song was sung when Solomon's temple was dedicated (2 Chronicles 5:13).",
+    "options" : [
+      "forever"
+    ],
+    "prompt" : "When the foundation was laid, they sang, \"He is good; his love toward Israel endures ____\" (3:11).",
+    "reference" : "Ezra 3:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They had seen Solomon's temple, and this new start looked small next to it.",
+    "options" : [
+      "They were afraid of their enemies",
+      "They missed their homes in Babylon",
+      "The work was going too slowly",
+      "They remembered the first temple"
+    ],
+    "prompt" : "Why did the older priests and leaders weep when the foundation was laid? (3:12)",
+    "reference" : "Ezra 3:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "It remembered how God cared for Israel in the wilderness, and now he had brought them home.",
+    "options" : [
+      "Tabernacles",
+      "Passover",
+      "Trumpets",
+      "Weeks"
+    ],
+    "prompt" : "Which festival did they celebrate in the seventh month? (3:4)",
+    "reference" : "Ezra 3:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"No one could distinguish the sound of the shouts of joy from the sound of weeping.\"",
+    "options" : [
+      "Complete and total silence",
+      "Joy and weeping mixed",
+      "Only the sound of weeping",
+      "The trumpets of their enemies"
+    ],
+    "prompt" : "What did people hear when the foundation was laid? (3:13)",
+    "reference" : "Ezra 3:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Many Christians see this fulfilled when Jesus himself taught in that temple.",
+    "options" : [
+      "Its glory would be greater",
+      "It would soon be torn down",
+      "It would always stay small",
+      "God would never visit it"
+    ],
+    "prompt" : "Some people thought the new temple seemed \"like nothing\" compared to the old one (Haggai 2:3). What did God promise in Haggai 2:9?",
+    "reference" : "Haggai 2:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Later, Haggai rebuked them for building fine houses while God's house lay in ruins (Haggai 1:4).",
+    "options" : [
+      "Safety comes first",
+      "Homes come first",
+      "Money comes first",
+      "Worship comes first"
+    ],
+    "prompt" : "They built an altar before walls, houses or the temple (3:2-3). What does that suggest about their priorities?",
+    "reference" : "Ezra 3:2-3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The enemies of Judah and Benjamin. They claimed, \"Like you, we seek your God.\"",
+    "options" : [
+      "The Persian army",
+      "Egypt's craftsmen",
+      "Babylon's priests",
+      "Judah's enemies"
+    ],
+    "prompt" : "Who offered to help build the temple? (4:1-2)",
+    "reference" : "Ezra 4:1-2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He said, \"You have no part with us in building a temple to our God.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Zerubbabel accepted their offer to help (4:3).",
+    "reference" : "Ezra 4:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The building stopped for years.",
+    "options" : [
+      "standstill"
+    ],
+    "prompt" : "The work on the house of God came to a ____ until the second year of King Darius (4:24).",
+    "reference" : "Ezra 4:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They made the builders afraid and hired advisers to work against them.",
+    "options" : [
+      "Went home without a word",
+      "Built a temple of their own",
+      "Paid for the work instead",
+      "Tried to discourage them"
+    ],
+    "prompt" : "After their offer was refused, what did the opponents do? (4:4-5)",
+    "reference" : "Ezra 4:4-5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The enemies used money and fear to turn the king against them.",
+    "options" : [
+      "Stop paying taxes",
+      "Plot with the king of Egypt",
+      "Steal the king's gold",
+      "Worship Persian gods"
+    ],
+    "prompt" : "What did the letter to King Artaxerxes claim the Jews would do? (4:12-13)",
+    "reference" : "Ezra 4:12-13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Readers explain the order in different ways, but it shows opposition kept coming for many years.",
+    "options" : [
+      "It was a copying mistake",
+      "Because those kings ruled first",
+      "To hide the real order",
+      "To group similar opposition"
+    ],
+    "prompt" : "Verses 4:6-23 jump ahead to later kings, Xerxes and Artaxerxes. Why do many readers think Ezra put them here?",
+    "reference" : "Ezra 4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Watch out for false prophets. They come to you in sheep's clothing.\"",
+    "options" : [
+      "Trust everyone who says nice words",
+      "Beware wolves dressed as sheep",
+      "Never work with anyone",
+      "Only fear open enemies"
+    ],
+    "prompt" : "The enemies said, \"Like you, we seek your God\" (4:2), but then fought the work. What did Jesus warn in Matthew 7:15?",
+    "reference" : "Ezra 4:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Stand firm. Let nothing move you... your labor in the Lord is not in vain.\"",
+    "options" : [
+      "Quit when it gets too hard",
+      "Wait for easier times first",
+      "Your work is not in vain",
+      "Start only easy tasks"
+    ],
+    "prompt" : "Opposition stopped the work for years (4:24). What does 1 Corinthians 15:58 encourage?",
+    "reference" : "Ezra 4:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Both have books in the Bible from this time.",
+    "options" : [
+      "Isaiah and Jeremiah",
+      "Haggai and Zechariah",
+      "Elijah and Elisha",
+      "Daniel and Ezekiel"
+    ],
+    "prompt" : "Which two prophets encouraged the people to start building again? (5:1)",
+    "reference" : "Ezra 5:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"The eye of their God was watching over the elders,\" and they kept building while a report went to Darius.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "When Governor Tattenai questioned them, the work stopped right away (5:5).",
+    "reference" : "Ezra 5:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "They boldly named whose work it was.",
+    "options" : [
+      "heaven"
+    ],
+    "prompt" : "The builders said, \"We are the servants of the God of ____ and earth\" (5:11).",
+    "reference" : "Ezra 5:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They didn't blame Babylon. They owned their people's sin.",
+    "options" : [
+      "Babylon was simply stronger",
+      "Their ancestors angered God",
+      "The walls were too weak",
+      "The priests had left the city"
+    ],
+    "prompt" : "The builders explained why the first temple had been destroyed. What did they say? (5:12)",
+    "reference" : "Ezra 5:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Search for Cyrus's decree in the royal archives, to see if the builders were telling the truth.",
+    "options" : [
+      "Send an army to stop it",
+      "Arrest Zerubbabel at once",
+      "Pay for the whole temple",
+      "Search for Cyrus's decree"
+    ],
+    "prompt" : "What did Tattenai ask King Darius to do? (5:17)",
+    "reference" : "Ezra 5:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He protected the work while the officials argued.",
+    "options" : [
+      "God was judging them",
+      "God watched over them",
+      "God was far away",
+      "God had forgotten them"
+    ],
+    "prompt" : "What does \"the eye of their God was watching over\" them (5:5) suggest?",
+    "reference" : "Ezra 5:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Haggai's message helped get the work going again (Ezra 5:1-2).",
+    "options" : [
+      "Build bigger houses",
+      "Put God first",
+      "Paneling is sinful",
+      "Move back to Babylon"
+    ],
+    "prompt" : "Haggai told the people they lived in paneled houses while God's house lay in ruins (Haggai 1:4). What was his point?",
+    "reference" : "Haggai 1:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Whoever conceals their sins does not prosper, but the one who confesses and renounces them finds mercy.\"",
+    "options" : [
+      "Hiding sin makes you prosper",
+      "Confessing sin brings mercy",
+      "Sin should be kept private",
+      "Mercy is only for the strong"
+    ],
+    "prompt" : "The builders humbly admitted their ancestors' sin before a foreign governor (5:11-12). What does Proverbs 28:13 say?",
+    "reference" : "Ezra 5:11-12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Ecbatana, in the province of Media. The scroll had been kept safe all those years.",
+    "options" : [
+      "Babylon",
+      "Susa",
+      "Ecbatana",
+      "Jerusalem"
+    ],
+    "prompt" : "Where was Cyrus's decree finally found? (6:2)",
+    "reference" : "Ezra 6:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "The enemies' complaint ended with the king paying for the work.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Darius ordered the temple's costs to be paid from the royal treasury (6:8).",
+    "reference" : "Ezra 6:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The long wait ended in celebration.",
+    "options" : [
+      "joy"
+    ],
+    "prompt" : "When the temple was finished, the people celebrated its dedication with ____ (6:16).",
+    "reference" : "Ezra 6:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "One for each tribe of Israel. Even though most who returned were from Judah, they prayed for the whole people of God.",
+    "options" : [
+      "One for each month",
+      "One for each priest",
+      "One for each gate",
+      "One for each tribe"
+    ],
+    "prompt" : "Why did they offer twelve male goats as a sin offering? (6:17)",
+    "reference" : "Ezra 6:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Compare 1 Timothy 2:1-2: pray for kings and all in authority.",
+    "options" : [
+      "The king and his sons",
+      "Governor Tattenai",
+      "The people of Babylon",
+      "The memory of Cyrus"
+    ],
+    "prompt" : "Darius asked the Jews to pray for whom? (6:10)",
+    "reference" : "Ezra 6:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "People who left the practices of their neighbors were welcomed in.",
+    "options" : [
+      "Persian soldiers on guard",
+      "Those who turned to seek God",
+      "Egyptian traders passing by",
+      "Only the king's officials"
+    ],
+    "prompt" : "Besides the returned exiles, who ate the Passover? (6:21)",
+    "reference" : "Ezra 6:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The same power that once blocked them now helped them.",
+    "options" : [
+      "Kings are always fair",
+      "Enemies never change",
+      "God can change hearts",
+      "Joy depends on rulers"
+    ],
+    "prompt" : "\"The LORD had filled them with joy by changing the attitude of the king\" (6:22). In chapter 4 a king had stopped the work. What does this teach?",
+    "reference" : "Ezra 6:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The temple was the place of God's presence, and Jesus is God with us.",
+    "options" : [
+      "He is made of better stone",
+      "He is where we meet God",
+      "He replaces all prayer",
+      "He was built by Darius"
+    ],
+    "prompt" : "Jesus called his own body a temple that would be raised in three days (John 2:19-21). How is he greater than this rebuilt temple?",
+    "reference" : "John 2:19-21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "A teacher well versed in the Law of Moses. He was also a priest descended from Aaron.",
+    "options" : [
+      "A captain in the army",
+      "A builder of walls",
+      "A Persian governor",
+      "A teacher of God's Law"
+    ],
+    "prompt" : "What was Ezra known for? (7:6)",
+    "reference" : "Ezra 7:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"The hand of the LORD his God was on him.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "King Artaxerxes gave Ezra everything he asked for (7:6).",
+    "reference" : "Ezra 7:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "He didn't just learn it. He lived it.",
+    "options" : [
+      "observance"
+    ],
+    "prompt" : "Ezra devoted himself to the study and ____ of the Law of the LORD, and to teaching it (7:10).",
+    "reference" : "Ezra 7:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He lived what he learned before he taught it to others.",
+    "options" : [
+      "Teach, study, then do",
+      "Do, teach, then study",
+      "Study, do, then teach",
+      "Teach, then study more"
+    ],
+    "prompt" : "Ezra 7:10 lists three things Ezra devoted himself to. In what order?",
+    "reference" : "Ezra 7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The trip took four months, and \"the gracious hand of his God was on him.\"",
+    "options" : [
+      "He had a large escort army",
+      "God's hand was on him",
+      "He traveled only at night",
+      "The road was short and easy"
+    ],
+    "prompt" : "Why did Ezra's journey from Babylon succeed? (7:9)",
+    "reference" : "Ezra 7:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Even a Persian king wanted God's law taught.",
+    "options" : [
+      "Teach them",
+      "Punish them",
+      "Send them away",
+      "Ignore them"
+    ],
+    "prompt" : "What did the king tell Ezra to do for people who didn't know God's laws? (7:25)",
+    "reference" : "Ezra 7:25",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Do not merely listen to the word, and so deceive yourselves. Do what it says.\"",
+    "options" : [
+      "Just listen to the word",
+      "Don't just hear, do it",
+      "Only teach, don't do",
+      "Never read it alone"
+    ],
+    "prompt" : "Ezra studied, obeyed, then taught (7:10). What does James 1:22 warn about?",
+    "reference" : "Ezra 7:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Compare Joshua 1:9: \"The LORD your God will be with you wherever you go.\"",
+    "options" : [
+      "His own great talent",
+      "The king's royal power",
+      "His priestly family name",
+      "Knowing God was with him"
+    ],
+    "prompt" : "Ezra said, \"Because the hand of the LORD my God was on me, I took courage\" (7:28). Where did his courage come from?",
+    "reference" : "Ezra 7:28",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The canal that flows toward Ahava. They camped there three days.",
+    "options" : [
+      "The Ahava Canal",
+      "The Jordan River",
+      "The Euphrates",
+      "Mount Sinai"
+    ],
+    "prompt" : "Where did Ezra gather the people before the journey? (8:15)",
+    "reference" : "Ezra 8:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He was ashamed to ask, because he had told the king God protects those who look to him.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Ezra asked the king for soldiers to protect them on the road (8:22).",
+    "reference" : "Ezra 8:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "They prayed before they traveled.",
+    "options" : [
+      "fast"
+    ],
+    "prompt" : "Ezra proclaimed a ____ so they could humble themselves and ask God for a safe journey (8:21).",
+    "reference" : "Ezra 8:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"The gracious hand of our God is on everyone who looks to him.\" Now he had to live it.",
+    "options" : [
+      "He'd told the king God protects",
+      "The soldiers were too expensive",
+      "The king was angry with him",
+      "He had no money for horses"
+    ],
+    "prompt" : "Why was Ezra ashamed to ask the king for soldiers? (8:22)",
+    "reference" : "Ezra 8:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He sent for some, and \"because the gracious hand of our God was on us,\" they came (8:18).",
+    "options" : [
+      "Enough food",
+      "Levites",
+      "Horses",
+      "Gold"
+    ],
+    "prompt" : "Ezra noticed something missing at the start of the journey. What was it? (8:15)",
+    "reference" : "Ezra 8:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Everything was weighed again when they arrived (8:33-34).",
+    "options" : [
+      "To guard and account for it",
+      "To pay all the priests' wages",
+      "To sell it in Jerusalem",
+      "To pay off any bandits"
+    ],
+    "prompt" : "Why did Ezra weigh out all the silver and gold and hand it to the priests? (8:24-30)",
+    "reference" : "Ezra 8:24-30",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "A royal priesthood, \"a holy nation, God's special possession.\" Like those priests, believers belong to God.",
+    "options" : [
+      "A group of servants only",
+      "Strangers to God",
+      "An army for Persia",
+      "A royal priesthood"
+    ],
+    "prompt" : "Ezra told the priests, \"You as well as these articles are consecrated to the LORD\" (8:28). What does 1 Peter 2:9 call believers?",
+    "reference" : "Ezra 8:28",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Trusting God doesn't mean being sloppy with what he gives us (Luke 16:10).",
+    "options" : [
+      "Faith means being careless",
+      "Trust and care go together",
+      "Records show weak faith",
+      "Counting is a sin"
+    ],
+    "prompt" : "Ezra trusted God for protection, and he also counted and recorded every item (8:33-34). What does this show?",
+    "reference" : "Ezra 8:33-34",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Many had married into nations with \"detestable practices,\" and leaders had led the way.",
+    "options" : [
+      "Refusing to pay temple taxes",
+      "Marrying idol worshipers",
+      "Stealing from the treasury",
+      "Skipping the Sabbath feasts"
+    ],
+    "prompt" : "What problem did the leaders report to Ezra? (9:1-2)",
+    "reference" : "Ezra 9:1-2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He was too ashamed even to lift up his face to God.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Ezra prayed, \"Our sins are higher than our heads\" (9:6).",
+    "reference" : "Ezra 9:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "He saw God's mercy even in the exile.",
+    "options" : [
+      "less"
+    ],
+    "prompt" : "Ezra said God had punished them ____ than their sins deserved (9:13).",
+    "reference" : "Ezra 9:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He tore his clothes in grief and sat down appalled until the evening sacrifice.",
+    "options" : [
+      "He ordered the people punished",
+      "He left for Babylon",
+      "He tore his clothes in grief",
+      "He pretended not to know"
+    ],
+    "prompt" : "How did Ezra react when he heard the news? (9:3)",
+    "reference" : "Ezra 9:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Daniel prayed the same way (Daniel 9:5).",
+    "options" : [
+      "He stood with his people",
+      "He was guilty of the same sin",
+      "He was confused about it",
+      "He wanted all the credit"
+    ],
+    "prompt" : "Ezra prayed \"we\" and \"our\" even though he hadn't done this himself (9:6-7). What does that show?",
+    "reference" : "Ezra 9:6-7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The concern was the nations' idol worship, not their race. Rahab and Ruth were welcomed because they trusted the LORD.",
+    "options" : [
+      "It cost too much money",
+      "It led them to other gods",
+      "The Persian king forbade it",
+      "Their families disapproved"
+    ],
+    "prompt" : "Why was marrying outside Israel a problem here? (9:1-2, 11)",
+    "reference" : "Ezra 9:1-2, 11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "God always keeps a people for himself, by his kindness, not their goodness.",
+    "options" : [
+      "A remnant earned by works",
+      "A remnant chosen by grace",
+      "No remnant is left now",
+      "Only priests remain"
+    ],
+    "prompt" : "Ezra called the returned group \"a remnant\" that God had kept (9:8). What does Paul say about a remnant in Romans 11:5?",
+    "reference" : "Ezra 9:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The tax collector prayed, \"God, have mercy on me, a sinner,\" and went home right with God.",
+    "options" : [
+      "God likes long prayers",
+      "Good deeds earn mercy",
+      "Only priests can pray",
+      "God welcomes humility"
+    ],
+    "prompt" : "Ezra prayed with no excuses: \"Here we are before you in our guilt\" (9:15). What does Jesus' story of the tax collector teach? (Luke 18:13-14)",
+    "reference" : "Luke 18:13-14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Shekaniah son of Jehiel. He admitted the sin and still pointed to hope.",
+    "options" : [
+      "Ezra",
+      "Shekaniah",
+      "Nehemiah",
+      "Zerubbabel"
+    ],
+    "prompt" : "Who spoke up and said, \"There is still hope for Israel\"? (10:2)",
+    "reference" : "Ezra 10:2",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "ezra",
     "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… is this a work of one day or two; for we have greatly transgressed in this matter.” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They were upset over the matter and soaked by the rain.",
     "options" : [
-      "two matter"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “… is this a work of one day or ____; for we have greatly transgressed in this .” (10:13, WEB)",
-    "reference" : "Ezra 10",
+    "prompt" : "The people gathered in Jerusalem sat trembling in the heavy rain (10:9).",
+    "reference" : "Ezra 10:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Leaders need people who stand with them.",
+    "options" : [
+      "courage"
+    ],
+    "prompt" : "Shekaniah told Ezra, \"Rise up... We will support you, so take ____ and do it\" (10:4).",
+    "reference" : "Ezra 10:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Leaders from each town handled it over about three months (10:14-17).",
+    "options" : [
+      "They wanted to keep feasting",
+      "The rain and many cases",
+      "The king had not agreed yet",
+      "Ezra was too sick to lead"
+    ],
+    "prompt" : "Why did the people ask for more time? (10:13)",
+    "reference" : "Ezra 10:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Owning sin honestly is the first step back to God (1 John 1:9).",
+    "options" : [
+      "Hope means ignoring sin",
+      "Confession leads to hope",
+      "Sin can't be forgiven",
+      "Only leaders need to repent"
+    ],
+    "prompt" : "Shekaniah said, \"We have been unfaithful,\" then, \"there is still hope\" (10:2). What does that show?",
+    "reference" : "Ezra 10:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Only a handful, including Jonathan and Jahzeiah. Almost everyone agreed to act.",
+    "options" : [
+      "About half the people",
+      "All of the priests",
+      "Only a handful",
+      "Nobody at all"
+    ],
+    "prompt" : "How many people opposed the plan? (10:15)",
+    "reference" : "Ezra 10:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The small community was in danger of losing its faith in the LORD, the very thing that had led to the exile.",
+    "options" : [
+      "Keeping families from wealth",
+      "Punishing the children",
+      "Pleasing the Persian king",
+      "Turning from idol worship"
+    ],
+    "prompt" : "Ezra 10 is one of the hardest passages in the Bible, and Christians understand it in different ways. Later, Paul told believers not to leave a spouse who wants to stay (1 Corinthians 7:12-14). What seems to be the main concern in Ezra?",
+    "reference" : "1 Corinthians 7:12-14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ezra",
+    "chapter" : 10,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The priests were named first, and they also brought a guilt offering (10:19).",
+    "options" : [
+      "Only common people sin",
+      "Leaders are above the law",
+      "Even leaders must own sin",
+      "Sin is best kept hidden"
+    ],
+    "prompt" : "Ezra ends with a list of those involved, including priests and Levites (10:18-44). What does this show?",
+    "reference" : "Ezra 10:18-44",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

@@ -4,471 +4,478 @@
     "bookID" : "songofsongs",
     "chapter" : 1,
     "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Solomon's Song of Songs.\" The title means \"the greatest song.\"",
+    "options" : [
+      "The Song of Songs",
+      "The Song of Moses",
+      "The Song of David",
+      "The Song of Hannah"
+    ],
+    "prompt" : "What is the book called in its first verse? (1:1)",
+    "reference" : "Song of Songs 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 1,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "Song of Solomon 1:5 records: “I am dark, but lovely, You daughters of Jerusalem, Like Kedar's tents, Like Solomon's curtains.”",
+    "lesson" : "They made her take care of the vineyards.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The bride says, \"I am dark but lovely.\" (1:5)",
-    "reference" : "Song of Songs 1",
+    "prompt" : "The young woman says her brothers made her rest at home. (1:6)",
+    "reference" : "Song of Songs 1:6",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The first passage reads “My beloved is to me a cluster of henna blossoms From the vineyards of En Gedi. Lover”; the second reads “Behold, you are beautiful, my beloved, yes, pleasant; And our couch is verdant. Lover”. Keeping the details with their own passages gives the stated order.",
+    "lesson" : "Doves were a picture of gentleness and beauty.",
     "options" : [
-      "henna couch"
+      "eyes"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “My beloved is to me a cluster of ____ blossoms From the vineyards of En Gedi. Lover” (1:14); “Behold, you are beautiful, my beloved, yes, pleasant; And our is verdant. Lover” (1:16, WEB)",
-    "reference" : "Song of Songs 1",
+    "prompt" : "\"Your ____ are doves\" (1:15).",
+    "reference" : "Song of Songs 1:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "songofsongs",
     "chapter" : 1,
     "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… you don't know, most beautiful among women, Follow the tracks of the sheep. Graze your young goats beside the shepherds' tents.” It says sheep, not serpent.",
+    "format" : "multipleChoice",
+    "lesson" : "She worked outdoors in the vineyards.",
     "options" : [
-      "True",
-      "False"
+      "Paint",
+      "The sun",
+      "The night",
+      "Smoke"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… you don't know, most beautiful among women, Follow the tracks of the serpent. Graze your young goats beside the shepherds' tents.” (1:8, WEB)",
-    "reference" : "Song of Songs 1",
+    "prompt" : "Why is the young woman's skin dark? (1:6)",
+    "reference" : "Song of Songs 1:6",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Don't stare at me because I am dark, Because the sun has scorched me. My mother's sons were angry with me. They made me keeper of …” The missing terms belong in that order.",
-    "options" : [
-      "dark scorched"
-    ],
-    "prompt" : "Supply the missing words in order: “Don't stare at me because I am ____, Because the sun has me. My mother's sons were angry with me. They made me keeper of …” (1:6, WEB)",
-    "reference" : "Song of Songs 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "songofsongs",
     "chapter" : 1,
-    "difficulty" : "easy",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 1:4 uses love: “… We will be glad and rejoice in you. We will praise your love more than wine! Beloved They are right to love you.”",
+    "lesson" : "Kedar's tents were made of dark goat hair.",
     "options" : [
-      "righteousness",
-      "knowledge",
-      "love",
-      "grief"
+      "Moab's",
+      "Egypt's",
+      "Kedar's",
+      "Abraham's"
     ],
-    "prompt" : "Which word completes “… We will be glad and rejoice in you. We will praise your ______ more than wine! Beloved They are right to love you.”? (1:4, WEB)",
-    "reference" : "Song of Songs 1",
+    "prompt" : "Whose tents does she compare herself to? (1:5)",
+    "reference" : "Song of Songs 1:5",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "songofsongs",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “Your cheeks are beautiful with earrings, Your neck with strings of jewels.”; verse 12 reads “While the king sat at his table, My perfume spread its fragrance.”. These establish the first and second answers respectively.",
-    "options" : [
-      "king; neck",
-      "bone; king",
-      "neck; ruler",
-      "neck; king"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Your cheeks are beautiful with earrings, Your ______ with strings of jewels.” (1:10); “While the ______ sat at his table, My perfume spread its fragrance.” (1:12, WEB)",
-    "reference" : "Song of Songs 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Your oils have a pleasing fragrance. Your name is oil poured forth, Therefore the virgins love you.”",
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"Our rafters are firs.\" They picture a home among the trees.",
     "options" : [
-      "oil"
+      "True",
+      "False"
     ],
-    "prompt" : "Complete the quotation: “Your oils have a pleasing fragrance. Your name is ____ poured forth, Therefore the virgins love you.” (1:3, WEB)",
-    "reference" : "Song of Songs 1",
+    "prompt" : "The beams of their house are said to be cedar. (1:17)",
+    "reference" : "Song of Songs 1:17",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 2,
     "bookID" : "songofsongs",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies rest: “… you whom my soul loves, Where you graze your flock, Where you rest them at noon; For why should I be as one who is veiled …”",
+    "lesson" : "It celebrates love between a bride and groom. Many Jewish and Christian readers also see in it a picture of God's love for his people (compare Ephesians 5:25-32).",
     "options" : [
-      "offerings",
-      "rest",
-      "sacrifice",
-      "inheritance"
+      "A history of kings",
+      "A book of laws",
+      "Love poem, and more",
+      "A list of prophecies"
     ],
-    "prompt" : "Which detail belongs in this passage: “… you whom my soul loves, Where you graze your flock, Where you ______ them at noon; For why should I be as one who is veiled …”? (1:7, WEB)",
+    "prompt" : "How have readers understood the Song of Songs?",
     "reference" : "Song of Songs 1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "songofsongs",
-    "chapter" : 2,
+    "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 12 reads “… has come, And the voice of the turtle-dove is heard in our land.”; verse 13 reads “… forth their fragrance. Arise, my love, my beautiful one, And come away. Lover”. These establish the first and second answers respectively.",
+    "lesson" : "\"Tell me... where you graze your flock.\" He is pictured as a shepherd.",
     "options" : [
-      "land; Lover",
-      "land; daughters",
-      "Lover; land",
-      "river; Lover"
+      "What his real name is",
+      "How old he really is",
+      "Where he grazes sheep",
+      "Where the gold is hidden"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… has come, And the voice of the turtle-dove is heard in our ______.” (2:12); “… forth their fragrance. Arise, my love, my beautiful one, And come away. ______” (2:13, WEB)",
-    "reference" : "Song of Songs 2",
+    "prompt" : "What does she ask the one she loves? (1:7)",
+    "reference" : "Song of Songs 1:7",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 2,
     "bookID" : "songofsongs",
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 2:4 uses love: “He brought me to the banquet hall. His banner over me is love.”",
+    "lesson" : "\"A lily of the valleys.\" Sharon was a fertile coastal plain.",
     "options" : [
-      "grief",
-      "love",
-      "wrath",
-      "wisdom"
+      "A desert tulip",
+      "A field daisy",
+      "A rose of Sharon",
+      "A red poppy"
     ],
-    "prompt" : "Which word completes “He brought me to the banquet hall. His banner over me is ______.”? (2:4, WEB)",
-    "reference" : "Song of Songs 2",
+    "prompt" : "What flower does she call herself? (2:1)",
+    "reference" : "Song of Songs 2:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 2,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “As the apple tree among the trees of the wood, So is my beloved among the sons. I sat down under his shadow with great delight, …”",
-    "options" : [
-      "wood"
-    ],
-    "prompt" : "Complete the quotation: “As the apple tree among the trees of the ____, So is my beloved among the sons. I sat down under his shadow with great delight, …” (2:3, WEB)",
-    "reference" : "Song of Songs 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “My dove in the clefts of the rock, In the hiding places of the mountainside, Let me see your face. Let me hear your voice; For …”; the second reads “… us the foxes, The little foxes that spoil the vineyards; For our vineyards are in blossom. Beloved”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "hiding vineyards"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “My dove in the clefts of the rock, In the ____ places of the mountainside, Let me see your face. Let me hear your voice; For …” (2:14); “… us the foxes, The little foxes that spoil the vineyards; For our are in blossom. Beloved” (2:15, WEB)",
-    "reference" : "Song of Songs 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Strengthen me with raisins, Refresh me with apples; For I am faint with love.” The missing terms belong in that order.",
-    "options" : [
-      "Refresh apples"
-    ],
-    "prompt" : "Supply the missing words in order: “Strengthen me with raisins, ____ me with ; For I am faint with love.” (2:5, WEB)",
-    "reference" : "Song of Songs 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Song of Solomon 2:2 records: “As a lily among thorns, So is my love among the daughters. Beloved”",
-    "options" : [
-      "thorns"
-    ],
-    "prompt" : "In this paraphrase, the lover says the beloved is a lily among ____. (2:2)",
-    "reference" : "Song of Songs 2",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 2,
-    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… he stands behind our wall! He looks in at the windows. He glances through the lattice.”",
+    "lesson" : "\"Flowers appear on the earth; the season of singing has come.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… he stands behind our wall! He looks in at the windows. He glances through the lattice.” (2:9, WEB)",
-    "reference" : "Song of Songs 2",
+    "prompt" : "\"The winter is past; the rains are over and gone.\" (2:11)",
+    "reference" : "Song of Songs 2:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Jerusalem: “I adjure you, daughters of Jerusalem, By the roes, or by the hinds of the field, That you not stir up, nor awaken love, Until it …”",
-    "options" : [
-      "Jerusalem",
-      "Judah",
-      "Zion",
-      "Hebron"
-    ],
-    "prompt" : "Which detail belongs in this passage: “I adjure you, daughters of ______, By the roes, or by the hinds of the field, That you not stir up, nor awaken love, Until it …”? (2:7, WEB)",
-    "reference" : "Song of Songs 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… you, daughters of Jerusalem, By the roes, or by the hinds of the field, That you not stir up, nor awaken love, Until it so desires.” The missing terms belong in that order.",
-    "options" : [
-      "Jerusalem love"
-    ],
-    "prompt" : "Supply the missing words in order: “… you, daughters of ____, By the roes, or by the hinds of the field, That you not stir up, nor awaken , Until it so desires.” (3:5, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Behold, it is Solomon's carriage! Sixty mighty men are around it, Of the mighty men of Israel.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Behold, it is Solomon's carriage! Sixty mighty men are around it, Of the mighty men of Israel.” (3:7, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Go forth, you daughters of Zion, and see king Solomon, With the crown with which his mother has crowned him, In the day of his weddings, …”; the second reads “King Solomon made himself a carriage Of the wood of Lebanon.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Solomon King"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Go forth, you daughters of Zion, and see king ____, With the crown with which his mother has crowned him, In the day of his weddings, …” (3:11); “ Solomon made himself a carriage Of the wood of Lebanon.” (3:9, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “I will get up now, and go about the city; In the streets and in the squares I will seek him whom my soul loves. I …”",
-    "options" : [
-      "streets"
-    ],
-    "prompt" : "Complete the quotation: “I will get up now, and go about the city; In the ____ and in the squares I will seek him whom my soul loves. I …” (3:2, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 8 reads “… in war. Every man has his sword on his thigh, Because of fear in the night.”; verse 10 reads “He made its pillars of silver, Its bottom of gold, its seat of purple, Its midst being paved with love, From the daughters of Jerusalem.”. These establish the first and second answers respectively.",
-    "options" : [
-      "grief; silver",
-      "fear; silver",
-      "fear; ashes",
-      "silver; fear"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… in war. Every man has his sword on his thigh, Because of ______ in the night.” (3:8); “He made its pillars of ______, Its bottom of gold, its seat of purple, Its midst being paved with love, From the daughters of Jerusalem.” (3:10, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 3:4 uses loves: “… had scarcely passed from them, When I found him whom my soul loves. I held him, and would not let him go, Until I had brought …”",
-    "options" : [
-      "loves",
-      "hinds",
-      "pillars",
-      "daughters"
-    ],
-    "prompt" : "Which word completes “… had scarcely passed from them, When I found him whom my soul ______. I held him, and would not let him go, Until I had brought …”? (3:4, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies smoke: “Who is this who comes up from the wilderness like pillars of smoke, Perfumed with myrrh and frankincense, With all spices of the merchant?”",
-    "options" : [
-      "smoke",
-      "frankincense",
-      "squares",
-      "chamber"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Who is this who comes up from the wilderness like pillars of ______, Perfumed with myrrh and frankincense, With all spices of the merchant?”? (3:6, WEB)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Song of Solomon 3:1 records: “By night on my bed, I sought him whom my soul loves. I sought him, but I didn't find him.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The bride sought her beloved at night. (3:1)",
-    "reference" : "Song of Songs 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "songofsongs",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… Look from the top of Amana, From the top of Senir and Hermon, From the lions' dens, From the mountains of the leopards.” It says Hermon, not behind.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… Look from the top of Amana, From the top of Senir and behind, From the lions' dens, From the mountains of the leopards.” (4:8, WEB)",
-    "reference" : "Song of Songs 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Song of Solomon 4:3 records: “Your lips are like scarlet thread. Your mouth is lovely. Your temples are like a piece of a pomegranate behind your veil.”",
-    "options" : [
-      "thread"
-    ],
-    "prompt" : "In this paraphrase, the lover described his beloved's lips as a ____ of scarlet. (4:3)",
-    "reference" : "Song of Songs 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Your shoots are an orchard of pomegranates, with precious fruits: Henna with spikenard plants,”; the second reads “A fountain of gardens, A well of living waters, Flowing streams from Lebanon. Beloved”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "fruits living"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Your shoots are an orchard of pomegranates, with precious ____: Henna with spikenard plants,” (4:13); “A fountain of gardens, A well of waters, Flowing streams from Lebanon. Beloved” (4:15, WEB)",
-    "reference" : "Song of Songs 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "songofsongs",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 4:4 uses thousand: “… is like David's tower built for an armory, Whereon there hang a thousand shields, All the shields of the mighty men.”",
-    "options" : [
-      "three",
-      "twenty",
-      "thirty",
-      "thousand"
-    ],
-    "prompt" : "Which word completes “… is like David's tower built for an armory, Whereon there hang a ______ shields, All the shields of the mighty men.”? (4:4, WEB)",
-    "reference" : "Song of Songs 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Behold, you are beautiful, my love. Behold, you are beautiful. Your eyes are doves behind your veil. Your hair is as a flock of goats, That …”",
+    "lesson" : "A banner showed who you belonged to.",
     "options" : [
       "love"
     ],
-    "prompt" : "Complete the quotation: “Behold, you are beautiful, my ____. Behold, you are beautiful. Your eyes are doves behind your veil. Your hair is as a flock of goats, That …” (4:1, WEB)",
-    "reference" : "Song of Songs 4",
+    "prompt" : "\"Let his banner over me be ____\" (2:4).",
+    "reference" : "Song of Songs 2:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Small problems left alone can spoil something beautiful.",
+    "options" : [
+      "Birds",
+      "Little foxes",
+      "Locusts",
+      "Storms"
+    ],
+    "prompt" : "What ruins the vineyards? (2:15)",
+    "reference" : "Song of Songs 2:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "It gives shade and sweet fruit.",
+    "options" : [
+      "A cedar",
+      "An oak",
+      "An apple tree",
+      "A palm"
+    ],
+    "prompt" : "What is the beloved compared to among the forest trees? (2:3)",
+    "reference" : "Song of Songs 2:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"Do not arouse or awaken love until it so desires.\" Love is worth waiting for.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The daughters of Jerusalem are told to stir up love quickly. (2:7)",
+    "reference" : "Song of Songs 2:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "She stands out as beautiful.",
+    "options" : [
+      "A star",
+      "A lily among thorns",
+      "A rose",
+      "A dove"
+    ],
+    "prompt" : "Jesus spoke of the lilies of the field (Matthew 6:28). In 2:2, what is the beloved like among other young women?",
+    "reference" : "Matthew 6:28",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "songofsongs",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"My beloved is mine.\" \"And I am his.\" Love belongs both ways.",
+    "options" : [
+      "\"I'm all alone now\"",
+      "\"I am a great queen\"",
+      "\"I'm very afraid\"",
+      "\"My beloved is mine\""
+    ],
+    "prompt" : "What does she say in 2:16?",
+    "reference" : "Song of Songs 2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"I looked for him but did not find him.\"",
+    "options" : [
+      "A lost coin",
+      "Her lost sheep",
+      "A burning lamp",
+      "The one she loves"
+    ],
+    "prompt" : "What does she look for all night? (3:1)",
+    "reference" : "Song of Songs 3:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"I found the one my heart loves.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "She never finds the one she's looking for. (3:4)",
+    "reference" : "Song of Songs 3:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "She holds on to what she's found.",
+    "options" : [
+      "go"
+    ],
+    "prompt" : "\"I held him and would not let him ____\" (3:4).",
+    "reference" : "Song of Songs 3:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She asks them, \"Have you seen the one my heart loves?\"",
+    "options" : [
+      "The shepherds",
+      "The soldiers",
+      "The merchants",
+      "The watchmen"
+    ],
+    "prompt" : "Who found her as they made their rounds in the city? (3:3)",
+    "reference" : "Song of Songs 3:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"The noblest of Israel.\"",
+    "options" : [
+      "Sixty",
+      "Twelve",
+      "Forty",
+      "Seven"
+    ],
+    "prompt" : "How many warriors escort Solomon's carriage? (3:7)",
+    "reference" : "Song of Songs 3:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"The day his heart rejoiced.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Solomon wears a crown his mother gave him on his wedding day. (3:11)",
+    "reference" : "Song of Songs 3:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Its posts were silver and its base gold (3:10).",
+    "options" : [
+      "Solid gold",
+      "Lebanon's wood",
+      "Carved ivory",
+      "Polished bronze"
+    ],
+    "prompt" : "What was Solomon's carriage made from? (3:9)",
+    "reference" : "Song of Songs 3:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "In 2:7, 3:5 and 8:4. Love has its right time.",
+    "options" : [
+      "Three times",
+      "Once",
+      "Twice",
+      "Seven times"
+    ],
+    "prompt" : "The charge \"Do not arouse or awaken love until it so desires\" appears how many times?",
+    "reference" : "Song of Songs 3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Come with me from Lebanon, my bride.\"",
+    "options" : [
+      "Lebanon",
+      "Egypt",
+      "Babylon",
+      "Moab"
+    ],
+    "prompt" : "Where does he invite his bride to come from? (4:8)",
+    "reference" : "Song of Songs 4:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"There is no flaw in you.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "He says she is altogether beautiful. (4:7)",
+    "reference" : "Song of Songs 4:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "\"My sister\" was a loving way to speak to a bride in the ancient world.",
+    "options" : [
+      "heart"
+    ],
+    "prompt" : "\"You have stolen my ____, my sister, my bride\" (4:9).",
+    "reference" : "Song of Songs 4:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "It's a picture of strength and dignity.",
+    "options" : [
+      "A tall palm",
+      "A salt pillar",
+      "David's tower",
+      "A cedar tree"
+    ],
+    "prompt" : "What is her neck compared to? (4:4)",
+    "reference" : "Song of Songs 4:4",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -476,408 +483,343 @@
     "chapter" : 4,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies myrrh: “… and the shadows flee away, I will go to the mountain of myrrh, To the hill of frankincense.”",
+    "lesson" : "\"A spring enclosed, a sealed fountain.\"",
     "options" : [
-      "honeycomb",
-      "goats",
-      "love",
-      "myrrh"
+      "A gold city",
+      "A great river",
+      "A high tower",
+      "A locked garden"
     ],
-    "prompt" : "Which detail belongs in this passage: “… and the shadows flee away, I will go to the mountain of ______, To the hill of frankincense.”? (4:6, WEB)",
+    "prompt" : "What does he call her in 4:12?",
     "reference" : "Song of Songs 4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "songofsongs",
     "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… love, my sister, my bride! How much better is your love than wine! The fragrance of your perfumes than all manner of spices!”; verse 11 reads “Your lips, my bride, drip like the honeycomb. Honey and milk are under your tongue. The smell of your garments is like the smell of Lebanon.”. These establish the first and second answers respectively.",
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"Awake, north wind, and come, south wind! Blow on my garden.\"",
     "options" : [
-      "honeycomb; wine",
-      "wine; honeycomb",
-      "wine; lilies",
-      "honey; honeycomb"
+      "True",
+      "False"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… love, my sister, my bride! How much better is your love than ______! The fragrance of your perfumes than all manner of spices!” (4:10); “Your lips, my bride, drip like the ______. Honey and milk are under your tongue. The smell of your garments is like the smell of Lebanon.” (4:11, WEB)",
-    "reference" : "Song of Songs 4",
+    "prompt" : "He asks the winds to stay away from the garden. (4:16)",
+    "reference" : "Song of Songs 4:16",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "songofsongs",
     "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Your two breasts are like two fawns That are twins of a roe, Which feed among the lilies.” The missing terms belong in that order.",
-    "options" : [
-      "two roe"
-    ],
-    "prompt" : "Supply the missing words in order: “Your ____ breasts are like two fawns That are twins of a , Which feed among the lilies.” (4:5, WEB)",
-    "reference" : "Song of Songs 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… voice of my beloved who knocks: Open to me, my sister, my love, my dove, my undefiled; For my head is filled with dew, My hair …”",
-    "options" : [
-      "love"
-    ],
-    "prompt" : "Complete the quotation: “… voice of my beloved who knocks: Open to me, my sister, my ____, my dove, my undefiled; For my head is filled with dew, My hair …” (5:2, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Song of Solomon 5:8 records: “I adjure you, daughters of Jerusalem, If you find my beloved, That you tell him that I am faint with love. Friends”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The bride told the daughters of Jerusalem she was faint with love. (5:8)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… beloved, You fairest among women? How is your beloved better than another beloved, That you do so adjure us? Beloved”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… beloved, You fairest among women? How is your beloved better than another beloved, That you do so adjure us? Beloved” (5:9, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “His cheeks are like a bed of spices with towers of perfumes. His lips are like lilies, dropping liquid myrrh.”; the second reads “His hands are like rings of gold set with beryl. His body is like ivory work overlaid with sapphires.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "spices gold"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “His cheeks are like a bed of ____ with towers of perfumes. His lips are like lilies, dropping liquid myrrh.” (5:13); “His hands are like rings of set with beryl. His body is like ivory work overlaid with sapphires.” (5:14, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “My beloved is white and ruddy. The best among ten thousand.”; verse 12 reads “His eyes are like doves beside the water brooks, Washed with milk, mounted like jewels.”. These establish the first and second answers respectively.",
+    "lesson" : "It's a picture of faithfulness, love saved for one person.",
     "options" : [
-      "water; thousand",
-      "fifth; water",
-      "thousand; water",
-      "thousand; figs"
+      "A lonely prison",
+      "Hidden treasure",
+      "Love kept for one",
+      "A dry desert"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “My beloved is white and ruddy. The best among ten ______.” (5:10); “His eyes are like doves beside the ______ brooks, Washed with milk, mounted like jewels.” (5:12, WEB)",
-    "reference" : "Song of Songs 5",
+    "prompt" : "What does \"a garden locked up\" picture? (4:12)",
+    "reference" : "Song of Songs 4:12",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “I rose up to open for my beloved. My hands dripped with myrrh, My fingers with liquid myrrh, On the handles of the lock.” The missing terms belong in that order.",
-    "options" : [
-      "rose handles"
-    ],
-    "prompt" : "Supply the missing words in order: “I ____ up to open for my beloved. My hands dripped with myrrh, My fingers with liquid myrrh, On the of the lock.” (5:5, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 5:4 uses heart: “My beloved thrust his hand in through the latch opening. My heart pounded for him.”",
-    "options" : [
-      "hair",
-      "heart",
-      "foot",
-      "knee"
-    ],
-    "prompt" : "Which word completes “My beloved thrust his hand in through the latch opening. My ______ pounded for him.”? (5:4, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "songofsongs",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies keepers: “… about the city found me. They beat me. They bruised me. The keepers of the walls took my cloak away from me.”",
-    "options" : [
-      "sweetness",
-      "eyes",
-      "keepers",
-      "lilies"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… about the city found me. They beat me. They bruised me. The ______ of the walls took my cloak away from me.”? (5:7, WEB)",
-    "reference" : "Song of Songs 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 6:4 uses love: “You are beautiful, my love, as Tirzah, Lovely as Jerusalem, Awesome as an army with banners.”",
-    "options" : [
-      "wrath",
-      "love",
-      "honor",
-      "peace"
-    ],
-    "prompt" : "Which word completes “You are beautiful, my ______, as Tirzah, Lovely as Jerusalem, Awesome as an army with banners.”? (6:4, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies flock: “Your teeth are like a flock of ewes, Which have come up from the washing; Of which every one has twins; None is bereaved among them.”",
-    "options" : [
-      "moon",
-      "banners",
-      "flock",
-      "tree"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Your teeth are like a ______ of ewes, Which have come up from the washing; Of which every one has twins; None is bereaved among them.”? (6:6, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the beds of spices, To feed in the gardens, and to gather lilies.”",
-    "options" : [
-      "lilies"
-    ],
-    "prompt" : "Complete the quotation: “… the beds of spices, To feed in the gardens, and to gather ____.” (6:2, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… me, For they have overcome me. Your hair is like a flock of goats, That lie along the side of Gilead.” The missing terms belong in that order.",
-    "options" : [
-      "overcome Gilead"
-    ],
-    "prompt" : "Supply the missing words in order: “… me, For they have ____ me. Your hair is like a flock of goats, That lie along the side of .” (6:5, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “My dove, my perfect one, is unique. She is her mother's only daughter. She is the favorite one of her who bore her. The daughters saw …”; verse 10 reads “… as the moon, Clear as the sun, Awesome as an army with banners?”. These establish the first and second answers respectively.",
-    "options" : [
-      "banners; mother's",
-      "mother's; eyes",
-      "mother's; banners",
-      "looks; banners"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “My dove, my perfect one, is unique. She is her ______ only daughter. She is the favorite one of her who bore her. The daughters saw …” (6:9); “… as the moon, Clear as the sun, Awesome as an army with ______?” (6:10, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “There are sixty queens, eighty concubines, And virgins without number.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “There are sixty queens, eighty concubines, And virgins without number.” (6:8, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Song of Solomon 6:3 records: “I am my beloved's, and my beloved is mine. He browses among the lilies,”",
-    "options" : [
-      "mine"
-    ],
-    "prompt" : "In this paraphrase, the bride said, I am my beloved's, and my beloved is ____. (6:3)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… plants of the valley, To see whether the vine budded, And the pomegranates were in flower.”; the second reads “Return, return, Shulammite! Return, return, that we may gaze at you. Lover Why do you desire to gaze at the Shulammite, As at the dance of …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "pomegranates Return"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… plants of the valley, To see whether the vine budded, And the ____ were in flower.” (6:11); “Return, return, Shulammite! , return, that we may gaze at you. Lover Why do you desire to gaze at the Shulammite, As at the dance of …” (6:13, WEB)",
-    "reference" : "Song of Songs 6",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "songofsongs",
-    "chapter" : 7,
+    "chapter" : 4,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “Your mouth like the best wine, That goes down smoothly for my beloved, Gliding through the lips of those who are asleep.”; verse 12 reads “Let's go early up to the vineyards. Let's see whether the vine has budded, Its blossom is open, And the pomegranates are in flower. There I …”. These establish the first and second answers respectively.",
+    "lesson" : "\"With choice fruits\" and many spices.",
     "options" : [
-      "Let's; wine",
-      "wine; sandals",
-      "grapes; Let's",
-      "wine; Let's"
+      "Apples",
+      "Figs",
+      "Olives",
+      "Pomegranates"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Your mouth like the best ______, That goes down smoothly for my beloved, Gliding through the lips of those who are asleep.” (7:9); “______ go early up to the vineyards. Let's see whether the vine has budded, Its blossom is open, And the pomegranates are in flower. There I …” (7:12, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "Which fruit trees grow in her orchard? (4:13)",
+    "reference" : "Song of Songs 4:13",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "songofsongs",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Your head on you is like Carmel, The hair of your head like purple; The king is held captive in its tresses.” The missing terms belong in that order.",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"I slept but my heart was awake. Listen! My beloved is knocking.\"",
     "options" : [
-      "hair king"
+      "A watchman",
+      "Her brother",
+      "Her beloved",
+      "A stranger"
     ],
-    "prompt" : "Supply the missing words in order: “Your head on you is like Carmel, The ____ of your head like purple; The is held captive in its tresses.” (7:5, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "Who knocks at her door? (5:2)",
+    "reference" : "Song of Songs 5:2",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “The mandrakes give forth fragrance. At our doors are all kinds of precious fruits, new and old, Which I have stored up for you, my beloved.”; the second reads “Come, my beloved, let us go forth into the field. Let us lodge in the villages.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "doors field"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “The mandrakes give forth fragrance. At our ____ are all kinds of precious fruits, new and old, Which I have stored up for you, my beloved.” (7:13); “Come, my beloved, let us go forth into the . Let us lodge in the villages.” (7:11, WEB)",
-    "reference" : "Song of Songs 7",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "songofsongs",
-    "chapter" : 7,
-    "difficulty" : "medium",
+    "chapter" : 5,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… your breasts be like clusters of the vine, The smell of your breath like apples, Beloved” It says breath, not field.",
+    "lesson" : "\"My beloved had left; he was gone.\" She waited too long.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… your breasts be like clusters of the vine, The smell of your field like apples, Beloved” (7:8, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "When she opened the door, he was still there. (5:6)",
+    "reference" : "Song of Songs 5:6",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
-    "chapter" : 7,
+    "chapter" : 5,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… rounded thighs are like jewels, The work of the hands of a skillful workman.”",
+    "lesson" : "Love and friendship go together.",
     "options" : [
-      "skillful"
+      "friend"
     ],
-    "prompt" : "Complete the quotation: “… rounded thighs are like jewels, The work of the hands of a ____ workman.” (7:1, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "\"This is my beloved, this is my ____\" (5:16).",
+    "reference" : "Song of Songs 5:16",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 3,
+    "answer" : 2,
     "bookID" : "songofsongs",
-    "chapter" : 7,
+    "chapter" : 5,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Love: “How beautiful and how pleasant are you, Love, for delights!”",
+    "lesson" : "To her, he stands out from everyone.",
     "options" : [
-      "fear",
-      "peace",
-      "hope",
-      "Love"
+      "A hundred",
+      "A thousand",
+      "Ten thousand",
+      "Twelve"
     ],
-    "prompt" : "Which detail belongs in this passage: “How beautiful and how pleasant are you, ______, for delights!”? (7:6, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "Among how many is her beloved outstanding? (5:10)",
+    "reference" : "Song of Songs 5:10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She misses him deeply.",
+    "options" : [
+      "She is angry",
+      "She's faint with love",
+      "She has moved",
+      "She is too busy"
+    ],
+    "prompt" : "What does she ask the daughters to tell him? (5:8)",
+    "reference" : "Song of Songs 5:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"Choice as its cedars.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "She compares his appearance to the cedars of Lebanon. (5:15)",
+    "reference" : "Song of Songs 5:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Here I am! I stand at the door and knock.\"",
+    "options" : [
+      "An angel",
+      "Jesus",
+      "A prophet",
+      "A king"
+    ],
+    "prompt" : "Revelation 3:20 also pictures someone knocking at a door. Who?",
+    "reference" : "Song of Songs 5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"How is your beloved better than others?\" Her answer fills the rest of the chapter.",
+    "options" : [
+      "Where she lives now",
+      "Why he's so special",
+      "What her name is",
+      "How old she is"
+    ],
+    "prompt" : "What do the daughters of Jerusalem ask her? (5:9)",
+    "reference" : "Song of Songs 5:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"To the beds of spices.\"",
+    "options" : [
+      "To war",
+      "To the city",
+      "To his garden",
+      "To the sea"
+    ],
+    "prompt" : "Where has her beloved gone? (6:2)",
+    "reference" : "Song of Songs 6:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "It echoes 2:16 with the order turned around.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "\"I am my beloved's and my beloved is mine.\" (6:3)",
+    "reference" : "Song of Songs 6:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "\"Majestic as the stars in procession.\"",
+    "options" : [
+      "dawn"
+    ],
+    "prompt" : "\"Who is this that appears like the ____, fair as the moon, bright as the sun?\" (6:10).",
+    "reference" : "Song of Songs 6:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "It was a beautiful city and later a capital of the northern kingdom.",
+    "options" : [
+      "Tirzah",
+      "Babylon",
+      "Nineveh",
+      "Jericho"
+    ],
+    "prompt" : "Besides Jerusalem, which city is her beauty compared to? (6:4)",
+    "reference" : "Song of Songs 6:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"My perfect one, is unique.\"",
+    "options" : [
+      "His only dove",
+      "One of many queens",
+      "A royal servant",
+      "A foreign guest"
+    ],
+    "prompt" : "What does he call her in 6:9?",
+    "reference" : "Song of Songs 6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "There may be sixty queens, but she is one of a kind to him.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "He says she's just like all the other queens. (6:8-9)",
+    "reference" : "Song of Songs 6:8-9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "No one is sure what it means; it may name her hometown.",
+    "options" : [
+      "Rachel",
+      "Miriam",
+      "The Shulammite",
+      "Rebekah"
+    ],
+    "prompt" : "What name is she called in 6:13?",
+    "reference" : "Song of Songs 6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"To browse in the gardens and to gather lilies.\"",
+    "options" : [
+      "Lilies",
+      "Apples",
+      "Grapes",
+      "Wheat"
+    ],
+    "prompt" : "What did he gather in the garden? (6:2)",
+    "reference" : "Song of Songs 6:2",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -885,33 +827,170 @@
     "chapter" : 7,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 7:3 uses two: “Your two breasts are like two fawns, That are twins of a roe.”",
+    "lesson" : "\"Come, my beloved, let us go to the countryside.\"",
     "options" : [
-      "hundred",
-      "seventeen",
-      "two",
-      "twenty"
+      "To the royal city",
+      "To the high temple",
+      "To the fields",
+      "To the seashore"
     ],
-    "prompt" : "Which word completes “Your two breasts are like ______ fawns, That are twins of a roe.”? (7:3, WEB)",
-    "reference" : "Song of Songs 7",
+    "prompt" : "Where does she invite her beloved to go? (7:11)",
+    "reference" : "Song of Songs 7:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "They go to see if the vines have budded and the pomegranates are in bloom. It's springtime.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The vines and pomegranates are bare and dead in this chapter. (7:12)",
+    "reference" : "Song of Songs 7:12",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 7,
     "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "She is sure of his love.",
+    "options" : [
+      "beloved"
+    ],
+    "prompt" : "\"I belong to my ____, and his desire is for me\" (7:10).",
+    "reference" : "Song of Songs 7:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"Your head crowns you like Mount Carmel.\" Carmel was a lush, green mountain by the sea.",
+    "options" : [
+      "Mount Carmel",
+      "Mount Sinai",
+      "Mount Zion",
+      "Mount Hermon"
+    ],
+    "prompt" : "Her head is compared to which mountain? (7:5)",
+    "reference" : "Song of Songs 7:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"Your eyes are the pools of Heshbon,\" calm and clear.",
+    "options" : [
+      "Heshbon pools",
+      "Polished jewels",
+      "Shining stars",
+      "Bright candles"
+    ],
+    "prompt" : "What are her eyes compared to? (7:4)",
+    "reference" : "Song of Songs 7:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "Song of Solomon 7:4 records: “Your neck is like an ivory tower. Your eyes are like the pools in Heshbon by the gate of Bath-rabbim; Your nose is like the tower of Lebanon which looks toward Damascus.”",
+    "lesson" : "\"Your neck is like an ivory tower.\"",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The lover praised his beloved's eyes like pools in Heshbon. (7:4)",
+    "prompt" : "Her neck is compared to an ivory tower. (7:4)",
+    "reference" : "Song of Songs 7:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "She no longer talks about having him. She's simply sure she belongs to him and that he wants her.",
+    "options" : [
+      "She sounds unsure of him now",
+      "She asks it as a question",
+      "She rests in his love",
+      "She speaks to the watchmen"
+    ],
+    "prompt" : "In 2:16 she said, \"My beloved is mine and I am his.\" How is 7:10 different?",
     "reference" : "Song of Songs 7",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Let us go early to the vineyards to see if the vines have budded.\"",
+    "options" : [
+      "Ripe olives",
+      "Budding vines",
+      "Harvested wheat",
+      "Fallen leaves"
+    ],
+    "prompt" : "What does she want to see in the vineyards? (7:12)",
+    "reference" : "Song of Songs 7:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "songofsongs",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "\"Place me like a seal over your heart.\" A seal marked something as belonging to its owner.",
+    "options" : [
+      "On his crown",
+      "On his doorpost",
+      "On his scroll",
+      "Over his heart"
+    ],
+    "prompt" : "Where does she ask to be placed like a seal? (8:6)",
+    "reference" : "Song of Songs 8:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "songofsongs",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"Rivers cannot sweep it away.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "\"Many waters cannot quench love.\" (8:7)",
+    "reference" : "Song of Songs 8:7",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -919,29 +998,84 @@
     "chapter" : 8,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "Song of Solomon 8:6 records: “Set me as a seal on your heart, As a seal on your arm; For love is strong as death. Jealousy is as cruel as Sheol; Its flashes are flashes of fire, A very flame of …”",
+    "lesson" : "Real love doesn't give up.",
     "options" : [
       "death"
     ],
-    "prompt" : "In this paraphrase, love is as strong as ____. (8:6)",
-    "reference" : "Song of Songs 8",
+    "prompt" : "\"For love is as strong as ____\" (8:6).",
+    "reference" : "Song of Songs 8:6",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "songofsongs",
     "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… mother's house, Who would instruct me. I would have you drink spiced wine, Of the juice of my pomegranate.”",
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He rented it out to tenants, who each paid a thousand shekels of silver.",
     "options" : [
-      "wine"
+      "A vineyard",
+      "A palace",
+      "A temple",
+      "A fortress"
     ],
-    "prompt" : "Complete the quotation: “… mother's house, Who would instruct me. I would have you drink spiced ____, Of the juice of my pomegranate.” (8:2, WEB)",
-    "reference" : "Song of Songs 8",
+    "prompt" : "What did Solomon have at Baal Hamon? (8:11)",
+    "reference" : "Song of Songs 8:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "songofsongs",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Her brothers want to protect and honor their little sister.",
+    "options" : [
+      "Stone fortresses",
+      "Bronze doors",
+      "Silver towers",
+      "Golden pillars"
+    ],
+    "prompt" : "\"We have a little sister.\" If she is a wall, what will her brothers build on her? (8:9)",
+    "reference" : "Song of Songs 8:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Anyone who tried to buy love with all their wealth \"would be utterly scorned.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "She says love can be bought if you offer enough wealth. (8:7)",
+    "reference" : "Song of Songs 8:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "songofsongs",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Do not arouse or awaken love until it so desires.\" The book says it three times (2:7, 3:5, 8:4).",
+    "options" : [
+      "Don't trust the watchmen",
+      "Don't awaken love early",
+      "Don't leave the vineyard",
+      "Don't forget the king's law"
+    ],
+    "prompt" : "What is the charge she gives for the third time? (8:4)",
+    "reference" : "Song of Songs 8:4",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -949,98 +1083,16 @@
     "chapter" : 8,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "These are poetic comparisons. Reading the images as poetry allows the passage's celebration of committed love to speak without turning each image into a literal mechanism.",
+    "lesson" : "\"Love never fails.\" Both passages say true love lasts.",
     "options" : [
-      "The poem teaches that all fire is a person.",
-      "The passage dismisses love as worthless.",
-      "Love is powerful, enduring and not something wealth can purchase.",
-      "Love can always be bought."
+      "It is hard to find",
+      "It belongs to kings",
+      "It never fails",
+      "It fades with time"
     ],
-    "prompt" : "What does the comparison of love with death and unquenchable fire communicate? (8:6-7)",
-    "reference" : "Song of Songs 8",
+    "prompt" : "Song of Songs says love burns like a blazing fire (8:6). What does 1 Corinthians 13:8 say about love?",
+    "reference" : "Song of Songs 8:6",
     "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “My own vineyard is before me. The thousand are for you, Solomon; Two hundred for those who tend its fruit. Lover”; the second reads “You who dwell in the gardens, with friends in attendance, Let me hear your voice! Beloved”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "thousand friends"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “My own vineyard is before me. The ____ are for you, Solomon; Two hundred for those who tend its fruit. Lover” (8:12); “You who dwell in the gardens, with in attendance, Let me hear your voice! Beloved” (8:13, WEB)",
-    "reference" : "Song of Songs 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… Leaning on her beloved? Under the apple tree I aroused you. There your mother conceived you. There she was in labor and bore you.” The missing terms belong in that order.",
-    "options" : [
-      "beloved bore"
-    ],
-    "prompt" : "Supply the missing words in order: “… Leaning on her ____? Under the apple tree I aroused you. There your mother conceived you. There she was in labor and you.” (8:5, WEB)",
-    "reference" : "Song of Songs 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Song of Solomon 8:4 uses love: “… adjure you, daughters of Jerusalem, That you not stir up, nor awaken love, Until it so desires. Friends”",
-    "options" : [
-      "love",
-      "understanding",
-      "peace",
-      "wrath"
-    ],
-    "prompt" : "Which word completes “… adjure you, daughters of Jerusalem, That you not stir up, nor awaken ______, Until it so desires. Friends”? (8:4, WEB)",
-    "reference" : "Song of Songs 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… she is a wall, We will build on her a turret of silver. If she is a door, We will enclose her with boards of cedar. …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… she is a wall, We will build on her a turret of silver. If she is a door, We will enclose her with boards of cedar. …” (8:9, WEB)",
-    "reference" : "Song of Songs 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "songofsongs",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies utterly: “… give all the wealth of his house for love, He would be utterly scorned. Friends”",
-    "options" : [
-      "utterly",
-      "Solomon",
-      "tend",
-      "flame"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… give all the wealth of his house for love, He would be ______ scorned. Friends”? (8:7, WEB)",
-    "reference" : "Song of Songs 8",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

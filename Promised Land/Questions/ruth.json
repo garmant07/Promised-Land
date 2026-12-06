@@ -3,19 +3,102 @@
     "answer" : 3,
     "bookID" : "ruth",
     "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "A famine. Bethlehem means \"house of bread,\" yet there was no bread there. The story starts with emptiness.",
+    "options" : [
+      "A war with the Philistines",
+      "A quarrel with their family",
+      "A plague in the town",
+      "A famine in the land"
+    ],
+    "prompt" : "Why did Elimelek's family leave Bethlehem for Moab (1:1)?",
+    "reference" : "Ruth 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ruth",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Ruth wasn't only choosing Naomi. She was choosing Naomi's God.",
+    "options" : [
+      "God"
+    ],
+    "prompt" : "Ruth told Naomi, \"Your people will be my people and your ____ my God\" (1:16).",
+    "reference" : "Ruth 1:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ruth",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Orpah kissed Naomi goodbye, but Ruth \"clung to her.\" Two loved Naomi; only one stayed.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Both of Naomi's daughters-in-law went back to their families in Moab (1:14-15).",
+    "reference" : "Ruth 1:14-15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ruth",
+    "chapter" : 1,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies rest: “Yahweh grant you that you may find rest, each of you in the house of her husband. Then she kissed them, and they lifted up their …”",
+    "lesson" : "Ruth. In her grief Naomi couldn't see it yet, but God had already given her someone to carry her through.",
     "options" : [
-      "curse",
-      "power",
-      "worship",
-      "rest"
+      "Orpah, who changed her mind",
+      "Ruth, who wouldn't leave her",
+      "A servant from Moab",
+      "Her relative Boaz"
     ],
-    "prompt" : "Which detail belongs in this passage: “Yahweh grant you that you may find ______, each of you in the house of her husband. Then she kissed them, and they lifted up their …”? (1:9, WEB)",
-    "reference" : "Ruth 1",
+    "prompt" : "Naomi said, \"Call me Mara,\" meaning bitter, because \"the LORD has brought me back empty\" (1:20-21). But she wasn't completely empty. Who came with her?",
+    "reference" : "Ruth 1:20-21",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ruth",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A young Moabite widow gave up her homeland and future to follow the LORD with a poor, older widow.",
+    "options" : [
+      "She was promised a new husband soon",
+      "She chose Naomi's God for life",
+      "Naomi had offered to pay her well",
+      "Moab's law required her to stay"
+    ],
+    "prompt" : "Ruth promised, \"Where you go I will go... Where you die I will die\" (1:16-17). Why was her promise so remarkable?",
+    "reference" : "Ruth 1:16-17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ruth",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "The turning point came with news of God's kindness. Even in her bitterness, Naomi moved toward the place where God was at work.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Naomi decided to go home after hearing that the LORD had given His people food again (1:6).",
+    "reference" : "Ruth 1:6",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -23,130 +106,35 @@
     "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “would you therefore wait until they were grown? would you therefore stay from having husbands? nay, my daughters, for it grieves me much for your sakes, …”; verse 16 reads “Ruth said, \"Don't entreat me to leave you, and to return from following after you, for where you go, I will go; and where you lodge, …”. These establish the first and second answers respectively.",
+    "lesson" : "Interpreters explain how that law applied in different ways, but Ruth's faith clearly brought her in.",
     "options" : [
-      "Ruth; grown",
-      "died; Ruth",
-      "grown; Ruth",
-      "grown; Balak"
+      "The law of Moses no longer mattered",
+      "Moabites were secretly Israelites",
+      "God welcomes outsiders who trust Him",
+      "Naomi broke the law by bringing her"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “would you therefore wait until they were ______? would you therefore stay from having husbands? nay, my daughters, for it grieves me much for your sakes, …” (1:13); “______ said, \"Don't entreat me to leave you, and to return from following after you, for where you go, I will go; and where you lodge, …” (1:16, WEB)",
-    "reference" : "Ruth 1",
+    "prompt" : "Ruth was a Moabite (1:4), and Deuteronomy 23:3 kept Moabites out of Israel's assembly. What does her story show?",
+    "reference" : "Ruth 1:4",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Naomi said, Turn again, my daughters: why will you go with me? have I yet sons in my womb, that they may be your husbands?”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Naomi said, Turn again, my daughters: why will you go with me? have I yet sons in my womb, that they may be your husbands?” (1:11, WEB)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ruth 1:4 uses Moab: “They took them wives of the women of Moab; the name of the one was Orpah, and the name of the other Ruth: and they lived …”",
-    "options" : [
-      "Moab",
-      "Goshen",
-      "Edom",
-      "Canaan"
-    ],
-    "prompt" : "Which word completes “They took them wives of the women of ______; the name of the one was Orpah, and the name of the other Ruth: and they lived …”? (1:4, WEB)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Then she arose with her daughters-in-law, that she might return from the country of Moab: for she had heard in the country of Moab how that …” The missing terms belong in that order.",
-    "options" : [
-      "law Moab"
-    ],
-    "prompt" : "Supply the missing words in order: “Then she arose with her daughters-in-____, that she might return from the country of : for she had heard in the country of Moab how that …” (1:6, WEB)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ruth 1:8 records: “Naomi said to her two daughters-in-law, Go, return each of you to her mother's house: Yahweh deal kindly with you, as you have dealt with the dead, and with me.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Naomi told her daughters-in-law to return to their homes. (1:8)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "ruth",
     "chapter" : 1,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… buried: Yahweh do so to me, and more also, if anything but death part you and me.\"”; the second reads “She said to them, \"Don't call me Naomi, call me Mara; for the Almighty has dealt very bitterly with me.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "death Mara"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… buried: Yahweh do so to me, and more also, if anything but ____ part you and me.\"” (1:17); “She said to them, \"Don't call me Naomi, call me ; for the Almighty has dealt very bitterly with me.” (1:20, WEB)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… name of the man was Elimelech, and the name of his wife Naomi, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehem …”",
-    "options" : [
-      "Naomi"
-    ],
-    "prompt" : "Complete the quotation: “… name of the man was Elimelech, and the name of his wife ____, and the name of his two sons Mahlon and Chilion, Ephrathites of Bethlehem …” (1:2, WEB)",
-    "reference" : "Ruth 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ruth",
-    "chapter" : 2,
-    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 14 reads “… the vinegar. She sat beside the reapers, and they reached her parched grain, and she ate, and was sufficed, and left of it.”; verse 15 reads “… Boaz commanded his young men, saying, Let her glean even among the sheaves, and don't reproach her.”. These establish the first and second answers respectively.",
+    "lesson" : "From the start, God promised to bless all nations through Abraham (Genesis 12:3).",
     "options" : [
-      "grain; Moabitess",
-      "grapes; sheaves",
-      "sheaves; grain",
-      "grain; sheaves"
+      "God's plan included other nations",
+      "Jesus' family was only from Judah",
+      "Matthew had confused two women",
+      "Only kings were listed in the line"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… the vinegar. She sat beside the reapers, and they reached her parched ______, and she ate, and was sufficed, and left of it.” (2:14); “… Boaz commanded his young men, saying, Let her glean even among the ______, and don't reproach her.” (2:15, WEB)",
-    "reference" : "Ruth 2",
+    "prompt" : "Ruth the Moabite is named in Jesus' family line (Matthew 1:5). What does that show?",
+    "reference" : "Matthew 1:5",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -154,17 +142,17 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Ruth 2:6 uses Naomi: “… the reapers answered, It is the Moabite lady who came back with Naomi out of the country of Moab:”",
+    "lesson" : "He was a relative of Naomi's husband, a detail that would change everything.",
     "options" : [
-      "Enoch",
-      "Eli",
-      "Israel",
-      "Naomi"
+      "Elimelek's",
+      "Obed's",
+      "Mahlon's",
+      "Boaz's"
     ],
-    "prompt" : "Which word completes “… the reapers answered, It is the Moabite lady who came back with ______ out of the country of Moab:”? (2:6, WEB)",
-    "reference" : "Ruth 2",
+    "prompt" : "Whose field did Ruth happen to glean in (2:3)?",
+    "reference" : "Ruth 2:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -172,209 +160,136 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “Ruth the Moabitess said to Naomi, Let me now go to the field, and glean among the ears of grain after him in whose sight I …”",
+    "lesson" : "Like a bird sheltering its young, God was covering Ruth. Boaz didn't know yet that he would be part of God's answer.",
     "options" : [
-      "Ruth"
+      "wings"
     ],
-    "prompt" : "Complete the quotation: “____ the Moabitess said to Naomi, Let me now go to the field, and glean among the ears of grain after him in whose sight I …” (2:2, WEB)",
-    "reference" : "Ruth 2",
+    "prompt" : "Boaz prayed that Ruth would be rewarded by the LORD, under whose ____ she had come to take refuge (2:12).",
+    "reference" : "Ruth 2:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "ruth",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He told her to stay in his field and keep close to his workers, where she would be safe.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Boaz told Ruth to go and glean in other fields as well (2:8).",
+    "reference" : "Ruth 2:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ruth",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "God isn't named doing miracles in Ruth, but He is behind every \"chance\" step.",
+    "options" : [
+      "Ruth had planned it all along",
+      "Boaz had invited her that day",
+      "It was only a lucky accident",
+      "God was quietly guiding events"
+    ],
+    "prompt" : "The writer says Ruth \"happened\" to come to Boaz's field (2:3). What is the writer hinting at?",
+    "reference" : "Ruth 2:3",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "ruth",
     "chapter" : 2,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “She said, Please let me glean and gather after the reapers among the sheaves. So she came, and has continued even from the morning until now, …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "Ruth's quiet faithfulness had been noticed. Kindness shown often comes back as kindness received.",
     "options" : [
-      "glean reapers"
+      "He'd heard how she cared for Naomi",
+      "She was the best worker in the field",
+      "Naomi had asked him to watch her",
+      "The law forced him to hire her"
     ],
-    "prompt" : "Supply the missing words in order: “She said, Please let me ____ and gather after the among the sheaves. So she came, and has continued even from the morning until now, …” (2:7, WEB)",
-    "reference" : "Ruth 2",
+    "prompt" : "Why did Boaz show such kindness to Ruth, a foreigner (2:11)?",
+    "reference" : "Ruth 2:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "ruth",
     "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… blessed be he who did take knowledge of you. She shown her mother-in-law with whom she had worked, and said, The man's name with whom I …”; the second reads “… daughter-in-law, Blessed be he of Yahweh, who has not left off his kindness to the living and to the dead. Naomi said to her, The man …”. Keeping the details with their own passages gives the stated order.",
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "And they answered, \"The LORD bless you!\" In the dark days of the judges, here was a field where people still honored God.",
     "options" : [
-      "law kindness"
+      "True",
+      "False"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… blessed be he who did take knowledge of you. She shown her mother-in-____ with whom she had worked, and said, The man's name with whom I …” (2:19); “… daughter-in-law, Blessed be he of Yahweh, who has not left off his to the living and to the dead. Naomi said to her, The man …” (2:20, WEB)",
-    "reference" : "Ruth 2",
+    "prompt" : "Boaz greeted his harvesters with \"The LORD be with you!\" (2:4).",
+    "reference" : "Ruth 2:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ruth",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He shared his meal, gave her water and had workers drop extra stalks for her (2:14-16).",
+    "options" : [
+      "He did exactly what the law required",
+      "He refused to let foreigners glean",
+      "He charged a fee for the gleaning",
+      "He gave far more than the law asked"
+    ],
+    "prompt" : "God's law told farmers to leave the edges of their fields for the poor and the foreigner (Leviticus 19:9-10). How did Boaz treat Ruth?",
+    "reference" : "Leviticus 19:9-10",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "ruth",
     "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies thirsty: “… young men that they shall not touch you? and when you are thirsty, go to the vessels, and drink of that which the young men have …”",
-    "options" : [
-      "eyes",
-      "mother",
-      "thirsty",
-      "shown"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… young men that they shall not touch you? and when you are ______, go to the vessels, and drink of that which the young men have …”? (2:9, WEB)",
-    "reference" : "Ruth 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ruth 2:3 records: “She went, and came and gleaned in the field after the reapers: and she happened to come to the portion of the field belonging to Boaz, who was of the family of Elimelech.”",
-    "options" : [
-      "Boaz"
-    ],
-    "prompt" : "In this paraphrase, ruth gleaned in the field of ____. (2:3)",
-    "reference" : "Ruth 2",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Boaz answered her, It has fully been shown me, all that you have done to your mother-in-law since the death of your husband; and how you …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Boaz answered her, It has fully been shown me, all that you have done to your mother-in-law since the death of your husband; and how you …” (2:11, WEB)",
-    "reference" : "Ruth 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Ruth 3:3 uses floor: “… put your clothing on you, and get you down to the threshing floor, but don't make yourself known to the man, until he shall have done …”",
-    "options" : [
-      "floor",
-      "woman",
-      "uncover",
-      "softly"
-    ],
-    "prompt" : "Which word completes “… put your clothing on you, and get you down to the threshing ______, but don't make yourself known to the man, until he shall have done …”? (3:3, WEB)",
-    "reference" : "Ruth 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "ruth",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… than at the beginning, inasmuch as you didn't follow young men, whether poor or rich.” It says poor, not wicked.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… than at the beginning, inasmuch as you didn't follow young men, whether wicked or rich.” (3:10, WEB)",
-    "reference" : "Ruth 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Ruth 3:12 records: “Now it is true that I am a near kinsman; however there is a kinsman nearer than I.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Boaz agreed to act as a kinsman-redeemer for Ruth. (3:12-13)",
-    "reference" : "Ruth 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "ruth",
-    "chapter" : 3,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 11 reads “Now, my daughter, don't be afraid; I will do to you all that you say; for all the city of my people does know that you …”; verse 14 reads “She lay at his feet until the morning. She rose up before one could discern another. For he said, Let it not be known that the …”. These establish the first and second answers respectively.",
+    "lesson" : "\"In him we have redemption through his blood\" (Ephesians 1:7).",
     "options" : [
-      "shepherds; rose",
-      "rose; daughter",
-      "daughter; handmaid",
-      "daughter; rose"
+      "Paul, who brought gifts to Jerusalem",
+      "The priests, who kept the temple",
+      "Christ, who buys back His people",
+      "John, who baptized at the Jordan"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “Now, my ______, don't be afraid; I will do to you all that you say; for all the city of my people does know that you …” (3:11); “She lay at his feet until the morning. She ______ up before one could discern another. For he said, Let it not be known that the …” (3:14, WEB)",
-    "reference" : "Ruth 3",
+    "prompt" : "Naomi called Boaz a family redeemer (guardian-redeemer), a relative who could buy back what a family had lost (2:20). Who does this picture in the New Testament?",
+    "reference" : "Ruth 2:20",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 2,
     "bookID" : "ruth",
     "chapter" : 3,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies feet: “… was afraid, and turned himself; and, behold, a woman lay at his feet.”",
+    "lesson" : "The threshing floor, where Boaz was winnowing barley. Naomi, once bitter, was now making plans for Ruth's future.",
     "options" : [
-      "mouth",
-      "feet",
-      "knees",
-      "face"
+      "The city gate",
+      "The town well",
+      "The threshing floor",
+      "His family's house"
     ],
-    "prompt" : "Which detail belongs in this passage: “… was afraid, and turned himself; and, behold, a woman lay at his ______.”? (3:8, WEB)",
-    "reference" : "Ruth 3",
+    "prompt" : "Where did Naomi send Ruth to find Boaz at night (3:2-3)?",
+    "reference" : "Ruth 3:2-3",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “When Boaz had eaten and drunk, and his heart was merry, he went to lie down at the end of the heap of grain: and she …” The missing terms belong in that order.",
-    "options" : [
-      "Boaz grain"
-    ],
-    "prompt" : "Supply the missing words in order: “When ____ had eaten and drunk, and his heart was merry, he went to lie down at the end of the heap of : and she …” (3:7, WEB)",
-    "reference" : "Ruth 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… on you, and hold it; and she held it; and he measured six measures of barley, and laid it on her: and he went into the …”; the second reads “… barley gave he me; for he said, \"Don't go empty to your mother-in-law.\"”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "six law"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… on you, and hold it; and she held it; and he measured ____ measures of barley, and laid it on her: and he went into the …” (3:15); “… barley gave he me; for he said, \"Don't go empty to your mother-in-.\"” (3:17, WEB)",
-    "reference" : "Ruth 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -382,98 +297,136 @@
     "chapter" : 3,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… isn't Boaz our kinsman, with whose maidens you were? Behold, he winnows barley tonight in the threshing floor.”",
+    "lesson" : "Naomi had said she came home empty (1:21). Boaz made sure Ruth didn't go back to her empty-handed (3:17).",
     "options" : [
       "barley"
     ],
-    "prompt" : "Complete the quotation: “… isn't Boaz our kinsman, with whose maidens you were? Behold, he winnows ____ tonight in the threshing floor.” (3:2, WEB)",
-    "reference" : "Ruth 3",
+    "prompt" : "Boaz sent Ruth home with six measures of ____ for Naomi (3:15).",
+    "reference" : "Ruth 3:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "ruth",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… can't redeem it for myself, lest I mar my own inheritance: take my right of redemption on you; for I can't redeem it.” The missing terms belong in that order.",
-    "options" : [
-      "inheritance redemption"
-    ],
-    "prompt" : "Supply the missing words in order: “… can't redeem it for myself, lest I mar my own ____: take my right of on you; for I can't redeem it.” (4:6, WEB)",
-    "reference" : "Ruth 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "ruth",
-    "chapter" : 4,
+    "chapter" : 3,
     "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Ruth 4:17 records: “The women her neighbors gave it a name, saying, There is a son born to Naomi; and they named him Obed: he is the father of Jesse, the father of David.”",
+    "format" : "trueFalse",
+    "lesson" : "Boaz wanted to marry her, but he wouldn't skip over someone with a stronger right.",
     "options" : [
-      "David"
+      "True",
+      "False"
     ],
-    "prompt" : "In this paraphrase, ruth became the great-grandmother of ____. (4:17)",
-    "reference" : "Ruth 4",
+    "prompt" : "Boaz told Ruth there was another relative more closely related to her than he was (3:12).",
+    "reference" : "Ruth 3:12",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ruth",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The word for \"corner\" is the same as \"wings\" in 2:12. Ruth asked Boaz to become the answer to his own prayer.",
+    "options" : [
+      "For a warm blanket for the night",
+      "For more barley to take home",
+      "For him to marry and protect her",
+      "For a job in his household"
+    ],
+    "prompt" : "Ruth asked Boaz, \"Spread the corner of your garment over me, since you are a family redeemer\" (3:9). What was she asking?",
+    "reference" : "Ruth 3:9",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "ruth",
-    "chapter" : 4,
-    "difficulty" : "easy",
+    "chapter" : 3,
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Ruth 4:4 uses redeem: “… then tell me, that I may know; for there is none to redeem it besides you; and I am after you. He said, I will redeem …”",
+    "lesson" : "By turning to a family redeemer, Ruth chose what was best for Naomi's family, not just for herself.",
     "options" : [
-      "manner",
-      "Mahlon",
-      "Israel",
-      "redeem"
+      "Working long hours in his field",
+      "Bringing him a gift from Moab",
+      "Leaving Bethlehem and never returning",
+      "Keeping Naomi's family line alive"
     ],
-    "prompt" : "Which word completes “… then tell me, that I may know; for there is none to ______ it besides you; and I am after you. He said, I will redeem …”? (4:4, WEB)",
-    "reference" : "Ruth 4",
+    "prompt" : "Boaz said Ruth's kindness now was greater than before, because she hadn't gone after younger men (3:10). What was this kindness?",
+    "reference" : "Ruth 3:10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "ruth",
-    "chapter" : 4,
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Naomi said, \"The man will not rest until the matter is settled today.\" Boaz acted quickly and honorably.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Boaz planned to settle the matter slowly, after the harvest was over (3:18).",
+    "reference" : "Ruth 3:18",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "ruth",
+    "chapter" : 3,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The genealogy links this family's restoration to the royal line. Matthew 1 later includes Ruth in Jesus' genealogy, a Christian connection that follows the story's original family setting.",
+    "lesson" : "Boaz risked losing Ruth rather than get what he wanted the wrong way.",
     "options" : [
-      "Ruth and Boaz become ancestors of David.",
-      "Ruth is removed from the genealogy because she is Moabite.",
-      "Boaz becomes the first king of Egypt.",
-      "The family is cut off without descendants."
+      "He was unsure he wanted to marry her",
+      "He was afraid of the other relative",
+      "He was hoping to avoid his duty",
+      "He did right even when it cost him"
     ],
-    "prompt" : "How does the ending connect an ordinary family redemption with Israel's wider story? (4:13-22)",
-    "reference" : "Ruth 4",
+    "prompt" : "Boaz could have married Ruth right away, but first he raised the closer relative's claim (3:12-13). What does that show about him?",
+    "reference" : "Ruth 3:12-13",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ruth",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "In both passages, spreading a garment means promising to protect and belong to someone. Boaz's care for Ruth reflects God's care for His people.",
+    "options" : [
+      "God's judgment on Jerusalem",
+      "The priests' special clothing",
+      "God's covenant love",
+      "Israel's harvest festivals"
+    ],
+    "prompt" : "Ruth's words \"spread your garment over me\" (3:9) echo Ezekiel 16:8, where God says He spread His garment over Israel. What does that picture?",
+    "reference" : "Ruth 3:9",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "ruth",
     "chapter" : 4,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Naomi: “… Elimelech's, and all that was Chilion's and Mahlon's, of the hand of Naomi.”",
+    "lesson" : "He became the father of Jesse, the father of David. A Moabite widow became the great-grandmother of Israel's greatest king.",
     "options" : [
-      "Adam",
-      "Jezebel",
-      "Korah",
-      "Naomi"
+      "Jesse",
+      "Perez",
+      "Salmon",
+      "Obed"
     ],
-    "prompt" : "Which detail belongs in this passage: “… Elimelech's, and all that was Chilion's and Mahlon's, of the hand of ______.”? (4:9, WEB)",
-    "reference" : "Ruth 4",
+    "prompt" : "What did Boaz and Ruth name their son (4:17)?",
+    "reference" : "Ruth 4:17",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -481,30 +434,100 @@
     "chapter" : 4,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… and sat him down there: and, behold, the near kinsman of whom Boaz spoke came by; to whom he said, Ho, such a one! turn aside, …”",
+    "lesson" : "In Israel, handing over a sandal made the exchange official, a bit like signing a contract.",
     "options" : [
-      "Boaz"
+      "sandal"
     ],
-    "prompt" : "Complete the quotation: “… and sat him down there: and, behold, the near kinsman of whom ____ spoke came by; to whom he said, Ho, such a one! turn aside, …” (4:1, WEB)",
-    "reference" : "Ruth 4",
+    "prompt" : "To seal the deal, the closer relative took off his ____ and gave it to Boaz (4:8).",
+    "reference" : "Ruth 4:8",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ruth",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He worried it would \"endanger my own estate.\" He wanted the land, not the responsibility.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The closer relative wanted to buy Naomi's land but backed out when he learned he would also marry Ruth (4:4-6).",
+    "reference" : "Ruth 4:4-6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "ruth",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "A redeemer is someone who pays a price to give someone else a future.",
+    "options" : [
+      "He was much richer than the other man",
+      "He had no family of his own yet",
+      "He was willing to take on the cost",
+      "The elders forced him to do it"
+    ],
+    "prompt" : "The other relative said redeeming would harm his own inheritance (4:6). How was Boaz different?",
+    "reference" : "Ruth 4:6",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "ruth",
     "chapter" : 4,
     "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She went from empty to full. The woman who came home with nothing now held a grandson in her arms (4:16).",
+    "options" : [
+      "She went from rich to poor",
+      "She was empty, now full",
+      "She went back to live in Moab",
+      "She was finally called Mara"
+    ],
+    "prompt" : "The women told Naomi her daughter-in-law was better to her than seven sons (4:15). How had Naomi's story changed since chapter 1?",
+    "reference" : "Ruth 4:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ruth",
+    "chapter" : 4,
+    "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… witnesses. Yahweh make the woman who has come into your house like Rachel and like Leah, which two built the house of Israel: and do you …” It says Rachel, not Ezekiel.",
+    "lesson" : "A foreign widow was blessed alongside the mothers of Israel. God had made her fully part of His people.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… witnesses. Yahweh make the woman who has come into your house like Ezekiel and like Leah, which two built the house of Israel: and do you …” (4:11, WEB)",
-    "reference" : "Ruth 4",
+    "prompt" : "The elders blessed Ruth, asking that she be like Rachel and Leah, who built up the family of Israel (4:11).",
+    "reference" : "Ruth 4:11",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "ruth",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Judges ended with \"Israel had no king\" (Judges 21:25). Ruth ends with the name David.",
+    "options" : [
+      "To show God was preparing a king",
+      "To list every judge in order",
+      "To show the land Boaz owned",
+      "To prove Ruth was an Israelite"
+    ],
+    "prompt" : "The book ends with a family line from Perez to David (4:18-22). Why does it end this way?",
+    "reference" : "Ruth 4:18-22",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -512,16 +535,16 @@
     "chapter" : 4,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “So Boaz took Ruth, and she became his wife; and he went in to her, and Yahweh gave her conception, and she bore a son.”; verse 15 reads “… restorer of life, and sustain you in your old age, for your daughter-in-law, who loves you, who is better to you than seven sons, has borne …”. These establish the first and second answers respectively.",
+    "lesson" : "Boaz paid with money; Jesus, the greater Redeemer from the same family line, paid with His life.",
     "options" : [
-      "Elisha; law",
-      "law; Ruth",
-      "Ruth; promise",
-      "Ruth; law"
+      "By the good works we do",
+      "With silver and gold from the temple",
+      "Through the law given to Moses",
+      "With the precious blood of Christ"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “So Boaz took ______, and she became his wife; and he went in to her, and Yahweh gave her conception, and she bore a son.” (4:13); “… restorer of life, and sustain you in your old age, for your daughter-in-______, who loves you, who is better to you than seven sons, has borne …” (4:15, WEB)",
-    "reference" : "Ruth 4",
+    "prompt" : "Boaz paid the price to redeem Naomi's land and give her family a future (4:9-10). How does 1 Peter 1:18-19 describe how believers are redeemed?",
+    "reference" : "Ruth 4:9-10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

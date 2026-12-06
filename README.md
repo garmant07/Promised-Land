@@ -67,17 +67,19 @@ Bible text is tested with a mock `BibleService` and a mock HTTP transport. Tests
 
 ## Imported chapter questions
 
-The approved question exports live in `QuestionSource/`. To regenerate all 66 bundled book files
-after those documents change, run this from the repository root:
+The eight approved Markdown question exports live in `QuestionSource/`. To regenerate all 66
+bundled book files after those documents change, run the one-time Markdown converter from the
+repository root:
 
 ```sh
-swift Tools/QuestionImport/main.swift --generate
+swift Tools/QuestionMarkdownImport/main.swift --source "Updated Questions" --output QuestionStaging
 ```
 
-The command performs the Stage 0 dry-run report and then writes the JSON resources to
-`Promised Land/Questions/`. The converter is not part of the app target. Questions load lazily
-one book at a time when a chapter's reading check opens; the quiz selects three of that chapter's
-eight questions and creates fill-in word chips at that point.
+The converter writes one JSON file per book and a summary to staging; validate the staging output
+before replacing the resources in `Promised Land/Questions/`. It is not part of the app target.
+The export contains eight questions per chapter (three Easy, three Medium and two Hard), and the
+quiz selects three of those eight questions when the reading check opens. Questions load lazily
+one book at a time and fill-in word chips are created at quiz presentation time.
 
 ## Signing on your own Mac
 

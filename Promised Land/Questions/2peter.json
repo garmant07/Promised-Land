@@ -1,120 +1,88 @@
 [
   {
-    "answer" : 1,
-    "bookID" : "2peter",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The letter links a transformed life with trustworthy testimony rather than treating belief as detached speculation. The chapter appeals to God's provision, practiced qualities and the apostolic-prophetic witness. The course likewise joins doctrine with lived formation.",
-    "options" : [
-      "Prophecy is defined as private invention with no relation to God.",
-      "The letter links a transformed life with trustworthy testimony rather than treating belief as detached speculation.",
-      "Moral growth is explicitly excluded from faith.",
-      "The writer commends fabricated stories as the basis of hope."
-    ],
-    "prompt" : "How do the call to grow in virtue and the claim about prophetic witness relate? (1:3-11, 16-21)",
-    "reference" : "2 Peter 1",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "2peter",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Kingdom: “… thus will be richly supplied to you the entrance into the eternal Kingdom of our Lord and Savior, Jesus Christ.”",
-    "options" : [
-      "knowing",
-      "election",
-      "Kingdom",
-      "adding"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… thus will be richly supplied to you the entrance into the eternal ______ of our Lord and Savior, Jesus Christ.”? (1:11, WEB)",
-    "reference" : "2 Peter 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
+    "answer" : 3,
     "bookID" : "2peter",
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "2 Peter 1:6 uses knowledge: “and in knowledge, self-control; and in self-control patience; and in patience godliness;”",
+    "lesson" : "",
     "options" : [
-      "hope",
-      "knowledge",
-      "peace",
-      "glory"
+      "Roman honor",
+      "Temple wealth",
+      "Caesar's favor in Rome",
+      "Goodness"
     ],
-    "prompt" : "Which word completes “and in ______, self-control; and in self-control patience; and in patience godliness;”? (1:6, WEB)",
-    "reference" : "2 Peter 1",
+    "prompt" : "Peter says God's power has granted us everything needed for life and godliness, through the knowledge of him who called us by his own glory and what? (1:3)",
+    "reference" : "2 Peter 1:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Peter says he will remind them of these things, though they already know them. (1:12)",
+    "reference" : "2 Peter 1:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "",
+    "options" : [
+      "interpretation"
+    ],
+    "prompt" : "Peter says no prophecy of Scripture came about by the prophet's own ____. (1:20)",
+    "reference" : "2 Peter 1:20",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "2peter",
     "chapter" : 1,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… to be not idle nor unfruitful to the knowledge of our Lord Jesus Christ.” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "",
     "options" : [
-      "Jesus Christ"
+      "The Holy Spirit",
+      "Roman scribes",
+      "Temple rulers",
+      "Caesar's scholars"
     ],
-    "prompt" : "Supply the missing words in order: “… to be not idle nor unfruitful to the knowledge of our Lord ____.” (1:8, WEB)",
-    "reference" : "2 Peter 1",
+    "prompt" : "Peter says the prophets were moved by whom? (1:21)",
+    "reference" : "2 Peter 1:21",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "2peter",
     "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Verse 16 reads “… not follow cunningly devised fables, when we made known to you the power and coming of our Lord Jesus Christ, but we were eyewitnesses of his …”; verse 17 reads “For he received from God the Father honor and glory, when the voice came to him from the Majestic Glory, \"This is my beloved Son, in …”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "power; honor",
-      "power; glory",
-      "glory; power",
-      "sacrifice; glory"
+      "Gold",
+      "Love",
+      "Roman honor",
+      "Temple wealth"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… not follow cunningly devised fables, when we made known to you the ______ and coming of our Lord Jesus Christ, but we were eyewitnesses of his …” (1:16); “For he received from God the Father honor and ______, when the voice came to him from the Majestic Glory, \"This is my beloved Son, in …” (1:17, WEB)",
-    "reference" : "2 Peter 1",
+    "prompt" : "Peter says to supplement faith with virtue, knowledge, self-control, steadfastness, godliness, brotherly affection and what? (1:5-7)",
+    "reference" : "2 Peter 1:5-7",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “Simon Peter, a servant and apostle of Jesus Christ, to those who have obtained a like precious faith with us in the righteousness of our God …”",
-    "options" : [
-      "Simon"
-    ],
-    "prompt" : "Complete the quotation: “____ Peter, a servant and apostle of Jesus Christ, to those who have obtained a like precious faith with us in the righteousness of our God …” (1:1, WEB)",
-    "reference" : "2 Peter 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the divine nature, having escaped from the corruption that is in the world by lust.”",
-    "options" : [
-      "world"
-    ],
-    "prompt" : "Complete the quotation: “… the divine nature, having escaped from the corruption that is in the ____ by lust.” (1:4, WEB)",
-    "reference" : "2 Peter 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -122,15 +90,170 @@
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “knowing that the putting off of my tent comes swiftly, even as our Lord Jesus Christ made clear to me.”",
+    "lesson" : "",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “knowing that the putting off of my tent comes swiftly, even as our Lord Jesus Christ made clear to me.” (1:14, WEB)",
-    "reference" : "2 Peter 1",
+    "prompt" : "Peter says no prophecy ever came by the prophet's own impulse. (1:21)",
+    "reference" : "2 Peter 1:21",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2peter",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman exile",
+      "Temple fast",
+      "Caesar's sentence",
+      "Departure"
+    ],
+    "prompt" : "Peter calls his death his what? (1:14-15)",
+    "reference" : "2 Peter 1:14-15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "2peter",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman tower",
+      "Temple court",
+      "Dark place",
+      "Caesar's palace hall"
+    ],
+    "prompt" : "Peter says the prophetic message is like a lamp shining in a what? (1:19)",
+    "reference" : "2 Peter 1:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman laws",
+      "Caesar's decrees",
+      "Heresies",
+      "Temple rites"
+    ],
+    "prompt" : "Peter says false teachers will secretly introduce what? (2:1)",
+    "reference" : "2 Peter 2:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Peter says God did not spare the angels when they sinned. (2:4)",
+    "reference" : "2 Peter 2:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "",
+    "options" : [
+      "filthy"
+    ],
+    "prompt" : "Peter says God rescued Lot, who was distressed by the ____ conduct of lawless men. (2:7)",
+    "reference" : "2 Peter 2:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman tribute coins",
+      "Temple silver",
+      "Caesar's tribute",
+      "Wickedness"
+    ],
+    "prompt" : "Peter says Balaam loved the wages of what? (2:15)",
+    "reference" : "2 Peter 2:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Judgment day",
+      "Roman prison",
+      "Caesar's verdict",
+      "Temple court"
+    ],
+    "prompt" : "Peter says the Lord keeps the unrighteous under punishment until what? (2:9)",
+    "reference" : "2 Peter 2:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Peter says false teachers promise freedom while they themselves are slaves of corruption. (2:19)",
+    "reference" : "2 Peter 2:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "2peter",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman bread",
+      "Vomit",
+      "Temple offering",
+      "Caesar's feast"
+    ],
+    "prompt" : "Peter says a dog returns to its own what? (2:22)",
+    "reference" : "2 Peter 2:22",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
@@ -138,129 +261,51 @@
     "chapter" : 2,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 15 reads “forsaking the right way, they went astray, having followed the way of Balaam the son of Beor, who loved the wages of wrong-doing;”; verse 18 reads “For, uttering great swelling words of emptiness, they entice in the lusts of the flesh, by licentiousness, those who are indeed escaping from those who live …”. These establish the first and second answers respectively.",
+    "lesson" : "",
     "options" : [
-      "Balaam; covetousness",
-      "Esau; emptiness",
-      "emptiness; Balaam",
-      "Balaam; emptiness"
+      "Caesar Augustus",
+      "Pharaoh's magician",
+      "Herod the Great",
+      "Balaam"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “forsaking the right way, they went astray, having followed the way of ______ the son of Beor, who loved the wages of wrong-doing;” (2:15); “For, uttering great swelling words of ______, they entice in the lusts of the flesh, by licentiousness, those who are indeed escaping from those who live …” (2:18, WEB)",
-    "reference" : "2 Peter 2",
+    "prompt" : "Peter says false teachers have wandered off to follow the way of whom? (2:15)",
+    "reference" : "2 Peter 2:15",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… follow their immoral ways, and as a result, the way of the truth will be maligned.”",
-    "options" : [
-      "truth"
-    ],
-    "prompt" : "Complete the quotation: “… follow their immoral ways, and as a result, the way of the ____ will be maligned.” (2:2, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies dignitaries: “… despise authority. Daring, self-willed, they are not afraid to speak evil of dignitaries;”",
-    "options" : [
-      "pits",
-      "souls",
-      "animals",
-      "dignitaries"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… despise authority. Daring, self-willed, they are not afraid to speak evil of ______;”? (2:10, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… the ancient world, but preserved Noah with seven others, a preacher of righteousness, when he brought a flood on the world of the ungodly;”",
-    "options" : [
-      "righteousness"
-    ],
-    "prompt" : "Complete the quotation: “… the ancient world, but preserved Noah with seven others, a preacher of ____, when he brought a flood on the world of the ungodly;” (2:5, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “receiving the wages of unrighteousness; people who count it pleasure to revel in the day-time, spots and blemishes, reveling in their deceit while they feast with …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “receiving the wages of unrighteousness; people who count it pleasure to revel in the day-time, spots and blemishes, reveling in their deceit while they feast with …” (2:13, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… if, after they have escaped the defilement of the world through the knowledge of the Lord and Savior Jesus Christ, they are again entangled therein and …”; the second reads “… to his own vomit again,\" and \"the sow that had washed to wallowing in the mire.\"”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "knowledge wallowing"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… if, after they have escaped the defilement of the world through the ____ of the Lord and Savior Jesus Christ, they are again entangled therein and …” (2:20); “… to his own vomit again,\" and \"the sow that had washed to in the mire.\"” (2:22, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… Lord knows how to deliver the godly out of temptation and to keep the unrighteous under punishment for the day of judgment;” The missing terms belong in that order.",
-    "options" : [
-      "deliver judgment"
-    ],
-    "prompt" : "Supply the missing words in order: “… Lord knows how to ____ the godly out of temptation and to keep the unrighteous under punishment for the day of ;” (2:9, WEB)",
-    "reference" : "2 Peter 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "2peter",
-    "chapter" : 2,
+    "chapter" : 3,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "2 Peter 2:7 uses life: “and delivered righteous Lot, who was very distressed by the lustful life of the wicked”",
+    "lesson" : "",
     "options" : [
-      "refuge",
-      "offerings",
-      "life",
-      "salvation"
+      "Roman rulers",
+      "Temple priests",
+      "You",
+      "Caesar's people"
     ],
-    "prompt" : "Which word completes “and delivered righteous Lot, who was very distressed by the lustful ______ of the wicked”? (2:7, WEB)",
-    "reference" : "2 Peter 2",
+    "prompt" : "Peter says the Lord is not slow about his promise, but is patient toward whom? (3:9)",
+    "reference" : "2 Peter 3:9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "2peter",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Peter says with the Lord one day is like a thousand years. (3:8)",
+    "reference" : "2 Peter 3:8",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -268,29 +313,84 @@
     "chapter" : 3,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “and saying, \"Where is the promise of his coming? For, from the day that the fathers fell asleep, all things continue as they were from the …”",
+    "lesson" : "",
     "options" : [
-      "promise"
+      "thief"
     ],
-    "prompt" : "Complete the quotation: “and saying, \"Where is the ____ of his coming? For, from the day that the fathers fell asleep, all things continue as they were from the …” (3:4, WEB)",
-    "reference" : "2 Peter 3",
+    "prompt" : "Peter says the day of the Lord will come like a ____ in the night. (3:10)",
+    "reference" : "2 Peter 3:10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2peter",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman forges",
+      "Temple lamps",
+      "Caesar's furnace",
+      "Fervent heat"
+    ],
+    "prompt" : "Peter says the elements will melt with what? (3:10)",
+    "reference" : "2 Peter 3:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "2peter",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman citizens",
+      "Righteousness",
+      "Temple worshipers",
+      "Caesar's guards"
+    ],
+    "prompt" : "Peter says we wait for new heavens and a new earth where what dwells? (3:13)",
+    "reference" : "2 Peter 3:13",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "2peter",
     "chapter" : 3,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… by the same word have been stored up for fire, being reserved against the day of judgment and destruction of ungodly men.” The missing terms belong in that order.",
+    "format" : "trueFalse",
+    "lesson" : "",
     "options" : [
-      "fire judgment"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “… by the same word have been stored up for ____, being reserved against the day of and destruction of ungodly men.” (3:7, WEB)",
-    "reference" : "2 Peter 3",
+    "prompt" : "Peter says scoffers will ask where the promise of Jesus' coming is. (3:3-4)",
+    "reference" : "2 Peter 3:3-4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "2peter",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "",
+    "options" : [
+      "Roman senator",
+      "Temple scribe",
+      "Caesar's advisor",
+      "Beloved brother"
+    ],
+    "prompt" : "Peter calls Paul what? (3:15)",
+    "reference" : "2 Peter 3:15",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 1,
@@ -298,98 +398,16 @@
     "chapter" : 3,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "God's patience is related to repentance, and believers are called to holy living. The comparison of a day and a thousand years is not supplied as an end-times calculator. The chapter turns attention from mockery or date-setting toward patient hope and faithful conduct.",
+    "lesson" : "",
     "options" : [
-      "Patience means that repentance no longer matters.",
-      "God's patience is related to repentance, and believers are called to holy living.",
-      "Readers are given an exact conversion formula for calculating a date.",
-      "The author commands indifference toward holy living."
+      "Caesar",
+      "Christ",
+      "Pilate",
+      "Roman gods"
     ],
-    "prompt" : "What does the apparent delay of the promised coming reveal in the argument? (3:8-15)",
-    "reference" : "2 Peter 3",
+    "prompt" : "Peter urges believers to grow in grace and in the knowledge of whom? (3:18)",
+    "reference" : "2 Peter 3:18",
     "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The verse reads, “… the words which were spoken before by the holy prophets, and the commandments of us, the apostles of the Lord and Savior:”",
-    "options" : [
-      "commandments"
-    ],
-    "prompt" : "Complete the quotation: “… the words which were spoken before by the holy prophets, and the ____ of us, the apostles of the Lord and Savior:” (3:2, WEB)",
-    "reference" : "2 Peter 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… things. In those are some things hard to be understood, which the ignorant and unsettled twist, as they also do to the other Scriptures, to their …”; the second reads “But grow in the grace and knowledge of our Lord and Savior Jesus Christ. To him be the glory both now and forever. Amen.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "ignorant knowledge"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… things. In those are some things hard to be understood, which the ____ and unsettled twist, as they also do to the other Scriptures, to their …” (3:16); “But grow in the grace and of our Lord and Savior Jesus Christ. To him be the glory both now and forever. Amen.” (3:18, WEB)",
-    "reference" : "2 Peter 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "2peter",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "2 Peter 3:5 uses water: “… from of old, and an earth formed out of water and amid water, by the word of God;”",
-    "options" : [
-      "grain",
-      "milk",
-      "water",
-      "flour"
-    ],
-    "prompt" : "Which word completes “… from of old, and an earth formed out of water and amid ______, by the word of God;”? (3:5, WEB)",
-    "reference" : "2 Peter 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… to be destroyed, what manner of persons ought you to be in holy living and godliness,”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… to be destroyed, what manner of persons ought you to be in holy living and godliness,” (3:11, WEB)",
-    "reference" : "2 Peter 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "2peter",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies repentance: “… not wishing that any should perish, but that all should come to repentance.”",
-    "options" : [
-      "repentance",
-      "beloved",
-      "word",
-      "godliness"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… not wishing that any should perish, but that all should come to ______.”? (3:9, WEB)",
-    "reference" : "2 Peter 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

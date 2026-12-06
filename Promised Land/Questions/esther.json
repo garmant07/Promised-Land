@@ -3,17 +3,35 @@
     "answer" : 0,
     "bookID" : "esther",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "127 provinces, from India to Cush. He was the most powerful king on earth.",
+    "options" : [
+      "127",
+      "12",
+      "40",
+      "1,000"
+    ],
+    "prompt" : "How many provinces did King Xerxes rule? (1:1)",
+    "reference" : "Esther 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 1,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… with the crown royal, to show the peoples and the princes her beauty; for she was beautiful to look on.”",
+    "lesson" : "She refused to come, and the king was furious.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… with the crown royal, to show the peoples and the princes her beauty; for she was beautiful to look on.” (1:11, WEB)",
-    "reference" : "Esther 1",
+    "prompt" : "Queen Vashti came when the king called for her (1:12).",
+    "reference" : "Esther 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -21,166 +39,138 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “… and of blue, fastened with cords of fine linen and purple to silver rings and pillars of marble: the couches were of gold and silver, on …”",
+    "lesson" : "Six months of showing off his riches.",
     "options" : [
-      "silver"
+      "180"
     ],
-    "prompt" : "Complete the quotation: “… and of blue, fastened with cords of fine linen and purple to ____ rings and pillars of marble: the couches were of gold and silver, on …” (1:6, WEB)",
-    "reference" : "Esther 1",
+    "prompt" : "The king's celebration to show off his wealth lasted ____ days (1:4).",
+    "reference" : "Esther 1:4",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 3,
     "bookID" : "esther",
     "chapter" : 1,
-    "difficulty" : "easy",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Esther 1:7 uses wine: “… vessels of gold (the vessels being diverse one from another), and royal wine in abundance, according to the bounty of the king.”",
+    "lesson" : "His wise advisers, \"who understood the times.\" Memukan spoke for them.",
     "options" : [
-      "wine",
-      "olives",
-      "oil",
-      "bread"
+      "His mother the queen",
+      "Mordecai the Jew",
+      "Haman the Agagite",
+      "His wise advisers"
     ],
-    "prompt" : "Which word completes “… vessels of gold (the vessels being diverse one from another), and royal ______ in abundance, according to the bounty of the king.”? (1:7, WEB)",
-    "reference" : "Esther 1",
+    "prompt" : "Whom did the king ask for advice about Vashti? (1:13-14)",
+    "reference" : "Esther 1:13-14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "esther",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Esther 1:1 records: “Now it happened in the days of Ahasuerus (this is Ahasuerus who reigned from India even to Ethiopia, over one hundred twenty-seven provinces),”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "King Ahasuerus held a feast for many days in the palace at Susa. (1:1-5)",
-    "reference" : "Esther 1",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “… (for so was the king's manner toward all who knew law and judgment;”; verse 15 reads “What shall we do to the queen Vashti according to law, because she has not done the bidding of the king Ahasuerus by the chamberlains?”. These establish the first and second answers respectively.",
+    "lesson" : "He was \"in high spirits from wine\" when he gave the order.",
     "options" : [
-      "judgment; queen",
-      "teaching; queen",
-      "judgment; green",
-      "queen; judgment"
+      "Drinking at a feast",
+      "Praying in the temple",
+      "Planning a new war",
+      "Judging a court case"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… (for so was the king's manner toward all who knew law and ______;” (1:13); “What shall we do to the ______ Vashti according to law, because she has not done the bidding of the king Ahasuerus by the chamberlains?” (1:15, WEB)",
-    "reference" : "Esther 1",
+    "prompt" : "What was the king doing when he sent for Vashti? (1:10)",
+    "reference" : "Esther 1:10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "So a law was sent to every province.",
+    "options" : [
+      "The whole army would rebel too",
+      "Taxes would not be paid",
+      "Greece would invade them",
+      "Other wives would copy her"
+    ],
+    "prompt" : "What was Memukan worried would happen because of Vashti's refusal? (1:17-18)",
+    "reference" : "Esther 1:17-18",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "esther",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies women: “Also Vashti the queen made a feast for the women in the royal house which belonged to king Ahasuerus.”",
+    "lesson" : "Events keep falling into place at just the right moment. Readers differ on why God isn't named, but most see his hidden hand.",
     "options" : [
-      "heart",
-      "Harbona",
-      "women",
-      "next"
+      "Through loud miracles",
+      "Through angels appearing",
+      "Through perfect timing",
+      "Through a prophet speaking"
     ],
-    "prompt" : "Which detail belongs in this passage: “Also Vashti the queen made a feast for the ______ in the royal house which belonged to king Ahasuerus.”? (1:9, WEB)",
+    "prompt" : "God's name never appears in the book of Esther, yet many readers see him at work all through it. How?",
     "reference" : "Esther 1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "esther",
     "chapter" : 1,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “This day will the princesses of Persia and Media who have heard of the deed of the queen say the like to all the king's princes. …”; the second reads “… from him, and let it be written among the laws of the Persians and the Medes, that it not be altered, that Vashti come no more …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Persia Persians"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “This day will the princesses of ____ and Media who have heard of the deed of the queen say the like to all the king's princes. …” (1:18); “… from him, and let it be written among the laws of the and the Medes, that it not be altered, that Vashti come no more …” (1:19, WEB)",
-    "reference" : "Esther 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “The drinking was according to the law; none could compel: for so the king had appointed to all the officers of his house, that they should …” The missing terms belong in that order.",
-    "options" : [
-      "law king"
-    ],
-    "prompt" : "Supply the missing words in order: “The drinking was according to the ____; none could compel: for so the had appointed to all the officers of his house, that they should …” (1:8, WEB)",
-    "reference" : "Esther 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 2,
-    "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 14 reads “… evening she went, and on the next day she returned into the second house of the women, to the custody of Shaashgaz, the king's chamberlain, who …”; verse 16 reads “… Esther was taken to king Ahasuerus into his house royal in the tenth month, which is the month Tebeth, in the seventh year of his reign.”. These establish the first and second answers respectively.",
+    "lesson" : "\"Better a patient person than a warrior, one with self-control than one who takes a city.\"",
     "options" : [
-      "second; tenth",
-      "second; eighteen",
-      "fourth; tenth",
-      "tenth; second"
+      "Power proves you're wise",
+      "Self-control beats conquering",
+      "Kings should never listen",
+      "Anger shows real inner strength"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… evening she went, and on the next day she returned into the ______ house of the women, to the custody of Shaashgaz, the king's chamberlain, who …” (2:14); “… Esther was taken to king Ahasuerus into his house royal in the ______ month, which is the month Tebeth, in the seventh year of his reign.” (2:16, WEB)",
-    "reference" : "Esther 2",
+    "prompt" : "Xerxes ruled a huge empire but couldn't control his own anger (1:12). What does Proverbs 16:32 say?",
+    "reference" : "Esther 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 0,
     "bookID" : "esther",
     "chapter" : 2,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Hadassah, which means \"myrtle.\" Esther was the Persian name she was known by.",
+    "options" : [
+      "Hadassah",
+      "Miriam",
+      "Deborah",
+      "Hannah"
+    ],
+    "prompt" : "What was Esther's Hebrew name? (2:7)",
+    "reference" : "Esther 2:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 2,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… every day before the court of the women's house, to know how Esther did, and what would become of her.” It says Esther, not Amos.",
+    "lesson" : "She was his cousin, and he cared for her as his own.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… every day before the court of the women's house, to know how Amos did, and what would become of her.” (2:11, WEB)",
-    "reference" : "Esther 2",
+    "prompt" : "Mordecai raised Esther as his own daughter after her parents died (2:7).",
+    "reference" : "Esther 2:7",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies seven: “… speedily gave her things for her purification, with her portions, and the seven maidens who were meet to be given her out of the king's house: …”",
-    "options" : [
-      "fifteen",
-      "seven",
-      "eight",
-      "hundred"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… speedily gave her things for her purification, with her portions, and the ______ maidens who were meet to be given her out of the king's house: …”? (2:9, WEB)",
-    "reference" : "Esther 2",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -188,1024 +178,1162 @@
     "chapter" : 2,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “Then said the king's servants who ministered to him, Let there be beautiful young virgins sought for the king:”",
+    "lesson" : "Even before she became queen, people were drawn to her.",
     "options" : [
-      "servants"
+      "favor"
     ],
-    "prompt" : "Complete the quotation: “Then said the king's ____ who ministered to him, Let there be beautiful young virgins sought for the king:” (2:2, WEB)",
-    "reference" : "Esther 2",
+    "prompt" : "Esther won the ____ of everyone who saw her (2:15).",
+    "reference" : "Esther 2:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She trusted his guidance, even in the palace.",
+    "options" : [
+      "Mordecai told her not to",
+      "She was ashamed of it",
+      "The king had forbidden it",
+      "Hegai advised against it"
+    ],
+    "prompt" : "Why didn't Esther tell anyone she was Jewish? (2:10)",
+    "reference" : "Esther 2:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Two officials planned to kill the king, and Mordecai told Esther, who told the king.",
+    "options" : [
+      "He fought off a lion",
+      "He tasted the poison",
+      "He hid the king away",
+      "He reported a plot"
+    ],
+    "prompt" : "How did Mordecai save the king's life? (2:21-22)",
+    "reference" : "Esther 2:21-22",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "esther",
     "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 2:4 uses king: “… pleases the king be queen instead of Vashti. The thing pleased the king; and he did so.”",
-    "options" : [
-      "prince",
-      "shepherds",
-      "king",
-      "daughter"
-    ],
-    "prompt" : "Which word completes “… pleases the king be queen instead of Vashti. The thing pleased the ______; and he did so.”? (2:4, WEB)",
-    "reference" : "Esther 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 2,
     "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… had been carried away from Jerusalem with the captives who had been carried away with Jeconiah king of Judah, whom Nebuchadnezzar the king of Babylon had …” The missing terms belong in that order.",
+    "format" : "multipleChoice",
+    "lesson" : "In the king's records, the book of the annals. It seemed forgotten, but it would matter later (6:1-3).",
     "options" : [
-      "Jerusalem Nebuchadnezzar"
+      "On the palace wall outside",
+      "In a letter to Jerusalem",
+      "In the king's records",
+      "Nowhere at all"
     ],
-    "prompt" : "Supply the missing words in order: “… had been carried away from ____ with the captives who had been carried away with Jeconiah king of Judah, whom the king of Babylon had …” (2:6, WEB)",
-    "reference" : "Esther 2",
+    "prompt" : "Where was Mordecai's good deed written down? (2:23)",
+    "reference" : "Esther 2:23",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Esther 2:7 records: “… brought up Hadassah, who is, Esther, his uncle's daughter: for she had neither father nor mother, and the maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his …”",
-    "options" : [
-      "cousin"
-    ],
-    "prompt" : "In this paraphrase, mordecai was Esther's ____. (2:7)",
-    "reference" : "Esther 2",
-    "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "esther",
     "chapter" : 2,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… made a release to the provinces, and gave gifts, according to the bounty of the king.”; the second reads “In those days, while Mordecai was sitting in the king's gate, two of the king's chamberlains, Bigthan and Teresh, of those who kept the threshold, were …”. Keeping the details with their own passages gives the stated order.",
+    "format" : "multipleChoice",
+    "lesson" : "\"God is not unjust; he will not forget your work and the love you have shown him.\"",
     "options" : [
-      "bounty Mordecai"
+      "God won't forget your work",
+      "God forgets small good deeds",
+      "Good deeds are rewarded fast",
+      "Only big deeds count"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… made a release to the provinces, and gave gifts, according to the ____ of the king.” (2:18); “In those days, while was sitting in the king's gate, two of the king's chamberlains, Bigthan and Teresh, of those who kept the threshold, were …” (2:21, WEB)",
-    "reference" : "Esther 2",
+    "prompt" : "Mordecai's good deed was written down but not rewarded yet (2:23). What does Hebrews 6:10 say?",
+    "reference" : "Esther 2:23",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 3:3 uses servants: “Then the king's servants, who were in the king's gate, said to Mordecai, Why disobey you the king's commandment?”",
-    "options" : [
-      "daughters",
-      "mother",
-      "priests",
-      "servants"
-    ],
-    "prompt" : "Which word completes “Then the king's ______, who were in the king's gate, said to Mordecai, Why disobey you the king's commandment?”? (3:3, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “When Haman saw that Mordecai didn't bow down, nor did him reverence, then was Haman full of wrath.” The missing terms belong in that order.",
-    "options" : [
-      "reverence Haman"
-    ],
-    "prompt" : "Supply the missing words in order: “When Haman saw that Mordecai didn't bow down, nor did him ____, then was full of wrath.” (3:5, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Haman said to king Ahasuerus, There is a certain people scattered abroad and dispersed among the peoples in all the provinces of your kingdom; and their …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Haman said to king Ahasuerus, There is a certain people scattered abroad and dispersed among the peoples in all the provinces of your kingdom; and their …” (3:8, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
+    "chapter" : 2,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… that they be destroyed: and I will pay ten thousand talents of silver into the hands of those who have the charge of the king's business, …”; verse 10 reads “… and gave it to Haman the son of Hammedatha the Agagite, the Jews' enemy.”. These establish the first and second answers respectively.",
+    "lesson" : "\"He raises the poor from the dust... he seats them with princes.\"",
     "options" : [
-      "silver; Jews",
-      "ashes; Jews",
-      "Jews; silver",
-      "silver; talents"
+      "Keeps the poor where they are",
+      "Helps only royal families",
+      "Forgets about orphans",
+      "Lifts the lowly up high"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… that they be destroyed: and I will pay ten thousand talents of ______ into the hands of those who have the charge of the king's business, …” (3:9); “… and gave it to Haman the son of Hammedatha the Agagite, the ______' enemy.” (3:10, WEB)",
-    "reference" : "Esther 3",
+    "prompt" : "An orphan girl from a conquered people became queen of Persia (2:7, 17). What does 1 Samuel 2:8 say God does?",
+    "reference" : "Esther 2:7, 17",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Esther 3:6 records: “… the thought of laying hands on Mordecai alone; for they had made known to him the people of Mordecai: therefore Haman sought to destroy all the Jews who were throughout the whole kingdom of Ahasuerus, even …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Haman planned to destroy all the Jews. (3:6)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… reverence to Haman; for the king had so commanded concerning him. But Mordecai didn't bow down, nor did him reverence.”",
-    "options" : [
-      "Mordecai"
-    ],
-    "prompt" : "Complete the quotation: “… reverence to Haman; for the king had so commanded concerning him. But ____ didn't bow down, nor did him reverence.” (3:2, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "esther",
     "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies twelfth: “In the first month, which is the month Nisan, in the twelfth year of king Ahasuerus, they cast Pur, that is, the lot, before Haman from …”",
-    "options" : [
-      "eighteen",
-      "twelfth",
-      "second",
-      "sixteen"
-    ],
-    "prompt" : "Which detail belongs in this passage: “In the first month, which is the month Nisan, in the ______ year of king Ahasuerus, they cast Pur, that is, the lot, before Haman from …”? (3:7, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “Then were the king's scribes called in the first month, on the thirteenth day of it; and there was written according to all that Haman commanded …”; the second reads “A copy of the writing, that the decree should be given out in every province, was published to all the peoples, that they should be ready …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "first writing"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “Then were the king's scribes called in the ____ month, on the thirteenth day of it; and there was written according to all that Haman commanded …” (3:12); “A copy of the , that the decree should be given out in every province, was published to all the peoples, that they should be ready …” (3:14, WEB)",
-    "reference" : "Esther 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “Now when Mordecai knew all that was done, Mordecai tore his clothes, and put on sackcloth with ashes, and went out into the midst of the …”",
-    "options" : [
-      "Mordecai"
-    ],
-    "prompt" : "Complete the quotation: “Now when ____ knew all that was done, Mordecai tore his clothes, and put on sackcloth with ashes, and went out into the midst of the …” (4:1, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The speech combines hope for the people with a costly call to act. Esther responds by requesting a fast and preparing to approach the king.",
-    "options" : [
-      "He promises that approaching the king carries no risk.",
-      "He says Esther's action cannot matter.",
-      "He expects deliverance while insisting that Esther's decision matters.",
-      "He asks Esther to abandon her people."
-    ],
-    "prompt" : "What tension appears between Mordecai's confidence in deliverance and his appeal to Esther? (4:13-16)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Esther 4:14 records: “… your peace at this time, then will relief and deliverance arise to the Jews from another place, but you and your father's house will perish: and who knows whether you haven't come to the kingdom for …”",
-    "options" : [
-      "this"
-    ],
-    "prompt" : "In this paraphrase, mordecai said, Who knows whether you have come to the kingdom for such a time as ____? (4:14)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… I go in to the king, which is not according to the law: and if I perish, I perish.”; the second reads “Then Esther bade them return answer to Mordecai,”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "law answer"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… I go in to the king, which is not according to the ____: and if I perish, I perish.” (4:16); “Then Esther bade them return to Mordecai,” (4:15, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 4,
     "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "Esther 4:3 uses province: “In every province, wherever the king's commandment and his decree came, there was great mourning among the Jews, and fasting, and weeping, and wailing; and many …”",
+    "lesson" : "He told the other officials that he was a Jew (3:4).",
     "options" : [
-      "broad",
-      "province",
-      "people",
-      "Esther"
-    ],
-    "prompt" : "Which word completes “In every ______, wherever the king's commandment and his decree came, there was great mourning among the Jews, and fasting, and weeping, and wailing; and many …”? (4:3, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Haman: “… had happened to him, and the exact sum of the money that Haman had promised to pay to the king's treasuries for the Jews, to destroy …”",
-    "options" : [
-      "Haman",
-      "Daniel",
-      "Seth",
-      "Jesse"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… had happened to him, and the exact sum of the money that ______ had promised to pay to the king's treasuries for the Jews, to destroy …”? (4:7, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Then called Esther for Hathach, one of the king's chamberlains, whom he had appointed to attend on her, and charged him to go to Mordecai, to …” The missing terms belong in that order.",
-    "options" : [
-      "Esther chamberlains"
-    ],
-    "prompt" : "Supply the missing words in order: “Then called ____ for Hathach, one of the king's , whom he had appointed to attend on her, and charged him to go to Mordecai, to …” (4:5, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… her, and to charge her that she should go in to the king, to make supplication to him, and to make request before him, for her …” It says king, not rulers.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… her, and to charge her that she should go in to the rulers, to make supplication to him, and to make request before him, for her …” (4:8, WEB)",
-    "reference" : "Esther 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Mordecai: “… stand up nor move for him, he was filled with wrath against Mordecai.”",
-    "options" : [
-      "Mordecai",
-      "Noah",
-      "Esau",
-      "Aaron"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… stand up nor move for him, he was filled with wrath against ______.”? (5:9, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “Now it happened on the third day, that Esther put on her royal clothing, and stood in the inner court of the king's house, over against …” The missing terms belong in that order.",
-    "options" : [
-      "third stood"
-    ],
-    "prompt" : "Supply the missing words in order: “Now it happened on the ____ day, that Esther put on her royal clothing, and in the inner court of the king's house, over against …” (5:1, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Nevertheless Haman refrained himself, and went home; and he sent and fetched his friends and Zeresh his wife.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Nevertheless Haman refrained himself, and went home; and he sent and fetched his friends and Zeresh his wife.” (5:10, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 11 reads “Haman recounted to them the glory of his riches, and the multitude of his children, and all the things in which the king had promoted him, …”; verse 12 reads “… man come in with the king to the banquet that she had prepared but myself; and tomorrow also am I invited by her together with the …”. These establish the first and second answers respectively.",
-    "options" : [
-      "glory; recounted",
-      "prepared; glory",
-      "justice; prepared",
-      "glory; prepared"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Haman recounted to them the ______ of his riches, and the multitude of his children, and all the things in which the king had promoted him, …” (5:11); “… man come in with the king to the banquet that she had ______ but myself; and tomorrow also am I invited by her together with the …” (5:12, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 5:3 uses king: “Then said the king to her, What will you, queen Esther? and what is your request? it shall be given you even to the half of …”",
-    "options" : [
-      "king",
-      "brother",
-      "shepherds",
-      "priest"
-    ],
-    "prompt" : "Which word completes “Then said the ______ to her, What will you, queen Esther? and what is your request? it shall be given you even to the half of …”? (5:3, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… she obtained favor in his sight; and the king held out to Esther the golden scepter that was in his hand. So Esther drew near, and …”",
-    "options" : [
-      "Esther"
-    ],
-    "prompt" : "Complete the quotation: “… she obtained favor in his sight; and the king held out to ____ the golden scepter that was in his hand. So Esther drew near, and …” (5:2, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Esther 5:4 records: “Esther said, If it seem good to the king, let the king and Haman come this day to the banquet that I have prepared for him.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Esther invited the king and Haman to two banquets. (5:4-8)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… wife and all his friends to him, Let a gallows be made fifty cubits high, and in the morning speak you to the king that Mordecai …”; the second reads “… so long as I see Mordecai the Jew sitting at the king's gate.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "fifty gate"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… wife and all his friends to him, Let a gallows be made ____ cubits high, and in the morning speak you to the king that Mordecai …” (5:14); “… so long as I see Mordecai the Jew sitting at the king's .” (5:13, WEB)",
-    "reference" : "Esther 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 6:3 uses servants: “… and dignity has been bestowed on Mordecai for this? Then the king's servants who ministered to him said, \"Nothing has been done for him.\"”",
-    "options" : [
-      "shepherds",
-      "sister",
-      "princes",
-      "servants"
-    ],
-    "prompt" : "Which word completes “… and dignity has been bestowed on Mordecai for this? Then the king's ______ who ministered to him said, \"Nothing has been done for him.\"”? (6:3, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 9 reads “… horse be delivered to the hand of one of the king's most noble princes, that they may array the man therewith whom the king delights to …”; verse 12 reads “… came again to the king's gate. But Haman hurried to his house, mourning and having his head covered.”. These establish the first and second answers respectively.",
-    "options" : [
-      "noble; mourning",
-      "noble; talking",
-      "recounted; mourning",
-      "mourning; noble"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… horse be delivered to the hand of one of the king's most ______ princes, that they may array the man therewith whom the king delights to …” (6:9); “… came again to the king's gate. But Haman hurried to his house, ______ and having his head covered.” (6:12, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… of the Jews, you shall not prevail against him, but shall surely fall before him.”; the second reads “… the king's chamberlains, and hurried to bring Haman to the banquet that Esther had prepared.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "fall Esther"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… of the Jews, you shall not prevail against him, but shall surely ____ before him.” (6:13); “… the king's chamberlains, and hurried to bring Haman to the banquet that had prepared.” (6:14, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies heart: “… man whom the king delights to honor? Now Haman said in his heart, To whom would the king delight to do honor more than to myself?”",
-    "options" : [
-      "neck",
-      "heart",
-      "bone",
-      "head"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… man whom the king delights to honor? Now Haman said in his ______, To whom would the king delight to do honor more than to myself?”? (6:6, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “It was found written that Mordecai had told of Bigthana and Teresh, two of the king's chamberlains, of those who kept the threshold, who had sought …”",
-    "options" : [
-      "Mordecai"
-    ],
-    "prompt" : "Complete the quotation: “It was found written that ____ had told of Bigthana and Teresh, two of the king's chamberlains, of those who kept the threshold, who had sought …” (6:2, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Esther 6:10 records: “… said to Haman, Make haste, and take the clothing and the horse, as you have said, and do even so to Mordecai the Jew, who sits at the king's gate: let nothing fail of all that …”",
-    "options" : [
-      "Mordecai"
-    ],
-    "prompt" : "In this paraphrase, the king ordered Haman to honor ____ by leading him through the city on a horse. (6:10-11)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “The king said, \"Who is in the court?\" Now Haman was come into the outward court of the king's house, to speak to the king to …” The missing terms belong in that order.",
-    "options" : [
-      "king Haman"
-    ],
-    "prompt" : "Supply the missing words in order: “The ____ said, \"Who is in the court?\" Now was come into the outward court of the king's house, to speak to the king to …” (6:4, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 6,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “let royal clothing be brought which the king uses to wear, and the horse that the king rides on, and on the head of which a …”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “let royal clothing be brought which the king uses to wear, and the horse that the king rides on, and on the head of which a …” (6:8, WEB)",
-    "reference" : "Esther 6",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 7 reads “The king arose in his wrath from the banquet of wine and went into the palace garden: and Haman stood up to make request for his …”; verse 8 reads “Then the king returned out of the palace garden into the place of the banquet of wine; and Haman was fallen on the couch whereon Esther …”. These establish the first and second answers respectively.",
-    "options" : [
-      "wine; king",
-      "oil; king",
-      "king; wine",
-      "wine; judges"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “The king arose in his wrath from the banquet of ______ and went into the palace garden: and Haman stood up to make request for his …” (7:7); “Then the ______ returned out of the palace garden into the place of the banquet of wine; and Haman was fallen on the couch whereon Esther …” (7:8, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The king said again to Esther on the second day at the banquet of wine, What is your petition, queen Esther? and it shall be granted …”",
-    "options" : [
-      "Esther"
-    ],
-    "prompt" : "Complete the quotation: “The king said again to ____ on the second day at the banquet of wine, What is your petition, queen Esther? and it shall be granted …” (7:2, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Behold also, the gallows fifty cubits high, which Haman has made for Mordecai, who spoke good for the king, stands in the house of Haman. The …”; the second reads “So the king and Haman came to banquet with Esther the queen.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "Mordecai queen"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Behold also, the gallows fifty cubits high, which Haman has made for ____, who spoke good for the king, stands in the house of Haman. The …” (7:9); “So the king and Haman came to banquet with Esther the .” (7:1, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… to be slain, and to perish. But if we had been sold for bondservants and bondmaids, I had held my peace, although the adversary could not …” The missing terms belong in that order.",
-    "options" : [
-      "perish peace"
-    ],
-    "prompt" : "Supply the missing words in order: “… to be slain, and to ____. But if we had been sold for bondservants and bondmaids, I had held my , although the adversary could not …” (7:4, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Esther said, An adversary and an enemy, even this wicked Haman. Then Haman was afraid before the king and the queen.” It says Haman, not Elihu.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Esther said, An adversary and an enemy, even this wicked Elihu. Then Haman was afraid before the king and the queen.” (7:6, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies heart: “… Who is he, and where is he, that dared presume in his heart to do so?”",
-    "options" : [
-      "ears",
-      "knees",
-      "back",
-      "heart"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… Who is he, and where is he, that dared presume in his ______ to do so?”? (7:5, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Esther 7:10 records: “So they hanged Haman on the gallows that he had prepared for Mordecai. Then was the king's wrath pacified.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Haman was hanged on the gallows he had built for Mordecai. (7:10)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 7,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 7:3 uses life: “… your sight, O king, and if it please the king, let my life be given me at my petition, and my people at my request:”",
-    "options" : [
-      "curse",
-      "thanksgiving",
-      "deliverance",
-      "life"
-    ],
-    "prompt" : "Which word completes “… your sight, O king, and if it please the king, let my ______ be given me at my petition, and my people at my request:”? (7:3, WEB)",
-    "reference" : "Esther 7",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “Then were the king's scribes called at that time, in the third month Sivan, on the three and twentieth day of it; and it was written …” It says third, not six.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “Then were the king's scribes called at that time, in the six month Sivan, on the three and twentieth day of it; and it was written …” (8:9, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… Jews' enemy to Esther the queen. Mordecai came before the king; for Esther had told what he was to her.”",
-    "options" : [
-      "Esther"
-    ],
-    "prompt" : "Complete the quotation: “… Jews' enemy to Esther the queen. Mordecai came before the king; for ____ had told what he was to her.” (8:1, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… right before the king, and I be pleasing in his eyes, let it be written to reverse the letters devised by Haman, the son of Hammedatha …” The missing terms belong in that order.",
-    "options" : [
-      "king Haman"
-    ],
-    "prompt" : "Supply the missing words in order: “… right before the ____, and I be pleasing in his eyes, let it be written to reverse the letters devised by , the son of Hammedatha …” (8:5, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Esther 8:2 records: “The king took off his ring, which he had taken from Haman, and gave it to Mordecai. Esther set Mordecai over the house of Haman.”",
-    "options" : [
-      "signet ring"
-    ],
-    "prompt" : "In this paraphrase, the king gave Mordecai his ____. (8:2)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 10 reads “… it with the king's ring, and sent letters by post on horseback, riding on swift steeds that were used in the king's service, bred of the …”; verse 12 reads “… the provinces of king Ahasuerus, namely, on the thirteenth day of the twelfth month, which is the month Adar.”. These establish the first and second answers respectively.",
-    "options" : [
-      "riding; twelfth",
-      "twelfth; riding",
-      "clothing; twelfth",
-      "riding; ninety"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… it with the king's ring, and sent letters by post on horseback, ______ on swift steeds that were used in the king's service, bred of the …” (8:10); “… the provinces of king Ahasuerus, namely, on the thirteenth day of the ______ month, which is the month Adar.” (8:12, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… swift steeds that were used in the king's service went out, being hurried and pressed on by the king's commandment; and the decree was given out …”; the second reads “… royal clothing of blue and white, and with a great crown of gold, and with a robe of fine linen and purple: and the city of …”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "hurried gold"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… swift steeds that were used in the king's service went out, being ____ and pressed on by the king's commandment; and the decree was given out …” (8:14); “… royal clothing of blue and white, and with a great crown of , and with a robe of fine linen and purple: and the city of …” (8:15, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 8:4 uses scepter: “Then the king held out to Esther the golden scepter. So Esther arose, and stood before the king.”",
-    "options" : [
-      "hand",
-      "fear",
-      "palace",
-      "scepter"
-    ],
-    "prompt" : "Which word completes “Then the king held out to Esther the golden ______. So Esther arose, and stood before the king.”? (8:4, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "esther",
-    "chapter" : 8,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Mordecai: “Then the king Ahasuerus said to Esther the queen and to Mordecai the Jew, See, I have given Esther the house of Haman, and him they …”",
-    "options" : [
-      "Nahum",
-      "Elihu",
-      "Mordecai",
-      "Gomer"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Then the king Ahasuerus said to Esther the queen and to ______ the Jew, See, I have given Esther the house of Haman, and him they …”? (8:7, WEB)",
-    "reference" : "Esther 8",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… as sought their hurt: and no man could withstand them; for the fear of them was fallen on all the peoples.”",
-    "options" : [
-      "fear"
-    ],
-    "prompt" : "Complete the quotation: “… as sought their hurt: and no man could withstand them; for the ____ of them was fallen on all the peoples.” (9:2, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 19 reads “Therefore do the Jews of the villages, who dwell in the unwalled towns, make the fourteenth day of the month Adar a day of gladness and …”; verse 24 reads “because Haman the son of Hammedatha, the Agagite, the enemy of all the Jews, had plotted against the Jews to destroy them, and had cast Pur, …”. These establish the first and second answers respectively.",
-    "options" : [
-      "seed; Agagite",
-      "Agagite; dwell",
-      "dwell; mourning",
-      "dwell; Agagite"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “Therefore do the Jews of the villages, who ______ in the unwalled towns, make the fourteenth day of the month Adar a day of gladness and …” (9:19); “because Haman the son of Hammedatha, the ______, the enemy of all the Jews, had plotted against the Jews to destroy them, and had cast Pur, …” (9:24, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… together on the fourteenth day also of the month Adar, and killed three hundred men in Shushan; but they didn't lay their hand on the spoil.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… together on the fourteenth day also of the month Adar, and killed three hundred men in Shushan; but they didn't lay their hand on the spoil.” (9:15, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “the ten sons of Haman the son of Hammedatha, the Jew's enemy, killed they; but they didn't lay their hand on the spoil.” The missing terms belong in that order.",
-    "options" : [
-      "ten Haman"
-    ],
-    "prompt" : "Supply the missing words in order: “the ____ sons of the son of Hammedatha, the Jew's enemy, killed they; but they didn't lay their hand on the spoil.” (9:10, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “but when the matter came before the king, he commanded by letters that his wicked device, which he had devised against the Jews, should return on …”; the second reads “Then Esther the queen, the daughter of Abihail, and Mordecai the Jew, wrote with all authority to confirm this second letter of Purim.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "king Mordecai"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “but when the matter came before the ____, he commanded by letters that his wicked device, which he had devised against the Jews, should return on …” (9:25); “Then Esther the queen, the daughter of Abihail, and the Jew, wrote with all authority to confirm this second letter of Purim.” (9:29, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 9:6 uses five: “In Shushan the palace the Jews killed and destroyed five hundred men.”",
-    "options" : [
-      "five",
-      "seventeen",
-      "twelve",
-      "seven"
-    ],
-    "prompt" : "Which word completes “In Shushan the palace the Jews killed and destroyed ______ hundred men.”? (9:6, WEB)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Esther 9:20 records: “Mordecai wrote these things, and sent letters to all the Jews who were in all the provinces of the king Ahasuerus, both near and far,”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The Jews celebrated the feast of Purim after their deliverance. (9:20-22)",
-    "reference" : "Esther 9",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 2,
-    "bookID" : "esther",
-    "chapter" : 9,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies Esther: “The king said to Esther the queen, The Jews have slain and destroyed five hundred men in Shushan the palace, and the ten sons of Haman; …”",
-    "options" : [
-      "Aaron",
-      "Asher",
       "Esther",
-      "Joseph"
+      "Mordecai",
+      "Hegai",
+      "Xerxes"
     ],
-    "prompt" : "Which detail belongs in this passage: “The king said to ______ the queen, The Jews have slain and destroyed five hundred men in Shushan the palace, and the ten sons of Haman; …”? (9:12, WEB)",
+    "prompt" : "Who refused to bow down to Haman? (3:2)",
+    "reference" : "Esther 3:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "He scorned the idea of punishing one man and looked for a way to destroy all Mordecai's people.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Haman wanted to punish only Mordecai (3:6).",
+    "reference" : "Esther 3:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The lot fell on the twelfth month, Adar.",
+    "options" : [
+      "pur"
+    ],
+    "prompt" : "Haman cast the ____, which means \"lot,\" to choose a day (3:7).",
+    "reference" : "Esther 3:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He mixed a half-truth (their customs were different) with a lie.",
+    "options" : [
+      "They have stolen your gold",
+      "They plan to crown a king",
+      "They worship Persian gods",
+      "They don't obey your laws"
+    ],
+    "prompt" : "What did Haman tell the king about the Jews? (3:8)",
+    "reference" : "Esther 3:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Whatever was sealed with it became law.",
+    "options" : [
+      "His royal crown",
+      "His signet ring",
+      "His own sword",
+      "His purple robe"
+    ],
+    "prompt" : "What did the king give Haman to seal the decree? (3:10)",
+    "reference" : "Esther 3:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Sat down to drink, \"but the city of Susa was bewildered.\" They felt nothing for the people they had doomed.",
+    "options" : [
+      "Wept over it",
+      "Prayed to their gods",
+      "Sat down to drink",
+      "Left the city"
+    ],
+    "prompt" : "After the terrible law went out, what did the king and Haman do? (3:15)",
+    "reference" : "Esther 3:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "God had said there would be conflict with Amalek \"from generation to generation\" (Exodus 17:16).",
+    "options" : [
+      "David versus Goliath",
+      "Moses versus Pharaoh",
+      "Jacob versus Esau",
+      "Israel versus Amalek"
+    ],
+    "prompt" : "Haman was an Agagite, which many readers link to Agag, the Amalekite king Saul spared (1 Samuel 15:8-9). Mordecai came from Saul's tribe, Benjamin (2:5). What old story does this seem to continue?",
+    "reference" : "Esther 2:5",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Human anger does not produce the righteousness that God desires.\"",
+    "options" : [
+      "Anger always brings justice",
+      "Anger doesn't do God's will",
+      "Anger is always harmless",
+      "Only kings may be angry"
+    ],
+    "prompt" : "One man hurt Haman's pride, so he tried to destroy a whole people (3:5-6). What does James 1:20 say?",
+    "reference" : "Esther 3:5-6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "He mourned in sackcloth and ashes, crying out loudly. Jews everywhere fasted and wept (4:3).",
+    "options" : [
+      "He fled far from the city",
+      "He bowed down to Haman",
+      "He mourned in sackcloth",
+      "He paid the king a bribe"
+    ],
+    "prompt" : "How did Mordecai respond to the decree against the Jews? (4:1)",
+    "reference" : "Esther 4:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "unless the king held out his gold scepter. Esther hadn't been called for thirty days.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Anyone who went to the king without being called could be put to death (4:11).",
+    "reference" : "Esther 4:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Her position might be part of God's plan.",
+    "options" : [
+      "time"
+    ],
+    "prompt" : "Mordecai said, \"Who knows but that you have come to your royal position for such a ____ as this?\" (4:14).",
+    "reference" : "Esther 4:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Fast for three days, night and day. She and her attendants fasted too.",
+    "options" : [
+      "Fast for three days",
+      "Hide in their homes",
+      "Gather weapons",
+      "Write letters"
+    ],
+    "prompt" : "What did Esther ask the Jews in Susa to do before she went to the king? (4:16)",
+    "reference" : "Esther 4:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He trusted God's promises, but Esther still had a choice to make.",
+    "options" : [
+      "Persia would save them",
+      "No help would come at all",
+      "Haman would change his own mind",
+      "God would rescue them somehow"
+    ],
+    "prompt" : "Mordecai said that if Esther stayed silent, \"relief and deliverance... will arise from another place\" (4:14). What did he believe?",
+    "reference" : "Esther 4:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "She chose to do what was right even if it cost her everything.",
+    "options" : [
+      "She didn't really care",
+      "She planned to run away",
+      "She was sure she'd be safe",
+      "She would risk her life"
+    ],
+    "prompt" : "What did Esther mean when she said, \"If I perish, I perish\"? (4:16)",
+    "reference" : "Esther 4:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Greater love has no one than this: to lay down one's life for one's friends.\" Jesus did this for us.",
+    "options" : [
+      "Save yourself first",
+      "Love lays down its life",
+      "Friends should protect you",
+      "Only kings show love"
+    ],
+    "prompt" : "Esther risked her life to stand between her people and death. What does Jesus say in John 15:13?",
+    "reference" : "Esther 4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"We are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.\"",
+    "options" : [
+      "We are here by chance",
+      "Good works earn salvation",
+      "Only leaders have a real purpose",
+      "God prepared good works for us"
+    ],
+    "prompt" : "Mordecai suggested Esther's position wasn't an accident (4:14). What does Ephesians 2:10 say about God's people?",
+    "reference" : "Esther 4:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Her life was spared, and he asked what she wanted.",
+    "options" : [
+      "His gold scepter",
+      "His jeweled crown",
+      "His signet ring",
+      "His right hand"
+    ],
+    "prompt" : "What did the king hold out to show Esther was welcome? (5:2)",
+    "reference" : "Esther 5:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "She invited the king and Haman to a second banquet.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Esther told the king her request at the first banquet (5:7-8).",
+    "reference" : "Esther 5:7-8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "It was a way of saying she could ask for almost anything.",
+    "options" : [
+      "kingdom"
+    ],
+    "prompt" : "The king said Esther could have whatever she asked, \"even up to half the ____\" (5:3).",
+    "reference" : "Esther 5:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"All this gives me no satisfaction as long as I see that Jew Mordecai.\"",
+    "options" : [
+      "Esther ignoring him at dinner",
+      "Losing some of his silver",
+      "Seeing Mordecai at the gate",
+      "Getting too old to lead"
+    ],
+    "prompt" : "Haman had wealth, sons and honor. What did he say ruined it all for him? (5:13)",
+    "reference" : "Esther 5:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "His wife Zeresh and his friends. Haman loved the idea.",
+    "options" : [
+      "The king himself",
+      "Queen Esther",
+      "Hegai the eunuch",
+      "His wife Zeresh"
+    ],
+    "prompt" : "Who suggested Haman build a tall pole to put Mordecai to death on? (5:14)",
+    "reference" : "Esther 5:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Readers suggest different reasons, but her patience gave God time to work that very night (6:1).",
+    "options" : [
+      "She forgot what to ask",
+      "The king refused to listen to her",
+      "Haman kept interrupting her",
+      "She chose her moment with care"
+    ],
+    "prompt" : "Why do you think Esther waited until a second banquet to make her request? (5:8)",
+    "reference" : "Esther 5:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Whoever loves money never has enough.\" Envy kept Haman from enjoying anything.",
+    "options" : [
+      "Riches always satisfy",
+      "Honor brings lasting peace",
+      "Wanting more never ends",
+      "Envy is harmless"
+    ],
+    "prompt" : "Haman had everything, yet felt no satisfaction because of one man (5:13). What does Ecclesiastes 5:10 say?",
+    "reference" : "Esther 5:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "With confidence, \"so that we may receive mercy and find grace to help us in our time of need.\"",
+    "options" : [
+      "With fear and trembling only",
+      "Only once a year",
+      "With confidence, for mercy",
+      "Only through a priest"
+    ],
+    "prompt" : "Esther came to the king, and he held out the scepter (5:2). How does Hebrews 4:16 say believers can come to God's throne?",
+    "reference" : "Esther 5:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "On that one night, the reader came to the story of Mordecai saving the king.",
+    "options" : [
+      "He was bored",
+      "Esther asked him to",
+      "He couldn't sleep",
+      "Haman asked him to"
+    ],
+    "prompt" : "Why did the king have the royal records read to him? (6:1)",
+    "reference" : "Esther 6:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"Nothing has been done for him,\" the attendants said.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Mordecai had already been rewarded for saving the king's life (6:3).",
+    "reference" : "Esther 6:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Haman thought he was talking about him.",
+    "options" : [
+      "delights"
+    ],
+    "prompt" : "The king asked, \"What should be done for the man the king ____ to honor?\" (6:6).",
+    "reference" : "Esther 6:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"Who is there that the king would rather honor than me?\"",
+    "options" : [
+      "Mordecai",
+      "Esther",
+      "The army",
+      "Himself"
+    ],
+    "prompt" : "Whom did Haman think the king wanted to honor? (6:6)",
+    "reference" : "Esther 6:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Lead him on the king's horse through the city, shouting his honor. The very honor Haman wanted for himself.",
+    "options" : [
+      "Lead him on the king's horse",
+      "Give him the queen's crown",
+      "Pay him ten thousand talents",
+      "Make him governor of Judah"
+    ],
+    "prompt" : "What did Haman end up having to do for Mordecai? (6:10-11)",
+    "reference" : "Esther 6:10-11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"You cannot stand against him—you will surely come to ruin!\"",
+    "options" : [
+      "He would soon be king",
+      "Mordecai would apologize",
+      "Esther would help him",
+      "His downfall had begun"
+    ],
+    "prompt" : "What did Haman's wife and advisers tell him after this? (6:13)",
+    "reference" : "Esther 6:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"In their hearts humans plan their course, but the LORD establishes their steps.\"",
+    "options" : [
+      "Our plans always work out",
+      "God never gets involved",
+      "We plan, but God directs",
+      "Luck decides our steps"
+    ],
+    "prompt" : "A sleepless night, a book opened to just the right page, Haman walking in at that moment (6:1-4). What does Proverbs 16:9 say?",
+    "reference" : "Esther 6:1-4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 6,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"All those who exalt themselves will be humbled, and those who humble themselves will be exalted.\"",
+    "options" : [
+      "The proud always win",
+      "Fame is the best reward",
+      "Humble people stay forgotten",
+      "The humble will be lifted up"
+    ],
+    "prompt" : "Haman wanted honor and was humbled; Mordecai didn't seek it and was honored. What did Jesus say in Luke 14:11?",
+    "reference" : "Esther 6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Her life and her people's lives. \"Grant me my life... and spare my people.\"",
+    "options" : [
+      "Half the kingdom's gold",
+      "Her life and her people",
+      "Haman's house and land",
+      "A palace in Jerusalem"
+    ],
+    "prompt" : "What did Esther ask the king for at the second banquet? (7:3)",
+    "reference" : "Esther 7:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"An adversary and enemy! This vile Haman!\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Esther named Haman as the enemy of her people (7:6).",
+    "reference" : "Esther 7:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "His own trap caught him.",
+    "options" : [
+      "Mordecai"
+    ],
+    "prompt" : "Haman was put to death on the pole he had set up for ____ (7:10).",
+    "reference" : "Esther 7:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Left in a rage and went out into the palace garden.",
+    "options" : [
+      "Laughed at Esther",
+      "Left in a rage",
+      "Praised Haman",
+      "Fell asleep"
+    ],
+    "prompt" : "How did the king react when Esther named Haman? (7:7)",
+    "reference" : "Esther 7:7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Harbona, one of the king's attendants.",
+    "options" : [
+      "Hegai",
+      "Hathak",
+      "Zeresh",
+      "Harbona"
+    ],
+    "prompt" : "Who told the king about the pole Haman had built for Mordecai? (7:9)",
+    "reference" : "Esther 7:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"We have been sold to be destroyed.\"",
+    "options" : [
+      "They were marked for death",
+      "She wanted more power for herself",
+      "She hated Haman's wife",
+      "The king asked her twice"
+    ],
+    "prompt" : "Esther said if they had only been sold as slaves, she would have kept quiet (7:4). Why did she speak up?",
+    "reference" : "Esther 7:4",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"Whoever digs a hole and scoops it out falls into the pit they have made.\"",
+    "options" : [
+      "The wicked always get away",
+      "Good people dig the deepest pits",
+      "Evil returns to the planner",
+      "God never judges evil"
+    ],
+    "prompt" : "Haman died on the very pole he built for Mordecai (7:10). What does Psalm 7:15-16 say?",
+    "reference" : "Esther 7:10",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 7,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "He speaks for his people before God, just as Esther spoke for hers before the king.",
+    "options" : [
+      "Moses",
+      "Jesus",
+      "Esther",
+      "The angels"
+    ],
+    "prompt" : "Esther stood before the king and spoke up for her people. Who does Hebrews 7:25 say \"always lives to intercede\" for believers?",
+    "reference" : "Esther 7",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Esther then put him in charge of Haman's estate.",
+    "options" : [
+      "Esther",
+      "Harbona",
+      "Mordecai",
+      "Hegai the eunuch"
+    ],
+    "prompt" : "Who received the king's signet ring after Haman? (8:2)",
+    "reference" : "Esther 8:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "A law sealed with the king's ring couldn't be revoked, so a second decree was needed.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The king could simply cancel Haman's first decree (8:8).",
+    "reference" : "Esther 8:8",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Their mourning in chapter 4 had turned to celebration.",
+    "options" : [
+      "honor"
+    ],
+    "prompt" : "For the Jews it was a time of happiness and joy, gladness and ____ (8:16).",
+    "reference" : "Esther 8:16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Defend themselves against anyone who attacked them on the thirteenth day of Adar.",
+    "options" : [
+      "Leave the empire",
+      "Rule over Persia",
+      "Defend themselves",
+      "Rebuild Jerusalem"
+    ],
+    "prompt" : "What did the new decree allow the Jews to do? (8:11)",
+    "reference" : "Esther 8:11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "\"How can I bear to see disaster fall on my people?\"",
+    "options" : [
+      "She cared for her people",
+      "She wanted Haman's land",
+      "She wanted Mordecai crowned",
+      "She feared for her crown"
+    ],
+    "prompt" : "Esther was already safe. Why did she still plead with the king? (8:3-6)",
+    "reference" : "Esther 8:3-6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They saw that the Jews' God had turned the story around.",
+    "options" : [
+      "The king commanded it",
+      "They were paid to",
+      "Esther invited them",
+      "They feared the Jews"
+    ],
+    "prompt" : "Why did many people of other nations become Jews? (8:17)",
+    "reference" : "Esther 8:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "In Christ, God's new way of life overrules the sentence we were under.",
+    "options" : [
+      "The old law was never real",
+      "Laws can never save anyone",
+      "The first law was the better one",
+      "A new law rescues from death"
+    ],
+    "prompt" : "The first law couldn't be undone, so a second law was given to save the people (8:8-11). Romans 8:2 says \"the law of the Spirit who gives life\" sets us free from \"the law of sin and death.\" How is that similar?",
+    "reference" : "Esther 8:8-11",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 8,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"How beautiful are the feet of those who bring good news!\"",
+    "options" : [
+      "They should just stay at home",
+      "Their news isn't urgent",
+      "Only kings can send it",
+      "Their feet are beautiful"
+    ],
+    "prompt" : "Couriers raced the good news to every province (8:14). What does Romans 10:15 say about those who bring good news?",
+    "reference" : "Esther 8:14",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Jewish families still celebrate it every year.",
+    "options" : [
+      "Purim",
+      "Passover",
+      "Tabernacles",
+      "Hanukkah"
+    ],
+    "prompt" : "What is the feast that remembers these events called? (9:26)",
+    "reference" : "Esther 9:26",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Three times the text says they did not lay their hands on the plunder.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The Jews took the plunder from their enemies (9:10, 15-16).",
+    "reference" : "Esther 9:10, 15-16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "Haman's lot was meant for destruction, but the day became a celebration.",
+    "options" : [
+      "pur"
+    ],
+    "prompt" : "The name Purim comes from the word ____, meaning \"lot\" (9:26).",
+    "reference" : "Esther 9:26",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "The Jews' enemies hoped to overpower them, but the Jews defended themselves and won.",
+    "options" : [
+      "It went as Haman planned",
+      "Nothing happened at all",
+      "The tables were turned",
+      "The Persians attacked"
+    ],
+    "prompt" : "How does 9:1 describe what happened on the day the enemies had planned?",
     "reference" : "Esther 9",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "They shared food with each other and made sure the poor weren't forgotten.",
+    "options" : [
+      "Fasting in silence for a week",
+      "Offering sacrifices in Susa",
+      "Marching through the cities",
+      "Feasts and gifts to the poor"
+    ],
+    "prompt" : "How were the Jews told to celebrate Purim each year? (9:22)",
+    "reference" : "Esther 9:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Many readers contrast this with Saul, who took plunder from the Amalekites (1 Samuel 15:9).",
+    "options" : [
+      "It was self-defense, not greed",
+      "The plunder had no value",
+      "The king took it all first",
+      "They forgot to collect it at all"
+    ],
+    "prompt" : "Why do you think the Jews refused to take the plunder? (9:10, 15-16)",
+    "reference" : "Esther 9:10, 15-16",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus said it the night before he died, and it came true at his resurrection.",
+    "options" : [
+      "Your sorrow will last forever",
+      "Joy is only for this life",
+      "You will never be sad",
+      "Your grief will turn to joy"
+    ],
+    "prompt" : "Purim celebrates \"sorrow turned into joy and mourning into a day of celebration\" (9:22). What did Jesus promise his disciples in John 16:20?",
+    "reference" : "Esther 9:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 9,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "\"The lot is cast into the lap, but its every decision is from the LORD.\"",
+    "options" : [
+      "God rules over every outcome",
+      "Chance controls the future",
+      "Lots should never be used",
+      "Haman chose very wisely"
+    ],
+    "prompt" : "Haman cast lots to pick the day of destruction, but it became a day of rescue (3:7; 9:24-26). What does Proverbs 16:33 teach?",
+    "reference" : "Esther 3:7; 9:24-26",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Second only to King Xerxes. The man who once sat at the king's gate now stood beside the king.",
+    "options" : [
+      "A gatekeeper at the palace",
+      "A captain in the army",
+      "Second only to the king",
+      "A servant of Haman's sons"
+    ],
+    "prompt" : "What rank did Mordecai have at the end of the story? (10:3)",
+    "reference" : "Esther 10:3",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "esther",
     "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… greatness of Mordecai, whereunto the king advanced him, aren't they written in the book of the chronicles of the kings of Media and Persia?” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "His people trusted and respected him.",
     "options" : [
-      "Mordecai Persia"
+      "True",
+      "False"
     ],
-    "prompt" : "Supply the missing words in order: “… greatness of ____, whereunto the king advanced him, aren't they written in the book of the chronicles of the kings of Media and ?” (10:2, WEB)",
-    "reference" : "Esther 10",
+    "prompt" : "Mordecai was held in high esteem by his fellow Jews (10:3).",
+    "reference" : "Esther 10:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "esther",
+    "chapter" : 10,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "He used his power to serve.",
+    "options" : [
+      "good"
+    ],
+    "prompt" : "Mordecai \"worked for the ____ of his people\" (10:3).",
+    "reference" : "Esther 10:3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "esther",
+    "chapter" : 10,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "He served and spoke up for them, working \"for the welfare of all the Jews.\"",
+    "options" : [
+      "He was the richest man there",
+      "He served and spoke up for them",
+      "He married into the royal family",
+      "He won many battles alone"
+    ],
+    "prompt" : "Why was Mordecai respected? (10:3)",
+    "reference" : "Esther 10:3",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 3,
     "bookID" : "esther",
     "chapter" : 10,
-    "difficulty" : "hard",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Verse 3 reads “For Mordecai the Jew was next to king Ahasuerus, and great among the Jews, and accepted of the multitude of his brothers, seeking the good of …”; verse 1 reads “The king Ahasuerus laid a tribute on the land, and on the isles of the sea.”. These establish the first and second answers respectively.",
+    "lesson" : "In Persia's royal records, the annals of the kings of Media and Persia. Even the empire remembered what God had done.",
     "options" : [
-      "elders; Ahasuerus",
-      "Ahasuerus; king",
-      "king; brothers",
-      "king; Ahasuerus"
+      "On the walls of Jerusalem",
+      "In the temple scrolls",
+      "Nowhere at all",
+      "In Persia's royal records"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “For Mordecai the Jew was next to ______ Ahasuerus, and great among the Jews, and accepted of the multitude of his brothers, seeking the good of …” (10:3); “The king ______ laid a tribute on the land, and on the isles of the sea.” (10:1, WEB)",
-    "reference" : "Esther 10",
+    "prompt" : "Where were the deeds of Xerxes and Mordecai written down? (10:2)",
+    "reference" : "Esther 10:2",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -1213,95 +1341,52 @@
     "chapter" : 10,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies book: “… of Mordecai, whereunto the king advanced him, aren't they written in the book of the chronicles of the kings of Media and Persia?”",
+    "lesson" : "Power shows what's already inside a person.",
     "options" : [
-      "gate",
-      "lamp",
-      "book",
-      "lampstand"
+      "The size of the empire",
+      "How rich the leader is",
+      "The leader's heart",
+      "How long they rule"
     ],
-    "prompt" : "Which detail belongs in this passage: “… of Mordecai, whereunto the king advanced him, aren't they written in the ______ of the chronicles of the kings of Media and Persia?”? (10:2, WEB)",
-    "reference" : "Esther 10",
+    "prompt" : "Mordecai used his power to help others, while Haman used his to hurt them (3:6; 10:3). What makes the difference in how power is used?",
+    "reference" : "Esther 3:6; 10:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Esther 10:2 uses kings: “… him, aren't they written in the book of the chronicles of the kings of Media and Persia?”",
-    "options" : [
-      "kings",
-      "daughters",
-      "father",
-      "son"
-    ],
-    "prompt" : "Which word completes “… him, aren't they written in the book of the chronicles of the ______ of Media and Persia?”? (10:2, WEB)",
-    "reference" : "Esther 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The king Ahasuerus laid a tribute on the land, and on the isles of the sea.”",
-    "options" : [
-      "land"
-    ],
-    "prompt" : "Complete the quotation: “The king Ahasuerus laid a tribute on the ____, and on the isles of the sea.” (10:1, WEB)",
-    "reference" : "Esther 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "esther",
-    "chapter" : 10,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Esther 10:3 records: “For Mordecai the Jew was next to king Ahasuerus, and great among the Jews, and accepted of the multitude of his brothers, seeking the good of his people, and speaking peace to all his seed.”",
-    "options" : [
-      "Ahasuerus"
-    ],
-    "prompt" : "In this paraphrase, mordecai was second in rank to King ____. (10:3)",
-    "reference" : "Esther 10",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "esther",
-    "chapter" : 10,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… multitude of his brothers, seeking the good of his people, and speaking peace to all his seed.” It says peace, not righteousness.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… multitude of his brothers, seeking the good of his people, and speaking righteousness to all his seed.” (10:3, WEB)",
-    "reference" : "Esther 10",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
+    "answer" : 2,
     "bookID" : "esther",
     "chapter" : 10,
     "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Mordecai the Jew was next to king Ahasuerus, and great among the Jews, and accepted of the multitude of his brothers, seeking the good of his …”; the second reads “The king Ahasuerus laid a tribute on the land, and on the isles of the sea.”. Keeping the details with their own passages gives the stated order.",
+    "format" : "multipleChoice",
+    "lesson" : "He rose from prison to second in Egypt and used his power to save his family.",
     "options" : [
-      "Jews isles"
+      "Samson",
+      "Jonah",
+      "Joseph",
+      "Saul"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Mordecai the Jew was next to king Ahasuerus, and great among the ____, and accepted of the multitude of his brothers, seeking the good of his …” (10:3); “The king Ahasuerus laid a tribute on the land, and on the of the sea.” (10:1, WEB)",
+    "prompt" : "An exile from a conquered people became second in the empire and worked for his people's good (10:3). Who else in the Bible had a story like this? (Genesis 41:40-43)",
+    "reference" : "Genesis 41:40-43",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "esther",
+    "chapter" : 10,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Like Esther, we often see God's hand only when we look back.",
+    "options" : [
+      "God has left for good",
+      "Silence means God is angry",
+      "God may be working unseen",
+      "We must save ourselves"
+    ],
+    "prompt" : "Esther never mentions God's name, yet the whole story shows his people protected. What does this suggest about times when God seems silent?",
     "reference" : "Esther 10",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   }
 ]

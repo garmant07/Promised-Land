@@ -1,641 +1,585 @@
 [
   {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 1,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "A widow. \"How deserted lies the city, once so full of people!\"",
+    "options" : [
+      "a queen",
+      "a soldier",
+      "a shepherd",
+      "a widow"
+    ],
+    "prompt" : "Jerusalem is pictured as what at the start of the book? (1:1)",
+    "reference" : "Lamentations 1:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
     "answer" : 0,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “All her people sigh, they seek bread; They have given their pleasant things for food to refresh the soul: Look, Yahweh, and see; for I am …”",
+    "lesson" : "The city felt completely alone in her grief.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “All her people sigh, they seek bread; They have given their pleasant things for food to refresh the soul: Look, Yahweh, and see; for I am …” (1:11, WEB)",
-    "reference" : "Lamentations 1",
+    "prompt" : "The idea that there is no one to comfort her repeats in this chapter. (1:2, 9, 16)",
+    "reference" : "Lamentations 1:2, 9, 16",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "lamentations",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies enemy: “… down wonderfully; she has no comforter: See, Yahweh, my affliction; for the enemy has magnified himself.”",
-    "options" : [
-      "commanded",
-      "entered",
-      "water",
-      "enemy"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… down wonderfully; she has no comforter: See, Yahweh, my affliction; for the ______ has magnified himself.”? (1:9, WEB)",
-    "reference" : "Lamentations 1",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… her hands; there is none to comfort her; Yahweh has commanded concerning Jacob, that those who are round about him should be his adversaries: Jerusalem is …”; the second reads “… have grievously rebelled: Abroad the sword bereaves, at home there is as death.”. Keeping the details with their own passages gives the stated order.",
+    "lesson" : "The city admitted that God was fair.",
     "options" : [
-      "Jacob death"
+      "righteous"
     ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… her hands; there is none to comfort her; Yahweh has commanded concerning ____, that those who are round about him should be his adversaries: Jerusalem is …” (1:17); “… have grievously rebelled: Abroad the sword bereaves, at home there is as .” (1:20, WEB)",
-    "reference" : "Lamentations 1",
+    "prompt" : "\"The LORD is ____, yet I rebelled against his command.\" (1:18)",
+    "reference" : "Lamentations 1:18",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 1,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Mourn, because no one came to the feasts anymore.",
+    "options" : [
+      "mourn",
+      "fill with travelers",
+      "shine",
+      "crumble"
+    ],
+    "prompt" : "What did the roads to Zion do? (1:4)",
+    "reference" : "Lamentations 1:4",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "hard",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “From on high has he sent fire into my bones, and it prevails against them; He has spread a net for my feet, he has turned …”; verse 16 reads “For these things I weep; my eye, my eye runs down with water; Because the comforter who should refresh my soul is far from me: My …”. These establish the first and second answers respectively.",
+    "lesson" : "Suffering. \"Is it nothing to you, all you who pass by?\"",
     "options" : [
-      "sword; water",
-      "fire; milk",
-      "fire; water",
-      "water; fire"
+      "sorrow",
+      "story",
+      "suffering",
+      "deep loneliness"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “From on high has he sent ______ into my bones, and it prevails against them; He has spread a net for my feet, he has turned …” (1:13); “For these things I weep; my eye, my eye runs down with ______; Because the comforter who should refresh my soul is far from me: My …” (1:16, WEB)",
-    "reference" : "Lamentations 1",
+    "prompt" : "The city asked people passing by, \"Is any suffering like my...\" what? (1:12)",
+    "reference" : "Lamentations 1:12",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Lamentations 1:4 uses priests: “… none come to the solemn assembly; All her gates are desolate, her priests do sigh: Her virgins are afflicted, and she herself is in bitterness.”",
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "She said God was righteous and that she had rebelled.",
     "options" : [
-      "princes",
-      "priests",
-      "sons",
-      "mother"
+      "True",
+      "False"
     ],
-    "prompt" : "Which word completes “… none come to the solemn assembly; All her gates are desolate, her ______ do sigh: Her virgins are afflicted, and she herself is in bitterness.”? (1:4, WEB)",
-    "reference" : "Lamentations 1",
+    "prompt" : "The city said God was unfair to punish her. (1:18)",
+    "reference" : "Lamentations 1:18",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Lamentations 1:1 records: “How does the city sit solitary, that was full of people! She has become as a widow, who was great among the nations! She who was a princess among the provinces is become tributary!”",
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "It follows the alphabet. Each of its 22 verses begins with the next letter of the Hebrew alphabet.",
     "options" : [
-      "True",
-      "False"
+      "it follows the alphabet",
+      "every single line ends with a rhyme",
+      "it is a song for kings",
+      "it was written in code"
     ],
-    "prompt" : "Jerusalem sat alone, once full of people. (1:1)",
+    "prompt" : "Lamentations 1 is an acrostic poem. What does that mean?",
     "reference" : "Lamentations 1",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 3,
     "bookID" : "lamentations",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… are on her cheeks; Among all her lovers she has none to comfort her: All her friends have dealt treacherously with her; they are become her …”",
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The book itself doesn't name its author, so Christians and Jews hold this view with different levels of certainty.",
     "options" : [
-      "comfort"
+      "Ezekiel",
+      "Daniel",
+      "Isaiah son of Amoz",
+      "Jeremiah"
     ],
-    "prompt" : "Complete the quotation: “… are on her cheeks; Among all her lovers she has none to ____ her: All her friends have dealt treacherously with her; they are become her …” (1:2, WEB)",
+    "prompt" : "Which prophet does long tradition connect with Lamentations?",
     "reference" : "Lamentations 1",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… daughter of Zion all her majesty is departed: Her princes are become like harts that find no pasture, They are gone without strength before the pursuer.” The missing terms belong in that order.",
-    "options" : [
-      "Zion strength"
-    ],
-    "prompt" : "Supply the missing words in order: “… daughter of ____ all her majesty is departed: Her princes are become like harts that find no pasture, They are gone without before the pursuer.” (1:6, WEB)",
-    "reference" : "Lamentations 1",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies law: “… bars: Her king and her princes are among the nations where the law is not; Yes, her prophets find no vision from Yahweh.”",
-    "options" : [
-      "judgments",
-      "law",
-      "promise",
-      "commandments"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… bars: Her king and her princes are among the nations where the ______ is not; Yes, her prophets find no vision from Yahweh.”? (2:9, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “How has the Lord covered the daughter of Zion with a cloud in his anger! He has cast down from heaven to the earth the beauty …”",
-    "options" : [
-      "Zion"
-    ],
-    "prompt" : "Complete the quotation: “How has the Lord covered the daughter of ____ with a cloud in his anger! He has cast down from heaven to the earth the beauty …” (2:1, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… Zion, let tears run down like a river day and night; Give yourself no respite; don't let the apple of your eye cease.”; the second reads “… are dandled in the hands? Shall the priest and the prophet be killed in the sanctuary of the Lord?”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "yourself killed"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… Zion, let tears run down like a river day and night; Give ____ no respite; don't let the apple of your eye cease.” (2:18); “… are dandled in the hands? Shall the priest and the prophet be in the sanctuary of the Lord?” (2:20, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Lamentations 2:4 uses fire: “… of the daughter of Zion he has poured out his wrath like fire.”",
-    "options" : [
-      "fire",
-      "Certainly",
-      "abhorred",
-      "escaped"
-    ],
-    "prompt" : "Which word completes “… of the daughter of Zion he has poured out his wrath like ______.”? (2:4, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Lamentations 2:2 records: “… all the habitations of Jacob, and has not pitied: He has thrown down in his wrath the strongholds of the daughter of Judah; He has brought them down to the ground; he has profaned the kingdom …”",
-    "options" : [
-      "pity"
-    ],
-    "prompt" : "In this paraphrase, the LORD has swallowed up all the habitations of Jacob without ____. (2:2)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “My eyes do fail with tears, my heart is troubled; My liver is poured on the earth, because of the destruction of the daughter of my …” It says heart, not head.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “My eyes do fail with tears, my head is troubled; My liver is poured on the earth, because of the destruction of the daughter of my …” (2:11, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… solemn assembly and Sabbath to be forgotten in Zion, Has despised in the indignation of his anger the king and the priest.” The missing terms belong in that order.",
-    "options" : [
-      "Sabbath priest"
-    ],
-    "prompt" : "Supply the missing words in order: “… solemn assembly and ____ to be forgotten in Zion, Has despised in the indignation of his anger the king and the .” (2:6, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "lamentations",
-    "chapter" : 2,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “… I testify to you? what shall I liken to you, daughter of Jerusalem? What shall I compare to you, that I may comfort you, virgin daughter …”; verse 15 reads “… Is this the city that men called The perfection of beauty, The joy of the whole earth?”. These establish the first and second answers respectively.",
-    "options" : [
-      "joy; Jerusalem",
-      "Jerusalem; understanding",
-      "Hebron; joy",
-      "Jerusalem; joy"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “… I testify to you? what shall I liken to you, daughter of ______? What shall I compare to you, that I may comfort you, virgin daughter …” (2:13); “… Is this the city that men called The perfection of beauty, The ______ of the whole earth?” (2:15, WEB)",
-    "reference" : "Lamentations 2",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The speaker recalls affliction before speaking of compassion and faithfulness. The passage gives room for grief and hope together; it does not say suffering is imaginary.",
-    "options" : [
-      "Hope requires pretending no one suffered.",
-      "Compassion is said to be permanently exhausted.",
-      "The speaker reports only effortless happiness.",
-      "Hope in God's mercy is expressed amid remembered suffering, not by denying it."
-    ],
-    "prompt" : "How does hope function within this lament? (3:19-33)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies portion: “Yahweh is my portion, says my soul; therefore will I hope in him.”",
-    "options" : [
-      "destruction",
-      "affliction",
-      "salvation",
-      "portion"
-    ],
-    "prompt" : "Which detail belongs in this passage: “Yahweh is my ______, says my soul; therefore will I hope in him.”? (3:24, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “… flesh and my skin has he made old; he has broken my bones.”",
-    "options" : [
-      "bones"
-    ],
-    "prompt" : "Complete the quotation: “… flesh and my skin has he made old; he has broken my ____.” (3:4, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… give his cheek to him who strikes him; let him be filled full with reproach.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… give his cheek to him who strikes him; let him be filled full with reproach.” (3:30, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Lamentations 3:11 uses ways: “He has turned aside my ways, and pulled me in pieces; he has made me desolate.”",
-    "options" : [
-      "ways",
-      "reins",
-      "prisoners",
-      "Waters"
-    ],
-    "prompt" : "Which word completes “He has turned aside my ______, and pulled me in pieces; he has made me desolate.”? (3:11, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “You have removed my soul far off from peace; I forgot prosperity.” The missing terms belong in that order.",
-    "options" : [
-      "removed peace"
-    ],
-    "prompt" : "Supply the missing words in order: “You have ____ my soul far off from ; I forgot prosperity.” (3:17, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “My eye affects my soul, because of all the daughters of my city.”; the second reads “… you have pleaded the causes of my soul; you have redeemed my life.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "eye life"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “My ____ affects my soul, because of all the daughters of my city.” (3:51); “… you have pleaded the causes of my soul; you have redeemed my .” (3:58, WEB)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 3,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Lamentations 3:22 records: “It is of Yahweh's loving kindnesses that we are not consumed, because his compassion doesn't fail.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The steadfast love of the LORD never ceases; His mercies are new every morning. (3:22-23)",
-    "reference" : "Lamentations 3",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "trueFalse",
-    "lesson" : "The actual wording is “… wrath, he has poured out his fierce anger; He has kindled a fire in Zion, which has devoured the foundations of it.” It says fire, not pitiful.",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "The following quotation matches the cited verse: “… wrath, he has poured out his fierce anger; He has kindled a pitiful in Zion, which has devoured the foundations of it.” (4:11, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "The cited words are “The precious sons of Zion, comparable to fine gold, How are they esteemed as earthen pitchers, the work of the hands of the potter!”",
-    "options" : [
-      "Zion"
-    ],
-    "prompt" : "Complete the quotation: “The precious sons of ____, comparable to fine gold, How are they esteemed as earthen pitchers, the work of the hands of the potter!” (4:2, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “… for our vain help: In our watching we have watched for a nation that could not save.”; the second reads “Our pursuers were swifter than the eagles of the sky: They chased us on the mountains, they laid wait for us in the wilderness.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "nation sky"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “… for our vain help: In our watching we have watched for a ____ that could not save.” (4:17); “Our pursuers were swifter than the eagles of the : They chased us on the mountains, they laid wait for us in the wilderness.” (4:19, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Lamentations 4:4 uses bread: “… to the roof of his mouth for thirst: The young children ask bread, and no man breaks it to them.”",
-    "options" : [
-      "fruit",
-      "bread",
-      "olives",
-      "barley"
-    ],
-    "prompt" : "Which word completes “… to the roof of his mouth for thirst: The young children ask ______, and no man breaks it to them.”? (4:4, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Lamentations 4:1 records: “How is the gold become dim! how is the most pure gold changed! The stones of the sanctuary are poured out at the head of every street.”",
-    "options" : [
-      "street"
-    ],
-    "prompt" : "In this paraphrase, the gold has grown dim; the sacred stones are poured out at the head of every ____. (4:1)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 3,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "multipleChoice",
-    "lesson" : "The passage specifies pine: “… sword are better than those who are killed with hunger; For these pine away, stricken through, for want of the fruits of the field.”",
-    "options" : [
-      "overthrown",
-      "wrath",
-      "midst",
-      "pine"
-    ],
-    "prompt" : "Which detail belongs in this passage: “… sword are better than those who are killed with hunger; For these ______ away, stricken through, for want of the fruits of the field.”? (4:9, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “It is because of the sins of her prophets, and the iniquities of her priests, That have shed the blood of the just in the midst …”; verse 15 reads “… don't touch! When they fled away and wandered, men said among the nations, They shall no more sojourn here.”. These establish the first and second answers respectively.",
-    "options" : [
-      "sins; nations",
-      "deceit; nations",
-      "sins; precious",
-      "nations; sins"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “It is because of the ______ of her prophets, and the iniquities of her priests, That have shed the blood of the just in the midst …” (4:13); “… don't touch! When they fled away and wandered, men said among the ______, They shall no more sojourn here.” (4:15, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 4,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “For the iniquity of the daughter of my people is greater than the sin of Sodom, That was overthrown as in a moment, and no hands …” The missing terms belong in that order.",
-    "options" : [
-      "iniquity sin"
-    ],
-    "prompt" : "Supply the missing words in order: “For the ____ of the daughter of my people is greater than the of Sodom, That was overthrown as in a moment, and no hands …” (4:6, WEB)",
-    "reference" : "Lamentations 4",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “We have given the hand to the Egyptians, To the Assyrians, to be satisfied with bread.” The missing terms belong in that order.",
-    "options" : [
-      "Egyptians bread"
-    ],
-    "prompt" : "Supply the missing words in order: “We have given the hand to the ____, To the Assyrians, to be satisfied with .” (5:6, WEB)",
-    "reference" : "Lamentations 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "Verse 13 reads “The young men bare the mill; The children stumbled under the wood.”; verse 15 reads “The joy of our heart is ceased; Our dance is turned into mourning.”. These establish the first and second answers respectively.",
-    "options" : [
-      "hanged; joy",
-      "stumbled; joy",
-      "joy; stumbled",
-      "stumbled; love"
-    ],
-    "prompt" : "Which pair completes BOTH passages in order? “The young men bare the mill; The children ______ under the wood.” (5:13); “The ______ of our heart is ceased; Our dance is turned into mourning.” (5:15, WEB)",
-    "reference" : "Lamentations 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "trueFalse",
-    "lesson" : "Lamentations 5:21 records: “Turn you us to you, Yahweh, and we shall be turned; Renew our days as of old.”",
-    "options" : [
-      "True",
-      "False"
-    ],
-    "prompt" : "Lamentations ends with a prayer for God to restore His people. (5:21)",
-    "reference" : "Lamentations 5",
-    "reviewed" : true,
-    "translation" : "Course"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "easy",
-    "format" : "multipleChoice",
-    "lesson" : "Lamentations 5:4 uses water: “We have drunken our water for money; Our wood is sold to us.”",
-    "options" : [
-      "wheat",
-      "water",
-      "corn",
-      "oil"
-    ],
-    "prompt" : "Which word completes “We have drunken our ______ for money; Our wood is sold to us.”? (5:4, WEB)",
-    "reference" : "Lamentations 5",
-    "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 2,
     "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "medium",
+    "chapter" : 2,
+    "difficulty" : "easy",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies lives: “We get our bread at the peril of our lives, Because of the sword of the wilderness.”",
+    "lesson" : "Scoffed. They clapped their hands and shook their heads.",
     "options" : [
-      "faces",
-      "eyes",
-      "lives",
-      "foxes"
+      "wept",
+      "prayed",
+      "scoffed",
+      "helped"
     ],
-    "prompt" : "Which detail belongs in this passage: “We get our bread at the peril of our ______, Because of the sword of the wilderness.”? (5:9, WEB)",
-    "reference" : "Lamentations 5",
+    "prompt" : "What did people passing by do when they saw Jerusalem? (2:15)",
+    "reference" : "Lamentations 2:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "hard",
-    "format" : "fillInBlank",
-    "lesson" : "The first passage reads “For the mountain of Zion, which is desolate: The foxes walk on it.”; the second reads “You, Yahweh, abide forever; Your throne is from generation to generation.”. Keeping the details with their own passages gives the stated order.",
-    "options" : [
-      "mountain abide"
-    ],
-    "prompt" : "Connect the two passages by supplying both missing terms: “For the ____ of Zion, which is desolate: The foxes walk on it.” (5:18); “You, Yahweh, forever; Your throne is from generation to generation.” (5:19, WEB)",
-    "reference" : "Lamentations 5",
-    "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 0,
-    "bookID" : "lamentations",
-    "chapter" : 5,
-    "difficulty" : "medium",
+    "chapter" : 2,
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “They ravished the women in Zion, The virgins in the cities of Judah.”",
+    "lesson" : "Their visions were false; they didn't expose sin to prevent the exile.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “They ravished the women in Zion, The virgins in the cities of Judah.” (5:11, WEB)",
-    "reference" : "Lamentations 5",
+    "prompt" : "The prophets bravely exposed the people's sin. (2:14)",
+    "reference" : "Lamentations 2:14",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "In grief, the best place to go is to God.",
+    "options" : [
+      "heart"
+    ],
+    "prompt" : "\"Pour out your ____ like water in the presence of the Lord.\" (2:19)",
+    "reference" : "Lamentations 2:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Beauty, \"the joy of the whole earth.\"",
+    "options" : [
+      "strength",
+      "wisdom",
+      "holiness",
+      "beauty"
+    ],
+    "prompt" : "Jerusalem had once been called the perfection of what? (2:15)",
+    "reference" : "Lamentations 2:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Fulfilled His word. What God warned about long before had come true.",
+    "options" : [
+      "fulfilled His word",
+      "forgotten them",
+      "changed His mind",
+      "fallen silent and gone far away"
+    ],
+    "prompt" : "The writer said the LORD had done what? (2:17)",
+    "reference" : "Lamentations 2:17",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Their bars were broken and the gates were buried.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The city gates had sunk into the ground. (2:9)",
+    "reference" : "Lamentations 2:9",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Jesus wept over the city, as the writer of Lamentations did.",
+    "options" : [
+      "John 2:1",
+      "Acts 15:12-21",
+      "Romans 15:13-14",
+      "Luke 19:43-44"
+    ],
+    "prompt" : "Where did Jesus predict that enemies would surround Jerusalem and tear it down?",
+    "reference" : "Lamentations 2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "lamentations",
+    "chapter" : 2,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Bread and wine. The writer's heart broke for the children most of all.",
+    "options" : [
+      "toys",
+      "water",
+      "bread and wine",
+      "a safe place to sleep"
+    ],
+    "prompt" : "In the famine, what did the children ask their mothers for? (2:12)",
+    "reference" : "Lamentations 2:12",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Every morning. Each day brings fresh mercy from God.",
+    "options" : [
+      "every year",
+      "on the Sabbath",
+      "at feasts",
+      "every morning"
+    ],
+    "prompt" : "God's compassions are new when? (3:23)",
+    "reference" : "Lamentations 3:23",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Hope can be quiet and patient.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The writer said it is good to wait quietly for the LORD's salvation. (3:26)",
+    "reference" : "Lamentations 3:26",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The writer found hope in the middle of the book's darkest grief.",
+    "options" : [
+      "faithfulness"
+    ],
+    "prompt" : "\"They are new every morning; great is your ____.\" (3:23)",
+    "reference" : "Lamentations 3:23",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "My portion. When everything was lost, God was still his share and treasure.",
+    "options" : [
+      "my portion",
+      "my judge",
+      "my enemy",
+      "my mighty king"
+    ],
+    "prompt" : "What did the writer call the LORD before saying \"therefore I will wait for him\"? (3:24)",
+    "reference" : "Lamentations 3:24",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "We aren't destroyed. \"We are not consumed, for his compassions never fail.\"",
+    "options" : [
+      "we never feel sad",
+      "we aren't destroyed",
+      "we never get sick",
+      "we never have to wait"
+    ],
+    "prompt" : "Because of the LORD's great love, what does not happen? (3:22)",
+    "reference" : "Lamentations 3:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "\"No one is cast off by the Lord forever.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The writer said the Lord casts people off forever. (3:31)",
+    "reference" : "Lamentations 3:31",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "It is a triple acrostic: three verses for each of the 22 Hebrew letters.",
+    "options" : [
+      "66",
+      "22",
+      "44",
+      "40"
+    ],
+    "prompt" : "How many verses does Lamentations 3 have?",
+    "reference" : "Lamentations 3",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "lamentations",
+    "chapter" : 3,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Looking honestly at ourselves is the first step back to God.",
+    "options" : [
+      "Romans 12:2",
+      "Galatians 6:2",
+      "2 Corinthians 13:5",
+      "1 Thessalonians 5:16"
+    ],
+    "prompt" : "\"Let us examine our ways and test them\" (3:40). Where does Paul say \"Examine yourselves\"?",
+    "reference" : "Lamentations 3:40",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "The gold. Jerusalem's beauty and glory had faded.",
+    "options" : [
+      "the gold",
+      "the sun",
+      "the temple lamps",
+      "the river"
+    ],
+    "prompt" : "What lost its luster at the start of the chapter? (4:1)",
+    "reference" : "Lamentations 4:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "\"Your punishment will end.\"",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The writer said Zion's punishment would never end. (4:22)",
+    "reference" : "Lamentations 4:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "easy",
+    "format" : "fillInBlank",
+    "lesson" : "The chapter ends with a ray of hope.",
+    "options" : [
+      "Zion"
+    ],
+    "prompt" : "\"Your punishment will end, Daughter ____.\" (4:22)",
+    "reference" : "Lamentations 4:22",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Clay pots, cheap and easily broken.",
+    "options" : [
+      "dust",
+      "old rags",
+      "dry leaves",
+      "clay pots"
+    ],
+    "prompt" : "The precious children, once worth their weight in gold, were now treated like what? (4:2)",
+    "reference" : "Lamentations 4:2",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Sodom, which was overthrown in a moment.",
+    "options" : [
+      "Nineveh",
+      "Babylon",
+      "Sodom",
+      "Jericho"
+    ],
+    "prompt" : "The punishment was called greater than that of which city? (4:6)",
+    "reference" : "Lamentations 4:6",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "Leaders who should have guided the people led them wrong.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The writer blamed the sins of the prophets and priests. (4:13)",
+    "reference" : "Lamentations 4:13",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "The king. The people had trusted their king, Zedekiah, to protect them.",
+    "options" : [
+      "the high priest",
+      "Jeremiah",
+      "the temple",
+      "the king"
+    ],
+    "prompt" : "Who is \"the LORD's anointed, our very life breath,\" caught in their traps? (4:20)",
+    "reference" : "Lamentations 4:20",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "lamentations",
+    "chapter" : 4,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Edom, which had cheered when Jerusalem fell.",
+    "options" : [
+      "Egypt",
+      "Moab",
+      "Edom",
+      "Assyria"
+    ],
+    "prompt" : "Which nation was told the cup of judgment would pass to it too? (4:21)",
+    "reference" : "Lamentations 4:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 3,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "Remember. \"Remember, LORD, what has happened to us.\"",
+    "options" : [
+      "forget",
+      "punish",
+      "leave",
+      "remember"
+    ],
+    "prompt" : "The last chapter begins by asking God to do what? (5:1)",
+    "reference" : "Lamentations 5:1",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "easy",
+    "format" : "trueFalse",
+    "lesson" : "Even basic things had become costly.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "The people now had to pay for their own water. (5:4)",
+    "reference" : "Lamentations 5:4",
+    "reviewed" : true,
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -643,13 +587,101 @@
     "chapter" : 5,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “Our inheritance is turned to strangers, Our houses to aliens.”",
+    "lesson" : "Only God can bring His people back.",
     "options" : [
-      "strangers"
+      "return"
     ],
-    "prompt" : "Complete the quotation: “Our inheritance is turned to ____, Our houses to aliens.” (5:2, WEB)",
+    "prompt" : "\"Restore us to yourself, LORD, that we may ____.\" (5:21)",
+    "reference" : "Lamentations 5:21",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "Jackals. The holy hill had become a wild place.",
+    "options" : [
+      "jackals",
+      "lions",
+      "bears",
+      "wild goats"
+    ],
+    "prompt" : "What animals prowled over desolate Mount Zion? (5:18)",
+    "reference" : "Lamentations 5:18",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "multipleChoice",
+    "lesson" : "It endures. \"You, LORD, reign forever.\" The city fell, but God did not.",
+    "options" : [
+      "it is far away",
+      "it endures",
+      "it has fallen",
+      "it is empty"
+    ],
+    "prompt" : "What did the writer say about God's throne? (5:19)",
+    "reference" : "Lamentations 5:19",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "It has 22 verses, but they don't follow the alphabet.",
+    "options" : [
+      "True",
+      "False"
+    ],
+    "prompt" : "Lamentations 5 is an alphabet acrostic like chapters 1 to 4.",
     "reference" : "Lamentations 5",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 1,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Lamentations prays for the reversal that Psalm 30 celebrates.",
+    "options" : [
+      "Psalm 1:3",
+      "Psalm 30:11",
+      "Psalm 46:1",
+      "Psalm 100:1"
+    ],
+    "prompt" : "\"Our dancing has turned to mourning\" (5:15). Which psalm says God turned mourning into dancing?",
+    "reference" : "Lamentations 5:15",
+    "reviewed" : true,
+    "translation" : ""
+  },
+  {
+    "answer" : 0,
+    "bookID" : "lamentations",
+    "chapter" : 5,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "Repeat verse 21, so the reading ends with hope: \"Restore us to yourself, LORD.\"",
+    "options" : [
+      "repeat verse 21",
+      "skip it",
+      "sing it as a loud song",
+      "whisper it"
+    ],
+    "prompt" : "The book ends with a hard question (5:22). What do Jewish readers often do when reading it aloud?",
+    "reference" : "Lamentations 5:22",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]

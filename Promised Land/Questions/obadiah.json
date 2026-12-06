@@ -1,34 +1,37 @@
 [
   {
-    "answer" : 0,
+    "answer" : 1,
     "bookID" : "obadiah",
     "chapter" : 1,
-    "difficulty" : "medium",
-    "format" : "fillInBlank",
-    "lesson" : "The wording is “… The men who were at peace with you have deceived you, and prevailed against you. Friends who eat your bread lay a snare under you. There …” The missing terms belong in that order.",
+    "difficulty" : "easy",
+    "format" : "multipleChoice",
+    "lesson" : "",
     "options" : [
-      "peace bread"
+      "Moab",
+      "Edom",
+      "Egypt",
+      "Assyria"
     ],
-    "prompt" : "Supply the missing words in order: “… The men who were at ____ with you have deceived you, and prevailed against you. Friends who eat your lay a snare under you. There …” (1:7, WEB)",
-    "reference" : "Obadiah 1",
+    "prompt" : "Obadiah's message is about which nation? (1:1)",
+    "reference" : "Obadiah 1:1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 1,
     "bookID" : "obadiah",
     "chapter" : 1,
-    "difficulty" : "medium",
+    "difficulty" : "easy",
     "format" : "trueFalse",
-    "lesson" : "The actual wording is “… day that you stood on the other side, in the day that strangers carried away his substance, and foreigners entered into his gates, and cast lots …” It says strangers, not let's.",
+    "lesson" : "It's the shortest, only 21 verses.",
     "options" : [
       "True",
       "False"
     ],
-    "prompt" : "The following quotation matches the cited verse: “… day that you stood on the other side, in the day that let's carried away his substance, and foreigners entered into his gates, and cast lots …” (1:11, WEB)",
+    "prompt" : "Obadiah is one of the longest books of the Old Testament.",
     "reference" : "Obadiah 1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
@@ -36,50 +39,32 @@
     "chapter" : 1,
     "difficulty" : "easy",
     "format" : "fillInBlank",
-    "lesson" : "The cited words are “The vision of Obadiah. This is what the Lord Yahweh says about Edom. We have heard news from Yahweh, and an ambassador is sent among the …”",
+    "lesson" : "What Edom did would come back on Edom.",
     "options" : [
-      "Obadiah"
+      "done"
     ],
-    "prompt" : "Complete the quotation: “The vision of ____. This is what the Lord Yahweh says about Edom. We have heard news from Yahweh, and an ambassador is sent among the …” (1:1, WEB)",
-    "reference" : "Obadiah 1",
+    "prompt" : "\"As you have ____, it will be done to you.\" (1:15)",
+    "reference" : "Obadiah 1:15",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
-    "answer" : 2,
+    "answer" : 3,
     "bookID" : "obadiah",
     "chapter" : 1,
-    "difficulty" : "easy",
+    "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "Obadiah 1:5 uses night: “If thieves came to you, if robbers by night-- oh, what disaster awaits you--wouldn't they only steal until they had enough? If grape pickers came to …”",
+    "lesson" : "Among the stars. \"From there I will bring you down.\"",
     "options" : [
-      "day",
-      "west",
-      "night",
-      "east"
+      "in the forest",
+      "by the shore of the sea",
+      "in caves",
+      "among the stars"
     ],
-    "prompt" : "Which word completes “If thieves came to you, if robbers by ______-- oh, what disaster awaits you--wouldn't they only steal until they had enough? If grape pickers came to …”? (1:5, WEB)",
-    "reference" : "Obadiah 1",
+    "prompt" : "Edom was so proud it was as if it made its nest where? (1:4)",
+    "reference" : "Obadiah 1:4",
     "reviewed" : true,
-    "translation" : "WEB"
-  },
-  {
-    "answer" : 1,
-    "bookID" : "obadiah",
-    "chapter" : 1,
-    "difficulty" : "hard",
-    "format" : "multipleChoice",
-    "lesson" : "The oracle condemns violence, gloating, looting and blocking fugitives. Kinship increases the seriousness of the betrayal.",
-    "options" : [
-      "Judah is suffering no crisis at all.",
-      "Edom acts against a brother people in their day of disaster.",
-      "The oracle praises looting.",
-      "Edom gives refuge to every fugitive."
-    ],
-    "prompt" : "What makes Edom's treatment of Judah especially culpable in the oracle? (1:10-14)",
-    "reference" : "Obadiah 1",
-    "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
     "answer" : 2,
@@ -87,49 +72,68 @@
     "chapter" : 1,
     "difficulty" : "medium",
     "format" : "multipleChoice",
-    "lesson" : "The passage specifies Esau: “… wise men out of Edom, and understanding out of the mountain of Esau?”",
+    "lesson" : "Pride. \"The pride of your heart has deceived you.\"",
     "options" : [
-      "Gomer",
-      "Zophar",
-      "Esau",
-      "Hannah"
+      "fear",
+      "idols",
+      "pride",
+      "Egypt"
     ],
-    "prompt" : "Which detail belongs in this passage: “… wise men out of Edom, and understanding out of the mountain of ______?”? (1:8, WEB)",
-    "reference" : "Obadiah 1",
+    "prompt" : "What deceived Edom? (1:3)",
+    "reference" : "Obadiah 1:3",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
   },
   {
     "answer" : 0,
     "bookID" : "obadiah",
     "chapter" : 1,
-    "difficulty" : "easy",
-    "format" : "fillInBlank",
-    "lesson" : "Obadiah 1:3 records: “The pride of your heart has deceived you, you who dwell in the clefts of the rock, whose habitation is high, who says in his heart, 'Who will bring me down to the ground?'”",
+    "difficulty" : "medium",
+    "format" : "trueFalse",
+    "lesson" : "God said it should not have.",
     "options" : [
-      "rock"
+      "True",
+      "False"
     ],
-    "prompt" : "In this paraphrase, obadiah said Edom's pride had deceived him, because he dwelt in the clefts of the ____. (1:3)",
-    "reference" : "Obadiah 1",
+    "prompt" : "Edom gloated when its brother Judah was in trouble. (1:12)",
+    "reference" : "Obadiah 1:12",
     "reviewed" : true,
-    "translation" : "Course"
+    "translation" : ""
   },
   {
-    "answer" : 1,
+    "answer" : 2,
     "bookID" : "obadiah",
     "chapter" : 1,
     "difficulty" : "hard",
     "format" : "multipleChoice",
-    "lesson" : "Verse 12 reads “… the day of his disaster, and don't rejoice over the children of Judah in the day of their destruction. Don't speak proudly in the day of …”; verse 16 reads “… as you have drunk on my holy mountain, so will all the nations drink continually. Yes, they will drink, swallow down, and will be as though …”. These establish the first and second answers respectively.",
+    "lesson" : "Genesis 25:23, before the twins were born.",
     "options" : [
-      "nations; Judah",
-      "Judah; nations",
-      "Judah; grapes",
-      "Jacob; nations"
+      "Genesis 12:1",
+      "Exodus 3:14",
+      "Genesis 25:23",
+      "Numbers 20:21"
     ],
-    "prompt" : "Which pair completes BOTH passages in order? “… the day of his disaster, and don't rejoice over the children of ______ in the day of their destruction. Don't speak proudly in the day of …” (1:12); “… as you have drunk on my holy mountain, so will all the ______ drink continually. Yes, they will drink, swallow down, and will be as though …” (1:16, WEB)",
+    "prompt" : "Edom came from Esau and Israel from Jacob. Where is their rivalry first told?",
     "reference" : "Obadiah 1",
     "reviewed" : true,
-    "translation" : "WEB"
+    "translation" : ""
+  },
+  {
+    "answer" : 2,
+    "bookID" : "obadiah",
+    "chapter" : 1,
+    "difficulty" : "hard",
+    "format" : "multipleChoice",
+    "lesson" : "God rules: \"The kingdom will be the LORD's.\"",
+    "options" : [
+      "Edom rules",
+      "Babylon rules",
+      "God rules",
+      "no one rules"
+    ],
+    "prompt" : "How does Obadiah end? (1:21)",
+    "reference" : "Obadiah 1:21",
+    "reviewed" : true,
+    "translation" : ""
   }
 ]
