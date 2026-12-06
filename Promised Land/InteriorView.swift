@@ -37,7 +37,7 @@ struct InteriorView: View {
     private var landmark: Landmark? { WorldData.landmark(bookID: bookID) }
 
     /// Reads per chapter.
-    private var counts: [Int: Int] { Dictionary(reads.map { ($0.chapterNumber, 1) }, uniquingKeysWith: +) }
+    private var counts: [Int: Int] { Dictionary(DailyReadRule.counted(reads).map { ($0.chapterNumber, 1) }, uniquingKeysWith: +) }
 
     var body: some View {
         NavigationStack {
@@ -133,7 +133,7 @@ struct InteriorView: View {
     }
 
     /// Checked reads of this book (the ones that build).
-    private var totalChecked: Int { reads.filter(\.checked).count }
+    private var totalChecked: Int { DailyReadRule.counted(reads.filter(\.checked)).count }
 
     // MARK: Chapters
 

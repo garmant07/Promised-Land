@@ -544,7 +544,7 @@ struct SeededGenerator: RandomNumberGenerator {
 @MainActor
 struct CrownTests {
     func reads(_ book: String, _ chapters: ClosedRange<Int>, times: Int) -> [ChapterRead] {
-        (0..<times).flatMap { _ in chapters.map { ChapterRead(bookID: book, chapterNumber: $0) } }
+        (0..<times).flatMap { day in chapters.map { ChapterRead(bookID: book, chapterNumber: $0, date: Date.now.addingTimeInterval(Double(day - times) * 86_400)) } }
     }
 
     @Test("The first full read earns no crown; each further full reread earns one")

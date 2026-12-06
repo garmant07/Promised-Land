@@ -119,14 +119,15 @@ struct ObjectInsight {
         let relevant = subject.isBookLevel ? bookReads : bookReads.filter { subject.chapters.contains($0.chapterNumber) }
         let year = calendar.component(.year, from: now)
 
-        insight.totalReads = relevant.count
-        insight.readsThisYear = relevant.filter { calendar.component(.year, from: $0.date) == year }.count
+        let counted = DailyReadRule.counted(relevant, calendar: calendar)
+        insight.totalReads = counted.count
+        insight.readsThisYear = counted.filter { calendar.component(.year, from: $0.date) == year }.count
         insight.firstRead = relevant.map(\.date).min()
         insight.lastRead = relevant.map(\.date).max()
         insight.chaptersRead = Set(bookReads.map(\.chapterNumber)).count
         if !subject.isBookLevel, !relevant.isEmpty {
             let distinct = Set(relevant.map(\.chapterNumber)).count
-            insight.depth = min(5, 1 + relevant.count - distinct)
+            insight.depth = min(5, 1 + counted.count - distinct)
         }
 
         if let latest = quizzes.filter({ $0.bookID == subject.bookID }).max(by: { $0.date < $1.date }) {

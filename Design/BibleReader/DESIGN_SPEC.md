@@ -200,6 +200,9 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 | 4 | Golden grain | `#C9932E` | — |
 | 5+ | Harvest | `#8A3B1E` | `#E9764A` |
 
+Text on tiles is dark ink, except Harvest (`#FFF3E6`) and unread tiles on brown screens (`#FBEFE2`).
+Growing uses `#1A1008` (white failed contrast; changed in stage 30).
+
 - **Book page, rereading** (`RereadBook`): once any chapter of the book has been read on 2+ days, the
   book page's progress bar is replaced by **Your field** (every chapter as a tile, tap to read it, legend),
   the crown line ("Crown: read every chapter twice · 6/50", from `minimumReads`/`crownsEarned`) and **Who
@@ -251,6 +254,20 @@ The rules in `ReadingGate.swift` and `NOTES.md` stay in charge (timer, Strict mo
 
 ## 10. Translations
 
-- Built in and offline: **ASV, KJV, BSB**. NIV, NLT, CSB stay on API.Bible as today.
-- Every chapter ends with the translation's notice (already defined for each translation).
-- Verses quoted anywhere in the reader (book pages, share cards) use the selected translation.
+- **Built in and offline:** ASV, KJV, BSB (public domain).
+- **Online:** ESV (Crossway's ESV API) and NIV, NLT, CSB (API.Bible). Used under the publishers' free
+  **non-commercial** terms while Promised Land is free (Rome, 5 Dec 2026). Before any ads, subscriptions, in-app
+  purchases or a price, the licences must be upgraded (Crossway for ESV, Biblica for NIV, API.Bible Pro for NLT
+  and CSB) — this is in NOTES "Before monetizing".
+- **Picker** (`Translations`): two groups, "Built in · works offline" and "Online · recent chapters work
+  offline", each row with abbreviation, name and publisher; the selected one ticked. Opened from the translation
+  chip, Text layout's Translation row and Go to.
+- **Offline** (`Offline`): an online translation without a saved copy falls back to the built-in ASV with the
+  banner; reading still counts.
+- **Saved copies:** API.Bible chapters are cached and refreshed at least every 30 days (existing rule). ESV keeps
+  **at most 500 verses** on the phone (oldest removed first), per Crossway's terms.
+- **Notices:** every chapter ends with the translation's copyright line. For ESV it includes "ESV" and a tappable
+  link to esv.org; the full ESV, NIV, NLT and CSB notices are listed in Settings → About. Any quoted verse elsewhere
+  (book page Look for, share card, wrong-answer box) shows the translation abbreviation next to it.
+- Verses quoted anywhere in the reader use the selected translation. Formatting (paragraphs, poetry, headings)
+  comes from each service where it provides it; otherwise plain verse paragraphs.

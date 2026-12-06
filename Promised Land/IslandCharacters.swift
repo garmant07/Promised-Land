@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 /// A character whose journey is complete, strolling on the island near their story's buildings.
 struct IslandCharacter: Identifiable, Equatable {
@@ -108,9 +109,13 @@ struct CharacterUnlockView: View {
     @State private var appeared = Date.now
     @State private var revealed = false
 
+    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
+    @State private var showsLook = false
+    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+
     var body: some View {
         ZStack {
-            Color.cream.ignoresSafeArea()
+            theme.characterPage.ignoresSafeArea()
             if journey.rarity == .legendary {
                 RadialGradient(colors: [Earthy.gold.opacity(revealed ? 0.45 : 0), .clear], center: .center, startRadius: 10, endRadius: 360)
                     .ignoresSafeArea()
@@ -118,43 +123,50 @@ struct CharacterUnlockView: View {
             if !reduceMotion {
                 Confetti(start: appeared, count: journey.rarity == .common ? 18 : journey.rarity == .rare ? 70 : 110,
                          golden: journey.rarity == .legendary)
-                    .ignoresSafeArea()
-                    .allowsHitTesting(false)
+                    .ignoresSafeArea().allowsHitTesting(false)
             }
-            VStack(spacing: 14) {
-                Spacer(minLength: 10)
-                RarityBadge(rarity: journey.rarity).scaleEffect(1.4)
-                CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
-                    .frame(width: 170, height: 220)
-                    .scaleEffect(revealed ? 1 : 0.6)
-                    .opacity(revealed ? 1 : 0)
-                Text("\(journey.name) has come to your island")
-                    .font(.serifTitle(.title))
-                    .foregroundStyle(Color.bodyText)
-                    .multilineTextAlignment(.center)
-                if journey.reviewed || ContentGate.showsDrafts {
-                    Text("\u{201C}\(journey.unlockLine)\u{201D}")
-                        .font(.body).italic()
-                        .foregroundStyle(Color.secondaryText)
-                        .multilineTextAlignment(.center)
-                    HStack(spacing: 6) {
-                        Text(journey.unlockReference).font(.footnote).foregroundStyle(Color.secondaryText)
-                        DraftBadge(item: journey)
+            ScrollView {
+                VStack(spacing: 14) {
+                    Text("YOU FINISHED \(journey.title.uppercased())")
+                        .font(ReaderFonts.ui(13, weight: .semibold)).tracking(1.6).foregroundStyle(theme.milestoneSecondary)
+                    CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
+                        .frame(width: 170, height: 220)
+                        .background {
+                            Circle().fill(theme.finishChip).frame(width: 220, height: 220)
+                                .overlay { Circle().stroke(theme.finishChip.opacity(0.5), lineWidth: 30).padding(-15) }
+                        }
+                        .scaleEffect(revealed ? 1 : 0.6).opacity(revealed ? 1 : 0)
+                    Text("\(journey.name) joins your island")
+                        .font(ReaderFonts.ui(38, weight: .black)).multilineTextAlignment(.center)
+                    Text(journey.rarity.title).font(ReaderFonts.ui(13, weight: .black)).tracking(1)
+                        .padding(.horizontal, 14).padding(.vertical, 7).background(theme.finishChip, in: Capsule())
+                    if journey.reviewed || ContentGate.showsDrafts {
+                        VStack(spacing: 8) {
+                            Text(journey.unlockLine).font(ReaderFonts.bible(16, choice: .serif)).lineSpacing(6)
+                            HStack(spacing: 6) {
+                                Text(journey.unlockReference).font(ReaderFonts.ui(13, weight: .black))
+                                DraftBadge(item: journey)
+                            }
+                        }.multilineTextAlignment(.center).foregroundStyle(Color(hex: ReaderTheme.quoteInkHex))
+                            .padding(18).frame(maxWidth: .infinity)
+                            .background(Color(hex: ReaderTheme.quotePaperHex), in: RoundedRectangle(cornerRadius: 22))
                     }
-                }
-                Text("You finished \(journey.title.lowercased().replacingOccurrences(of: journey.name.lowercased(), with: journey.name)).")
-                    .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
-                Spacer(minLength: 10)
-                Button("View journey") { dismiss(); onView() }
-                    .buttonStyle(PrimaryButtonStyle())
-                Button("Back to the island") { dismiss() }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.primaryBrown)
-                    .frame(minHeight: 44)
-            }
-            .padding(24)
+                    Spacer(minLength: 26)
+                    Button("Meet \(journey.name) on my island") { dismiss() }
+                        .buttonStyle(FinishActionStyle(theme: theme, onBrown: true))
+                    HStack(spacing: 10) {
+                        Button("View journey") { dismiss(); onView() }
+                            .buttonStyle(FinishActionStyle(theme: theme, outlined: true, onBrown: true))
+                        Button("Try their look") { showsLook = true }
+                            .buttonStyle(FinishActionStyle(theme: theme, outlined: true, onBrown: true))
+                    }
+                }.padding(.horizontal, 24).padding(.top, 40).padding(.bottom, 24)
+            }.scrollIndicators(.hidden)
         }
+        .foregroundStyle(theme.finishInk)
+        .preferredColorScheme(.dark)
+        .sheet(isPresented: $showsLook) { CharacterLookPreview(journey: journey) }
+
         .onAppear {
             // Legendary characters are revealed slowly and reverently.
             withAnimation(.easeOut(duration: reduceMotion ? 0 : journey.rarity == .legendary ? 1.6 : 0.6)) { revealed = true }
@@ -190,5 +202,34 @@ private struct Confetti: View {
                 }
             }
         }
+    }
+}
+
+struct CharacterLookPreview: View {
+    let journey: CharacterJourney
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 24) {
+                CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
+                    .frame(width: 170, height: 240)
+                Text("\(journey.name)'s look").font(.title.bold())
+                Button("Use this look") {
+                    AvatarProfile.ensure(in: context).apply(AvatarPresets.config(for: journey.characterId))
+                    try? context.save()
+                    dismiss()
+                }.buttonStyle(PrimaryButtonStyle())
+                Button("Keep my look") { dismiss() }.frame(minHeight: 44)
+            }.padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
+                .foregroundStyle(Color.bodyText).background(Color.cream.ignoresSafeArea())
+        }
+        .preferredColorScheme(.light)
+    }
+}
+
+#Preview("Character joins") {
+    if let journey = CharacterJourneys.all.first {
+        CharacterUnlockView(journey: journey, onView: {})
     }
 }

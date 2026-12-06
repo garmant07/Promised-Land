@@ -70,6 +70,7 @@ struct ContinuousReaderView<Footer: View>: View {
     let text: ChapterText
     let session: ReadingSession
     let isRead: (Int) -> Bool
+    var readCount: (Int) -> Int = { _ in 0 }
     @Binding var isCovered: Bool
     let isOfflineFallback: Bool
     let retry: () -> Void
@@ -211,7 +212,7 @@ struct ContinuousReaderView<Footer: View>: View {
         .foregroundStyle(theme.text)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showsChapters) {
-            ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead) { route in
+            ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount) { route in
                 showsChapters = false
                 navigate(route)
             }
@@ -346,7 +347,14 @@ struct ContinuousReaderView<Footer: View>: View {
     private var readerHeading: some View {
         VStack(spacing: 14) {
             TranslationMenu(readerTheme: theme)
+            if readCount(text.chapter) > 0 { RereadReaderNote(count: readCount(text.chapter), theme: theme) }
             Text(title).font(ReaderFonts.ui(42, weight: .black)).frame(maxWidth: .infinity)
+            if readCount(text.chapter) > 0 {
+                Text("**Fresh eyes.** Look for one thing you missed last time.")
+                    .font(ReaderFonts.ui(16)).foregroundStyle(Color(hex: theme.freshInkHex))
+                    .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(hex: theme.freshFillHex), in: RoundedRectangle(cornerRadius: 20))
+            }
             if let title = text.title, !title.isEmpty {
                 Text(title).font(ReaderFonts.bible(textSize - 2, choice: fontChoice, italic: true)).foregroundStyle(theme.secondary).multilineTextAlignment(.center)
             }
@@ -412,7 +420,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 }
                 Spacer()
                 ReaderProgressPill(theme: theme, verse: visibleVerse, total: text.verses.count,
-                                   wordsLeft: text.verses.filter { $0.number >= visibleVerse }.reduce(0) { $0 + ReadingGate.words([$1]) })
+                                   readCount: readCount(text.chapter), wordsLeft: text.verses.filter { $0.number >= visibleVerse }.reduce(0) { $0 + ReadingGate.words([$1]) })
                     .padding(.horizontal, 16).padding(.bottom, 8)
             }
         }
@@ -904,7 +912,7 @@ final class DropCapTextView: UIView {
 // MARK: - Bottom pill
 
 private struct ReaderProgressPill: View {
-    let theme: ReaderTheme; let verse: Int; let total: Int; let wordsLeft: Int
+    let theme: ReaderTheme; let verse: Int; let total: Int; let readCount: Int; let wordsLeft: Int
     var body: some View {
         HStack(spacing: 12) {
             ZStack { Circle().stroke(theme.secondary.opacity(0.35), lineWidth: 5); Circle().trim(from: 0, to: min(1, Double(verse) / Double(max(1, total)))).stroke(Color(hex: "E9A23B"), style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)) }.frame(width: 38, height: 38)
@@ -913,6 +921,14 @@ private struct ReaderProgressPill: View {
                 Text("about \(max(1, Int(ceil(Double(wordsLeft) / ReadingGate.wordsPerMinute)))) min left").font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary)
             }
             Spacer()
+            if readCount > 0 {
+                HStack(spacing: 6) {
+                    SeedTile(chapter: 0, count: readCount, size: 24, showsNumber: false)
+                    Image(systemName: "arrow.right").font(.system(size: 12))
+                    SeedTile(chapter: 0, count: readCount + 1, size: 28, showsNumber: false)
+                }.accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Next level: \(SeedToHarvest(count: readCount + 1).title)")
+            }
         }.padding(.horizontal, 20).frame(height: 66).background(theme.card, in: Capsule())
     }
 }
@@ -1154,10 +1170,11 @@ enum ReaderLayoutPreview {
 
 /// One sheet for getting around: the chapter grid first, Go to (every book) behind All books.
 /// Choosing anything hands the route back to the reader, which swaps its text in place.
-private struct ReaderNavigatorSheet: View {
+struct ReaderNavigatorSheet: View {
     let book: Book
     let chapter: Int
     let isRead: (Int) -> Bool
+    var readCount: (Int) -> Int = { _ in 0 }
     let navigate: (ReaderRoute) -> Void
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var showsAllBooks = false
@@ -1169,7 +1186,7 @@ private struct ReaderNavigatorSheet: View {
             if showsAllBooks {
                 GoToView(currentBook: book, currentChapter: chapter, theme: theme, navigate: navigate)
             } else {
-                ChapterGridView(book: book, chapter: chapter, theme: theme, isRead: isRead, navigate: navigate) {
+                ChapterGridView(book: book, chapter: chapter, theme: theme, isRead: isRead, readCount: readCount, navigate: navigate) {
                     withAnimation(.easeInOut(duration: 0.25)) { showsAllBooks = true; detent = .large }
                 }
             }
@@ -1187,7 +1204,7 @@ private struct ReaderNavigatorSheet: View {
 }
 
 private struct ChapterGridView: View {
-    let book: Book; let chapter: Int; let theme: ReaderTheme; let isRead: (Int) -> Bool
+    let book: Book; let chapter: Int; let theme: ReaderTheme; let isRead: (Int) -> Bool; let readCount: (Int) -> Int
     let navigate: (ReaderRoute) -> Void
     let allBooks: () -> Void
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 6)
@@ -1208,7 +1225,7 @@ private struct ChapterGridView: View {
                 .padding(.top, 16)
                 LazyVGrid(columns: columns, spacing: 8) {
                     ForEach(book.chapterNumbers, id: \.self) { number in
-                        ChapterTile(number: number, read: isRead(number), current: number == chapter, ring: 3) {
+                        ChapterTile(number: number, count: readCount(number), current: number == chapter, ring: 3) {
                             navigate(ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: number)))
                         }
                     }
@@ -1222,22 +1239,19 @@ private struct ChapterGridView: View {
 
 /// A chapter tile: unread or read colour (stage 30 adds the Seed to Harvest levels), ringed when current.
 private struct ChapterTile: View {
-    let number: Int; let read: Bool; let current: Bool; let ring: CGFloat; let action: () -> Void
+    let number: Int; let count: Int; let current: Bool; let ring: CGFloat; let action: () -> Void
     var body: some View {
         Button(action: action) {
-            Text("\(number)").font(ReaderFonts.ui(15, weight: .black)).foregroundStyle(Color(hex: ReaderTheme.tileInkHex))
-                .frame(maxWidth: .infinity, minHeight: 46)
-                .background(Color(hex: read ? ReaderTheme.tileReadHex : ReaderTheme.tileUnreadHex), in: RoundedRectangle(cornerRadius: 14))
+            SeedTile(chapter: number, count: count)
+                .frame(maxWidth: .infinity)
                 .overlay {
                     if current {
                         RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: ReaderTheme.tileInkHex), lineWidth: ring)
-                    } else if !read {
-                        RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: ReaderTheme.tileBorderHex), lineWidth: 1)
                     }
                 }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Chapter \(number), \(current ? "reading now, " : "")\(read ? "read" : "unread")")
+        .accessibilityValue(current ? "Reading now" : "")
     }
 }
 
@@ -1312,12 +1326,17 @@ struct GoToView: View {
         _expandedBookID = State(initialValue: currentBook.id)
     }
 
+    private var chapterCounts: [String: [Int: Int]] {
+        DailyReadRule.counted(reads).reduce(into: [:]) { $0[$1.bookID, default: [:]][$1.chapterNumber, default: 0] += 1 }
+    }
+
     private var readChapters: [String: Set<Int>] {
         reads.reduce(into: [:]) { $0[$1.bookID, default: []].insert($1.chapterNumber) }
     }
 
     var body: some View {
         let read = readChapters
+        let counts = chapterCounts
         ScrollViewReader { proxy in
           VStack(spacing: 0) {
             // The title, field and testament switch stay put; the books scroll beneath them.
@@ -1360,7 +1379,7 @@ struct GoToView: View {
                         .padding(.horizontal, 4).padding(.top, 20).padding(.bottom, 10)
                         .id("section-\(section.id)")
                         ForEach(section.books) { book in
-                            BookJumpRow(book: book, read: read[book.id] ?? [], current: book.id == currentBook.id ? currentChapter : nil,
+                            BookJumpRow(book: book, read: read[book.id] ?? [], counts: counts[book.id] ?? [:], current: book.id == currentBook.id ? currentChapter : nil,
                                         expanded: expandedBookID == book.id, theme: theme,
                                         toggle: {
                                             withAnimation(.easeInOut(duration: 0.2)) { expandedBookID = expandedBookID == book.id ? nil : book.id }
@@ -1410,7 +1429,7 @@ struct GoToView: View {
 }
 
 private struct BookJumpRow: View {
-    let book: Book; let read: Set<Int>; let current: Int?; let expanded: Bool; let theme: ReaderTheme
+    let book: Book; let read: Set<Int>; let counts: [Int: Int]; let current: Int?; let expanded: Bool; let theme: ReaderTheme
     let toggle: () -> Void
     let navigate: (ReaderRoute) -> Void
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 6)
@@ -1435,7 +1454,7 @@ private struct BookJumpRow: View {
                 .accessibilityHint("Hides the chapters")
                 LazyVGrid(columns: columns, spacing: 8) {
                     ForEach(book.chapterNumbers, id: \.self) { chapter in
-                        ChapterTile(number: chapter, read: read.contains(chapter), current: chapter == current, ring: 2) {
+                        ChapterTile(number: chapter, count: counts[chapter] ?? 0, current: chapter == current, ring: 2) {
                             navigate(ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter)))
                         }
                     }

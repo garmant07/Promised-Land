@@ -31,9 +31,6 @@ enum UnlockNotices {
             let item = island.items[index]
             let name = PlaceData.spec(for: bookID).name
             if item.progress >= item.total {
-                out.append(UnlockNotice(id: "built:\(bookID)", title: "\(name) is complete",
-                                        detail: "You finished \(book.name). Villagers are moving in.",
-                                        symbol: "building.columns.fill", itemIndex: index))
                 if item.level >= 2 {
                     for level in 2...item.level {
                         out.append(UnlockNotice(id: "floor:\(bookID):\(level)", title: "\(name) grows richer",

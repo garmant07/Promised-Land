@@ -57,6 +57,7 @@ struct LibraryHubView: View {
                 }
             }
         }
+        .environment(\.focusReadPlace, FocusReadPlaceAction(action: onFocusPlace))
         .environment(\.closeReading, CloseReadingAction(action: onClose))
         .environment(\.readerExit, CloseReadingAction(action: onClose))
     }

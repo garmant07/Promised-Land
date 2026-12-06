@@ -463,18 +463,20 @@ struct ReadTally {
     var founded: [String: Date] = [:]
     var completed: [String: Date] = [:]
 
-    init(chapters: [(book: String, chapter: Int, date: Date)], unchecked: [(book: String, chapter: Int)]) {
+    init(chapters: [(book: String, chapter: Int, date: Date)], unchecked: [(book: String, chapter: Int)],
+         dailyRuleStart: Date = DailyReadRule.firstRun) {
         var waiting: [String: Int] = [:]
         for u in unchecked { waiting["\(u.book)#\(u.chapter)", default: 0] += 1 }
         var seen: [String: Set<Int>] = [:]
         var forestSeen: Set<String> = []
         let order = Dictionary(uniqueKeysWithValues: BibleCatalog.books.enumerated().map { ($1.id, $0) })
+        var eligible: [(book: String, chapter: Int, date: Date)] = []
         for read in chapters.sorted(by: { ($0.date, order[$0.book] ?? 0, $0.chapter) < ($1.date, order[$1.book] ?? 0, $1.chapter) }) {
             guard let book = BibleCatalog.book(id: read.book), book.chapterNumbers.contains(read.chapter) else { continue }
             let key = "\(read.book)#\(read.chapter)"
             // The newest reads of a chapter are the unchecked ones; skip that many from the end.
             if let w = waiting[key], w > 0, isAmongLatest(read, unchecked: w, in: chapters) { continue }
-            total[read.book, default: 0] += 1
+            eligible.append(read)
             if seen[read.book, default: []].insert(read.chapter).inserted {
                 if founded[read.book] == nil { founded[read.book] = read.date; booksInOrder.append(read.book) }
                 if seen[read.book]!.count == book.chapterCount { completed[read.book] = read.date }
@@ -482,6 +484,10 @@ struct ReadTally {
             if ForestData.entry(read.book, read.chapter) != nil, forestSeen.insert(key).inserted {
                 forestChapters.append((read.book, read.chapter))
             }
+        }
+        for read in DailyReadRule.counted(eligible, since: dailyRuleStart, book: { $0.book },
+                                          chapter: { $0.chapter }, date: { $0.date }) {
+            total[read.book, default: 0] += 1
         }
         distinct = seen.mapValues(\.count)
     }

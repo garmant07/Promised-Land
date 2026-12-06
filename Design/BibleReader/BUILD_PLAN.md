@@ -1,6 +1,6 @@
 # Bible Reader — Build Plan
 
-Eight stages. Each stage is one branch and one merge, so any stage can be undone on its own.
+Nine stages. Each stage is one branch and one merge, so any stage can be undone on its own.
 Stage numbers continue from the app's earlier stages (last was 25).
 
 ## How every stage runs
@@ -25,9 +25,10 @@ Stage numbers continue from the app's earlier stages (last was 25).
 | 28 | `stage-28-library-book-pages` | Library in the new look; a book opening page for all 66 books from `BookOverviews.json` (key verse in the selected translation); Genesis illustration with a placeholder for the rest; Welcome back. | `Library`, `Genesis`, `PolishResume` |
 | 29 | `stage-29-finish-chapter` | New end of chapter: Hold to finish in the pill, 3 questions, missed answer, first-read celebration, hand-off to the island reveal, Next chapter. Gate rules unchanged. | `PolishEnd`, `Reflection`, `Missed`, `Complete` |
 | 30 | `stage-30-rereads` | Reread counting (once per chapter per day), richness and crown progress (no volumes), Seed to Harvest tile colours everywhere, reread screens, book finished, character unlock hand-off. Starts with an investigation of how reads are stored today. | `ColorIdeas` (Seed to Harvest), `RereadBook`, `RereadReader`, `RereadEnd`, `BookDone`, `CharacterUnlock` |
-| 31 | `stage-31-verse-actions` | Press-and-hold verse menu, Marker highlights with the theme rule, highlight picker with custom colours, copy, note, share card. New stored data (highlights) needs a new schema version and a migration test. | `VerseMenu`, `HlMarker`, `HlPicker`, `ShareCard` |
-| 32 | `stage-32-search` | Word search in Go to, results, no results, first-time tips. (Go to and reference jumping moved into stage 27.) | `Jump`, `SearchResults`, `NoResults`, `FirstTips` |
-| 33 | `stage-33-reader-polish` | Full pass on a real iPhone: all three themes on every screen, Dynamic Type, VoiceOver, Reduce Motion, speed on long chapters (Psalm 119), memory. Fixes only. | All |
+| 31 | `stage-31-online-translations` | **ESV, NIV, NLT and CSB**, online, under free non-commercial terms: ESV through Crossway's ESV API, the other three through the existing API.Bible service. Formatted text in the new reader, the translation picker, offline fallback to ASV, saved-copy rules (API.Bible 30-day refresh; ESV at most 500 verses), copyright notices and the esv.org link. Reuses Prayerfully's working services. | `Translations`, `Offline`, `FmtSettings` |
+| 32 | `stage-32-verse-actions` | Press-and-hold verse menu, Marker highlights with the theme rule, highlight picker with custom colours, copy, note, share card. New stored data (highlights) needs a new schema version and a migration test. | `VerseMenu`, `HlMarker`, `HlPicker`, `ShareCard` |
+| 33 | `stage-33-search` | Word search in Go to, results, no results, first-time tips. | `Jump`, `SearchResults`, `NoResults`, `FirstTips` |
+| 34 | `stage-34-reader-polish` | Full pass on a real iPhone: all three themes on every screen, Dynamic Type, VoiceOver, Reduce Motion, speed on long chapters (Psalm 119), memory. Also: the island strip above reading pushed inside other sheets (journey map, Insight Card, profile journey); quiz quotes labelled WEB while reading ASV; bundle the prophet art once Tyler confirms. Fixes only. | All |
 
 ## Things Rome provides along the way
 
@@ -35,4 +36,5 @@ Stage numbers continue from the app's earlier stages (last was 25).
   will say exactly which files if it can't download them).
 - Before stage 27: Literata and Bricolage Grotesque `.ttf` files from fonts.google.com.
 - Before stage 28: book illustrations as they're drawn (placeholder until then).
-- Content review: the 66 book overviews stay `reviewed: false` until Rome or Tyler checks them.
+- Before stage 31: Promised Land's own API keys — a free ESV API key (api.esv.org) and a free API.Bible Starter app key with ESV not included and NIV, NLT, CSB selected — in `Secrets.xcconfig` (never committed).
+- Before monetizing: upgrade the translation licences (Crossway, Biblica, API.Bible Pro).

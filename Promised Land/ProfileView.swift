@@ -100,7 +100,7 @@ struct ProfileView: View {
 
     private var stats: some View {
         let distinct = Set(reads.map { "\($0.bookID)#\($0.chapterNumber)" }).count
-        let rereads = max(0, reads.count - distinct)
+        let rereads = max(0, DailyReadRule.counted(reads).count - distinct)
         let journeysDone = progress.unlockedJourneys.count
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             tile("\(progress.streak)", "day streak")
@@ -114,7 +114,7 @@ struct ProfileView: View {
 
     @ViewBuilder
     private var mostRead: some View {
-        let counts = Dictionary(grouping: reads, by: \.bookID).mapValues(\.count)
+        let counts = Dictionary(grouping: DailyReadRule.counted(reads), by: \.bookID).mapValues(\.count)
         let top = counts.sorted { ($0.value, $1.key) > ($1.value, $0.key) }.prefix(3)
         if !top.isEmpty {
             VStack(alignment: .leading, spacing: 8) {

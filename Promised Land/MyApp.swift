@@ -6,6 +6,10 @@ import UIKit
     /// The store opens through the migration plan (AppSchema.swift), so saved progress always carries over.
     private let container: ModelContainer = {
         do {
+            DailyReadRule.start()
+            #if DEBUG
+            if Stage30Preview.enabled { return try Stage30Preview.container() }
+            #endif
             let container = try AppSchema.container()
             #if DEBUG
             DebugSeed.apply(to: container.mainContext)
@@ -46,7 +50,13 @@ import UIKit
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                #if DEBUG
+                if Stage30Preview.enabled { Stage30PreviewView() } else { ContentView() }
+                #else
+                ContentView()
+                #endif
+            }
                 // Cream app; the Bible reader switches to light status bar text on Clay and Night
                 // while it is open (see `ReaderAppearance`).
                 .modifier(ReaderAppearanceScheme())

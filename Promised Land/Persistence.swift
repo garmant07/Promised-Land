@@ -134,7 +134,7 @@ struct GameProgress: Equatable {
     func isStarted(_ bookID: String) -> Bool { started.contains(bookID) || chaptersRead(bookID) > 0 }
 
     init(reads: [ChapterRead], quizzes: [QuizPass], memorised: [VerseMemorised], castings: [CrownCasting] = [],
-         started: [BookStarted] = [], now: Date = .now) {
+         started: [BookStarted] = [], now: Date = .now, dailyRuleStart: Date = DailyReadRule.firstRun) {
         self.started = Set(started.map(\.bookID))
         self.castByBook = castings.reduce(into: [:]) { result, cast in
             for (book, n) in cast.perBook { result[book, default: 0] += n }
@@ -146,15 +146,19 @@ struct GameProgress: Equatable {
         var newest: (bookID: String, chapter: Int, date: Date)?
         let calendar = Calendar.current
         let year = calendar.component(.year, from: now)
+        let countedReads = DailyReadRule.counted(reads, since: dailyRuleStart)
         for read in reads {
             byBook[read.bookID, default: []].insert(read.chapterNumber)
             latest[read.bookID] = max(latest[read.bookID] ?? .distantPast, read.date)
             let key = Self.key(read.bookID, read.chapterNumber)
-            counts[key, default: 0] += 1
             last[key] = max(last[key] ?? .distantPast, read.date)
+            if read.date >= (newest?.date ?? .distantPast) { newest = (read.bookID, read.chapterNumber, read.date) }
+        }
+        for read in countedReads {
+            let key = Self.key(read.bookID, read.chapterNumber)
+            counts[key, default: 0] += 1
             if calendar.component(.year, from: read.date) == year { thisYear[key, default: 0] += 1 }
             perBook[read.bookID, default: 0] += 1
-            if read.date >= (newest?.date ?? .distantPast) { newest = (read.bookID, read.chapterNumber, read.date) }
         }
         self.latestRead = newest
         self.readByBook = byBook

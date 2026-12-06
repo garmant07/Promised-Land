@@ -61,6 +61,10 @@ struct ChapterReadResult: Identifiable {
     let firstRead: Bool
     let detail: String
     let streak: Int
+    var previousCount: Int = 0
+    var currentCount: Int = 1
+    var crownChapters: Int = 0
+    var completedBook: Bool = false
 
     static func earnsVolume(checkedChapters: Set<Int>, chapter: Int) -> Bool {
         !checkedChapters.contains(chapter)
@@ -69,4 +73,14 @@ struct ChapterReadResult: Identifiable {
     static func nextChapter(chapter: Int, total: Int) -> Int? {
         chapter < total ? chapter + 1 : nil
     }
+}
+
+extension ChapterReadResult {
+    enum Screen: Equatable { case chapterRead, rereadEnd, rereadToday, bookDone }
+    static func screen(firstRead: Bool, previous: Int, current: Int, completedBook: Bool) -> Screen {
+        if completedBook { return .bookDone }
+        if firstRead { return .chapterRead }
+        return current > previous ? .rereadEnd : .rereadToday
+    }
+    var screen: Screen { Self.screen(firstRead: firstRead, previous: previousCount, current: currentCount, completedBook: completedBook) }
 }

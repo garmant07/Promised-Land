@@ -1166,7 +1166,77 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     while the reader shows ASV. This was observed during the fresh-install Psalm 1 walkthrough
     and is retained unchanged in this merge for a later fix.
 
+## Round: Rereading and Seed to Harvest (stage 30, Dec 2026)
+
+151. **Daily reread credit starts at an exact first-run instant.** `DailyReadRule.swift` stores
+    `reading.dailyRuleFirstRun` through AppStorage before the app opens its store. Its shared helper
+    keeps every earlier record and counts later records once per chapter per local calendar day.
+    Every feature supplies its existing eligible set: GameProgress/crowns/journeys keep all reads;
+    Place richness and Library volumes retain checked-read eligibility. Reading history, recordRead,
+    undoLastRead, schema versions, migrations and crown castings are unchanged. Latest-read dates
+    and streaks still use the original records, so an uncredited same-day visit remains in history.
+    Profile and object-insight reread totals, interiors, reader tiles and Go to use the helper too.
+    Counts are prepared once per view update rather than sorted again for every chapter tile.
+
+152. **Investigation and completion handoff.** Relevant counting paths:
+    - `Persistence.swift` GameProgress initializer/readCount/chaptersRead: total counts use eligible
+      records; isRead and chaptersRead are distinct chapters. Crowns.swift minimumReads uses the
+      smallest per-chapter count; earned crowns are that minus one, available crowns clamp to zero.
+    - `CharacterJourneys.swift` JourneyProgress.make/journeyProgress: distinct required chapters via
+      GameProgress.isRead, including legacy unchecked records. `Streak.swift` counts distinct local
+      dates. `LibrarySummaries.swift` volumes and `HomeView.swift` chapterOrder use distinct checked
+      chapters; the reveal's ordered growth remains unchanged. `IslandModel.swift` ReadTally.total
+      supplies checked-read totals to PlaceGrowth.richness (`PlaceData.swift`).
+    - `ReadingViews.swift` isRead keeps its existing any-record test for the finish button's
+      read-before wording; its chapter tile/read-count UI uses checked reads. The Stage 27 tiles were
+      only read/unread booleans. They now share SeedToHarvest's six levels, dots and Harvest star.
+    - There was no dedicated book-complete screen: UnlockNotices generated a built:<book> banner.
+      It granted no rewards or growth. Its See it action selected the island item and removed the
+      notice. BookDone replaces that banner on the final distinct checked chapter. See the garden
+      uses the existing Place-focus request and closes reading for the unchanged accumulated reveal.
+      Other crown/richness/reward notices remain. Character welcomes still wait behind the reveal
+      and avatar update; their rarity, 18/70/110 confetti scaling, reveal durations and Reduce Motion
+      behavior are retained.
+    Applying the daily cap retroactively would lower tiles, richness and crowns, and could leave
+    cast crowns above earned crowns. The timestamp boundary and legacy regression tests avoid this.
+
+153. **Reader and milestone screens.** A second counted checked read enables Your field, the next
+    crown's progress and related character journeys. Field taps and chapter choices reuse the current
+    reader when opened from a reread result. Reread chips and Fresh eyes are fixed reading content;
+    controls retain their existing insets/show-hide behavior. Counted rereads show the old/new tiles;
+    same-day rereads show Read again today; neither earns another volume. Harvest stays capped while
+    later counted reads still advance crowns. BookDone and character welcomes use dark theme tokens.
+    Try their look previews the named character and requires Use this look before saving the avatar.
+    All 19 stage images and corresponding source themes were reviewed. Differences from mockups:
+    field tiles have requested chapter numbers/dots/star; Growing uses dark #1A1008 ink because source
+    white fails small-text 4.5:1; existing journey quote text/content gates are retained. Book/place
+    names, next books, crown cycles and rarity are real data. Long content scrolls.
+
+154. **Stage 30 verification.** Xcode Build Project (including tests) and the final Release Simulator
+    build succeed. Full xcodebuild test
+    on iPhone 17 / iOS 27.2: 384 tests in 72 suites, one failing test with two assertions. All Stage 30
+    tests pass, including timestamp persistence, pre-launch-day reads, legacy counts/richness/crowns/
+    journeys, daily grouping, nonnegative available crowns, six tile levels, reread outcome/volume
+    rules, field threshold and contrast in Cream/Clay/Night. The sole failure is the unchanged
+    QuestionCitationTests.entireCorpus: 8,994 parsed / 518 fallbacks versus expected 9,416 / 96.
+    A separate untouched HEAD archive in /tmp reproduced it (four citation tests, same two failures).
+    Earlier attempts included a sandbox/CoreSimulator denial and a test-bundle installation failure;
+    the reported final run used isolated build output. The timestamp test compares the stored Double
+    exactly and allows sub-microsecond Date epoch-conversion rounding.
+    iPhone 18 Pro / iOS 27 Debug verification used a separate in-memory Stage 30 preview store:
+    field taps, chapter-sheet opening/selection, reader control hiding/restoring, actual Common rarity
+    and Ruth look preview were exercised. Six clean Clay screenshots are in Artifacts/Stage30.
+    Result screens were inspected through fixtures; the approximately four-minute reading gate and
+    the complete save/result/reveal flow were not exercised. No physical iPhone 11 / SE or Release
+    runtime flow was measured. No new REVIEW items or biblical content were added.
+
 ## Remove before release
+
+- **Stage 30 review harness:** remove `Promised Land/Debug/Stage30Preview.swift` and its DEBUG-only
+  branches in `MyApp.swift` (`-stage30Screens`, `-stage30Case`, `-stage30Clean`). It opens its own
+  in-memory ModelContainer before the real store/debug seed path; it never writes reading history
+  to the real store.
+
 
 - `-readerReflection` in `ReadingQuestionView.swift`: DEBUG-only fixture to exercise the normal
   no-questions reflection flow while all bundled chapters have imported questions.

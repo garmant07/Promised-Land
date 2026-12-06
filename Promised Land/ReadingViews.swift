@@ -93,6 +93,7 @@ struct LibraryView: View {
             .readingDestinations(onCatalogRead: { book in path.append(book) },
                                   onCatalogFocus: onFocusPlace)
         }
+        .environment(\.focusReadPlace, FocusReadPlaceAction(action: onFocusPlace))
         .environment(\.closeReading, onClose.map(CloseReadingAction.init))
         // Opened straight into a chapter from the island: the reader's back goes to the island.
         .environment(\.readerExit, startAt == nil ? nil : onClose.map(CloseReadingAction.init))
@@ -134,6 +135,12 @@ extension View {
 
 /// Closes the whole reading area. Always compares equal, so passing it down
 /// the environment doesn't cause extra redraws.
+struct FocusReadPlaceAction: Equatable {
+    let action: (String) -> Void
+    func callAsFunction(_ bookID: String) { action(bookID) }
+    static func == (lhs: Self, rhs: Self) -> Bool { true }
+}
+
 struct CloseReadingAction: Equatable {
     let action: () -> Void
     func callAsFunction() { action() }
@@ -143,6 +150,7 @@ struct CloseReadingAction: Equatable {
 extension EnvironmentValues {
     /// Closes the whole reading area, from any screen inside it.
     @Entry var closeReading: CloseReadingAction? = nil
+    @Entry var focusReadPlace: FocusReadPlaceAction? = nil
 }
 
 private struct CloseReadingButton: ViewModifier {
@@ -232,6 +240,7 @@ struct BookView: View {
 
 struct ChapterReaderView: View {
     @State private var route: ReaderRoute
+    @State private var showsField = false
 
     init(book: Book, chapter: Int, initialVerse: Int? = nil) {
         _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter), verse: initialVerse))
@@ -241,10 +250,18 @@ struct ChapterReaderView: View {
         if let book = BibleCatalog.book(id: route.reference.bookID) {
             // One reader: another chapter or book swaps the content in place (a fresh reading
             // session, scrolled to the top), never a new screen on top. Back leaves in one tap.
-            ChapterReaderContent(book: book, chapter: route.reference.chapter, initialVerse: route.verse) { newRoute in
-                route = newRoute
+            Group {
+                if showsField {
+                    BookOpeningPage(book: book, onRead: { newRoute in
+                        route = newRoute
+                        showsField = false
+                    })
+                } else {
+                    ChapterReaderContent(book: book, chapter: route.reference.chapter, initialVerse: route.verse,
+                                         onField: { showsField = true }) { newRoute in route = newRoute }
+                        .id(route)
+                }
             }
-            .id(route)
             .onAppear { ReaderAppearance.shared.colorScheme = theme.colorScheme }
             .onChange(of: themeRaw) { ReaderAppearance.shared.colorScheme = theme.colorScheme }
             .onDisappear { ReaderAppearance.shared.colorScheme = nil }
@@ -260,10 +277,12 @@ private struct ChapterReaderContent: View {
     let chapter: Int
     let initialVerse: Int?
     let navigate: (ReaderRoute) -> Void
+    let onField: () -> Void
 
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.closeReading) private var closeReading
+    @Environment(\.focusReadPlace) private var focusReadPlace
     @Query private var reads: [ChapterRead]
     @Query private var bookReads: [ChapterRead]
     @State private var deepDive: (dive: DeepDive, text: String)?
@@ -299,13 +318,16 @@ private struct ChapterReaderContent: View {
     @State private var reviewJump: ReaderVerseJump?
     @State private var reviewingQuestion = false
     @State private var pendingNext = false
+    @State private var pendingRoute: ReaderRoute?
+    @State private var pendingField = false
     @State private var finishInOwnBible = false
 
-    init(book: Book, chapter: Int, initialVerse: Int?, navigate: @escaping (ReaderRoute) -> Void) {
+    init(book: Book, chapter: Int, initialVerse: Int?, onField: @escaping () -> Void, navigate: @escaping (ReaderRoute) -> Void) {
         self.book = book
         self.chapter = chapter
         self.initialVerse = initialVerse
         self.navigate = navigate
+        self.onField = onField
         self.session = ReadingSessions.shared.session(bookID: book.id, chapter: chapter)
         let id = book.id
         _reads = Query(filter: #Predicate<ChapterRead> { $0.bookID == id && $0.chapterNumber == chapter },
@@ -328,6 +350,9 @@ private struct ChapterReaderContent: View {
     }
 
     var body: some View {
+        let chapterCounts = DailyReadRule.counted(bookReads.filter(\.checked)).reduce(into: [Int: Int]()) {
+            $0[$1.chapterNumber, default: 0] += 1
+        }
         Group {
             switch reviewingOtherChapter ? reviewLoader.state : loader.state {
             case .loading:
@@ -335,6 +360,7 @@ private struct ChapterReaderContent: View {
             case .loaded(let text):
                 ContinuousReaderView(book: displayedBook, text: text, session: session,
                                      isRead: { number in displayedBook.id == book.id && bookReads.contains { $0.chapterNumber == number && $0.checked } },
+                                     readCount: { number in displayedBook.id == book.id ? chapterCounts[number, default: 0] : 0 },
                                      isCovered: $readerCovered,
                                      isOfflineFallback: text.origin == .bundled && bible.isLive && text.translation != translation.current?.abbreviation,
                                      retry: { Task { if reviewingOtherChapter { await loadReview() } else { await load() } } },
@@ -546,7 +572,7 @@ private struct ChapterReaderContent: View {
                 VStack(spacing: 0) { endLinks }
             }
             if isRead {
-                let count = reads.filter(\.checked).count
+                let count = DailyReadRule.counted(reads.filter(\.checked)).count
                 if count > 0 {
                     Text(count == 1 ? "You've read this chapter" : "You've read this chapter \(count) times")
                         .font(ReaderFonts.ui(14, weight: .semibold))
@@ -586,7 +612,27 @@ private struct ChapterReaderContent: View {
 
     @ViewBuilder
     private func finishSheet(ownBibleFlow: Bool) -> some View {
-        if let result = readResult {
+        if let result = readResult, result.screen == .bookDone {
+            BookDoneView(book: book, theme: readerTheme, onIsland: {
+                focusReadPlace?(book.id)
+                finishedReading()
+            }) { nextBook in
+                pendingRoute = ReaderRoute(reference: ChapterRef(bookID: nextBook.id, chapter: 1))
+                pendingNext = true
+                asking = false
+                ownBible = nil
+            }
+        } else if let result = readResult, result.screen == .rereadEnd || result.screen == .rereadToday {
+            RereadEndView(book: book, result: result, theme: readerTheme, onNext: {
+                pendingNext = true
+                asking = false
+                ownBible = nil
+            }, onField: {
+                pendingField = true
+                asking = false
+                ownBible = nil
+            })
+        } else if let result = readResult {
             ChapterReadView(book: book, result: result, theme: readerTheme, onNext: {
                 pendingNext = true
                 asking = false
@@ -616,9 +662,16 @@ private struct ChapterReaderContent: View {
 
     private func finishSheetDismissed() {
         if finishSession.questions != nil && !counted { reviewingQuestion = true }
+        if pendingField {
+            pendingField = false
+            onField()
+            return
+        }
         guard pendingNext else { return }
         pendingNext = false
-        navigate(ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter + 1)))
+        let route = pendingRoute ?? ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter + 1))
+        pendingRoute = nil
+        navigate(route)
     }
 
     private func startChapterReadMoment() {
@@ -649,6 +702,7 @@ private struct ChapterReaderContent: View {
         let checked = Set(bookReads.filter(\.checked).map(\.chapterNumber))
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: checked, chapter: chapter)
         let firstRead = ChapterReadResult.earnsVolume(checkedChapters: checked, chapter: chapter)
+        let previousCount = DailyReadRule.counted(reads.filter(\.checked)).count
         if !ownBibleFlow && needsCheck {
             context.markLatestChecked(book.id, chapter)
         } else {
@@ -658,9 +712,17 @@ private struct ChapterReaderContent: View {
         counted = true
         reviewingQuestion = false
         session.reset()
-        let dates = (try? context.fetch(FetchDescriptor<ChapterRead>()))?.filter(\.checked).map(\.date) ?? []
+        let allReads = (try? context.fetch(FetchDescriptor<ChapterRead>())) ?? []
+        let checkedReads = allReads.filter(\.checked)
+        let currentCount = DailyReadRule.counted(checkedReads.filter { $0.bookID == book.id && $0.chapterNumber == chapter }).count
+        let progress = GameProgress(reads: allReads, quizzes: [], memorised: [])
+        let target = max(2, progress.minimumReads(book.id) + 1)
+        let crownChapters = book.chapterNumbers.filter { progress.readCount(book.id, chapter: $0) >= target }.count
+        let dates = checkedReads.map(\.date)
         readResult = ChapterReadResult(growth: growth, chapter: chapter, firstRead: firstRead,
-                                      detail: detail, streak: Streak.days(from: dates))
+                                      detail: detail, streak: Streak.days(from: dates), previousCount: previousCount,
+                                      currentCount: currentCount, crownChapters: crownChapters,
+                                      completedBook: firstRead && checked.count + 1 == book.chapterCount)
     }
 
     /// The completion screen's explicit hand-off lets accumulated growth play on the island.

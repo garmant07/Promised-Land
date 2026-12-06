@@ -569,7 +569,10 @@ struct HomeView: View {
         case .insight(let subject):
             ObjectInsightCard(subject: subject)
         case .chapter(let ref):
-            LibraryView(startAt: ref, onClose: { activeSheet = nil })
+            LibraryView(startAt: ref, onClose: { activeSheet = nil }, onFocusPlace: { bookID in
+                placeFocus.request(bookID)
+                activeSheet = nil
+            })
         case .character(let id):
             if let journey = CharacterJourneys.journey(id: id) {
                 CharacterUnlockView(journey: journey) {

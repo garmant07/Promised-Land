@@ -110,7 +110,8 @@ struct PlaceGrowthTests {
         #expect(UnlockNotices.all(island: partial).isEmpty)
         let done = Island.build(chapters: reads("ruth", 1...4, times: 3), quizzes: [("ruth", start)], verses: [], features: [.library])
         let ids = Set(UnlockNotices.all(island: done).map(\.id))
-        #expect(ids.isSuperset(of: ["built:ruth", "floor:ruth:2", "floor:ruth:3", "reward:ruth:banner", "library"]))
+        #expect(ids.isSuperset(of: ["floor:ruth:2", "floor:ruth:3", "reward:ruth:banner", "library"]))
+        #expect(!ids.contains("built:ruth"))
         for n in UnlockNotices.all(island: done) { if let i = n.itemIndex { #expect(done.items.indices.contains(i)) } }
     }
 

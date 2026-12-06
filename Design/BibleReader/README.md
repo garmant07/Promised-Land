@@ -119,6 +119,7 @@ and Bricolage Grotesque (everything else).
 | `FirstTips.png` | 6 · First time in the reader · Cream |  |
 | `Loading.png` | 7 · Chapter loading · Cream |  |
 | `Offline.png` | 8 · Offline, using the built-in ASV · Cream |  |
+| `Translations.png` | 9 · Choose a translation · built in and online · Cream |  |
 | `Jump-Clay.png` | 1 · Search and jump · Seed to Harvest colours · Clay |  |
 | `SearchResults-Clay.png` | 2 · Search results · Clay |  |
 | `NoResults-Clay.png` | 3 · No search results · Clay |  |
@@ -127,6 +128,7 @@ and Bricolage Grotesque (everything else).
 | `FirstTips-Clay.png` | 6 · First time in the reader · Clay |  |
 | `Loading-Clay.png` | 7 · Chapter loading · Clay |  |
 | `Offline-Clay.png` | 8 · Offline, using the built-in ASV · Clay |  |
+| `Translations-Clay.png` | 9 · Choose a translation · built in and online · Clay |  |
 | `Jump-Night.png` | 1 · Search and jump · Seed to Harvest colours · Night |  |
 | `SearchResults-Night.png` | 2 · Search results · Night |  |
 | `NoResults-Night.png` | 3 · No search results · Night |  |
@@ -135,6 +137,7 @@ and Bricolage Grotesque (everything else).
 | `FirstTips-Night.png` | 6 · First time in the reader · Night |  |
 | `Loading-Night.png` | 7 · Chapter loading · Night |  |
 | `Offline-Night.png` | 8 · Offline, using the built-in ASV · Night |  |
+| `Translations-Night.png` | 9 · Choose a translation · built in and online · Night |  |
 
 ### 4 · Passage formatting  (`screens/4-passage-formatting/`)
 

@@ -3,12 +3,17 @@ import SwiftData
 
 struct BookOpeningPage: View {
     let book: Book
+    var onRead: ((ReaderRoute) -> Void)? = nil
 
     @ProgressQuery private var progress: GameProgress
     @Environment(\.bibleService) private var bible
     @Environment(\.dismiss) private var dismiss
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     private var translation = TranslationChoice()
+    @Query(filter: #Predicate<ChapterRead> { $0.checked }) private var checkedReads: [ChapterRead]
+    @State private var chapterSheet: ChapterRef?
+    @State private var readerRoute: ReaderRoute?
+    @State private var selectedRoute: ReaderRoute?
     @State private var quote: KeyVerseQuote?
 
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
@@ -16,6 +21,10 @@ struct BookOpeningPage: View {
     private var readChapters: Set<Int> {
         Set(book.chapterNumbers.filter { progress.isRead(book.id, chapter: $0) })
     }
+    private var chapterCounts: [Int: Int] {
+        DailyReadRule.counted(checkedReads.filter { $0.bookID == book.id }).reduce(into: [:]) { $0[$1.chapterNumber, default: 0] += 1 }
+    }
+    private var showsField: Bool { SeedToHarvest.showsField(counts: Array(chapterCounts.values)) }
     private var continueChapter: Int {
         BookContinueRule.chapter(chapterCount: book.chapterCount, readChapters: readChapters)
     }
@@ -61,7 +70,7 @@ struct BookOpeningPage: View {
                         .frame(height: 300)
                     content
                         .padding(.horizontal, 20)
-                        .padding(.bottom, 140)
+                        .padding(.bottom, showsField ? 210 : 140)
                         .offset(y: -44)
                 }
             }
@@ -73,6 +82,24 @@ struct BookOpeningPage: View {
         .toolbar(.hidden, for: .navigationBar)
         .task(id: translation.current?.rawValue) { await loadKeyVerse() }
         .debugOpenTiming("Book")
+        .sheet(item: $chapterSheet, onDismiss: {
+            if let route = selectedRoute {
+                selectedRoute = nil
+                if let onRead { onRead(route) } else { readerRoute = route }
+            }
+        }) { ref in
+            let counts = chapterCounts
+            ReaderNavigatorSheet(book: book, chapter: ref.chapter,
+                                 isRead: { counts[$0, default: 0] > 0 }, readCount: { counts[$0, default: 0] }) { route in
+                selectedRoute = route
+                chapterSheet = nil
+            }
+        }
+        .navigationDestination(item: $readerRoute) { route in
+            if let destination = BibleCatalog.book(id: route.reference.bookID) {
+                ChapterReaderView(book: destination, chapter: route.reference.chapter, initialVerse: route.verse).closeReadingButton()
+            }
+        }
     }
 
     private var content: some View {
@@ -86,12 +113,14 @@ struct BookOpeningPage: View {
                     DraftBadge(item: overview)
                 }
             }
-            Text(metaLine)
+            Text(showsField ? "\(readChapters.count) of \(book.chapterCount) read · \(chapterCounts.values.filter { $0 >= 2 }.count) chapters grown past once" : metaLine)
                 .font(ReaderFonts.ui(15))
                 .foregroundStyle(secondary)
                 .padding(.top, 8)
 
-            if !readChapters.isEmpty {
+            if showsField {
+                BookFieldView(book: book, counts: chapterCounts, progress: progress, theme: theme, onRead: onRead).padding(.top, 18)
+            } else if !readChapters.isEmpty {
                 HStack(spacing: 12) {
                     ProgressView(value: Double(readChapters.count), total: Double(book.chapterCount))
                         .tint(Color(hex: "CFDCA4"))
@@ -218,9 +247,10 @@ struct BookOpeningPage: View {
         VStack {
             Spacer()
             LinearGradient(colors: [page.opacity(0), page], startPoint: .top, endPoint: .center)
-                .frame(height: 120)
+                .frame(height: showsField ? 190 : 120)
                 .overlay(alignment: .bottom) {
-                    NavigationLink(value: ChapterRef(bookID: book.id, chapter: continueChapter)) {
+                    VStack(spacing: 10) {
+                    BookChapterLink(reference: ChapterRef(bookID: book.id, chapter: continueChapter), onRead: onRead) {
                         HStack(spacing: 10) {
                             Text(buttonTitle).font(ReaderFonts.ui(17, weight: .black))
                             Image(systemName: "arrow.right").font(.system(size: 17, weight: .bold))
@@ -230,6 +260,11 @@ struct BookOpeningPage: View {
                         .background(theme == .night ? Color(hex: "F1E3CC") : Color(hex: "FBEFE2"), in: Capsule())
                     }
                     .buttonStyle(.plain)
+                    if showsField {
+                        Button("Read a chapter again") { chapterSheet = ChapterRef(bookID: book.id, chapter: continueChapter) }
+                            .buttonStyle(FinishActionStyle(theme: theme, outlined: true, onBrown: true))
+                    }
+                    }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 12)
                 }

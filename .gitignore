@@ -9,3 +9,4 @@ xcuserdata/
 
 # Per-developer signing overrides
 Local.xcconfig
+Artifacts/
