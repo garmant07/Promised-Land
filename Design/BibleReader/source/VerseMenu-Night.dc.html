@@ -37,7 +37,7 @@ button{cursor:pointer}
 </div>
 <div style="height: 1px; background: #2B1A1022; margin: 0 4px 6px"></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
-<sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="3">
 <button role="menuitem" style="height: 64px; border: 0; border-radius: 18px; background: transparent; color: #2B1A10; font-family: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>{{a.label}}</button>
 </sc-for>
@@ -94,8 +94,7 @@ swatches: list.map((c) => {
 actions: [
 { label: 'Copy', icon: 'M9 9h10v11H9zM5 15V4h10' },
 { label: 'Share', icon: 'M12 3v12M7 8l5-5 5 5M5 14v6h14v-6' },
-{ label: 'Note', icon: 'M5 4h10l4 4v12H5zM9 12h6M9 16h4' },
-{ label: 'Search', icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-3.5-3.5' }
+{ label: 'Note', icon: 'M5 4h10l4 4v12H5zM9 12h6M9 16h4' }
 ]
 };
 }

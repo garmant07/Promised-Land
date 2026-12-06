@@ -224,7 +224,7 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 ## 8. Verse actions and highlights (`VerseMenu*`, `HlMarker`, `HlPicker*`)
 
 - **Press and hold a verse** → the verse lifts on a card and a menu appears: highlight colours on
-  top (with a sliders button at the end), then Copy, Share, Note, Search.
+  top (with a sliders button at the end), then Copy, Share, Note. (Search joins the menu in stage 33.)
 - Tap a colour to highlight; the chosen colour shows ✕ and tapping it again removes the highlight.
 - **Highlight style: Marker** (option B). Solid colour behind the words; highlighted words are
   always dark ink **`#2B1A10`**, in every theme.
@@ -242,6 +242,13 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
   18-colour grid, plus show/hide for the 5 presets. A custom colour is shown mixed with white —
   30% on Cream, 70% on Clay and Night — then lightened further until dark ink reaches 7:1.
   The picker previews the colour in all three themes. Same logic as `HlPicker.dc.html` script.
+- **Highlights belong to the verse** and show in every translation by default. A switch in the colour
+  sheet, **"Same highlights in every translation"** (`HlPicker`), turns this off so each translation
+  keeps its own. Every highlight is saved with the translation it was made in, so the switch can go
+  either way without losing anything; when it's on and a verse has highlights from several
+  translations, the most recent one shows.
+- **Note** opens the journal (`ReflectWrite`) in that book's notebook with the verse and reference quoted
+  at the top; saving makes an ordinary journal page. Highlights and notes don't appear in the Library yet.
 - Search-word highlights in results and the "Welcome back" verse use Wheat with the same rule.
 - **Share** opens a verse card (`ShareCard`, three card styles). **Copy** copies with the reference
   and translation.

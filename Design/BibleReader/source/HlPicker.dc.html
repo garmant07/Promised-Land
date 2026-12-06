@@ -55,6 +55,10 @@ button{cursor:pointer}
 </sc-for>
 </div>
 <button onClick="{{add}}" aria-disabled="{{addOff}}" style="margin-top: 14px; width: 100%; height: 52px; border-radius: 26px; border: 0; background: #A84A28; color: #FFF9EE; opacity: {{addOpacity}}; font-family: inherit; font-size: 17px; font-weight: 700">{{addText}}</button>
+<div style="margin-top: 14px; border-radius: 18px; background: #F7EEDD; padding: 10px 14px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Same highlights in every translation</span><span style="display: block; font-size: 12.5px; color: #7A5A45; margin-top: 2px">{{everyHint}}</span></span>
+<button role="switch" aria-label="Same highlights in every translation" aria-checked="{{everyOn}}" onClick="{{everyTap}}" style="width: 51px; height: 31px; flex: none; border-radius: 16px; border: 0; padding: 2px; background: {{everyTrack}}; display: flex; justify-content: {{everyJustify}}"><span style="width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></button>
+</div>
 <p style="margin: 10px 4px 0; font-size: 12.5px; line-height: 1.4; color: #7A5A45; text-align: center">Highlighted words are always dark ink. Colours are softened on Clay and Night so they don’t glare.</p>
 </div>
 </div>
@@ -91,6 +95,7 @@ const s = this.state || {};
 const hidden = s.hidden || [];
 const custom = s.custom || ['#2C7F8A'];
 const sel = s.sel || '#5B8DEF';
+const every = s.every !== false;
 const GRIDC = ["#F2C94C", "#F2994A", "#EB6F5C", "#E57BA6", "#A77BD6", "#5B8DEF", "#4FB3BF", "#6FBF73", "#A3A651", "#B8860B", "#C0612B", "#A63D32", "#A84B78", "#6E4BA6", "#2F5FB3", "#2C7F8A", "#3F8A4A", "#6E6F2A"];
 const NAMES = ['Gold','Orange','Coral','Pink','Violet','Blue','Teal','Green','Olive','Deep gold','Rust','Brick','Plum','Purple','Navy','Deep teal','Forest','Moss'];
 const nameOf = (h) => { const i = GRIDC.indexOf(h); return i >= 0 ? NAMES[i] : 'Custom'; };
@@ -110,6 +115,11 @@ return {
 selName: nameOf(sel), selShow: show(sel, theme), selText: TEXT[theme],
 menu,
 countText: custom.length + ' of 6 added',
+everyOn: every ? 'true' : 'false',
+everyHint: every ? 'A highlight follows the verse when you switch.' : 'Each translation keeps its own highlights.',
+everyTrack: every ? '#5F8A4A' : 'rgba(120,100,80,0.35)',
+everyJustify: every ? 'flex-end' : 'flex-start',
+everyTap: () => this.setState({ every: !every }),
 grid: GRIDC.map((c, i) => ({ color: c, label: NAMES[i], on: c === sel ? 'true' : 'false',
  ring: c === sel ? '0 0 0 3px #FFF9EE, 0 0 0 5px #3B2417' : 'none',
  tap: () => this.setState({ sel: c }) })),
