@@ -24,7 +24,7 @@ Promised Land is an iOS app where reading the Bible grows an isometric island. E
 
 - **Project:** `Promised Land.xcodeproj` at the repository root. **Scheme:** `Promised Land` (shared). **Targets:** the app and `Promised Land Tests`.
 - **App source:** `Promised Land/` (flat, plus `Bible/`, `World/`, `Debug/FullBiblePreview/`). **Tests:** `Promised Land Tests/`.
-- **Platform:** iOS 26.0 minimum (lowered from 27.0 on purpose — do not raise it). iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`); iPhone supports portrait and landscape.
+- **Platform:** iOS 26.0 minimum (lowered from 27.0 on purpose — do not raise it). **iPhone only** (`TARGETED_DEVICE_FAMILY = 1`, portrait; Mac Catalyst off). iPad was removed on 5 Dec 2026 because a portrait-only iPad build fails App Store validation; don't re-enable iPad without full iPad orientation and multitasking support, agreed with Rome.
 - **Swift:** Swift 5 language mode with `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Code is main-actor by default; types used off the main actor are marked `nonisolated` (see `AppSchema.swift`).
 - **Frameworks:** SwiftUI, SwiftData, AVAudioEngine (synthesised Collect All whoosh). **No SpriteKit** — the island is a SwiftUI `Canvas`. No third-party packages.
 - **Data:** everything is local and works offline. ASV, KJV and BSB Bible text is built in; NIV, NLT and CSB are the only network-backed text and come from API.Bible (§5). Friends and Groups are mocks (`MockFriendsService`, `MockGroupsService`); nothing is sent anywhere.
