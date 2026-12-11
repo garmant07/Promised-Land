@@ -346,7 +346,9 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 Same app, same themes and tokens, same content and order as iPhone. iPad only changes size and placement.
 
 **Which layout:** decided by the **window width**, never the device. Under about 700 pt (one-third or half Split
-View, Slide Over, small Stage Manager windows) use the **iPhone layout** exactly (`iPadSplitThird`, `iPadSplit*`).
+View, Slide Over, small Stage Manager windows) use the **existing iPhone layout exactly** (`iPadSplitThird`,
+`iPadSplit*`): 44 pt buttons, 19 pt default text, 28 pt sides, iPhone sheets. None of the iPad sizes (50 pt
+buttons, 22/26 pt text, popovers, centred cards) apply there (corrected 11 Dec).
 Wider uses the iPad layout. Rotating or resizing switches smoothly and never loses the reading position.
 Every orientation and multitasking size must work (App Store requirement for iPad).
 
