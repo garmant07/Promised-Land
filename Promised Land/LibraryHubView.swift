@@ -8,6 +8,8 @@ import UIKit
 struct LibraryHubView: View {
     var onClose: () -> Void
     var onFocusPlace: (String) -> Void = { _ in }
+    /// Opens straight into this chapter, with the Library underneath it, so the reader's back reveals the Library.
+    var startAt: ChapterRef? = nil
 
     @ProgressQuery private var progress: GameProgress
     @Query private var journal: [JournalEntry]
@@ -22,6 +24,19 @@ struct LibraryHubView: View {
     @Environment(\.bibleService) private var bible
     private var translation = TranslationChoice()
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+
+    init(onClose: @escaping () -> Void, onFocusPlace: @escaping (String) -> Void = { _ in }, startAt: ChapterRef? = nil) {
+        self.onClose = onClose
+        self.onFocusPlace = onFocusPlace
+        self.startAt = startAt
+        // Pushed in the first state, so the reader is the first thing drawn and the Library is its root.
+        _path = State(initialValue: Self.initialPath(startAt: startAt))
+    }
+
+    /// The Library is always the stack's root; a chapter, if given, is the only thing pushed on it.
+    static func initialPath(startAt: ChapterRef?) -> NavigationPath {
+        startAt.map { NavigationPath([$0]) } ?? NavigationPath()
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -60,7 +75,8 @@ struct LibraryHubView: View {
         }
         .environment(\.focusReadPlace, FocusReadPlaceAction(action: onFocusPlace))
         .environment(\.closeReading, CloseReadingAction(action: onClose))
-        .environment(\.readerExit, CloseReadingAction(action: onClose))
+        // The reader's back always returns here: pop everything above the Library in one tap.
+        .environment(\.readerExit, CloseReadingAction(action: { path = NavigationPath() }))
     }
 
     // MARK: Sections

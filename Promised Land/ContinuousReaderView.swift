@@ -93,8 +93,8 @@ struct ReaderVerseCounter {
 }
 
 extension EnvironmentValues {
-    /// Where the reader's back button goes when it isn't simply "pop": set when the reader was
-    /// opened straight from the island, so back returns there in one tap.
+    /// Where the reader's back button goes: always the Library, in one tap. Each screen that can hold
+    /// the reader sets this (the Library pops to its root; other sheets switch to the Library).
     @Entry var readerExit: CloseReadingAction? = nil
 }
 
@@ -309,6 +309,17 @@ struct ContinuousReaderView<Footer: View>: View {
         .task(id: marksKey) { refreshMarks() }
         .foregroundStyle(theme.text)
         .toolbar(.hidden, for: .navigationBar)
+        // The hidden navigation bar turns off the system edge swipe, so the reader supplies its own:
+        // the same action as the back button.
+        .overlay(alignment: .leading) {
+            Color.clear
+                .frame(width: 22)
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 24).onEnded { drag in
+                    if drag.translation.width > 60, abs(drag.translation.height) < drag.translation.width { goBack() }
+                })
+                .accessibilityHidden(true)
+        }
         .sheet(isPresented: $showsChapters) {
             ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount) { route in
                 showsChapters = false
@@ -593,7 +604,7 @@ struct ContinuousReaderView<Footer: View>: View {
                         Image(systemName: "chevron.left").font(.system(size: 17, weight: .bold))
                             .frame(width: 44, height: 44).background(theme.chip, in: Circle())
                     }
-                    .accessibilityLabel("Back")
+                    .accessibilityLabel("Back to Library")
                     Spacer()
                     Button { showsQuick = false; showsChapters = true } label: {
                         HStack(spacing: 8) {

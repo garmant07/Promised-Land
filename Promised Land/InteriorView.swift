@@ -76,7 +76,7 @@ struct InteriorView: View {
             }
             .sheet(item: $sharing) { SharePreviewSheet(image: $0.image) }
             .fullScreenCover(item: $reading) { ref in
-                LibraryView(startAt: ref, onClose: { reading = nil })
+                LibraryHubView(onClose: { reading = nil }, startAt: ref)
             }
             .sheet(item: $learningScreen) { screen in
                 if let landmark, let learning = LearningData.forBook(bookID) {

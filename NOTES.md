@@ -1605,6 +1605,28 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   noted in Round 2. Test: `Stage28Tests/themeCycle`. Full suite: 518 of 519 pass; the known
   citation-corpus test is the one failure. Not checked by eye in the Simulator or on a device.
 
+## Round: Reader back always lands on the Library (11 Dec 2026)
+
+- Branch `fix-reader-back`. The reader's back button (VoiceOver: "Back to Library") now returns
+  to the Library in one tap, whatever opened the reader. `LibraryHubView` takes an optional
+  `startAt` chapter and starts with only that chapter pushed (`initialPath(startAt:)`), so the
+  Library is the stack's root under the reader. The island chapter sheet (`.chapter`, used by
+  Next/Continue, Places, `-openChapter`) and the Place interior's reading cover now open
+  `LibraryHubView(startAt:)` instead of the old `LibraryView(startAt:)`. Inside the Library,
+  `readerExit` pops the path to its root (it used to close to the island). The Library's own
+  back still goes to the island.
+- Insight Card and journey-map sheets have their own stacks with no Library under them. `HomeView`
+  gives those sheets a `readerExit` that switches to the Library (`activeSheet = .read`).
+- The reader hides the navigation bar, which switches off the system edge swipe, so the swipe never
+  worked there. The reader now has its own 22 pt left-edge drag (right, 60 pt) that calls the same
+  `goBack()` as the button.
+- Back changes no reading state: the saved place, session and gate are untouched; leaving
+  mid-chapter marks nothing read.
+- `LibraryView(startAt:)` is now unused apart from its preview; left in place.
+- Tests: `ReaderBackTests` (the Library is the root; each entry opens exactly one screen over it).
+  They check the starting path only; the tap and swipe themselves were not driven in the
+  Simulator. Full suite: 521 of 522 pass; the known citation-corpus test is the one failure.
+
 ## Remove before release
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in

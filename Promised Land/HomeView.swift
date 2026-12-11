@@ -441,6 +441,8 @@ struct HomeView: View {
         }
         .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
+                // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
+                .environment(\.readerExit, CloseReadingAction(action: { activeSheet = .read }))
                 .presentationDetents(sheet.detents, selection: detentBinding(sheet))
                 .presentationDragIndicator(.visible)
         }
@@ -569,10 +571,10 @@ struct HomeView: View {
         case .insight(let subject):
             ObjectInsightCard(subject: subject)
         case .chapter(let ref):
-            LibraryView(startAt: ref, onClose: { activeSheet = nil }, onFocusPlace: { bookID in
+            LibraryHubView(onClose: { activeSheet = nil }, onFocusPlace: { bookID in
                 placeFocus.request(bookID)
                 activeSheet = nil
-            })
+            }, startAt: ref)
         case .character(let id):
             if let journey = CharacterJourneys.journey(id: id) {
                 CharacterUnlockView(journey: journey) {
