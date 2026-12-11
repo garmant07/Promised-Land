@@ -51,8 +51,10 @@ They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token
   mid-chapter. Next chapter is offered only at the end, after finishing (gate below).
 - **Top bar:** back, chapter title pill (tap → chapter sheet, `PolishChapters`), **Aa** quick panel.
 - **Getting around (one reader, content swaps in place):** choosing another chapter or book replaces
-  the text in the same reader — never a new reader pushed or presented on top. Back always returns
-  in one tap to where the reader was opened from (island or Library).
+  the text in the same reader — never a new reader pushed or presented on top. **Back always returns to the
+  Library in one tap** (Rome, 11 Dec; replaces "where it was opened from"), wherever the reader was opened
+  from: the island, the Library, a book page, Go to, search or a note. The Library's own back then goes to
+  the island. The edge swipe does the same as the back button.
   - **Chapter sheet** (`PolishChapters`): book name and progress, every chapter as a big tile (6 per
     row, current one ringed), a "Go to John 3:16" field, and **All books**.
   - **Go to** (`Jump`, from All books): Old / New Testament, books grouped by section, tap a book to
@@ -338,3 +340,60 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
   (book page Look for, share card, wrong-answer box) shows the translation abbreviation next to it.
 - Verses quoted anywhere in the reader use the selected translation. Formatting (paragraphs, poetry, headings)
   comes from each service where it provides it; otherwise plain verse paragraphs.
+
+## 11. iPad (`screens/7-ipad/`, approved by Rome 11 Dec)
+
+Same app, same themes and tokens, same content and order as iPhone. iPad only changes size and placement.
+
+**Which layout:** decided by the **window width**, never the device. Under about 700 pt (one-third or half Split
+View, Slide Over, small Stage Manager windows) use the **iPhone layout** exactly (`iPadSplitThird`, `iPadSplit*`).
+Wider uses the iPad layout. Rotating or resizing switches smoothly and never loses the reading position.
+Every orientation and multitasking size must work (App Store requirement for iPad).
+
+**Reader** (`iPadReaderPortrait`, `iPadReaderLandscape`): one column, never two. Text runs nearly edge to edge:
+40 pt side margins in portrait, 56 pt in landscape; the top bar lines up with the same edges. Default body
+text 22 pt in portrait and 26 pt in landscape so lines stay a comfortable length; Aa still changes it, and iPad
+keeps a separate size per orientation. Top-bar buttons 50 pt (iPhone 44). Verse counter slimmer: 54 pt tall,
+max 560 pt wide, centred. End of chapter (`iPadFinish`): the finish panel replaces the counter, centred, max
+620 pt. Welcome back (`iPadResume`): pill centred under the top bar.
+
+**Popovers for small controls** (pointing at what opened them; tap outside to close):
+- Aa (`iPadAaPopover`): text size, theme, translation, text layout. The translation picker opens the same way.
+- Chapter picker (`iPadChapters`): under the chapter title, 8 tiles per row; All books opens Go to.
+- Verse menu (`iPadVerseMenu`): press and hold a verse → popover pointing at the verse (above it, or below when
+  there's no room) with colours, ⋯, Copy, Share, Note. ⋯ turns the same popover into the colour sheet
+  (`iPadColours`); Done returns. Never a popover on top of a popover.
+
+**Centred cards for bigger tasks** (reader or island dimmed behind; Done / ✕ / tap outside closes):
+Go to and search results (`iPadGoTo*`, `iPadSearch`, ~580–620 × 700–740 pt), share a verse (`iPadShare`, 620),
+note and written reflection (`iPadNote`, 680, above the keyboard), first-time tips (`iPadFirstTips`, 560),
+celebrations — chapter read, grows a level, book finished (`iPadCelebrate*`, 520) and a character joins
+(`iPadCharacter`, 560; confetti across the whole screen). The share sheet opens as a popover from Share.
+
+**Questions** (`iPadQuestion`, `iPadQuestionPortrait`): island scene fills the screen; the question card sits on
+the right (max 620 pt) in landscape, centred in portrait. Missed answer as iPhone, inside the card.
+
+**Book page** (`iPadBook`, `iPadBookPortrait`): landscape — illustration fills the left 40%, title, field (10
+tiles per row), crown, Who belongs here and buttons on the right; overview cards scroll below. Portrait —
+illustration across the top, then the iPhone column made wider, Written by / Written to side by side.
+
+**Library** (`iPadLibrary*`): same order as iPhone. Portrait: Continue reading above Volumes + tabs, full width.
+Landscape: Continue reading and Volumes shrink to one slim 84 pt row with the tabs and Go to under it, so about
+three shelves show. Spines 60 pt wide, names 19 pt, counts 13 pt (§5b). Header icons and the pinned Go to and
+theme buttons as iPhone.
+
+**Island** (`iPadIsland*`): keeps its shape (never stretched), sized to fill the screen; pinch to zoom in on a
+Place, drag to look around, double-tap to reset. Buttons and cards stay where they are on iPhone; cards max
+520 pt wide.
+
+**Everything else** without its own iPad mockup (offline, loading, text layout settings, Psalms and short book
+pages, profile, journals, What can I build?, character creator, Place details, settings): lists, forms and text
+stay at a readable width (max about 700 pt) and centred, or open as a centred card. Nothing is simply stretched.
+
+**Keyboard and trackpad:**
+- Space / Shift-Space and ↑ ↓ scroll the reader; ← → previous / next chapter; ⌘F search; ⌘[ or Esc back;
+  ⌘Return saves a note; number keys 1–4 pick an answer, Return checks; in search ↑ ↓ move, Return opens.
+  All shortcuts listed in the ⌘ (hold) overlay with plain names.
+- Hold to finish works with a trackpad click-and-hold and by holding Space or Return.
+- Buttons, chips, tiles and spines show the standard pointer hover effect.
+- Apple Pencil handwriting works in the search and note fields (system default; nothing to build).

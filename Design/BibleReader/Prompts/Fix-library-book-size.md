@@ -47,3 +47,18 @@ Re-read `DESIGN_SPEC.md` §1 (status bar) and §5b item 1; open `screens/1-readi
 2. **Status bar:** dark icons on Cream, light icons on Clay and Night, on every screen (you noticed dark icons in
    Night). Check the island, Library, book page, reader, Go to and journals.
 Build, run the full suite, check all three themes. Update NOTES. Don't commit; report.
+
+## Round 4 (Rome, 11 Dec) — also on this branch
+Re-read `DESIGN_SPEC.md` §3 ("Back always returns to the Library").
+1. The reader's back button (`ContinuousReaderView.goBack`, currently `readerExit` → island when opened
+   straight from the island, otherwise `dismiss()` → previous screen) must **always land on the Library**
+   (`LibraryHubView`), in one tap, whatever opened the reader: island Next/Continue card, a Place on the island,
+   Library Continue reading, a book page, Go to, search results, a note mark, a share/journal link.
+   If the reading stack was opened straight into a chapter, make the Library the stack's root/visible screen
+   under the reader so back reveals it (no flash of the island). The Library's back still goes to the island.
+2. The edge swipe from the reader does the same as the back button. If that can't be done cleanly with the
+   navigation stack, stop and tell me why before choosing something else.
+3. Keep the reader's saved place, reading session and gate exactly as now; going back mid-chapter must not mark
+   anything read. Update the button's VoiceOver label to "Back to Library".
+4. Tests for each entry point landing on the Library. Simulator check each path in one theme.
+Build, run the full suite. Update NOTES. Don't commit; report.

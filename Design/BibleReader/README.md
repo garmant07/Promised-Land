@@ -195,3 +195,94 @@ and Bricolage Grotesque (everything else).
 | `Settings.png` | Draft · Reading settings · Clay |  |
 | `ChapterEnd.png` | Draft · End of chapter |  |
 | `screens/1-reading-flow/LibBooks.png` | Library book spines · bigger names (iPhone 14 pt; iPad 19 pt); unread part is an opaque light tint |  |
+
+## screens/7-ipad/ · iPad (Stage 34, approved 11 Dec)
+
+See DESIGN_SPEC §11. Each board has Cream, -Clay and -Night versions; the yellow notes on the boards are part of the spec.
+
+| File | Screen |
+|---|---|
+| `iPadAaPopover-Clay.png` | AaPopover-Clay |
+| `iPadAaPopover-Night.png` | AaPopover-Night |
+| `iPadAaPopover.png` | AaPopover |
+| `iPadBook-Clay.png` | Book-Clay |
+| `iPadBook-Night.png` | Book-Night |
+| `iPadBook.png` | Book |
+| `iPadBookPortrait-Clay.png` | BookPortrait-Clay |
+| `iPadBookPortrait-Night.png` | BookPortrait-Night |
+| `iPadBookPortrait.png` | BookPortrait |
+| `iPadCelebrate-Clay.png` | Celebrate-Clay |
+| `iPadCelebrate-Night.png` | Celebrate-Night |
+| `iPadCelebrate.png` | Celebrate |
+| `iPadCelebratePortrait-Clay.png` | CelebratePortrait-Clay |
+| `iPadCelebratePortrait-Night.png` | CelebratePortrait-Night |
+| `iPadCelebratePortrait.png` | CelebratePortrait |
+| `iPadChapters-Clay.png` | Chapters-Clay |
+| `iPadChapters-Night.png` | Chapters-Night |
+| `iPadChapters.png` | Chapters |
+| `iPadCharacter-Clay.png` | Character-Clay |
+| `iPadCharacter-Night.png` | Character-Night |
+| `iPadCharacter.png` | Character |
+| `iPadColours-Clay.png` | Colours-Clay |
+| `iPadColours-Night.png` | Colours-Night |
+| `iPadColours.png` | Colours |
+| `iPadFinish-Clay.png` | Finish-Clay |
+| `iPadFinish-Night.png` | Finish-Night |
+| `iPadFinish.png` | Finish |
+| `iPadFirstTips-Clay.png` | FirstTips-Clay |
+| `iPadFirstTips-Night.png` | FirstTips-Night |
+| `iPadFirstTips.png` | FirstTips |
+| `iPadGoTo-Clay.png` | GoTo-Clay |
+| `iPadGoTo-Night.png` | GoTo-Night |
+| `iPadGoTo.png` | GoTo |
+| `iPadGoToPortrait-Clay.png` | GoToPortrait-Clay |
+| `iPadGoToPortrait-Night.png` | GoToPortrait-Night |
+| `iPadGoToPortrait.png` | GoToPortrait |
+| `iPadIsland-Clay.png` | Island-Clay |
+| `iPadIsland-Night.png` | Island-Night |
+| `iPadIsland.png` | Island |
+| `iPadIslandPortrait-Clay.png` | IslandPortrait-Clay |
+| `iPadIslandPortrait-Night.png` | IslandPortrait-Night |
+| `iPadIslandPortrait.png` | IslandPortrait |
+| `iPadLibrary-Clay.png` | Library-Clay |
+| `iPadLibrary-Night.png` | Library-Night |
+| `iPadLibrary.png` | Library |
+| `iPadLibraryPortrait-Clay.png` | LibraryPortrait-Clay |
+| `iPadLibraryPortrait-Night.png` | LibraryPortrait-Night |
+| `iPadLibraryPortrait.png` | LibraryPortrait |
+| `iPadNote-Clay.png` | Note-Clay |
+| `iPadNote-Night.png` | Note-Night |
+| `iPadNote.png` | Note |
+| `iPadQuestion-Clay.png` | Question-Clay |
+| `iPadQuestion-Night.png` | Question-Night |
+| `iPadQuestion.png` | Question |
+| `iPadQuestionPortrait-Clay.png` | QuestionPortrait-Clay |
+| `iPadQuestionPortrait-Night.png` | QuestionPortrait-Night |
+| `iPadQuestionPortrait.png` | QuestionPortrait |
+| `iPadReaderLandscape-Clay.png` | ReaderLandscape-Clay |
+| `iPadReaderLandscape-Night.png` | ReaderLandscape-Night |
+| `iPadReaderLandscape.png` | ReaderLandscape |
+| `iPadReaderPortrait-Clay.png` | ReaderPortrait-Clay |
+| `iPadReaderPortrait-Night.png` | ReaderPortrait-Night |
+| `iPadReaderPortrait.png` | ReaderPortrait |
+| `iPadResume-Clay.png` | Resume-Clay |
+| `iPadResume-Night.png` | Resume-Night |
+| `iPadResume.png` | Resume |
+| `iPadSearch-Clay.png` | Search-Clay |
+| `iPadSearch-Night.png` | Search-Night |
+| `iPadSearch.png` | Search |
+| `iPadShare-Clay.png` | Share-Clay |
+| `iPadShare-Night.png` | Share-Night |
+| `iPadShare.png` | Share |
+| `iPadSplit-Clay.png` | Split-Clay |
+| `iPadSplit-Night.png` | Split-Night |
+| `iPadSplit.png` | Split |
+| `iPadSplitPortrait-Clay.png` | SplitPortrait-Clay |
+| `iPadSplitPortrait-Night.png` | SplitPortrait-Night |
+| `iPadSplitPortrait.png` | SplitPortrait |
+| `iPadSplitThird-Clay.png` | SplitThird-Clay |
+| `iPadSplitThird-Night.png` | SplitThird-Night |
+| `iPadSplitThird.png` | SplitThird |
+| `iPadVerseMenu-Clay.png` | VerseMenu-Clay |
+| `iPadVerseMenu-Night.png` | VerseMenu-Night |
+| `iPadVerseMenu.png` | VerseMenu |
