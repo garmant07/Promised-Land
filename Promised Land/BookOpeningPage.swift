@@ -97,7 +97,7 @@ struct BookOpeningPage: View {
         }
         .navigationDestination(item: $readerRoute) { route in
             if let destination = BibleCatalog.book(id: route.reference.bookID) {
-                ChapterReaderView(book: destination, chapter: route.reference.chapter, initialVerse: route.verse).closeReadingButton()
+                ChapterReaderView(book: destination, chapter: route.reference.chapter, initialVerse: route.verse, initialNote: route.note).closeReadingButton()
             }
         }
     }

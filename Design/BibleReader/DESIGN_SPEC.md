@@ -277,8 +277,21 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 - **Word search uses the reader's current translation** (Rome, 10 Dec). ASV, KJV and BSB are searched on
   the phone. ESV is searched with Crossway's search endpoint; NIV, NLT and CSB with API.Bible's search.
   Online search runs only when the reader submits (not on every keystroke), shows a loading state, and
-  keeps results in memory only (never saved — ESV's 500-verse limit and API.Bible's terms). The chip shows
+  loads more only up to the cap, and keeps results in memory only (never saved — ESV's 500-verse limit and API.Bible's terms). The chip shows
   which translation was searched; filters All / Old Testament / New.
+- **Licensed translations** (`SearchESV`; Crossway's display rule; Rome approved 10 Dec): an online search
+  shows **at most 100 verses**, and never more than half the verses of any one book (e.g. at most 12 from
+  Jude). The count label says so ("235 verses · showing the first 100"); no paging past the cap. Under the
+  last result, the translation's notice from `BibleNotices` in small muted text; ESV's has a tappable
+  esv.org link. Same cap and footer for NIV, NLT and CSB with their own notices.
+- **Filters with online search:** Old Testament / New run their own search for that part of the Bible
+  (API.Bible's range option; for ESV, keep fetching pages and keep only that testament) until 100 matching
+  verses or the end. The 100 cap is on what is shown, not on what is fetched. The count describes the
+  filtered results ("18 verses in the New Testament"). The no-results screen only appears when that part
+  of the Bible truly has no match.
+  While a filtered online search is still fetching with nothing found yet, the list shows "Scroll to keep
+  searching" (muted, centred) instead of the no-results screen. If the 10-call limit is reached, the results
+  found so far stay, with "Type more words to narrow the search" under the list.
 - **Offline or a search error** (`SearchOffline`): the same search runs on the built-in ASV with the
   offline banner ("Searching the ESV needs the internet, so these results are from the built-in ASV",
   Try ESV again / Keep ASV results).
@@ -286,7 +299,10 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
   that chapter, and a count ("235 verses · tap to open"). Tapping opens the chapter at that verse in
   the current translation.
 - The verse menu stays Copy, Share, Note (no Search button).
-- **First time in the reader** (`FirstTips`): three short tips, shown once. Tip 1 now also says
+- **First time in the reader** (`FirstTips`; new screen, Rome approved 10 Dec): shown once, the very first
+  time any chapter opens, before reading. The Psalm 1 journey bubble stays, but waits until the tips are
+  dismissed, so the two never show together; the verse-menu tip still shows on the first long press.
+  Three short tips, shown once. Tip 1 now also says
   "Press and hold a verse to highlight it or write a note."
 
 ## 10. Translations

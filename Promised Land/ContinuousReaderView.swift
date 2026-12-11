@@ -1758,9 +1758,10 @@ private struct ReferenceSearch: View {
     let navigate: (ReaderRoute) -> Void
     var fieldHeight: CGFloat = 48
     @State private var query = ""
-    @State private var message: String?
+    @State private var searchTarget: ReaderSearchTarget?
+    private var translation = TranslationChoice()
 
-    private var route: ReaderRoute? { BibleReferenceParser.parse(query) }
+    private var route: ReaderRoute? { BibleReferenceParser.resolved(query, translation: translation.current ?? .asv) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -1773,7 +1774,6 @@ private struct ReferenceSearch: View {
                     .autocorrectionDisabled()
                     .submitLabel(.go)
                     .onSubmit(submit)
-                    .onChange(of: query) { message = nil }
                     .accessibilityLabel("Go to a reference or search")
             }
             .padding(.horizontal, 16).frame(height: fieldHeight)
@@ -1791,15 +1791,16 @@ private struct ReferenceSearch: View {
                     .background(theme.chip, in: Capsule())
                 }
                 .buttonStyle(.plain)
-            } else if let message {
-                Text(message).font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary).padding(.horizontal, 8)
             }
+        }
+        .fullScreenCover(item: $searchTarget) { target in
+            ReaderSearchView(target: target, theme: theme, navigate: navigate)
         }
     }
 
     private func submit() {
-        if let route { navigate(route) } else if !query.trimmingCharacters(in: .whitespaces).isEmpty {
-            message = "Word search is coming soon"
+        if let route { navigate(route) } else if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            searchTarget = ReaderSearchTarget(query: query, translation: translation.current ?? .asv)
         }
     }
 }

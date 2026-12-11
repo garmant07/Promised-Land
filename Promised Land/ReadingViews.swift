@@ -123,7 +123,7 @@ extension View {
             }
             .navigationDestination(for: ReaderRoute.self) { route in
                 if let book = BibleCatalog.book(id: route.reference.bookID) {
-                    ChapterReaderView(book: book, chapter: route.reference.chapter, initialVerse: route.verse)
+                    ChapterReaderView(book: book, chapter: route.reference.chapter, initialVerse: route.verse, initialNote: route.note)
                         .closeReadingButton()
                 }
             }
@@ -242,8 +242,8 @@ struct ChapterReaderView: View {
     @State private var route: ReaderRoute
     @State private var showsField = false
 
-    init(book: Book, chapter: Int, initialVerse: Int? = nil) {
-        _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter), verse: initialVerse))
+    init(book: Book, chapter: Int, initialVerse: Int? = nil, initialNote: String? = nil) {
+        _route = State(initialValue: ReaderRoute(reference: ChapterRef(bookID: book.id, chapter: chapter), verse: initialVerse, note: initialNote))
     }
 
     var body: some View {
@@ -257,7 +257,7 @@ struct ChapterReaderView: View {
                         showsField = false
                     })
                 } else {
-                    ChapterReaderContent(book: book, chapter: route.reference.chapter, initialVerse: route.verse,
+                    ChapterReaderContent(book: book, chapter: route.reference.chapter, initialVerse: route.verse, referenceNote: route.note,
                                          onField: { showsField = true }) { newRoute in route = newRoute }
                         .id(route)
                 }
@@ -276,6 +276,7 @@ private struct ChapterReaderContent: View {
     let book: Book
     let chapter: Int
     let initialVerse: Int?
+    let referenceNote: String?
     let navigate: (ReaderRoute) -> Void
     let onField: () -> Void
 
@@ -305,6 +306,7 @@ private struct ChapterReaderContent: View {
     @State private var chapterReadCoverVisible = false
     @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
     @State private var readerGuideVisible = false
+    @AppStorage(ReaderFirstTips.seenKey) private var firstTipsSeen = false
 
     private var isFirstJourneyPsalm1: Bool {
         firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
@@ -322,10 +324,11 @@ private struct ChapterReaderContent: View {
     @State private var pendingField = false
     @State private var finishInOwnBible = false
 
-    init(book: Book, chapter: Int, initialVerse: Int?, onField: @escaping () -> Void, navigate: @escaping (ReaderRoute) -> Void) {
+    init(book: Book, chapter: Int, initialVerse: Int?, referenceNote: String? = nil, onField: @escaping () -> Void, navigate: @escaping (ReaderRoute) -> Void) {
         self.book = book
         self.chapter = chapter
         self.initialVerse = initialVerse
+        self.referenceNote = referenceNote
         self.navigate = navigate
         self.onField = onField
         self.session = ReadingSessions.shared.session(bookID: book.id, chapter: chapter)
@@ -440,7 +443,7 @@ private struct ChapterReaderContent: View {
         // keeps the app's cream look).
         .background((usesReaderPage ? readerTheme.page : Color.cream).ignoresSafeArea())
         .safeAreaInset(edge: .top, spacing: 8) {
-            if isFirstJourneyPsalm1 && readerGuideVisible {
+            if ReaderFirstTips.showsJourney(tipsSeen: firstTipsSeen, isJourneyPsalm: isFirstJourneyPsalm1, guideVisible: readerGuideVisible) {
                 FirstJourneyBubble(
                     text: "Read to the end, then press and hold the button when you're done.",
                     buttonTitle: "Got it",
@@ -450,6 +453,18 @@ private struct ChapterReaderContent: View {
             }
         }
         .onAppear { if isFirstJourneyPsalm1 { readerGuideVisible = true } }
+        .accessibilityHidden(!firstTipsSeen)
+        .overlay {
+            if loader.text != nil && !firstTipsSeen {
+                FirstTipsView(theme: readerTheme) { firstTipsSeen = true }
+                    .ignoresSafeArea(.container, edges: .bottom)
+            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if let referenceNote, firstTipsSeen {
+                ReaderReferenceNote(note: referenceNote, theme: readerTheme)
+            }
+        }
         .toolbarBackground(usesReaderPage ? readerTheme.page : Color.cream, for: .navigationBar)
         .overlayPreferenceValue(HoldToFinishButtonBoundsKey.self) { anchor in
             GeometryReader { proxy in
@@ -466,7 +481,7 @@ private struct ChapterReaderContent: View {
             }
         }
         #if DEBUG
-        .overlay(alignment: .top) { if showsAPIUsage && bible.isLive { APIUsageBadge().allowsHitTesting(false) } }
+        .overlay(alignment: .top) { if showsAPIUsage && bible.isLive && firstTipsSeen && referenceNote == nil { APIUsageBadge().allowsHitTesting(false) } }
         #endif
         .task(id: translation.current) { await load() }
         .task(id: "\(reviewRoute?.reference.bookID ?? "")-\(reviewRoute?.reference.chapter ?? 0)-\(translation.current?.rawValue ?? "")") {
@@ -549,7 +564,7 @@ private struct ChapterReaderContent: View {
     /// The chapter's text is actually being read: loaded and on screen, nothing covering it, and
     /// the app in the foreground.
     private var isReading: Bool {
-        onScreen && scenePhase == .active && !reviewingOtherChapter && loader.text != nil && !asking && ownBible == nil && deepDive == nil && !readerCovered && !counted
+        onScreen && scenePhase == .active && !reviewingOtherChapter && loader.text != nil && !asking && ownBible == nil && deepDive == nil && !readerCovered && firstTipsSeen && !counted
     }
 
     /// The end card stays inside the existing footer, leaving passage layout and focus rules alone.

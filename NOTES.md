@@ -1457,6 +1457,98 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     Themed readable placeholder/secondary ink replaces the mockup's grey placeholder and
     lower-contrast Clay secondary. No saved reading data, schema, signing or keys changed.
 
+## Round: Reader search (stage 33) (10 Dec 2026)
+
+164. **Search uses the translation being read.** Go to and the chapter sheet now submit words to
+    a separate search screen. ASV/KJV/BSB scan one bundled book at a time on a cancellable detached
+    task; only matching verses are retained. Typing cancels the old task and its late answer cannot
+    replace a newer query. The loading state remains responsive; local results arrive together.
+    Search uses whole words, ignores case, requires every word, and accepts a quoted phrase.
+    Reference recognition and bounds use no HTTP: all existing aliases remain supported; John 3:99
+    opens verse 36 with "John 3 has 36 verses" for five seconds, while John 30 shows the no-results
+    screen and reference chips. Normal loading of the destination chapter is unchanged.
+
+    ESV uses Crossway's search endpoint; NIV/NLT/CSB use their existing stage-31 API.Bible IDs.
+    Submission or a new filter tap fetches the first page; subsequent 20-result pages require
+    scrolling. At most 100 verses are displayed, with no more than half of any book. Fetching can
+    continue beyond 100 raw hits to fill the selected testament. The short-book limits are checked
+    against the bundled verse markers; the ASV count
+    is conservative for 3 John in editions with verse 15. Results stay in screen memory; neither
+    chapter cache nor HTTP disk cache receives them. The footer uses BibleNotices and ESV's esv.org
+    link. API.Bible calls use its existing counter; the same DEBUG overlay adds a separate daily
+    ESV search count. Counters are device-local, not a meter of all users' shared quota.
+    One search page consumes one call. A typical five-page search uses 0.1% of the 5,000-call budget;
+    ESV stops after ten calls per submission/filter tap (0.2% of its daily allowance). API.Bible can
+    need more pages when book caps discard hits; opening a result may separately load its chapter.
+    Local filters use the loaded results. Online filters start an independent search: API.Bible
+    sends its testament range; ESV keeps only matching-testament hits from each page. Further calls
+    require scrolling, even while no matching hits have been found. At ten ESV calls, an unfinished
+    search retains its hits and shows "Type more words to narrow the search". Only an exhausted
+    testament with zero matches shows NoResults. An error, provider rate limit, missing key or
+    offline response replaces results with the same ASV query and the themed banner.
+    Retry searches the original translation; Keep ASV results dismisses the banner without changing
+    the reader's selected translation. Rounded Wheat strokes reuse the existing reader renderer.
+
+    FirstTips is a new screen, approved by Rome after investigation found it was absent. Its new
+    reader.firstTipsSeen preference is set on Start reading. Until then reading time is paused and
+    the Psalm 1 journey bubble waits; the separate verse-menu tip is untouched. No stored model,
+    schema, reading count, gate requirement, reread rule, highlight/note record, chapter caching,
+    notice text, signing, key handling, deployment target or project configuration changed.
+
+    **Measurement:** an initial main-actor chapter-by-chapter scan for "light" took 1.153 s ASV,
+    0.884 s KJV and 0.829 s BSB in Xcode's runtime snippet. ASV's resident-memory increase was about
+    17 MiB; matching verse strings used 29,634 UTF-8 bytes. These are process-level estimates, not
+    an Instruments allocation profile. The completed background scan, compiling its matching
+    expressions once, took 199 ms ASV (230 verses), 213 ms KJV (235) and 240 ms BSB (199).
+    No physical iPhone 11/SE measurement was made.
+
+    **Automated checks:** Xcode Build Project including test targets passed. Full Debug suite:
+    514 tests, 513 passed; only the known QuestionCitationTests.entireCorpus failed (8,994 parsed /
+    518 fallbacks versus 9,416 / 96). All new Stage 33 tests passed: aliases and invalid references,
+    local search, cancellation and stale responses, synthetic saved response fixtures, requests,
+    page/display/book caps, no chapter-cache persistence, errors/offline ASV fallback, filters,
+    no-results/suggestions, marker colours and tips/journey exclusion. Tests make no HTTP calls.
+    Search fixture text is synthetic. No new REVIEW or temporary-debug-removal items were added.
+    After the final UI adjustments, a focused Xcode run passed 21 selected test cases; the tool's
+    method selectors chose only some arguments for several parameterized tests, so the full-suite
+    result above remains the evidence for all parameter combinations.
+    A focused run of filters/suggestions passed after adding the valid-word regression check.
+    Following the independent-testament change, the full suite passed all 39 Stage 33 cases.
+    A final focused run passed four cases: the paged testament fixture scenarios (including zero
+    matches at the ten-call cutoff) and NIV/NLT/CSB range requests. API.Bible range values use
+    passage IDs GEN.1.1-MAL.4.6 and MAT.1.1-REV.22.21, not bare book names. The final count-label
+    adjustment also passed its focused fixture regression: known totals retain the mock's first-100
+    label while pages load; ESV testament counts use only their matching hits.
+    Simulator verification then found a fast-submit ordering issue: SwiftUI could deliver the field
+    change after Return, canceling the new search while old visible cards remained. Submission now
+    clears both hit collections; field changes cancel only a different submitted value. The final
+    build passed and a focused run passed 23 cases, including the new ordering/empty-results
+    regression. The earlier full-suite result covers all parameter combinations of the other tests.
+
+    **Simulator checks:** iPhone 17, iOS 27 Debug: all 30 combinations of ASV/ESV, Cream/Clay/Night,
+    and light/shepherd/John 3:16/ps 23/shepherdd were exercised. John 3:99 and John 30 behaved as
+    specified. FirstTips appeared once and stayed dismissed after relaunch; the journey bubble
+    was checked separately, with their exclusion also covered by tests. Live ESV paging reached
+    the 100-result footer and esv.org link. Idle captures did not fetch another page; scrolling
+    added one 20-result page. DEBUG-injected offline fallback, Retry and Keep ASV
+    were checked in all three themes. Actual network loss, Release and physical devices were
+    not checked. No reading completion was performed.
+    Differences from the mockups: real counts/order and unread growth dots replace showcase data;
+    the full existing translation notice is longer than the abbreviated mock; native status-bar
+    geometry and font wrapping differ; Clay retains the recorded contrast-adjusted secondary
+    colour. The prescribed marker strokes narrow some inter-word whitespace without hiding glyphs.
+
+    **Online filter decision resolved:** Rome requested independent testament searches, with the
+    cap applying to displayed verses and up to ten ESV calls per filter tap. No "first 100 results"
+    empty-state copy is used. An unfinished empty list invites scrolling; filtered counts never
+    reuse ESV's whole-Bible total. Synthetic paged fixtures cover late New Testament hits beyond
+    100 fetched verses, a true empty testament, the display cap and the call cutoff. Valid dictionary
+    words do not receive spelling suggestions. Live Cream ESV "light" verified exactly one All
+    request plus ten New requests via the counter delta; the cutoff hint appeared beneath retained
+    New Testament hits. Further scrolling and idle captures did not advance the result list.
+    A narrower "light world" New search returned nine matching verses. After the final fix, replacing
+    that query rapidly with "shepherdd" showed genuine NoResults without stale cards in Night.
+
 ## Remove before release
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in

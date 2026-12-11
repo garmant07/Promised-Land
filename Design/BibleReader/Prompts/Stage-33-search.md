@@ -7,7 +7,7 @@ changes, stop and tell Rome. Never commit signing, scheme or `project.pbxproj` c
 1. `AGENTS.md`; `NOTES.md` on Go to (27, 163), the Bible services and stage 31 licence rules (155–158).
 2. `Design/BibleReader/README.md`, **`DESIGN_SPEC.md` §9** (rewritten for this stage), §8 (Marker rule), §10.
 3. **Open every image** in all three themes and its `source/*.dc.html`:
-   `screens/3-find-share-help/`: `Jump`, `SearchResults`, `SearchOffline` (new), `NoResults`;
+   `screens/3-find-share-help/`: `Jump`, `SearchResults`, `SearchOffline` (new), `SearchESV` (new), `NoResults`;
    `screens/1-reading-flow/` or wherever `FirstTips` lives (tip 1 text changed).
 4. Code: `GoToView` and the reader navigator, `ESVService`, `APIBibleService`, `LocalBibleService`, the reference
    parser if one exists, the first-time tips view, `PerfProbe`.
@@ -29,6 +29,11 @@ If the answers change the plan, stop and report. Otherwise continue.
 3. **Results** exactly as `SearchResults`: reference, verse with matched words in Wheat (Marker rule, rounded
    strokes, dark ink), the chapter's growth dot, count label ("235 verses · tap to open"), filters All / Old
    Testament / New, chip showing the searched translation. Tap opens the chapter at that verse.
+3b. **Licensed translations** (Crossway's display rule; Rome approved 10 Dec), exactly as `SearchESV`: an
+   online search shows at most **100 verses**, and never more than half the verses of any one book. Count
+   label "235 verses · showing the first 100"; no paging past the cap. Under the last result, the
+   translation's notice from `BibleNotices` in small muted text; ESV's has a tappable esv.org link. Same cap
+   and footer for NIV, NLT and CSB. Test the cap and the half-a-book rule.
 4. **Offline or any search error/limit** → run the same search on the built-in ASV and show the banner exactly
    as `SearchOffline` (Try ESV again / Keep ASV results; use the actual translation name). No technical errors.
 5. **No results** exactly as `NoResults`, with spelling suggestions and reference chips.

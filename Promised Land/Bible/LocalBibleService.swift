@@ -65,6 +65,17 @@ final class LocalBibleService: BibleService {
         return book
     }
 
+    func searchResources(translation: BibleTranslation) throws -> [BibleSearchResource] {
+        guard translation.isBuiltIn else { throw BibleError.noText }
+        return try BibleCatalog.books.map { book in
+            guard let code = USFM.code(for: book.id),
+                  let url = bundle.url(forResource: "\(translation.abbreviation)_\(code)", withExtension: "json") else {
+                throw BibleError.noText
+            }
+            return BibleSearchResource(bookID: book.id, url: url)
+        }
+    }
+
     private func cachedBook(code: String, translation: BibleTranslation) -> LocalBook? {
         books.object(forKey: "\(translation.abbreviation)/\(code)" as NSString)?.book
     }
@@ -72,7 +83,7 @@ final class LocalBibleService: BibleService {
 
 @MainActor
 final class RoutedBibleService: BibleService {
-    private let local: LocalBibleService
+    let local: LocalBibleService
     let api: APIBibleService
     let esv: ESVService
 
@@ -119,11 +130,11 @@ private final class LocalBookBox {
     init(_ book: LocalBook) { self.book = book }
 }
 
-private struct LocalBook: Decodable {
+nonisolated struct LocalBook: Decodable {
     let chapters: [String: LocalChapter]
 }
 
-private struct LocalChapter: Decodable {
+nonisolated struct LocalChapter: Decodable {
     let title: String?
     let blocks: [PassageBlock]
 

@@ -24,7 +24,7 @@ struct URLSessionTransport: HTTPTransport {
 }
 
 @MainActor @Observable
-final class APIBibleService: BibleService {
+final class APIBibleService: BibleService, BibleSearching {
     static let baseURL = URL(string: "https://rest.api.bible/v1")!
 
     /// The API key, or nil when none is configured.
@@ -93,6 +93,15 @@ final class APIBibleService: BibleService {
 
     func hasText(bookID: String, chapter: Int) -> Bool {
         isLive || fallback.hasText(bookID: bookID, chapter: chapter)
+    }
+
+    func search(_ query: String, translation: BibleTranslation, page: Int, scope: BibleSearchScope = .all) async throws -> BibleSearchPage {
+        guard let bibleID = TranslationCatalog.apiIDs[translation] else { throw BibleError.notOnPlan }
+        guard page > 0 else { throw BibleError.notFound }
+        let response: OnlineBibleSearch.APIResponse = try await get("bibles/\(bibleID)/search",
+                                                                  query: OnlineBibleSearch.apiQuery(query, page: page, scope: scope))
+        try Task.checkCancellation()
+        return try response.page(page)
     }
 
     // MARK: Network

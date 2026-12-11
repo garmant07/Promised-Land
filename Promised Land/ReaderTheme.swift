@@ -9,6 +9,13 @@ enum ReaderTheme: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
 
+    /// Supporting copy in search banners, empty states and FirstTips.
+    var detail: Color { Color(hex: detailHex) }
+    var detailHex: String { switch self { case .cream: "5C4434"; case .clay: "F3E2D3"; case .night: "D6C3AA" } }
+    static let sproutGroundHex = "EADCC2"
+    static let tipsShadeHex = "2B170E"
+    static let tipsGrowthHex = "8FA866"
+
     var page: Color { Color(hex: pageHex) }
     var card: Color { Color(hex: cardHex) }
     var chip: Color { Color(hex: chipHex) }
@@ -73,6 +80,7 @@ enum ReaderTextLayout: String, CaseIterable { case paragraphs, verses }
 struct ReaderRoute: Hashable {
     let reference: ChapterRef
     var verse: Int? = nil
+    var note: String? = nil
 }
 
 /// Turns typed references ("John 3", "jn 3:16", "ps 23", "1 cor 13", "Song 2") into a place to go.
@@ -128,6 +136,29 @@ enum BibleReferenceParser {
               let chapter = Int(numbers[0]), book.chapterNumbers.contains(chapter) else { return nil }
         let verse = numbers.count == 2 ? Int(numbers[1]) : nil
         return ReaderRoute(reference: ChapterRef(bookID: id, chapter: chapter), verse: verse)
+    }
+
+    /// Recognizes a reference even when its chapter is outside the book; it must not become an online word search.
+    static func isReference(_ input: String) -> Bool {
+        let cleaned = normalize(input)
+        guard let match = cleaned.range(of: #"\s+(\d+)(?:\s*:\s*(\d+))?$"#, options: .regularExpression) else { return false }
+        return bookID(for: String(cleaned[..<match.lowerBound])) != nil
+    }
+
+    /// Resolve bounds using only a built-in chapter. Opening the route retains the reader's translation.
+    static func resolved(_ input: String, translation: BibleTranslation) -> ReaderRoute? {
+        guard var route = parse(input), let requested = route.verse else { return parse(input) }
+        let localTranslation = translation.isBuiltIn ? translation : .asv
+        guard let text = LocalBibleService.shared.cachedChapter(bookID: route.reference.bookID,
+                                                                chapter: route.reference.chapter, translation: localTranslation),
+              let last = text.verses.last?.number else { return route }
+        if requested > last || requested < 1 {
+            route.verse = requested > last ? last : 1
+            let book = BibleCatalog.book(id: route.reference.bookID)
+            let name = book?.id == "psalms" ? "Psalm" : book?.name ?? ""
+            route.note = "\(name) \(route.reference.chapter) has \(last) verses"
+        }
+        return route
     }
 
     /// Exact name or abbreviation first, then a unique start of a book's name.

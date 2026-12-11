@@ -2,7 +2,7 @@ import Foundation
 
 /// One opened chapter per request. No prefetching, URL cache, or separate saved verse snippets.
 @MainActor
-final class ESVService: BibleService {
+final class ESVService: BibleService, BibleSearching {
     private let key: String?
     private let transport: any HTTPTransport
     let cache: ESVChapterCache
@@ -58,6 +58,19 @@ final class ESVService: BibleService {
         } catch {
             return try await fallback.chapter(bookID: bookID, chapter: chapter, translation: .asv)
         }
+    }
+
+    func search(_ query: String, translation: BibleTranslation, page: Int, scope: BibleSearchScope = .all) async throws -> BibleSearchPage {
+        guard translation == .esv, let key else { throw BibleError.badKey }
+        guard (1...10).contains(page) else { throw BibleError.notFound }
+        let request = try OnlineBibleSearch.esvRequest(query: query, page: page, key: key)
+        let (data, response) = try await transport.data(for: request)
+        #if DEBUG
+        ESVSearchUsage.shared.record()
+        #endif
+        try Task.checkCancellation()
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw BibleError.offline }
+        return try OnlineBibleSearch.esvPage(data, page: page)
     }
 
     private struct Response: Decodable { let passages: [String] }

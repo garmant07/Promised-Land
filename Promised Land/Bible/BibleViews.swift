@@ -111,7 +111,7 @@ struct APIUsageBadge: View {
 
     var body: some View {
         let calls = usage.calls()
-        Text("API.Bible \(calls) / \(APIUsage.monthlyLimit.formatted()) this month")
+        Text("API.Bible \(calls) / \(APIUsage.monthlyLimit.formatted()) this month · ESV search \(ESVSearchUsage.shared.calls) / 5,000 today")
             .font(.caption2.monospacedDigit().weight(.bold))
             .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.olive : Color.terracotta)
             .padding(.horizontal, 8)
