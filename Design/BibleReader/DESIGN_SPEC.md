@@ -135,6 +135,11 @@ The Library is the existing `LibraryHubView` (opened by Read on the island) in t
    spine peeks at the right edge to show there's more. "N of M chapters" on the right of the section name.
    Spines: height from chapter count (tall enough for the name), section colour, green fill for chapters read,
    chapter count at the foot. Tap → the book's opening page.
+   **Spine sizes (`LibBooks`, Rome 11 Dec):** iPhone: 48 pt wide, book name 14 pt serif semibold, chapter
+   count 11 pt bold, 9 pt between spines. iPad (regular width): 60 pt wide, name 19 pt, count 13 pt, 11 pt
+   between spines. Height from chapter count as before, but never shorter than the name needs plus room for
+   the top band and the count, so no name is ever cut off or shrunk. Names scale with Dynamic Type up to
+   about 1.3×, then the spine grows taller rather than the text getting cut.
 6. Footer: "<translation> is built in and works offline." (built-in translations only).
 
 The reading room section is removed; its two items live in the header.
