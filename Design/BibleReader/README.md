@@ -113,6 +113,7 @@ and Bricolage Grotesque (everything else).
 |---|---|---|
 | `Jump.png` | 1 · Search and jump · Seed to Harvest colours · Cream |  |
 | `SearchResults.png` | 2 · Search results · Cream |  |
+| `SearchOffline.png` | Search offline · ESV falls back to built-in ASV · Cream |  |
 | `NoResults.png` | 3 · No search results · Cream |  |
 | `VerseMenu.png` | 4 · Press and hold a verse · highlight · Cream | yes |
 | `ShareCard.png` | 5 · Share a verse card · Cream | yes |
@@ -122,6 +123,7 @@ and Bricolage Grotesque (everything else).
 | `Translations.png` | 9 · Choose a translation · built in and online · Cream |  |
 | `Jump-Clay.png` | 1 · Search and jump · Seed to Harvest colours · Clay |  |
 | `SearchResults-Clay.png` | 2 · Search results · Clay |  |
+| `SearchOffline-Clay.png` | Search offline · ESV falls back to built-in ASV · Clay |  |
 | `NoResults-Clay.png` | 3 · No search results · Clay |  |
 | `VerseMenu-Clay.png` | 4 · Press and hold a verse · highlight · Clay | yes |
 | `ShareCard-Clay.png` | 5 · Share a verse card · Clay | yes |
@@ -131,6 +133,7 @@ and Bricolage Grotesque (everything else).
 | `Translations-Clay.png` | 9 · Choose a translation · built in and online · Clay |  |
 | `Jump-Night.png` | 1 · Search and jump · Seed to Harvest colours · Night |  |
 | `SearchResults-Night.png` | 2 · Search results · Night |  |
+| `SearchOffline-Night.png` | Search offline · ESV falls back to built-in ASV · Night |  |
 | `NoResults-Night.png` | 3 · No search results · Night |  |
 | `VerseMenu-Night.png` | 4 · Press and hold a verse · highlight · Night | yes |
 | `ShareCard-Night.png` | 5 · Share a verse card · Night | yes |

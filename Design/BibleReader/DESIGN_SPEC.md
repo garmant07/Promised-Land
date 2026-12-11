@@ -224,7 +224,7 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 ## 8. Verse actions and highlights (`VerseMenu*`, `HlMarker`, `HlPicker*`)
 
 - **Press and hold a verse** → the verse lifts on a card and a menu appears: highlight colours on
-  top (with a sliders button at the end), then Copy, Share, Note. (Search joins the menu in stage 33.)
+  top (with a sliders button at the end), then Copy, Share, Note.
   A long verse's lifted card scrolls inside a card capped at 36% of the screen height; when a reader has
   more colours than fit, the colour row scrolls sideways.
 - Tap a colour to highlight; the chosen colour shows ✕ and tapping it again removes the highlight.
@@ -273,7 +273,21 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 
 - **Search and jump** (`Jump`): type a reference ("John 3:16", "ps 23") or words. Book grid with
   Seed to Harvest chapter tiles. Results (`SearchResults`) and an empty state (`NoResults`).
-- **First time in the reader** (`FirstTips`): three short tips, shown once.
+- **References never use the internet:** "John 3:16", "ps 23", "1 cor 13" jump straight there.
+- **Word search uses the reader's current translation** (Rome, 10 Dec). ASV, KJV and BSB are searched on
+  the phone. ESV is searched with Crossway's search endpoint; NIV, NLT and CSB with API.Bible's search.
+  Online search runs only when the reader submits (not on every keystroke), shows a loading state, and
+  keeps results in memory only (never saved — ESV's 500-verse limit and API.Bible's terms). The chip shows
+  which translation was searched; filters All / Old Testament / New.
+- **Offline or a search error** (`SearchOffline`): the same search runs on the built-in ASV with the
+  offline banner ("Searching the ESV needs the internet, so these results are from the built-in ASV",
+  Try ESV again / Keep ASV results).
+- Results show the reference, the verse with the matched words in Wheat (Marker rule), a growth dot for
+  that chapter, and a count ("235 verses · tap to open"). Tapping opens the chapter at that verse in
+  the current translation.
+- The verse menu stays Copy, Share, Note (no Search button).
+- **First time in the reader** (`FirstTips`): three short tips, shown once. Tip 1 now also says
+  "Press and hold a verse to highlight it or write a note."
 
 ## 10. Translations
 
