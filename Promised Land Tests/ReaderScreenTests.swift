@@ -63,6 +63,15 @@ struct ReaderThemeTests {
         }
     }
 
+    @Test("Go to text stays readable on every sheet surface", arguments: ReaderTheme.allCases)
+    func goToContrast(theme: ReaderTheme) {
+        for background in [theme.pageHex, theme.cardHex, theme.chipHex] {
+            #expect(ReaderContrast.ratio(theme.textHex, background) >= 4.5)
+            #expect(ReaderContrast.ratio(theme.displaySecondaryHex, background) >= 4.5)
+        }
+        #expect(ReaderContrast.ratio(theme.onTextHex, theme.textHex) >= 4.5)
+    }
+
     @Test("The drop capital is accent coloured and passes the large-text threshold", arguments: ReaderTheme.allCases)
     func dropCapContrast(theme: ReaderTheme) {
         #expect(ReaderContrast.ratio(theme.accentHex, theme.pageHex) >= 3.0)

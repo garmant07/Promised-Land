@@ -1499,13 +1499,14 @@ struct ReaderSegmentedControl: View {
     @Binding var selection: String
     let theme: ReaderTheme
     let options: [(value: String, title: String, font: Font)]
+    var selectedInk: Color? = nil
     var body: some View {
         HStack(spacing: 0) {
             ForEach(options, id: \.value) { option in
                 let selected = selection == option.value
                 Button { selection = option.value } label: {
                     Text(option.title).font(option.font)
-                        .foregroundStyle(selected ? theme.card : theme.text)
+                        .foregroundStyle(selected ? (selectedInk ?? theme.card) : theme.text)
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .background(selected ? theme.text : Color.clear, in: Capsule())
                         .contentShape(Capsule())
@@ -1755,6 +1756,7 @@ private struct ReferenceSearch: View {
     let background: Color
     let border: Color?
     let navigate: (ReaderRoute) -> Void
+    var fieldHeight: CGFloat = 48
     @State private var query = ""
     @State private var message: String?
 
@@ -1774,7 +1776,7 @@ private struct ReferenceSearch: View {
                     .onChange(of: query) { message = nil }
                     .accessibilityLabel("Go to a reference or search")
             }
-            .padding(.horizontal, 16).frame(height: 48)
+            .padding(.horizontal, 16).frame(height: fieldHeight)
             .background(background, in: Capsule())
             .overlay { if let border { Capsule().strokeBorder(border, lineWidth: 1) } }
             if let route, let book = BibleCatalog.book(id: route.reference.bookID) {
@@ -1844,13 +1846,13 @@ struct GoToView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel("Close")
                 }
-                ReferenceSearch(theme: theme, placeholder: "Search words, or type John 3:16", background: theme.field, border: theme.line, navigate: navigate)
+                ReferenceSearch(theme: theme, placeholder: "Search words, or type John 3:16", background: theme.card, border: theme.line, navigate: navigate, fieldHeight: 52)
                     .padding(.top, 16)
                 HStack(spacing: 10) {
                     ReaderSegmentedControl(selection: $testament, theme: theme, options: [
                         (Testament.old.rawValue, "Old Testament", ReaderFonts.ui(15, weight: .semibold)),
                         (Testament.new.rawValue, "New", ReaderFonts.ui(15, weight: .semibold))
-                    ])
+                    ], selectedInk: theme.onText)
                     translationChip
                 }
                 .padding(.top, 14).padding(.bottom, 6)
@@ -1891,20 +1893,35 @@ struct GoToView: View {
             .onAppear {
                 Task {
                     try? await Task.sleep(for: .milliseconds(150))
-                    proxy.scrollTo(currentBook.id, anchor: .top)
+                    proxy.scrollTo(initialScrollID, anchor: .top)
                 }
             }
             .onChange(of: testament) { _, value in
                 expandedBookID = value == currentBook.testament.rawValue ? currentBook.id : nil
                 // Back on the current testament: its book; otherwise the start of the list.
                 if value == currentBook.testament.rawValue {
-                    proxy.scrollTo(currentBook.id, anchor: .top)
+                    proxy.scrollTo(initialScrollID, anchor: .top)
                 } else if let first = BibleBookSection.allCases.first(where: { $0.testament.rawValue == value }) {
                     proxy.scrollTo("section-\(first.id)", anchor: .top)
                 }
             }
           }
         }
+        // This view also opens directly from the Library, outside ReaderNavigatorSheet.
+        .foregroundStyle(theme.text)
+        .tint(theme.text)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(theme.page.ignoresSafeArea())
+        .presentationBackground(theme.page)
+        .preferredColorScheme(theme.colorScheme)
+        .presentationCornerRadius(32)
+    }
+
+    private var initialScrollID: String {
+        if let section = BibleBookSection.allCases.first(where: { $0.books.first?.id == currentBook.id }) {
+            return "section-\(section.id)"
+        }
+        return currentBook.id
     }
 
     private var translationChip: some View { TranslationMenu(readerTheme: theme) }
@@ -1917,6 +1934,12 @@ private struct BookJumpRow: View {
     let navigate: (ReaderRoute) -> Void
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 6)
 
+    private var detail: String {
+        let grown = counts.values.filter { $0 >= 2 }.count
+        let readDetail = "\(read.count) of \(book.chapterCount) read"
+        return grown > 0 ? "\(readDetail) · \(grown) grown past once" : readDetail
+    }
+
     var body: some View {
         if expanded {
             VStack(spacing: 14) {
@@ -1925,7 +1948,7 @@ private struct BookJumpRow: View {
                         marker(height: 40)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(book.name).font(ReaderFonts.ui(19, weight: .black))
-                            Text("\(read.count) of \(book.chapterCount) read").font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary)
+                            Text(detail).font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary)
                         }
                         Spacer()
                         Image(systemName: "chevron.up").font(.system(size: 15, weight: .bold))
@@ -1933,7 +1956,7 @@ private struct BookJumpRow: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(book.name), \(read.count) of \(book.chapterCount) read")
+                .accessibilityLabel("\(book.name), \(detail)")
                 .accessibilityHint("Hides the chapters")
                 LazyVGrid(columns: columns, spacing: 8) {
                     ForEach(book.chapterNumbers, id: \.self) { chapter in
@@ -1942,6 +1965,7 @@ private struct BookJumpRow: View {
                         }
                     }
                 }
+                growthLegend
             }
             .padding(14)
             .background(theme.card, in: RoundedRectangle(cornerRadius: 24))
@@ -1961,6 +1985,37 @@ private struct BookJumpRow: View {
             .buttonStyle(.plain)
             .accessibilityLabel("\(book.name), \(book.chapterCount) \(book.chapterCount == 1 ? "chapter" : "chapters")")
             .accessibilityHint("Shows the chapters")
+        }
+    }
+
+    private var growthLegend: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                ForEach(0..<6) { level in
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(Color(hex: SeedToHarvest(count: level).fillHex()))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 8)
+                        .overlay {
+                            if level == 0 {
+                                RoundedRectangle(cornerRadius: 4)
+                                    .strokeBorder(Color(hex: ReaderTheme.tileBorderHex), lineWidth: 1)
+                            }
+                        }
+                }
+            }
+            .accessibilityHidden(true)
+            HStack {
+                Text("Unread")
+                Spacer()
+                Text("Sown")
+                Spacer()
+                Text("Growing")
+                Spacer()
+                Text("Harvest")
+            }
+            .font(ReaderFonts.ui(12))
+            .foregroundStyle(theme.secondary)
         }
     }
 
@@ -2147,4 +2202,9 @@ extension ReaderVerseLocation {
         return measured.view.noteMarkRects(width: measured.textWidth)
             .first { $0.rect.insetBy(dx: -12, dy: -12).contains(local) }?.verse
     }
+}
+
+#Preview("Go to") {
+    GoToView(currentBook: BibleCatalog.books[0], currentChapter: 1, theme: .clay) { _ in }
+        .modelContainer(PreviewData.container)
 }

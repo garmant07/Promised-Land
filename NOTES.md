@@ -1424,6 +1424,39 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     overscroll, hold→drag, highlight/remove without text movement, tile at different reader sizes,
     and VoiceOver Actions rotor → Verse actions / Your note plus normal highlighted-verse speech.
 
+## Round: Go to themes (9 Dec 2026)
+
+163. **Go to owns its sheet appearance.** The Library opens `GoToView` directly, so relying
+    on `ReaderNavigatorSheet` for foreground and presentation colours left that route on system
+    grey. Go to now sets its own theme text, tint, full-page background, presentation background
+    and colour scheme. Its search field uses the mockup card fill, and its selected testament
+    uses the theme's on-text ink. Seed to Harvest tiles are unchanged. Initial navigation to the
+    first book in a section keeps that section's heading and chapter total visible.
+    Existing contrast-adjusted secondary ink (note 131) is retained.
+    Xcode Build Project passed. The complete Debug suite ran 408 tests: the only failing test
+    was the known `QuestionCitationTests.entireCorpus` (two count assertions). The new Go to
+    contrast test passed for Cream, Clay and Night. Earlier attempts returned no results or
+    were killed before connecting; the completed run is `/private/tmp/goto-theme-tests-final.xcresult`.
+    iPhone 17 / iOS 27.2 Simulator checks passed for all three routes in all three themes:
+    Library shortcut, reader title → All books, and book page → Read a chapter again → All books
+    (the book route used the existing in-memory Stage 30 fixture). Live theme changes while
+    Go to stays open, Release and physical-device behaviour were not exercised.
+    **10 Dec follow-up:** Expanded book cards now show the Jump legend: unread soil plus
+    the five growth colours from `SeedToHarvest`, 8 pt bars with 6 pt gaps, and Unread / Sown /
+    Growing / Harvest labels in readable secondary ink. The detail adds “z grown past once”
+    only when at least one chapter has two or more counted reads, using the same
+    `DailyReadRule.counted` counts as the book page field. Go to's search field is now 52 pt;
+    the separate chapter-sheet field keeps its existing height. Xcode Build Project passed;
+    all 475 tests ran, with 474 passing and only the known citation-corpus test failing its
+    two count assertions. On iPhone 17 / iOS 27.2 Simulator, Cream, Clay and Night each showed
+    an untruncated “14 of 50 read · 6 grown past once” and the full readable legend below
+    the grid. Library's zero-growth case showed only “0 of 50 read”. The 52 pt search field,
+    rounded card, full grid and theme ink were checked; no new visual issues were observed.
+    Remaining differences from Jump mockups: native sheet/status bar/grabber; all 50 Genesis
+    tiles rather than 18 sample tiles, pushing the legend and later rows below the fold.
+    Themed readable placeholder/secondary ink replaces the mockup's grey placeholder and
+    lower-contrast Clay secondary. No saved reading data, schema, signing or keys changed.
+
 ## Remove before release
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
