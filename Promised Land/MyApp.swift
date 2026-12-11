@@ -57,8 +57,7 @@ import UIKit
                 ContentView()
                 #endif
             }
-                // Cream app; the Bible reader switches to light status bar text on Clay and Night
-                // while it is open (see `ReaderAppearance`).
+                // The status bar follows the stored theme: dark icons on Cream, light on Clay and Night.
                 .modifier(ReaderAppearanceScheme())
                 #if DEBUG
                 .onChange(of: showsFPS) { _, enabled in PerfProbe.setEnabled(enabled) }

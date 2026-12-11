@@ -262,9 +262,6 @@ struct ChapterReaderView: View {
                         .id(route)
                 }
             }
-            .onAppear { ReaderAppearance.shared.colorScheme = theme.colorScheme }
-            .onChange(of: themeRaw) { ReaderAppearance.shared.colorScheme = theme.colorScheme }
-            .onDisappear { ReaderAppearance.shared.colorScheme = nil }
         }
     }
 

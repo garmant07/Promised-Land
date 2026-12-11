@@ -222,11 +222,11 @@ struct SpreadTests {
 
 @MainActor
 struct LibraryHubTests {
-    @Test("Library header destinations are Go to, catalog, then journals")
+    @Test("Library header destinations are catalog, then journals")
     func headerDestinations() {
-        #expect(LibraryHeaderDestination.displayedOrder == [.goTo, .catalog, .journals])
+        #expect(LibraryHeaderDestination.displayedOrder == [.catalog, .journals])
         #expect(LibraryHeaderDestination.displayedOrder.map(\.accessibilityLabel)
-                == ["Go to a book or chapter", "What can I build?", "Your journals"])
+                == ["What can I build?", "Your journals"])
     }
 
     @Test("An untouched Library starts readers at Genesis 1")

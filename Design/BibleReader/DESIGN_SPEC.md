@@ -29,6 +29,8 @@ They apply to every reader screen, sheet and menu. Build one `ReaderTheme` token
   Every mockup value already passes. If you derive a new colour, check it.
 - Respect Dynamic Type for UI text where the layout allows, and Reduce Motion (fades instead of moves).
 
+- **Status bar** follows the theme: dark icons on Cream, light icons on Clay and Night, on every screen.
+
 ## 2. Fonts
 
 - **Bible text:** Literata (serif), 19 pt default, line height 1.7. The Aa panel offers Serif
@@ -119,18 +121,21 @@ Bible text keeps its real structure from the source files:
 The Library is the existing `LibraryHubView` (opened by Read on the island) in the new look. Order, top to bottom
 (Rome, 27 Nov):
 
-1. **Header:** back to the island on the left. On the right: streak pill, then three icon buttons, in this order
-   left to right: **What can I build?**, **Your journals**, and **Go to** at the far right —
-   **Go to** (uses the bottom bar's **Read** icon, SF Symbol `book.fill`, so it's familiar; opens the book
-   selector — the stage 27 Go to sheet, straight to the book list), **What can I build?**
-   (opens the existing catalog) and **Your journals** (opens the existing journals shelf). Each has an accessibility
-   label. Then the title "The Library" (no subtitle).
+1. **Header:** back to the island on the left. On the right: streak pill, then three icon buttons, left to right:
+   **What can I build?** (opens the existing catalog), **Your journals** (opens the existing journals shelf) and,
+   at the far right, **Theme** (Rome, 11 Dec): a half-filled circle icon; each tap switches Cream → Clay →
+   Night → Cream, the same setting as the theme choice in Aa, applied instantly across the whole app. Label
+   "Theme: Cream. Switch to Clay" (names follow the current theme). Each button has an accessibility label. Then the title "The Library" (no subtitle). **Go to has moved** (Rome, 11 Dec)
+   — see item 4.
 2. **Continue reading** card — the first thing under the title. Last chapter in progress, book progress, tap → the
    reader at the saved place. When nothing has been started it reads "Start here · Genesis 1".
 3. **Volumes** card: a shelf of small spines (one per chapter read) with "15 of 1,189", and under it the Library's
    growth: stage art and name ("Reading room · 15 volumes · 2 notes"), a progress bar and "Library with wings in
    31 more" (from `LibraryStage`; at the last stage, the grand-library line). Tap → the Library on the island.
-4. Filter chips: **All books**, **In progress**, **Read again**. Empty filters show one friendly line.
+4. Filter chips: **All books**, **In progress**, **Read again**, then the **Go to** button (the bottom bar's
+   **Read** icon, SF Symbol `book.fill`, 44 pt circle; opens the stage 27 Go to sheet straight to the book list),
+   **pinned at the end of the row so it is always fully visible**. If the chips don't fit, only the chips scroll
+   sideways; Go to never scrolls away or gets cut off. Empty filters show one friendly line.
 5. **Shelves by Bible section**, one shelf each, **one row that scrolls sideways** (no stacked rows). The next
    spine peeks at the right edge to show there's more. "N of M chapters" on the right of the section name.
    Spines: height from chapter count (tall enough for the name), section colour, green fill for chapters read,
@@ -140,6 +145,10 @@ The Library is the existing `LibraryHubView` (opened by Read on the island) in t
    between spines. Height from chapter count as before, but never shorter than the name needs plus room for
    the top band and the count, so no name is ever cut off or shrunk. Names scale with Dynamic Type up to
    about 1.3×, then the spine grows taller rather than the text getting cut.
+   The unread part of every spine is an **opaque light tint** of the section colour (mixed 50% with white) in
+   all three themes, so the dark ink name reads clearly in Clay and Night (at least 4.5:1); the read part stays
+   the full section colour. At the largest text sizes the section name and "N of M chapters" stack on two lines
+   instead of wrapping awkwardly.
 6. Footer: "<translation> is built in and works offline." (built-in translations only).
 
 The reading room section is removed; its two items live in the header.

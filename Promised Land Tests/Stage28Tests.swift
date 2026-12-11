@@ -1,5 +1,7 @@
 import Foundation
 import Testing
+import SwiftUI
+import UIKit
 @testable import Promised_Land
 
 @Suite("Stage 28 reader")
@@ -89,6 +91,35 @@ struct Stage28Tests {
         #expect(ReaderResumeRule.welcomeVerse(savedVerse: 14, lastVerse: 31, openedAtVerse: 16) == nil)
     }
 
+    @Test("Library spine ink meets AA on unread and read colours in every theme",
+          arguments: ReaderTheme.allCases)
+    @MainActor
+    func spineContrast(theme: ReaderTheme) {
+        var environment = EnvironmentValues()
+        environment.colorScheme = theme == .night ? .dark : .light
+        func components(_ color: Color) -> (Double, Double) {
+            let resolved = color.resolve(in: environment)
+            let uiColor = UIColor(color)
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            #expect(uiColor.getRed(&red, green: &green, blue: &blue, alpha: &alpha))
+            func linear(_ value: CGFloat) -> Double {
+                let value = Double(value)
+                return value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+            }
+            return (0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue),
+                    Double(resolved.opacity))
+        }
+        let ink = components(BookSpine.nameInk).0
+        for section in BookSection.all {
+            for background in [BookSpine.unreadColor(for: section.color), section.color] {
+                let (luminance, opacity) = components(background)
+                #expect(opacity == 1)
+                #expect((max(ink, luminance) + 0.05) / (min(ink, luminance) + 0.05) >= 4.5,
+                        "\(theme.rawValue): \(section.name)")
+            }
+        }
+    }
+
     @Test("Library and book page contrast passes in every theme")
     func contrast() {
         for theme in ReaderTheme.allCases {
@@ -105,5 +136,16 @@ struct Stage28Tests {
             #expect(ReaderContrast.ratio(text, page) >= 4.5)
             #expect(ReaderContrast.ratio(secondary, page) >= 4.5)
         }
+    }
+
+    @Test("The theme button cycles Cream, Clay, Night, Cream and sets the status bar scheme")
+    func themeCycle() {
+        #expect(ReaderTheme.cream.next == .clay)
+        #expect(ReaderTheme.clay.next == .night)
+        #expect(ReaderTheme.night.next == .cream)
+        #expect(ReaderTheme.cream.themeButtonLabel == "Theme: Cream. Switch to Clay")
+        #expect(ReaderTheme.cream.colorScheme == .light)
+        #expect(ReaderTheme.clay.colorScheme == .dark)
+        #expect(ReaderTheme.night.colorScheme == .dark)
     }
 }

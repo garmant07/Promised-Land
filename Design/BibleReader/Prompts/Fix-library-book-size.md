@@ -23,3 +23,27 @@ In `BookSpine` (`LibraryHubView.swift`) and anywhere else the Library shelf spin
 ## Finish
 Build, run tests (the citation-corpus failure is known). Simulator: all 66 books' names fully visible in all three
 themes, at default and largest text size; compare with `LibBooks.png`. Add a NOTES entry. Don't commit; report.
+
+## Round 2 (Rome, 11 Dec) — also on this branch
+Re-read `DESIGN_SPEC.md` §5b (items 1, 4 and "Spine sizes") and open `screens/1-reading-flow/Library*.png`,
+`LibraryFull*.png` and `LibBooks.png`.
+1. **Move Go to** out of the header to the end of the filter chip row (All books · In progress · Read again ·
+   Go to). Go to is **pinned**: always fully visible; if the chips don't fit, only the chips scroll sideways.
+   Header keeps streak, What can I build?, Your journals. Same icon, label and action as before.
+2. **Night/Clay contrast on spines:** the unread part of each spine is an opaque light tint of the section colour
+   (section colour mixed 50% with white) in all themes; the read part stays the full colour. Dark ink names must
+   reach 4.5:1 in Cream, Clay and Night — add a contrast test.
+3. **Section heading at large text:** section name and "N of M chapters" stack on two lines at the largest sizes.
+4. Rerun the full test suite until every test has a result (report the six "not run" ones by name).
+Check all three themes at default and largest text size. Update the NOTES entry. Don't commit; report.
+
+## Round 3 (Rome, 11 Dec) — also on this branch
+Re-read `DESIGN_SPEC.md` §1 (status bar) and §5b item 1; open `screens/1-reading-flow/Library*.png` and
+`LibraryFull*.png` (new theme button at the far right of the header icons).
+1. **Theme button** at the far right of the Library header icons, after Your journals: half-filled circle icon
+   in the same 44 pt circle style. Each tap switches Cream → Clay → Night → Cream using the **same stored theme
+   setting** as Aa, so the whole app changes instantly (Library, island, reader, sheets). VoiceOver label
+   "Theme: <current>. Switch to <next>". Light haptic on tap. Add a test for the cycle order.
+2. **Status bar:** dark icons on Cream, light icons on Clay and Night, on every screen (you noticed dark icons in
+   Night). Check the island, Library, book page, reader, Go to and journals.
+Build, run the full suite, check all three themes. Update NOTES. Don't commit; report.

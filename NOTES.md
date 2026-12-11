@@ -1549,6 +1549,62 @@ runs (and the 4g build has the preload problem above), so both are measured agai
     A narrower "light world" New search returned nine matching verses. After the final fix, replacing
     that query rapidly with "shepherdd" showed genuine NoResults without stale cards in Night.
 
+## Round: Bigger Library book names (11 Dec 2026)
+
+165. **Library shelf names have room to read.** On iPhone, book spines are 48 pt wide with
+    9 pt gaps, 14 pt serif semibold names and 11 pt bold chapter counts. Heights still follow
+    chapter count, but also reserve the measured name width plus space for the band and count.
+    Dynamic Type scales the names up to 1.3×, then grows the spine taller. Shelf rows use an
+    HStack so a taller book arriving from off screen cannot be clipped by a lazy row's initial
+    height. Volumes and journal spines, colours, progress fill, finished bands, tucked notes and
+    accessibility labels are unchanged. No persistence or reading rules changed.
+
+    Xcode builds passed. The full suite returned 487 passed, the known citation-corpus failure
+    (8,994 parsed / 518 fallback versus 9,416 / 96 expected), and six search tests reported as
+    not run. A focused Library test rerun did not return a result after an extended wait;
+    its waiting tool call was stopped and that attempt is inconclusive.
+    Simulator visual checks used iPhone 17, iOS 27.2, Debug, compared with LibBooks.png.
+    All 66 names were fully visible in Cream, Clay and Night at default and largest text sizes,
+    including both Thessalonians, Song of Songs, Deuteronomy, Lamentations and both Chronicles.
+    Release and a physical iPhone were not checked. Existing issues noticed but not fixed:
+    section headings wrap awkwardly beside chapter totals at the largest text size, and Night's
+    existing dark spine lettering appears low contrast. The requested colour preservation keeps
+    those colours unchanged.
+
+    **Round 2:** Go to now sits at the end of the filter row, outside its horizontal
+    ScrollView, so its 44 pt circle stays fully visible while only the chips scroll.
+    The header retains the streak, catalog and journals. Unread spines now use an opaque
+    50% mix of the section colour and white in every theme; read fill keeps the full section
+    colour. Section headings stack their name and chapter total at accessibility text sizes.
+    Added a contrast test covering all seven section colours, both unread and read, in
+    Cream, Clay and Night: dark name ink meets 4.5:1 and backgrounds are opaque.
+
+    Xcode build passed. Full suite: 518 results, 517 passed, only the known citation-corpus
+    failure (8,994 parsed / 518 fallback versus 9,416 / 96 expected), zero skipped or not run.
+    The six Round 1 “No result” entries were parameterized parents in BibleSearchTests:
+    references(input:book:chapter:verse:), excessiveVerse(translation:),
+    bundled(translation:count:), apiRequest(translation:), fallback(status:) and marker(theme:).
+    Their individual cases all returned Passed in Round 2. No persistence, reading rules,
+    signing, scheme or design files were changed by Round 2.
+
+    Round 2 Simulator checks: iPhone 17, iOS 27.2, Debug, all three themes at default
+    and largest text sizes (Library header, filters and Law shelf); Night largest also
+    checked every section and the long names. Go to opens the book-list sheet. On the
+    narrower iPhone 17e (390 pt), the chips moved sideways while Go to retained its
+    full 44 × 44 pt frame. Round 1's exhaustive 66-name check was not repeated in every
+    theme/size combination; name sizing is unchanged. Release and physical devices
+    remain untested. NOTICED BUT NOT FIXED: Night's status bar uses dark text.
+
+  Round 3 (11 Dec): a theme button (half-filled circle, 44 pt) sits at the far right of the
+  Library header icons. Each tap runs Cream → Clay → Night → Cream by writing the same
+  `reader.theme` setting as Aa, with a light haptic and the label "Theme: Cream. Switch to
+  Clay". The status bar now follows the stored theme everywhere: `ReaderAppearanceScheme`
+  (applied at the app root and on the stacks) reads `reader.theme` directly, so Night and
+  Clay get light icons and Cream gets dark icons. The old `ReaderAppearance` singleton, which
+  only switched while the reader was open, is gone. This fixes the dark-on-Night status bar
+  noted in Round 2. Test: `Stage28Tests/themeCycle`. Full suite: 518 of 519 pass; the known
+  citation-corpus test is the one failure. Not checked by eye in the Simulator or on a device.
+
 ## Remove before release
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in

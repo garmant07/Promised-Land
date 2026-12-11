@@ -51,26 +51,25 @@ enum ReaderTheme: String, CaseIterable, Identifiable {
     var dropCap: Color { Color(hex: accentHex) }
     var colorScheme: ColorScheme { self == .cream ? .light : .dark }
 
+    /// Cream → Clay → Night → Cream: the Library theme button and its label.
+    var next: ReaderTheme {
+        let all = Self.allCases
+        return all[(all.firstIndex(of: self)! + 1) % all.count]
+    }
+
     // Shared across themes (DESIGN_SPEC §1 and the Seed to Harvest tiles, stage 30 adds the rest).
     static let switchOnHex = "5F8A4A", switchOffHex = "D9C7A6"
     static let tileUnreadHex = "F3E8D4", tileReadHex = "DCE4BF", tileInkHex = "3B2417", tileBorderHex = "E2D2B4"
     static let bookMarkerHex = "E7B9A3"
 }
 
-/// The colour scheme the open reader wants (light status bar text on Clay and Night). Applied once
-/// at the app root: a `preferredColorScheme` set inside a pushed reader lingers after it is popped,
-/// and one set on the screens beneath it overrides the reader's.
-@Observable
-final class ReaderAppearance {
-    static let shared = ReaderAppearance()
-    var colorScheme: ColorScheme?
-}
-
-/// The app root's colour scheme: cream (light) unless the reader is open on Clay or Night.
+/// The app root's colour scheme follows the stored theme (the one Aa and the Library theme button
+/// write), so the status bar has dark icons on Cream and light icons on Clay and Night on every screen.
+/// Applied once at the app root and on stacks and sheets that carry their own scheme.
 struct ReaderAppearanceScheme: ViewModifier {
-    private var appearance = ReaderAppearance.shared
+    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     func body(content: Content) -> some View {
-        content.preferredColorScheme(appearance.colorScheme ?? .light)
+        content.preferredColorScheme((ReaderTheme(rawValue: themeRaw) ?? .cream).colorScheme)
     }
 }
 

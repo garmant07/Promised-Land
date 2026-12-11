@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// Inside the Library: the reading hub. Every book of the Bible stands on its shelves (take
 /// one down to read it), with the reading desk (where you left off) and a shelf for the rest
@@ -76,10 +77,6 @@ struct LibraryHubView: View {
                 .accessibilityLabel("Back to the island")
                 Spacer()
                 LibraryStreakPill(days: progress.streak, theme: theme)
-                Button { showingGoTo = true } label: {
-                    LibraryHeaderIcon(systemName: "book.fill", color: theme.text, theme: theme)
-                }
-                .accessibilityLabel(LibraryHeaderDestination.goTo.accessibilityLabel)
                 Button { path.append(CatalogLink()) } label: {
                     LibraryHeaderIcon(systemName: "building.columns.fill", color: Color.terracotta, theme: theme)
                 }
@@ -88,6 +85,13 @@ struct LibraryHubView: View {
                     LibraryHeaderIcon(systemName: "books.vertical.fill", color: Color.lavender, theme: theme)
                 }
                 .accessibilityLabel(LibraryHeaderDestination.journals.accessibilityLabel)
+                Button {
+                    themeRaw = theme.next.rawValue
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                } label: {
+                    LibraryHeaderIcon(systemName: "circle.lefthalf.filled", color: theme.text, theme: theme)
+                }
+                .accessibilityLabel(theme.themeButtonLabel)
             }
             .foregroundStyle(theme.text)
             Text("The Library")
@@ -115,17 +119,9 @@ struct LibraryHubView: View {
         let notesByBook = journalSummary.value(for: journal, build: { LibraryJournalSummary(entries: $0) }).byBook
         return VStack(alignment: .leading, spacing: 8) {
             if !books.isEmpty {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                ThemedLibraryLabel(title: section.name, theme: theme, large: true)
-                    .layoutPriority(1)
-                Spacer()
-                Text("\(read) of \(total) chapters")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(theme.secondary)
-                    .fixedSize(horizontal: true, vertical: false)
-            }
+            LibrarySectionHeading(name: section.name, read: read, total: total, theme: theme)
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(alignment: .bottom, spacing: 7) {
+                HStack(alignment: .bottom, spacing: 9) {
                         ForEach(books) { book in
                             NavigationLink(value: book) {
                                 BookSpine(book: book, read: progress.chaptersRead(book.id), color: section.color,
@@ -145,17 +141,24 @@ struct LibraryHubView: View {
 
     private var filterChips: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(LibraryBookFilter.allCases) { option in
-                        Button(option.rawValue) { filter = option }
-                            .font(ReaderFonts.ui(14, weight: .semibold))
-                            .foregroundStyle(filter == option ? theme.onText : theme.text)
-                            .padding(.horizontal, 14)
-                            .frame(height: 36)
-                            .background(filter == option ? theme.text : theme.chip, in: Capsule())
+            HStack(spacing: 8) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(LibraryBookFilter.allCases) { option in
+                            Button(option.rawValue) { filter = option }
+                                .font(ReaderFonts.ui(14, weight: .semibold))
+                                .foregroundStyle(filter == option ? theme.onText : theme.text)
+                                .padding(.horizontal, 14)
+                                .frame(height: 36)
+                                .background(filter == option ? theme.text : theme.chip, in: Capsule())
+                        }
                     }
                 }
+                Button { showingGoTo = true } label: {
+                    LibraryHeaderIcon(systemName: "book.fill", color: theme.text, theme: theme)
+                }
+                .accessibilityLabel(LibraryHeaderDestination.goTo.accessibilityLabel)
+                .fixedSize()
             }
             if filter != .all && !BibleCatalog.books.contains(where: { book in
                 filter.includes(book: book, readChapters: Set(book.chapterNumbers.filter { progress.isRead(book.id, chapter: $0) }))
@@ -210,7 +213,7 @@ enum LibraryHeaderDestination: String, CaseIterable {
     case catalog
     case journals
 
-    static let displayedOrder: [Self] = [.goTo, .catalog, .journals]
+    static let displayedOrder: [Self] = [.catalog, .journals]
 
     var accessibilityLabel: String {
         switch self {
@@ -224,6 +227,31 @@ enum LibraryHeaderDestination: String, CaseIterable {
 #Preview("Library hub") {
     LibraryHubView(onClose: {})
         .modelContainer(PreviewData.container)
+}
+
+private struct LibrarySectionHeading: View {
+    let name: String
+    let read: Int
+    let total: Int
+    let theme: ReaderTheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let stacked = dynamicTypeSize.isAccessibilitySize
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        layout {
+            ThemedLibraryLabel(title: name, theme: theme, large: true)
+                .fixedSize(horizontal: false, vertical: true)
+                .layoutPriority(1)
+            if !stacked { Spacer() }
+            Text("\(read) of \(total) chapters")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
 }
 
 /// The parts of the Bible, each with its own shelf and spine colour.
@@ -254,16 +282,38 @@ struct BookSpine: View {
     let color: Color
     /// Journal entries about this book: shown as handwritten notes tucked into its top.
     var notes = 0
+    @ScaledMetric(relativeTo: .caption) private var scaledNameSize: CGFloat = 14
+    @ScaledMetric(relativeTo: .caption2) private var scaledCountSize: CGFloat = 11
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
+    static let nameInk = Color(hex: "3B2417")
+
+    static func unreadColor(for color: Color) -> Color {
+        color.mix(with: .white, by: 0.5)
+    }
+
     private var fraction: CGFloat { CGFloat(min(read, book.chapterCount)) / CGFloat(max(1, book.chapterCount)) }
-    private var height: CGFloat { 118 + CGFloat(min(book.chapterCount, 50)) * 0.9 }
+    private var nameFont: UIFont {
+        let base = UIFont.systemFont(ofSize: min(scaledNameSize, 18.2), weight: .semibold)
+        return UIFont(descriptor: base.fontDescriptor.withDesign(.serif) ?? base.fontDescriptor,
+                      size: base.pointSize)
+    }
+
+    private var height: CGFloat {
+        let chapterHeight = 118 + CGFloat(min(book.chapterCount, 50)) * 0.9
+        // Rotation does not change SwiftUI's layout bounds. Reserve the full name width
+        // explicitly, with 54 points for the band, count and breathing room.
+        let nameWidth = (book.name as NSString).size(withAttributes: [.font: nameFont]).width
+        let minimumHeight = max(chapterHeight, ceil(nameWidth) + 54)
+        // Beyond the chosen 1.3× type cap, give the spine more vertical room instead.
+        return minimumHeight * max(1, scaledNameSize / 18.2)
+    }
 
     var body: some View {
         ZStack(alignment: .bottom) {
             RoundedRectangle(cornerRadius: 5, style: .continuous)
-                .fill(color.opacity(0.38))
+                .fill(Self.unreadColor(for: color))
             RoundedRectangle(cornerRadius: 5, style: .continuous)
                 .fill(color)
                 .frame(height: height * fraction)
@@ -275,20 +325,20 @@ struct BookSpine: View {
                 }
                 Spacer(minLength: 0)
                 Text(book.name)
-                    .font(.system(.caption, design: .serif).weight(.semibold))
-                    .foregroundStyle(Color(hex: "3B2417"))
+                    .font(Font(nameFont))
+                    .foregroundStyle(Self.nameInk)
                     .lineLimit(1)
-                    .rotationEffect(.degrees(-90))
                     .fixedSize()
-                    .frame(width: 20, height: height - 54)
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 32, height: height - 54)
                 Spacer(minLength: 0)
                 Text(read >= book.chapterCount ? "✓" : "\(book.chapterCount)")
-                    .font(.system(size: 9, weight: .bold).monospacedDigit())
+                    .font(.system(size: min(scaledCountSize, 14.3), weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(hex: "3B2417").opacity(0.8))
                     .padding(.bottom, 8)
             }
         }
-        .frame(width: 40, height: height)
+        .frame(width: 48, height: height)
         .overlay(alignment: .top) {
             if notes > 0 { TuckedNotes(count: notes).offset(y: -12) }
         }
@@ -357,6 +407,11 @@ private struct TuckedNotes: View {
             }
         }
     }
+}
+
+extension ReaderTheme {
+    /// VoiceOver label for the Library's theme button.
+    var themeButtonLabel: String { "Theme: \(title). Switch to \(next.title)" }
 }
 
 private struct LibraryHeaderIcon: View {

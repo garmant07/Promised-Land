@@ -194,4 +194,4 @@ and Bricolage Grotesque (everything else).
 | `Dark.png` | Draft · Reader · Night, scrolling |  |
 | `Settings.png` | Draft · Reading settings · Clay |  |
 | `ChapterEnd.png` | Draft · End of chapter |  |
-| `screens/1-reading-flow/LibBooks.png` | Library book spines · bigger names (iPhone 14 pt; iPad 19 pt) |  |
+| `screens/1-reading-flow/LibBooks.png` | Library book spines · bigger names (iPhone 14 pt; iPad 19 pt); unread part is an opaque light tint |  |
