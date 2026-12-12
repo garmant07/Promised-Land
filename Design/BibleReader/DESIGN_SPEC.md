@@ -383,7 +383,9 @@ illustration across the top, then the iPhone column made wider, Written by / Wri
 
 **Library** (`iPadLibrary*`): same order as iPhone. Portrait: Continue reading above Volumes + tabs, full width.
 Landscape: Continue reading and Volumes shrink to one slim 84 pt row with the tabs and Go to under it, so about
-three shelves show. Spines 60 pt wide, names 19 pt, counts 13 pt (§5b). Header icons and the pinned Go to and
+three shelves show. The slim Volumes card keeps all of §5b's growth content in one line: stage art (52 pt),
+"Reading room · 15 volumes · 2 notes", the progress bar, "Library with wings in 31 more" and "15 of 1,189";
+only the small row of chapter spines is left out (Rome, 11 Dec). Tap → the Library on the island, as before. Spines 60 pt wide, names 19 pt, counts 13 pt (§5b). Header icons and the pinned Go to and
 theme buttons as iPhone.
 
 **Island** (`iPadIsland*`): keeps its shape (never stretched), sized to fill the screen; pinch to zoom in on a
