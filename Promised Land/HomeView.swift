@@ -77,9 +77,6 @@ struct HomeView: View {
     /// A Place requested by a catalogue card, held until the outer presentation is gone.
     @State private var placeFocus = PlaceFocusState()
     @State private var selectedItem: Int?
-    /// The cloud cover over the island while it loads, and whether the island says it's ready.
-    @State private var cloudsUp = true
-    @State private var islandLoaded = false
     @State private var islandMounted = false
     #if DEBUG
     static let launchTime = CACurrentMediaTime()
@@ -264,7 +261,6 @@ struct HomeView: View {
         }
         ZStack {
             Earthy.sea.ignoresSafeArea()
-            // Added a moment after the clouds are up, so its first (heaviest) frame happens under them.
             if islandMounted {
             PlatformScene(avatar: avatar, island: island, reveal: reveal, revealInitial: revealInitial, revealID: revealID,
                           onRevealStep: revealStepHandler,
@@ -296,13 +292,6 @@ struct HomeView: View {
                           showsFPS: showsFPS,
                           paused: islandCovered,
                           throttled: activeSheet != nil,
-                          onLoaded: {
-                              islandLoaded = true
-                              #if DEBUG
-                              print(String(format: "ISLAND loaded %.2f s after launch", CACurrentMediaTime() - Self.launchTime))
-                              #endif
-                          },
-                          holdsBackgroundWork: cloudsUp,
                           onTap: handleTap,
                           gesturesLocked: firstJourneyLibraryLocked,
                           onLibraryBounds: { bounds in
@@ -426,19 +415,6 @@ struct HomeView: View {
                     .padding(.bottom, 6)
             }
         }
-        // Soft clouds while the island loads; they part once it's drawn and running smoothly.
-        .overlay {
-            if cloudsUp {
-                CloudCover(loaded: islandLoaded) {
-                    #if DEBUG
-                    print(String(format: "CLOUDS cleared %.2f s after launch", CACurrentMediaTime() - Self.launchTime))
-                    #endif
-                    cloudsUp = false
-                    showNewGrowth()
-                }
-                .transition(.identity)
-            }
-        }
         .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
@@ -469,8 +445,7 @@ struct HomeView: View {
             }
         }
         .onAppear {
-            // The new growth is shown once the clouds have parted.
-            if !cloudsUp { showNewGrowth() }
+            showNewGrowth()
             #if DEBUG
             debugOpen(island)
             #endif

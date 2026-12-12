@@ -52,12 +52,6 @@ struct PlatformScene: View {
     /// Partly covered (a half-height sheet): villagers and characters move at a lower frame rate,
     /// leaving the main thread to the sheet.
     var throttled = false
-    /// Called once the island is ready to show: the pictures around the first view are made and
-    /// everything is placed (for the cloud cover; see `CloudCover`).
-    var onLoaded: (() -> Void)? = nil
-    /// The loading clouds are still up: background work waits until they've gone, so it can't
-    /// disturb the first smooth frames or the reveal.
-    var holdsBackgroundWork = false
     /// Called with the tapped item's index (nil for empty ground). Nil callback = read-only.
     var onTap: ((Int?) -> Void)? = nil
     /// Temporarily prevents pan, zoom, double-tap zoom, long-press and island controls.
@@ -610,14 +604,13 @@ struct PlatformScene: View {
     private func preload() async {
         // Not built yet (signature 0): this runs again once it is (the task is keyed by the signature).
         guard island.signature != 0 else { return }
-        guard !preloaded else { onLoaded?(); return }
+        guard !preloaded else { return }
         while viewSize == .zero { try? await Task.sleep(for: .seconds(0.05)) }
         let cache = IslandRenderCache.shared
         let everything = CGRect(x: -20_000, y: -20_000, width: 40_000, height: 40_000)
         let canvas = CGRect(origin: .zero, size: PanStep.canvasSize(viewSize))
         let around = canvas.insetBy(dx: -viewSize.width / 2, dy: -viewSize.height / 2)
-        // First, under the loading clouds (nothing on screen to keep smooth, so up to 40 ms of each
-        // frame): the whole-island overview (the ground alone), then every picture the first view needs.
+        // First, make the whole-island overview (the ground alone), then every picture the first view needs.
         var overviewDone = false, viewDone = false
         while !Task.isCancelled, !(overviewDone && viewDone) {
             let end = CACurrentMediaTime() + 0.04
@@ -635,14 +628,12 @@ struct PlatformScene: View {
             await FrameTicker.shared.nextFrame()
         }
         guard !Task.isCancelled else { return }
-        onLoaded?()
-
         // Then, once it's showing, between frames and only while nothing moves: half a screen further
         // each way, and last the overview with the buildings baked in (far out it stands in whole, so
         // they needn't be drawn one by one meanwhile; it's never used under sharp buildings).
         var aroundDone = false, bakedOverviewDone = false
         while !Task.isCancelled, !(aroundDone && bakedOverviewDone) {
-            if !cameraMoving, !holdsBackgroundWork, cache.pendingCount == 0 {
+            if !cameraMoving, cache.pendingCount == 0 {
                 PerfProbe.measure("preload") {
                     if !aroundDone {
                         aroundDone = cache.prewarm(island: island, size: viewSize, insets: insets, zoom: zoom,
