@@ -152,9 +152,13 @@ enum VersePopoverPage { case menu, colours }
 /// Press and hold a verse (`iPadVerseMenu`, `iPadColours`): colours, ⋯, Copy, Share, Note. ⋯ turns this
 /// same popover into the colour sheet; Done returns.
 struct VersePopover: View {
+    /// The colour page's height on the boards (`iPadColours`).
+    static let coloursHeight: CGFloat = 470
     let target: VerseActionTarget
     let theme: ReaderTheme
     @Binding var page: VersePopoverPage
+    /// How tall the colour page may be (the room on the side the popover opened).
+    var coloursHeight: CGFloat = VersePopover.coloursHeight
     let swatches: [HighlightSettings.Swatch]
     let current: String?
     let showsTip: Bool
@@ -169,12 +173,11 @@ struct VersePopover: View {
             case .menu: menu.frame(width: 380)
             case .colours:
                 HighlightColoursSheet(theme: theme) { page = .menu }
-                    .frame(width: 440, height: 470)
+                    .frame(width: 440, height: coloursHeight)
             }
         }
         .foregroundStyle(theme.text)
-        .presentationCompactAdaptation(.popover)
-        .presentationBackground(theme.card)
+        // The presenter supplies the native popover background and arrow.
         .modifier(ReaderAppearanceScheme())
     }
 

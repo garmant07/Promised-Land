@@ -14,6 +14,13 @@ struct IslandLayout {
     let fit: CGFloat
     let maxZoom: CGFloat
     let islandSignature: Int
+    /// How much bigger than on an iPhone this window shows the whole island (1 on an iPhone and in
+    /// any window narrower than 700 pt). Level-of-detail limits are written for an iPhone-sized
+    /// overview; dividing by this keeps the same look at the same relative zoom on an iPad.
+    let lodFactor: CGFloat
+
+    /// The iPhone window the level-of-detail limits were tuned on (points), as the island's free area.
+    static let lodReferenceArea = CGSize(width: 402, height: 780)
 
     /// Zoom 1 shows the whole island with a margin. Zooming in goes at least to 4×, and further
     /// on big islands: until a tile is over a third of the screen across, so a single Place
@@ -63,6 +70,12 @@ struct IslandLayout {
         let w = maxX - minX, h = maxY - minY + depthUnits + headroom
         let fit = min(area.width / w, area.height / h, 92)
         self.fit = fit
+        if size.width >= WindowLayout.wideThreshold {
+            let reference = min(Self.lodReferenceArea.width / w, Self.lodReferenceArea.height / h, 92)
+            lodFactor = max(1, fit / max(0.001, reference))
+        } else {
+            lodFactor = 1
+        }
         maxZoom = max(Self.baseMaxZoom, Self.closestScale(width: area.width) / fit)
         // A little past either limit is allowed while pinching (it rubber-bands back on release).
         let z = Self.clampedZoom(zoom, maxZoom: maxZoom)
@@ -98,6 +111,10 @@ struct IslandLayout {
 
     /// Size unit for drawing things, so they scale with the tiles.
     var u: CGFloat { scale / 22 }
+
+    /// `u` as the level-of-detail limits (`IslandLOD`, the bake limit) see it: scaled to the window so
+    /// an iPad's overview counts as far out, as an iPhone's does. Identical to `u` below 700 pt.
+    var lodU: CGFloat { u / lodFactor }
 }
 
 // MARK: - Tapping

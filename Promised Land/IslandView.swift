@@ -200,7 +200,7 @@ struct PlatformScene: View {
                         let viewport = screen.insetBy(dx: -Self.lifeMargin, dy: -Self.lifeMargin)
                         let lifeTime = reduceMotion ? 0 : t
                         // Level of detail changes only once a zoom settles, never on every step of a pinch.
-                        let tier = director.begin(now: lifeTime, u: zooming ? settledU : layout.u)
+                        let tier = director.begin(now: lifeTime, u: zooming ? settledU / layout.lodFactor : layout.lodU)
                         let shown: [LifeDirector.Shown] = editing == nil ? PerfProbe.measure("tick.plan") {
                             let figures: () -> [LifeDirector.Figure] = {
                                 life.figures(layout: layout, viewport: viewport) + characterFigures(layout: layout, charH: charH)

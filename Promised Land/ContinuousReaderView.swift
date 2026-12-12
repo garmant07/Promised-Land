@@ -760,11 +760,10 @@ struct ContinuousReaderView<Footer: View>: View {
     private var versePopoverAnchor: some View {
         let rect = verseMenu?.rect ?? CGRect(x: windowSize.width / 2 - 20, y: windowSize.height * 0.38, width: 40, height: 24)
         VersePopoverPresenter(target: Binding(get: { verseMenu }, set: { if $0 == nil { dismissVerseMenu() } }),
-                              sourceRect: rect, background: theme.card,
-                              maximumSize: CGSize(width: versePage == .colours ? 440 : 380, height: 470),
-                              onDismiss: completeVerseTask) { target in
+                              sourceRect: rect, background: theme.card, tallest: VersePopover.coloursHeight,
+                              onDismiss: completeVerseTask) { target, available in
                 VersePopover(
-                    target: target, theme: theme, page: $versePage,
+                    target: target, theme: theme, page: $versePage, coloursHeight: available,
                     swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
                     current: marks[target.verse], showsTip: menuShowsTip,
                     onColour: { base in
@@ -779,7 +778,6 @@ struct ContinuousReaderView<Footer: View>: View {
                     onNote: { pendingVerseNote = target; dismissVerseMenu() })
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .accessibilityHidden(true)
     }
 }
 

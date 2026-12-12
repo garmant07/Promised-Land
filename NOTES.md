@@ -1785,6 +1785,148 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   `AGENTS.md` now records the already-enabled iPhone/iPad platform configuration. Checkpoint 3's
   remaining readable-width screens, keyboard/hover work and Release archive/validation remain separate.
 
+## Round: iPad checkpoint 2 follow-up — optimized simulator comparison (12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit. Rome kept the inline finish panel and existing Text layout
+  sheet; Text layout becomes a centred card in checkpoint 3. The renderer is unchanged pending
+  Rome's assessment of these numbers and the proposed fix below.
+- **Optimized Debug, not a shipped Release build.** Built the same simulator binary with Debug
+  and command-line overrides `SWIFT_OPTIMIZATION_LEVEL=-O`, `SWIFT_COMPILATION_MODE=wholemodule`,
+  `GCC_OPTIMIZATION_LEVEL=s`, `ENABLE_TESTABILITY=NO`. Build succeeded; compiler invocation confirms
+  `-O -whole-module-optimization`. No project, scheme, compile flag, signing or deployment change.
+  The first sandboxed attempt failed to load Apple's Swift macro plugin; the successful build ran
+  outside the sandbox, in `/tmp/stage34-opt-debug-native`.
+- iOS 27.2 on both simulators, iPad first, then iPhone; other running Promised Land simulator
+  processes stopped. Same Stage 30 `Island` in-memory full-Bible fixture (66 Places, one island
+  Canvas, 488 reported nodes), same `-autoPan`, `-autoZoom` and `-perfLog` harness. Pan/zoom use
+  PERF records 6–20 (15 unique seconds after five startup records). iPad window 1340 × 1032 landscape;
+  iPhone 402 × 874 portrait. Fixed pan amplitude means different visible workload on each viewport.
+
+| Optimized Debug simulator | iPad Pro 13-inch mean fps | iPhone 17 mean fps | Slowest second iPad / iPhone | Worst gap ms iPad / iPhone | Sampled peak MiB iPad / iPhone |
+|---|---:|---:|---:|---:|---:|
+| Pan | 38.07 | 52.73 | 31 / 37 | 66.7 / 84.7 | 218.0 / 103.0 |
+| Zoom | 31.20 | 47.13 | 18 / 31 | 83.4 / 50.2 | 213.2 / 139.6 |
+| Device orientation attempts | 57.07 | 59.93* | 42 / 59* | 249.5 / 33.3* | 210.8 / 103.0 |
+| Window resize | 49.47 | N/A | 23 / N/A | 545.2 / N/A | 252.9 / N/A |
+
+- *iPhone stays portrait by design: its orientation attempts are a control, not a comparable
+  layout rotation. No supported iPhone window-resize control was available. There is no island-turn
+  control; rotation here means device orientation, as in the previous checkpoint measurements.
+  Four orientation commands with two-second pauses: iPad records 23–37; iPhone records 17–31.
+- Resize: portrait 1032 × 1376 → 375 × 486 (origin 329, 388) → full, twice, records 93–107.
+  Four live-transition gaps: **526.7, 545.2, 343.1, 457.8 ms**. The ~200 ms target is not met.
+  Simulator window-control setup and a 23.3 s suspended/background gap were excluded; raw logs
+  preserve them. Landscape accessibility window-control coordinates were stale, so the measured
+  resize used the working portrait grabber. This differs from the earlier 516 × 581 landscape case.
+  FPS includes settled pauses; worst gap measures display-link delivery, not a precisely isolated
+  renderer function. Memory is sampled task physical footprint, with a peak sampled since launch.
+- Evidence and raw logs: `/tmp/stage34-optimized-results/comparison.md`, `*-final.log`, screenshots,
+  `ipad-pan.trace`, `ipad-pan-profile.md`. A separate 10 s iPad pan Time Profiler capture used
+  1376 × 1032 after restoring the window maximized it; it is excluded from the benchmark table.
+  Instruments warned that one table had no known input source; the Time Profiler tree was readable.
+  Sampled process weight 2.07 s, main thread 1.42 s; 137 ms appears under Simulator Metal command
+  submission/XPC serialization. These timings do not establish physical-device performance.
+- **Why iPad is heavier:** its overview reports `baked=no` and pan averages 77 draws versus 3 on
+  iPhone; zoom averages 158.7 versus 5.9. `IslandRenderCache.swift:147,258` uses the fixed art-size
+  threshold from `IslandLOD`, while fitted art grows with viewport size. Unbaked pictures render
+  at up to 2× (`:64,658`), versus 1× baked ground. Larger separate Places and backing images are
+  therefore plausible contributors, supported by the draw/footprint differences; their individual
+  costs have not been isolated. Figure caps remain 15/30; no evidence justifies raising them.
+- **Resize cause and proposed fix, not implemented:** `IslandRenderCache.swift:151` includes exact
+  width and height in every ground key, so intermediate sizes miss cached ground even at the same
+  scale. `:565` retains up to 48 older queued jobs. Reuse stable world-space/scale-bucket ground
+  pictures while resizing, keep camera anchoring immediate, refresh only visible chunks after
+  geometry settles, and drop obsolete resize jobs. Separately assess overview-relative baking/LOD
+  at tablet sizes. Do not promise <200 ms until implemented and re-measured. Simulator Metal work
+  also appears in the profile; real iPhone 11/SE and physical iPad have not been measured.
+
+## Round: iPad checkpoint 2 — verse popover and island renderer fix (12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit. Rome approved keeping the previous agent's unfinished verse-popover
+  edits and the renderer fix proposed in the round above. The reading timer stays disabled (118).
+- **Verse menu is a native popover again** (`VersePopoverPresenter`): rounded corners, an arrow at the
+  held point, the card colour, same width and content as before. It sits **above** the verse, or below
+  when there is no room. "Room" means room for the tallest page, because ··· grows this same popover
+  into the colour sheet in place (so it never has to jump sides): above if there are 470 pt above the
+  verse, else below if there are 470 pt below, else whichever side has more. The colour page is capped
+  to the room on that side (never under 260 pt) and scrolls. ··· → colour sheet, Done → menu, and Note
+  (opens the note card once the popover has left) were checked on the Pro. The two `VERSEANCHOR`
+  debug prints from the last round are gone; the anchor is the reader's full bounds with the verse rect
+  inside it, so it stays right after a resize.
+- **Level of detail scales with the window.** `IslandLayout.lodFactor` is 1 below 700 pt (so every
+  iPhone, and any narrow iPad window, is exactly as before) and, in wider windows, how much bigger the
+  island's fit is than on a 402 × 780 pt iPhone area. `lodU = u / lodFactor` now drives the bake limit
+  (`IslandRenderCache`, three places) and the figure tiers (`IslandView`). An iPad overview now bakes
+  and shows no figures, like an iPhone. Figure caps stay 15 / 30. `IslandLOD` numbers are unchanged.
+- **Resize reuses pictures.** While a window is being resized the live island keeps laying its ground
+  out for the last settled size (`resolveGroundSize`): ground chunks and Place pictures made for that
+  size are drawn scaled into place (a bucket now maps to the screen with its own scale and offset,
+  `Bucket.k` and `Bucket.t`, instead of assuming the live size), and the camera still follows the live
+  size at once. After the size has held still 0.25 s the ground moves to the new size; only chunks on
+  screen are made, with the old size's same-zoom pictures standing in meanwhile. Background jobs from
+  before that point are dropped (`epoch`). A different island, or an island that has not drawn for
+  0.5 s, starts at its own size straight away; `removeAll()` resets it. Only the live island
+  (`deferMissing: true`) does this; prewarming and tests use the real size as before.
+- **Measured (optimised Debug, simulator, not shipped Release, same harness as the round above;
+  iOS 27.2).** Pan and zoom: `-autoPan` / `-autoZoom`, records 6–20. iPad Pro 13″ landscape, window
+  1376 × 1032, measured again this session with the old code (HEAD) for a fair comparison. iPhone 17
+  portrait 402 × 874, old numbers from the round above.
+
+| | iPad before | iPad after | iPhone 17 before | iPhone 17 after |
+|---|---:|---:|---:|---:|
+| Pan mean fps | 42.7 | 50.5 | 52.7 | 56.4 |
+| Pan worst gap ms | 233 | 50 | 84.7 | 49.5 |
+| Pan draws / peak MiB | 77 / 209 | 8 / 257 | 3 / 103 | 2.9 / 95 |
+| Zoom mean fps | 33.3 | 37.5 | 47.1 | 47.5 |
+| Zoom worst gap ms | 82 | 301* | 50.2 | 50.1 |
+| Zoom draws / peak MiB | 158 / 249 | 25 / 235 | 5.9 / 140 | 5.5 / 108 |
+
+  *One cold first-zoom second (record 6); every later second was 50 ms or less (66.7 once), about 40 fps.
+  The earlier run in portrait (1032 × 1376) gave pan 55 fps / 50 ms / 74 MiB and zoom 35 fps / 183 ms /
+  114 MiB. iPhone draw counts match the old ones (3 and 5.9), so the iPhone path is unchanged.
+  Rotation (four portrait/landscape changes, iPad): worst gap 145 ms (was 249.5), mean 58 fps.
+  iPhone stays portrait, so there is no iPhone rotation or window-resize number.
+- **Resize (iPad Pro, portrait 1032 × 1376 ↔ about 375 × 486, drag the window corner, four changes,
+  worst gap per change).** Old code, same chain: 560, 807, 607, 383 ms (mean 590; renderer cost per
+  frame up to 27.7 ms). New code, three runs: 203, 215, 187, 168 (mean 193); 371, 436, 396, 322; 279,
+  388, 224, 350. Renderer cost per frame is now 1.7 ms or less in every run, so what is left is not the
+  renderer (window resize, SwiftUI layout of the whole screen, simulator Metal). **The ~200 ms target
+  was met in one run of three; it is not reliably met.** The machine was busy (load about 6–7) for the
+  later runs, and runs vary a lot. Resize peak memory 184 → 118–120 MiB. Real iPad not measured.
+- **Costs and limits.** iPad overview baking uses more memory in landscape (pan peak 209 → 257 MiB; the
+  baked chunks are 1×). iPad zoom is still behind iPhone (37.5 versus 47.5 fps) with a main-thread plan
+  cost of 0.3–3.5 ms per frame, so the rest is simulator drawing of the larger area; not diagnosed
+  further. Real iPhone 11 / SE and a physical iPad have not been measured.
+- **Tests.** New `IslandResizeLODTests` (narrow windows keep the iPhone limits at 375 / 402 / 430 / 507
+  / 699; iPad overviews bake in both orientations; same relative zoom gives the same detail; a resize
+  queues no new pictures). Full suite on iPhone 17 (27.2): **543 results, 542 passed, 1 failed**, the
+  known `QuestionCitationTests.entireCorpus` (8,994 parsed versus 9,416; 518 fallbacks versus 96).
+  The first full run also failed `ZoomOutPerformanceTests.zoomOutRendersNothing`: the new ground-size
+  state leaked between tests (an earlier test at another size). Fixed in the code (different island,
+  or not drawn for 0.5 s, resets it), not by editing that test.
+- **Open items from the last round.** Colour sheet (··· and Done) and Note handoff: verified on the Pro.
+  Reflection card: captured (it is the written-reflection step of the finish flow, reached with
+  `-stage30Case Questions -readerReflection`; `-openReflection` is the older journal sheet and is not
+  this card). Its card is centred (about 580 pt wide on the Pro in portrait, wider in landscape), with some empty
+  space under Save. Typing into it across a width change, and the mini software keyboard, are not
+  verified.
+- **Screenshots.** All three themes, portrait and landscape, on iPad Pro 13″ and iPad mini: Book field,
+  Library, Go to, Share, Note, Tips, Questions, written reflection, Chapter read, Chapter grows a level,
+  Read again today, Book finished, Character joins. 78 per device in
+  `/tmp/stage34-verification/final-v3/{pro,mini}/` (`<theme>-<orientation>-<case>.png`); logs in
+  `final-v3/perf/`. Popovers (Aa, translations, chapters, verse menu, colours, system share) were not
+  re-captured in all themes; only the verse menu and colour sheet were looked at again (Clay, Pro).
+  The old matrices in `/tmp/stage34-verification/pro-final` and `mini` are the earlier versions.
+- **Differences from the mockups (please check).** (1) Verse menu: the colours are the existing
+  swatches (Wheat, Sage, Sky, Rose, Lavender) rather than the board's saturated circles; Copy / Share /
+  Note icons differ in size so labels sit at slightly different heights. (2) Verse menu on a verse in
+  the top third opens below, not above (no room for the colour sheet above). (3) The arrow is the
+  system's small arrow. (4) Reflection card has unused space under Save. (5) The earlier differences
+  (inline finish panel, existing Text layout sheet, Serif/Sans in Aa) still stand.
+- No deployment target, Swift mode, signing, scheme, entitlement, key, stored-model or reading-gate
+  change. No new reviewable content. Nothing new for "Remove before release" (the measuring used
+  command-line overrides and launch arguments that already existed).
+
 ## Remove before release
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases
