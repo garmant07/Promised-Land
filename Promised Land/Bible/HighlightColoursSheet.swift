@@ -5,6 +5,8 @@ import SwiftUI
 /// highlight follows the verse into every translation.
 struct HighlightColoursSheet: View {
     let theme: ReaderTheme
+    /// iPad: shown inside the verse popover, where Done returns to the verse menu.
+    var onDone: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @AppStorage(HighlightSettings.everyTranslation) private var everyTranslation = true
     @AppStorage(HighlightSettings.hiddenPresets) private var hiddenRaw = ""
@@ -58,7 +60,7 @@ struct HighlightColoursSheet: View {
         HStack {
             Text("Highlight colours").font(ReaderFonts.ui(24, weight: .heavy)).accessibilityAddTraits(.isHeader)
             Spacer()
-            Button { dismiss() } label: {
+            Button { if let onDone { onDone() } else { dismiss() } } label: {
                 Text("Done").font(ReaderFonts.ui(15, weight: .bold)).foregroundStyle(theme.onText)
                     .padding(.horizontal, 18).frame(height: 40).background(theme.text, in: Capsule())
             }

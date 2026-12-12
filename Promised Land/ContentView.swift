@@ -19,11 +19,18 @@ struct ContentView: View {
     @State private var showingAvatarUpdate = false
     @State private var gate = PresentationGate()
     @State private var finishedOnboardingThisSession = false
+    @State private var windowSize = CGSize.zero
 
     var body: some View {
         HomeView()
             .tint(Color.primaryBrown)
             .environment(\.presentationGate, gate)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+            // Reject bad values and tiny changes so the layout never loops.
+            guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0,
+                  abs(size.width - windowSize.width) > 0.5 || abs(size.height - windowSize.height) > 0.5 else { return }
+            windowSize = size
+        }
         .fullScreenCover(isPresented: Binding(get: { !hasOnboarded }, set: { hasOnboarded = !$0 }), onDismiss: {
             decideWhetherToShowAvatarUpdate()
         }) {
@@ -53,6 +60,8 @@ struct ContentView: View {
             await BibleServices.shared.prepare()
             decideWhetherToShowAvatarUpdate()
         }
+        // Outermost, so every sheet, cover and popover below it sees the window's size.
+        .environment(\.windowSize, windowSize)
     }
 
     private func decideWhetherToShowAvatarUpdate() {

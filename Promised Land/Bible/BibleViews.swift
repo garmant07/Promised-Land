@@ -16,6 +16,7 @@ struct TranslationMenu: View {
     var readerTheme: ReaderTheme? = nil
 
     @State private var showingPicker = false
+    @Environment(\.windowSize) private var windowSize
 
     var body: some View {
         Button { showingPicker = true } label: {
@@ -26,7 +27,15 @@ struct TranslationMenu: View {
         }
         .tint(readerTheme?.secondary ?? Color.primaryBrown)
         .accessibilityLabel("Translation, \(choice.current?.name ?? "ASV")")
-        .sheet(isPresented: $showingPicker) { TranslationPickerView(theme: readerTheme ?? .cream) }
+        // iPad (wide windows): a popover pointing at the chip. iPhone and narrow windows: the sheet.
+        .sheet(isPresented: Binding(get: { showingPicker && !WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
+            TranslationPickerView(theme: readerTheme ?? .cream)
+        }
+        .popover(isPresented: Binding(get: { showingPicker && WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
+            TranslationPickerView(theme: readerTheme ?? .cream)
+                .frame(width: 400, height: 640)
+                .presentationCompactAdaptation(.popover)
+        }
     }
 }
 

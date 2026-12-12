@@ -119,7 +119,11 @@ struct ContinuousReaderView<Footer: View>: View {
     @Environment(\.readerExit) private var readerExit
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    @AppStorage(ReaderSettings.size) private var textSize = 19.0
+    @Environment(\.windowSize) private var windowSize
+    /// Text size: one value for iPhone and narrow windows, and one for each iPad orientation.
+    @AppStorage(ReaderSettings.size) private var phoneTextSize = 19.0
+    @AppStorage(ReaderSettings.sizeIPadPortrait) private var padPortraitTextSize = 22.0
+    @AppStorage(ReaderSettings.sizeIPadLandscape) private var padLandscapeTextSize = 26.0
     @AppStorage(ReaderSettings.font) private var fontRaw = ReaderFontChoice.serif.rawValue
     @AppStorage(ReaderSettings.layout) private var layoutRaw = ReaderTextLayout.paragraphs.rawValue
     @AppStorage(ReaderSettings.verseNumbers) private var showVerseNumbers = true
@@ -158,6 +162,29 @@ struct ContinuousReaderView<Footer: View>: View {
     /// Where the reader sits in the window, to turn a hold's window position into reader coordinates.
     @State private var readerOrigin = CGPoint.zero
     @State private var scrollWidth: CGFloat = 0
+    /// iPad: the reader's other pieces (popovers, search) and the reading position kept across a resize.
+    @State private var versePage = VersePopoverPage.menu
+    @State private var showsAllBooks = false
+    @State private var searchTarget: ReaderSearchTarget?
+    @State private var settledVerse = 1
+    @State private var resizing = false
+    @State private var resizeGeneration = 0
+    @State private var settledKey = ""
+
+    private var metrics: ReaderMetrics { ReaderMetrics(windowSize: windowSize) }
+    private var textSize: Double {
+        guard metrics.isWide else { return phoneTextSize }
+        return metrics.isLandscape ? padLandscapeTextSize : padPortraitTextSize
+    }
+    private var textSizeBinding: Binding<Double> {
+        Binding(get: { textSize }, set: { value in
+            if !metrics.isWide { phoneTextSize = value }
+            else if metrics.isLandscape { padLandscapeTextSize = value }
+            else { padPortraitTextSize = value }
+        })
+    }
+    /// Changes whenever the window or (on iPad) the text size changes the line breaks.
+    private var layoutKey: String { "\(Int(windowSize.width))x\(Int(windowSize.height))-\(metrics.isWide ? Int(textSize) : 0)" }
 
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
     private var fontChoice: ReaderFontChoice { ReaderFontChoice(rawValue: fontRaw) ?? .serif }
@@ -199,7 +226,7 @@ struct ContinuousReaderView<Footer: View>: View {
                                     guard !press.isHoldTouch else { return }
                                     let noteVerses = row.noteVerses(in: notes)
                                     if let verse = ReaderVerseLocation.noteMark(row: row, style: style, dropCap: row.id == dropCapIndex,
-                                                                                 width: max(1, scrollWidth - 56),
+                                                                                 width: max(1, scrollWidth - metrics.sideMargin * 2),
                                                                                  point: CGPoint(x: location.x, y: location.y - PassageLayout.topPadding(blocks, index: row.id)),
                                                                                  noteVerses: noteVerses) {
                                         openNotes(verse: verse, notes: notes)
@@ -237,7 +264,7 @@ struct ContinuousReaderView<Footer: View>: View {
                             }
                     }
                     .scrollTargetLayout()
-                    .padding(.horizontal, 28)
+                    .padding(.horizontal, metrics.sideMargin)
                     .padding(.top, 20)
                     .padding(.bottom, 28)
                 }
@@ -281,6 +308,7 @@ struct ContinuousReaderView<Footer: View>: View {
                         }
                     }
                 }
+                .onChange(of: layoutKey) { _, _ in restorePosition(in: blocks, proxy: proxy) }
                 .overlay(alignment: .top) {
                     if let welcomeVerse {
                         WelcomeBackPill(verse: welcomeVerse, theme: theme) {
@@ -292,14 +320,15 @@ struct ContinuousReaderView<Footer: View>: View {
                                 jumping = false
                             }
                         }
-                        .padding(.top, 64)
+                        .padding(.top, metrics.isWide ? 72 : 64)
                         .transition(.opacity)
                     }
                 }
             }
             StatusBarFade(color: theme.page, extra: controlsVisible ? 52 : 0)
             if controlsVisible { controls.transition(.opacity) }
-            if let target = verseMenu { verseActionOverlay(target) }
+            if let target = verseMenu, !metrics.isWide { verseActionOverlay(target) }
+            if metrics.isWide { versePopoverAnchor }
         }
         .coordinateSpace(.named(readerCoordinateSpace))
         .environment(\.readerPress, press)
@@ -320,20 +349,35 @@ struct ContinuousReaderView<Footer: View>: View {
                 })
                 .accessibilityHidden(true)
         }
-        .sheet(isPresented: $showsChapters) {
+        .sheet(isPresented: Binding(get: { showsChapters && !metrics.isWide }, set: { showsChapters = $0 })) {
             ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount) { route in
                 showsChapters = false
                 navigate(route)
             }
         }
+        // iPad: "All books" from the chapter popover opens Go to on its own.
+        .sheet(isPresented: $showsAllBooks) {
+            ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount, startsOnAllBooks: true) { route in
+                showsAllBooks = false
+                navigate(route)
+            }
+        }
+        .fullScreenCover(item: $searchTarget) { target in
+            ReaderSearchView(target: target, theme: theme) { route in
+                searchTarget = nil
+                navigate(route)
+            }
+        }
         .sheet(isPresented: $showsMore) { ReaderFormattingView() }
-        .sheet(isPresented: $showsColours) { HighlightColoursSheet(theme: theme) }
+        .sheet(isPresented: Binding(get: { showsColours && !metrics.isWide }, set: { showsColours = $0 })) { HighlightColoursSheet(theme: theme) }
         .sheet(item: $shareTarget) { VerseShareSheet(target: $0) }
         .sheet(item: $noteTarget) { VerseNoteSheet(target: $0, book: book, chapter: text.chapter, theme: theme) }
         .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme) }
         .onChange(of: showsQuick, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsMore, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsChapters, initial: true) { _, _ in updateCovered() }
+        .onChange(of: showsAllBooks) { _, _ in updateCovered() }
+        .onChange(of: searchTarget?.id) { _, _ in updateCovered() }
         .onChange(of: showsColours) { _, _ in updateCovered() }
         .onChange(of: shareTarget) { _, _ in updateCovered() }
         .onChange(of: noteTarget) { _, _ in updateCovered() }
@@ -387,7 +431,7 @@ struct ContinuousReaderView<Footer: View>: View {
         if verse == nil {
             // A real press: find the verse under the finger, and where it is on screen.
             guard let textPoint, let windowPoint else { return }
-            guard let found = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: max(1, scrollWidth - 56),
+            guard let found = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: max(1, scrollWidth - metrics.sideMargin * 2),
                                                       textPoint: textPoint, noteVerses: noteVerses) else { return }
             let reader = CGPoint(x: windowPoint.x - readerOrigin.x, y: windowPoint.y - readerOrigin.y)
             number = found.hit.verse
@@ -406,6 +450,7 @@ struct ContinuousReaderView<Footer: View>: View {
 
     private func dismissVerseMenu() {
         guard verseMenu != nil else { return }
+        versePage = .menu
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) { verseMenu = nil }
     }
 
@@ -482,6 +527,28 @@ struct ContinuousReaderView<Footer: View>: View {
         }
     }
 
+    /// The window or text size changed the line breaks: put the verse the reader was on back at the top,
+    /// and again once the lazy rows have settled. A swipe in the meantime wins.
+    private func restorePosition(in blocks: [PassageBlock], proxy: ScrollViewProxy) {
+        let verse = settledVerse
+        resizeGeneration += 1
+        let generation = resizeGeneration
+        resizing = true
+        Task {
+            for delay in [60, 320] {
+                try? await Task.sleep(for: .milliseconds(delay))
+                guard generation == resizeGeneration, scrollPhase != .interacting else { break }
+                if verse <= 1 {
+                    proxy.scrollTo("reader-top", anchor: .top)
+                } else if let index = PassageLayout.blockIndex(containing: verse, in: blocks) {
+                    proxy.scrollTo(index, anchor: .top)
+                    proxy.scrollTo(ReaderVerseAnchorID(verse: verse), anchor: .top)
+                }
+            }
+            if generation == resizeGeneration { resizing = false; settledKey = layoutKey }
+        }
+    }
+
     private func dismissWelcome() {
         guard welcomeVerse != nil else { return }
         withAnimation(.easeOut(duration: 0.35)) {
@@ -491,7 +558,7 @@ struct ContinuousReaderView<Footer: View>: View {
     }
 
     private func updateCovered() {
-        isCovered = showsQuick || showsMore || showsChapters || showsColours || shareTarget != nil || noteTarget != nil || notesRoute != nil
+        isCovered = showsQuick || showsMore || showsChapters || showsAllBooks || searchTarget != nil || showsColours || shareTarget != nil || noteTarget != nil || notesRoute != nil
     }
 
     /// Focus mode waits for a deliberate change of direction. Rubber-band movement at either
@@ -542,12 +609,18 @@ struct ContinuousReaderView<Footer: View>: View {
         // Lazy layout can briefly report no targets while settling at the bottom. Keep the
         // last reading position until a real row (or the finish area) supplies the next one.
         guard !visibleRows.isEmpty || endAreaVisible else { return }
+        // While the window is being resized the lines re-flow; don't treat that as the reader moving.
+        guard !resizing else { return }
         let next = ReaderVerseCounter.verse(
             visibleRows: visibleRows,
             rows: rows,
             lastVerse: text.verses.last?.number ?? text.verses.count,
             endAreaVisible: endAreaVisible
         )
+        // Only remember the reading position while the layout is the one it was measured in; a resize
+        // re-flows the lines before `restorePosition` runs, and that must not move the anchor.
+        if settledKey.isEmpty { settledKey = layoutKey }
+        if settledKey == layoutKey { settledVerse = next }
         guard next != visibleVerse else { return }
         visibleVerse = next
         if next > 1 && !jumping {
@@ -592,8 +665,9 @@ struct ContinuousReaderView<Footer: View>: View {
     }
 
     private var controls: some View {
-        ZStack(alignment: .topTrailing) {
-            if showsQuick {
+        let button = metrics.buttonSize
+        return ZStack(alignment: .topTrailing) {
+            if showsQuick && !metrics.isWide {
                 // Tapping anywhere outside the panel closes it.
                 Color.clear.contentShape(Rectangle()).ignoresSafeArea()
                     .onTapGesture { withAnimation(.easeOut(duration: 0.18)) { showsQuick = false } }
@@ -602,7 +676,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 HStack {
                     Button(action: goBack) {
                         Image(systemName: "chevron.left").font(.system(size: 17, weight: .bold))
-                            .frame(width: 44, height: 44).background(theme.chip, in: Circle())
+                            .frame(width: button, height: button).background(theme.chip, in: Circle())
                     }
                     .accessibilityLabel("Back to Library")
                     Spacer()
@@ -610,24 +684,36 @@ struct ContinuousReaderView<Footer: View>: View {
                         HStack(spacing: 8) {
                             Text(chapterName).font(ReaderFonts.ui(16, weight: .semibold))
                             Image(systemName: "chevron.down").font(.system(size: 11, weight: .heavy))
-                                .foregroundStyle(theme.onText).frame(width: 30, height: 30).background(theme.text, in: Circle())
+                                .foregroundStyle(theme.onText).frame(width: button - 14, height: button - 14).background(theme.text, in: Circle())
                         }
-                        .padding(.leading, 18).padding(.trailing, 7).frame(height: 44).background(theme.chip, in: Capsule())
+                        .padding(.leading, 18).padding(.trailing, 7).frame(height: button).background(theme.chip, in: Capsule())
                     }
                     .accessibilityLabel("\(chapterName). Switch chapter")
+                    .popover(isPresented: Binding(get: { showsChapters && metrics.isWide }, set: { showsChapters = $0 }), arrowEdge: .top) {
+                        ReaderChapterPopover(book: book, chapter: text.chapter, theme: theme, isRead: isRead, readCount: readCount,
+                                             navigate: { route in showsChapters = false; navigate(route) },
+                                             allBooks: { showsChapters = false; showsAllBooks = true },
+                                             search: { target in showsChapters = false; searchTarget = target })
+                    }
                     Spacer()
                     Button { withAnimation(.easeOut(duration: 0.18)) { showsQuick.toggle() } } label: {
                         Text("Aa").font(ReaderFonts.ui(16, weight: .black))
-                            .frame(width: 44, height: 44)
+                            .frame(width: button, height: button)
                             .background(showsQuick ? theme.card : theme.chip, in: Circle())
                             .overlay { if showsQuick { Circle().stroke(theme.text, lineWidth: 2) } }
                     }
                     .accessibilityLabel(showsQuick ? "Close text and colours" : "Text and colours")
+                    .popover(isPresented: Binding(get: { showsQuick && metrics.isWide }, set: { showsQuick = $0 }), arrowEdge: .top) {
+                        ReaderAaPopover(theme: theme, themeRaw: $themeRaw, textSize: textSizeBinding, fontRaw: $fontRaw) {
+                            showsQuick = false
+                            showsMore = true
+                        }
+                    }
                 }
                 .buttonStyle(.plain)
-                .padding(.horizontal, 16).padding(.top, 4)
-                if showsQuick {
-                    ReaderQuickPanel(themeRaw: $themeRaw, textSize: $textSize, fontRaw: $fontRaw) {
+                .padding(.horizontal, metrics.topBarMargin).padding(.top, 4)
+                if showsQuick && !metrics.isWide {
+                    ReaderQuickPanel(themeRaw: $themeRaw, textSize: $phoneTextSize, fontRaw: $fontRaw) {
                         showsQuick = false
                         showsMore = true
                     }
@@ -636,13 +722,48 @@ struct ContinuousReaderView<Footer: View>: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .topTrailing)))
                 }
                 Spacer()
+                // iPad: at the end of the chapter the finish panel takes the counter's place.
+                if !(metrics.isWide && endAreaVisible) {
                 ReaderProgressPill(theme: theme, verse: visibleVerse, total: text.verses.count,
-                                   readCount: readCount(text.chapter), wordsLeft: text.verses.filter { $0.number >= visibleVerse }.reduce(0) { $0 + ReadingGate.words([$1]) })
+                                   readCount: readCount(text.chapter), wordsLeft: text.verses.filter { $0.number >= visibleVerse }.reduce(0) { $0 + ReadingGate.words([$1]) },
+                                   height: metrics.counterHeight)
+                    .frame(maxWidth: metrics.counterMaxWidth)
                     .padding(.horizontal, 16).padding(.bottom, 8)
+                }
             }
         }
         .foregroundStyle(theme.text)
         .transition(.opacity)
+    }
+
+    // MARK: iPad verse popover
+
+    /// iPad: a clear marker where the held verse is, so the popover points at it.
+    @ViewBuilder
+    private var versePopoverAnchor: some View {
+        let rect = verseMenu?.rect ?? CGRect(x: windowSize.width / 2 - 20, y: windowSize.height * 0.38, width: 40, height: 24)
+        Color.clear
+            .frame(width: max(1, rect.width), height: max(1, rect.height))
+            .popover(item: Binding(get: { verseMenu }, set: { if $0 == nil { dismissVerseMenu() } }),
+                     attachmentAnchor: .rect(.bounds)) { target in
+                VersePopover(
+                    target: target, theme: theme, page: $versePage,
+                    swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
+                    current: marks[target.verse], showsTip: menuShowsTip,
+                    onColour: { base in
+                        if let updated = try? HighlightStore.toggle(in: modelContext, bookID: book.id, chapter: text.chapter,
+                                                                    verse: target.verse, colorHex: base, translation: text.translation,
+                                                                    everyTranslation: everyTranslation) {
+                            marks = updated
+                        }
+                    },
+                    onCopy: { UIPasteboard.general.string = target.copyText; dismissVerseMenu() },
+                    onShare: { dismissVerseMenu(); shareTarget = target },
+                    onNote: { dismissVerseMenu(); noteTarget = target })
+            }
+            .padding(.leading, rect.minX).padding(.top, rect.minY)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .accessibilityHidden(true)
     }
 }
 
@@ -1421,6 +1542,7 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
 
 private struct ReaderProgressPill: View {
     let theme: ReaderTheme; let verse: Int; let total: Int; let readCount: Int; let wordsLeft: Int
+    var height: CGFloat = 66
     var body: some View {
         HStack(spacing: 12) {
             ZStack { Circle().stroke(theme.secondary.opacity(0.35), lineWidth: 5); Circle().trim(from: 0, to: min(1, Double(verse) / Double(max(1, total)))).stroke(Color(hex: "E9A23B"), style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)) }.frame(width: 38, height: 38)
@@ -1437,7 +1559,7 @@ private struct ReaderProgressPill: View {
                 }.accessibilityElement(children: .ignore)
                     .accessibilityLabel("Next level: \(SeedToHarvest(count: readCount + 1).title)")
             }
-        }.padding(.horizontal, 20).frame(height: 66).background(theme.card, in: Capsule())
+        }.padding(.horizontal, 20).frame(height: height).background(theme.card, in: Capsule())
     }
 }
 
@@ -1684,6 +1806,8 @@ struct ReaderNavigatorSheet: View {
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var showsAllBooks = false
     @State private var detent = PresentationDetent.fraction(0.78)
+    /// iPad: opened from "All books" in the chapter popover, so it starts on Go to.
+    var startsOnAllBooks = false
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
     var body: some View {
@@ -1705,19 +1829,24 @@ struct ReaderNavigatorSheet: View {
         .presentationBackground(showsAllBooks ? theme.page : theme.card)
         .modifier(ReaderAppearanceScheme())
         .presentationCornerRadius(32)
+        .onAppear { if startsOnAllBooks { showsAllBooks = true; detent = .large } }
     }
 }
 
-private struct ChapterGridView: View {
+struct ChapterGridView: View {
     let book: Book; let chapter: Int; let theme: ReaderTheme; let isRead: (Int) -> Bool; let readCount: (Int) -> Int
     let navigate: (ReaderRoute) -> Void
     let allBooks: () -> Void
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 6)
+    /// iPad popover: 8 tiles per row (iPhone 6), and search opens from the reader, not from inside the popover.
+    var columnCount = 6
+    var onSearch: ((ReaderSearchTarget) -> Void)? = nil
+    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: columnCount) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ReferenceSearch(theme: theme, placeholder: "Go to John 3:16, or search", background: theme.field, border: theme.line, navigate: navigate)
+                ReferenceSearch(theme: theme, placeholder: "Go to John 3:16, or search", background: theme.field, border: theme.line, navigate: navigate,
+                                onSearch: onSearch)
                 HStack(alignment: .center) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(book.name).font(ReaderFonts.ui(24, weight: .black))
@@ -1761,13 +1890,15 @@ private struct ChapterTile: View {
 }
 
 /// "Go to John 3:16": a typed reference goes straight there; anything else waits for word search.
-private struct ReferenceSearch: View {
+struct ReferenceSearch: View {
     let theme: ReaderTheme
     let placeholder: String
     let background: Color
     let border: Color?
     let navigate: (ReaderRoute) -> Void
     var fieldHeight: CGFloat = 48
+    /// When set, a word search is handed to the caller instead of opening here (used inside popovers).
+    var onSearch: ((ReaderSearchTarget) -> Void)? = nil
     @State private var query = ""
     @State private var searchTarget: ReaderSearchTarget?
     private var translation = TranslationChoice()
@@ -1811,7 +1942,8 @@ private struct ReferenceSearch: View {
 
     private func submit() {
         if let route { navigate(route) } else if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            searchTarget = ReaderSearchTarget(query: query, translation: translation.current ?? .asv)
+            let target = ReaderSearchTarget(query: query, translation: translation.current ?? .asv)
+            if let onSearch { onSearch(target) } else { searchTarget = target }
         }
     }
 }

@@ -360,7 +360,9 @@ max 560 pt wide, centred. End of chapter (`iPadFinish`): the finish panel replac
 620 pt. Welcome back (`iPadResume`): pill centred under the top bar.
 
 **Popovers for small controls** (pointing at what opened them; tap outside to close):
-- Aa (`iPadAaPopover`): text size, theme, translation, text layout. The translation picker opens the same way.
+- Aa (`iPadAaPopover`): text size, theme, **Serif/Sans**, translation, text layout. Translation swaps in inside
+  the same popover; Text layout opens as a centred card (checkpoint 3). The translation chip opens the same
+  translation popover.
 - Chapter picker (`iPadChapters`): under the chapter title, 8 tiles per row; All books opens Go to.
 - Verse menu (`iPadVerseMenu`): press and hold a verse → popover pointing at the verse (above it, or below when
   there's no room) with colours, ⋯, Copy, Share, Note. ⋯ turns the same popover into the colour sheet

@@ -309,6 +309,8 @@ private struct ChapterReaderContent: View {
         firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
     }
 
+    @Environment(\.windowSize) private var windowSize
+    private var windowMetrics: ReaderMetrics { ReaderMetrics(windowSize: windowSize) }
     @State private var readerCovered = false
     @State private var finishSession = ChapterFinishSession()
     @State private var readResult: ChapterReadResult?
@@ -384,7 +386,9 @@ private struct ChapterReaderContent: View {
                                 .foregroundStyle(readerTheme.secondary)
                             textNotice(text)
                             actions(compact: true)
-                                .padding(.horizontal, -12)
+                                .padding(.horizontal, windowMetrics.isWide ? 0 : -12)
+                                .frame(maxWidth: windowMetrics.finishMaxWidth)
+                                .frame(maxWidth: .infinity)
                                 .padding(.top, 24)
                         }
                     }

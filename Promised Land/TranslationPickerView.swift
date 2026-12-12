@@ -3,6 +3,8 @@ import SwiftUI
 /// One picker shared by the reader chip, Text layout and Go to.
 struct TranslationPickerView: View {
     let theme: ReaderTheme
+    /// iPad popover: Done goes back to the page that opened it instead of closing everything.
+    var onDone: (() -> Void)? = nil
     private var choice = TranslationChoice()
     @Environment(\.dismiss) private var dismiss
 
@@ -12,7 +14,7 @@ struct TranslationPickerView: View {
                 HStack {
                     Text("Translation").font(ReaderFonts.ui(24, weight: .black))
                     Spacer()
-                    Button("Done") { dismiss() }.buttonStyle(ReaderPillButtonStyle(theme: theme))
+                    Button("Done") { if let onDone { onDone() } else { dismiss() } }.buttonStyle(ReaderPillButtonStyle(theme: theme))
                 }
                 group("Built in · works offline", translations: TranslationCatalog.builtIn)
                 group("Online · recent chapters work offline", translations: TranslationCatalog.online)

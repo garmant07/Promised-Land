@@ -1627,6 +1627,53 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   They check the starting path only; the tap and swipe themselves were not driven in the
   Simulator. Full suite: 521 of 522 pass; the known citation-corpus test is the one failure.
 
+## Round: iPad, checkpoint 1 — foundation and reader (stage 34, 11 Dec 2026)
+
+- Branch `stage-34-ipad`. Not committed. Checkpoint 1 of 3 (cards and big screens, then everything
+  else, keyboard and release, still to do).
+- **iPad is on.** `project.pbxproj` changes, nothing else: `TARGETED_DEVICE_FAMILY = "1,2"` (app target,
+  Debug and Release; the tests target already had it), and
+  `INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad` with all four orientations (app target, Debug
+  and Release). iPhone stays portrait. No `UIRequiresFullScreen`, Mac Catalyst still off, no signing,
+  entitlement or key change.
+- **One width rule** (`WindowLayout.swift`): a window 700 pt wide or more is "wide" (iPad layout);
+  anything narrower uses the iPhone layout exactly, even on an iPad. `ContentView` measures the window
+  once (ignoring bad or tiny changes) and sets `\.windowSize` on the outermost view, so sheets,
+  covers and popovers see it too. Previews and tests, with no size set, count as iPhone.
+- **Reader numbers** (`ReaderMetrics`): side margin 28 → 40 (iPad portrait) / 56 (landscape); the top
+  bar uses the same edges on iPad (iPhone 16); top-bar buttons 44 → 50; counter 66 → 54 tall, at most
+  560 pt wide, centred; finish panel at most 620 pt, centred; welcome pill 8 pt lower.
+- **Text size per orientation.** iPhone and narrow windows keep `reader.textSize` (default 19). Wide
+  windows use `reader.textSize.ipadPortrait` (default 22) and `reader.textSize.ipadLandscape`
+  (default 26). Aa changes the one for the orientation you are in. Nothing existing is renamed or moved.
+- **Real passage margins.** The two `scrollWidth - 56` hit-test widths (press-and-hold, note marks)
+  are now `scrollWidth - 2 × side margin`, so touches still land on the right word at 40 and 56 pt.
+- **Position kept on resize.** Rotating, resizing or (on iPad) changing text size puts the verse you
+  were on back at the top, once straight away and once after the lazy rows settle; a swipe in
+  between wins. The remembered verse is only updated while the layout is the one it was measured in
+  (the lines re-flow before the change is seen, so the first version remembered the wrong verse).
+  While it settles the saved reading place is not written.
+- **Popovers (wide windows only; iPhone keeps the inline panel and sheets):** Aa (`ReaderAaPopover`:
+  size slider, theme, Serif/Sans, Translation, Text layout), the translation picker (from Aa it swaps
+  inside the same popover; from the ASV chip it is its own popover), the chapter picker under the
+  chapter title (8 tiles per row), and the verse menu pointing at the held verse (colours, ···, Copy,
+  Share, Note). ··· turns the same popover into the highlight colour sheet; Done returns. `HighlightColoursSheet`
+  and `TranslationPickerView` gained an optional `onDone` for this. The verse popover is anchored with
+  a clear marker at the verse rect; it did not appear when the marker had hit-testing turned off.
+- **Differences from the mockups (please check):** (1) The Aa popover also has Serif/Sans, which the
+  board does not show, so the font choice is not lost on iPad. (2) "Text layout" opens the existing
+  text layout sheet (a normal sheet) rather than a popover. (3) The finish panel is the existing
+  end-of-chapter card in the page, capped at 620 pt and centred; at the end of the chapter the counter
+  hides on iPad so it never overlaps. It is not a separate pinned panel. (4) "All books" in the chapter
+  popover opens Go to as the existing sheet for now; it becomes the centred card in checkpoint 2.
+  The search field in the popover hands a word search to the reader, which opens the existing search cover.
+- **Not yet done (checkpoints 2 and 3):** centred cards, the island, Library, book pages and every other
+  screen at readable width, keyboard and hover, release archive. The first-time tips and other sheets
+  still look like iPhone sheets on iPad.
+- Tests: `WindowLayoutTests` (widths 375 / 507 / 694 / 700 / 744 / 1024 / 1366, bad widths, narrow
+  windows keep iPhone numbers, per-orientation keys and defaults). Full suite: 536 of 537 pass; the
+  known citation-corpus test is the failure.
+
 ## Remove before release
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
