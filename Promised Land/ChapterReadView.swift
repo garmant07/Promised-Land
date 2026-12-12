@@ -40,6 +40,7 @@ struct ChapterReadView: View {
         .interactiveDismissDisabled()
         .presentationDragIndicator(.hidden)
         .presentationBackground(theme.finishPage)
+        .readerCelebration(theme: theme)
     }
 }
 

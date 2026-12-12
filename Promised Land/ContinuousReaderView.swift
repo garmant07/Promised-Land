@@ -164,6 +164,8 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var scrollWidth: CGFloat = 0
     /// iPad: the reader's other pieces (popovers, search) and the reading position kept across a resize.
     @State private var versePage = VersePopoverPage.menu
+    @State private var pendingVerseShare: VerseActionTarget?
+    @State private var pendingVerseNote: VerseActionTarget?
     @State private var showsAllBooks = false
     @State private var searchTarget: ReaderSearchTarget?
     @State private var settledVerse = 1
@@ -357,16 +359,16 @@ struct ContinuousReaderView<Footer: View>: View {
         }
         // iPad: "All books" from the chapter popover opens Go to on its own.
         .sheet(isPresented: $showsAllBooks) {
-            ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount, startsOnAllBooks: true) { route in
+            GoToView(currentBook: book, currentChapter: text.chapter, theme: theme) { route in
                 showsAllBooks = false
                 navigate(route)
             }
         }
-        .fullScreenCover(item: $searchTarget) { target in
-            ReaderSearchView(target: target, theme: theme) { route in
+        .readerSearchPresentation(item: $searchTarget) { target in
+            ReaderSearchView(target: target, theme: theme, navigate: { route in
                 searchTarget = nil
                 navigate(route)
-            }
+            })
         }
         .sheet(isPresented: $showsMore) { ReaderFormattingView() }
         .sheet(isPresented: Binding(get: { showsColours && !metrics.isWide }, set: { showsColours = $0 })) { HighlightColoursSheet(theme: theme) }
@@ -436,6 +438,11 @@ struct ContinuousReaderView<Footer: View>: View {
             let reader = CGPoint(x: windowPoint.x - readerOrigin.x, y: windowPoint.y - readerOrigin.y)
             number = found.hit.verse
             rect = found.hit.rect.offsetBy(dx: reader.x - found.rowPoint.x, dy: reader.y - found.rowPoint.y)
+            if metrics.isWide {
+                // The popover points at the part of the verse that was held, even when the verse
+                // spans several lines. iPhone keeps the complete rect for its lifted-verse menu.
+                rect = CGRect(x: reader.x - 1, y: reader.y - 1, width: 2, height: 2)
+            }
         }
         guard let number, let verseText = text.verses.first(where: { $0.number == number }) else { return }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -452,6 +459,16 @@ struct ContinuousReaderView<Footer: View>: View {
         guard verseMenu != nil else { return }
         versePage = .menu
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) { verseMenu = nil }
+    }
+
+    private func completeVerseTask() {
+        if let target = pendingVerseShare {
+            pendingVerseShare = nil
+            shareTarget = target
+        } else if let target = pendingVerseNote {
+            pendingVerseNote = nil
+            noteTarget = target
+        }
     }
 
     private func verseActionOverlay(_ target: VerseActionTarget) -> some View {
@@ -742,10 +759,10 @@ struct ContinuousReaderView<Footer: View>: View {
     @ViewBuilder
     private var versePopoverAnchor: some View {
         let rect = verseMenu?.rect ?? CGRect(x: windowSize.width / 2 - 20, y: windowSize.height * 0.38, width: 40, height: 24)
-        Color.clear
-            .frame(width: max(1, rect.width), height: max(1, rect.height))
-            .popover(item: Binding(get: { verseMenu }, set: { if $0 == nil { dismissVerseMenu() } }),
-                     attachmentAnchor: .rect(.bounds)) { target in
+        VersePopoverPresenter(target: Binding(get: { verseMenu }, set: { if $0 == nil { dismissVerseMenu() } }),
+                              sourceRect: rect, background: theme.card,
+                              maximumSize: CGSize(width: versePage == .colours ? 440 : 380, height: 470),
+                              onDismiss: completeVerseTask) { target in
                 VersePopover(
                     target: target, theme: theme, page: $versePage,
                     swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
@@ -758,11 +775,10 @@ struct ContinuousReaderView<Footer: View>: View {
                         }
                     },
                     onCopy: { UIPasteboard.general.string = target.copyText; dismissVerseMenu() },
-                    onShare: { dismissVerseMenu(); shareTarget = target },
-                    onNote: { dismissVerseMenu(); noteTarget = target })
+                    onShare: { pendingVerseShare = target; dismissVerseMenu() },
+                    onNote: { pendingVerseNote = target; dismissVerseMenu() })
             }
-            .padding(.leading, rect.minX).padding(.top, rect.minY)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .accessibilityHidden(true)
     }
 }
@@ -1935,7 +1951,7 @@ struct ReferenceSearch: View {
                 .buttonStyle(.plain)
             }
         }
-        .fullScreenCover(item: $searchTarget) { target in
+        .readerSearchPresentation(item: $searchTarget) { target in
             ReaderSearchView(target: target, theme: theme, navigate: navigate)
         }
     }
@@ -1954,6 +1970,8 @@ struct GoToView: View {
     let theme: ReaderTheme
     let navigate: (ReaderRoute) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isWideWindow) private var isWide
+    @State private var searchTarget: ReaderSearchTarget?
     @Query(filter: #Predicate<ChapterRead> { $0.checked }) private var reads: [ChapterRead]
     @State private var testament: String
     @State private var expandedBookID: String?
@@ -1981,16 +1999,22 @@ struct GoToView: View {
             // The title, field and testament switch stay put; the books scroll beneath them.
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    Text("Go to").font(ReaderFonts.ui(32, weight: .black))
+                    Text("Go to").font(ReaderFonts.ui(isWide ? 26 : 32, weight: .black))
                     Spacer()
                     Button { dismiss() } label: {
+                        if isWide {
+                            Text("Done").font(ReaderFonts.ui(15, weight: .semibold))
+                                .padding(.horizontal, 16).frame(height: 44).background(theme.chip, in: Capsule())
+                        } else {
                         Image(systemName: "xmark").font(.system(size: 15, weight: .bold))
                             .frame(width: 44, height: 44).background(theme.chip, in: Circle())
+                        }
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Close")
                 }
-                ReferenceSearch(theme: theme, placeholder: "Search words, or type John 3:16", background: theme.card, border: theme.line, navigate: navigate, fieldHeight: 52)
+                ReferenceSearch(theme: theme, placeholder: "Search words, or type John 3:16", background: theme.card, border: theme.line, navigate: navigate, fieldHeight: 52,
+                                onSearch: isWide ? { searchTarget = $0 } : nil)
                     .padding(.top, 16)
                 HStack(spacing: 10) {
                     ReaderSegmentedControl(selection: $testament, theme: theme, options: [
@@ -2003,7 +2027,7 @@ struct GoToView: View {
             }
             .zIndex(1)
             .background(theme.page)
-            .padding(.horizontal, 20).padding(.top, 28)
+            .padding(.horizontal, isWide ? 24 : 20).padding(.top, isWide ? 22 : 28)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(BibleBookSection.allCases.filter { $0.testament.rawValue == testament }) { section in
@@ -2059,6 +2083,14 @@ struct GoToView: View {
         .presentationBackground(theme.page)
         .preferredColorScheme(theme.colorScheme)
         .presentationCornerRadius(32)
+        .overlay {
+            if let searchTarget {
+                ReaderSearchView(target: searchTarget, theme: theme, navigate: navigate,
+                                 onBack: { self.searchTarget = nil })
+            }
+        }
+        .readerCard(width: searchTarget == nil ? 580 : 620, height: searchTarget == nil ? 700 : 740, narrowRadius: 32)
+        .presentationCompactAdaptation(searchTarget == nil ? .automatic : .fullScreenCover)
     }
 
     private var initialScrollID: String {
@@ -2076,7 +2108,8 @@ private struct BookJumpRow: View {
     let book: Book; let read: Set<Int>; let counts: [Int: Int]; let current: Int?; let expanded: Bool; let theme: ReaderTheme
     let toggle: () -> Void
     let navigate: (ReaderRoute) -> Void
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 6)
+    @Environment(\.isWideWindow) private var isWide
+    private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 8), count: isWide ? 10 : 6) }
 
     private var detail: String {
         let grown = counts.values.filter { $0 >= 2 }.count

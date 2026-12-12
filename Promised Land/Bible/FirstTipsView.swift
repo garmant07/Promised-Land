@@ -11,10 +11,12 @@ enum ReaderFirstTips {
 struct FirstTipsView: View {
     let theme: ReaderTheme
     let startReading: () -> Void
+    @Environment(\.isWideWindow) private var isWide
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack(alignment: isWide ? .center : .bottom) {
             Color(hex: ReaderTheme.tipsShadeHex).opacity(0.55).ignoresSafeArea()
+                .onTapGesture { if isWide { startReading() } }
             VStack(alignment: .leading, spacing: 0) {
                 Text("HOW READING WORKS").font(ReaderFonts.ui(13, weight: .semibold))
                     .tracking(1.6).foregroundStyle(theme.secondary)
@@ -38,6 +40,7 @@ struct FirstTipsView: View {
             .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 22)
             .foregroundStyle(theme.text)
             .background(theme.card, in: RoundedRectangle(cornerRadius: 32))
+            .frame(maxWidth: isWide ? 560 : .infinity)
             .padding(12)
         }
         .accessibilityAddTraits(.isModal)

@@ -53,6 +53,7 @@ enum ActiveSheet: Identifiable, Equatable {
 /// The main screen: your island, always full screen, with a small status in the corner and a
 /// floating bar for Read, Journeys, Friends and Profile. Features unlock as buildings on the island.
 struct HomeView: View {
+    @Environment(\.isWideWindow) private var isWideWindow
     @CurrentAvatar private var avatar: Avatar
     @ProgressQuery private var progress: GameProgress
     @Query private var chapterReads: [ChapterRead]
@@ -175,11 +176,16 @@ struct HomeView: View {
     /// `activeSheet` seen as a sheet (everything but reading) or as the full-screen reading cover.
     /// Only one of the two ever holds a value.
     private func activeSheetBinding(reading: Bool) -> Binding<ActiveSheet?> {
-        Binding(get: { activeSheet.flatMap { $0.isReading == reading ? $0 : nil } },
+        Binding(get: { activeSheet.flatMap { usesFullScreen($0) == reading ? $0 : nil } },
                 set: { newValue in
                     if let newValue { activeSheet = newValue }
-                    else if activeSheet?.isReading == reading { activeSheet = nil }
+                    else if let activeSheet, usesFullScreen(activeSheet) == reading { self.activeSheet = nil }
                 })
+    }
+
+    private func usesFullScreen(_ sheet: ActiveSheet) -> Bool {
+        if case .character = sheet, isWideWindow { return true }
+        return sheet.isReading
     }
 
     /// Characters whose journeys are complete.

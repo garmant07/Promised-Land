@@ -37,12 +37,13 @@ struct Stage30PreviewView: View {
                           previousCount: selection?.id == "Read again today" ? 3 : 2, currentCount: 3, crownChapters: 6)
     }
     var body: some View {
+        GeometryReader { geometry in
         NavigationStack {
             List {
                 Picker("Theme", selection: $themeRaw) {
                     ForEach(ReaderTheme.allCases, id: \.rawValue) { Text($0.rawValue).tag($0.rawValue) }
                 }
-                ForEach(["Book field", "Reread reader", "Chapter grows a level", "Read again today", "Book finished", "Character joins"], id: \.self) { name in
+                ForEach(["Book field", "Reread reader", "Library", "Go to", "Share", "Note", "Tips", "Questions", "Island", "Chapter read", "Chapter grows a level", "Read again today", "Book finished", "Character joins"], id: \.self) { name in
                     Button(name) { selection = PreviewSelection(id: name) }
                 }
             }.navigationTitle("Stage 30 review")
@@ -52,6 +53,15 @@ struct Stage30PreviewView: View {
                             switch selected.id {
                             case "Book field": BookOpeningPage(book: book).readingDestinations()
                             case "Reread reader": ChapterReaderView(book: book, chapter: 1, initialVerse: 1).readingDestinations()
+                            case "Library": LibraryHubView(onClose: { selection = nil })
+                            case "Island": FullBiblePreviewView { selection = nil }
+                            case "Go to", "Share", "Note", "Tips", "Questions":
+                                Stage34CardReview(kind: selected.id, theme: theme)
+                            case "Chapter read":
+                                ChapterReadView(book: book,
+                                                result: ChapterReadResult(growth: ChapterGrowthStep(book: book, step: 15), chapter: 15,
+                                                                          firstRead: true, detail: "3 questions answered", streak: 4),
+                                                theme: theme, onNext: { selection = nil }, onIsland: { selection = nil })
                             case "Chapter grows a level", "Read again today":
                                 RereadEndView(book: book, result: result, theme: theme, onNext: { selection = nil }, onField: { selection = PreviewSelection(id: "Book field") })
                             case "Book finished": BookDoneView(book: book, theme: theme, onIsland: { selection = nil }, onNextBook: { _ in selection = nil })
@@ -69,7 +79,14 @@ struct Stage30PreviewView: View {
                     }
                 }
         }
-        .onAppear { themeRaw = ReaderTheme.clay.rawValue }
+        .onAppear {
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-stage34Theme"), i + 1 < args.count,
+               let value = ReaderTheme(rawValue: args[i + 1]) { themeRaw = value.rawValue }
+            else { themeRaw = ReaderTheme.clay.rawValue }
+        }
+        .environment(\.windowSize, geometry.size)
+        }
     }
 }
 

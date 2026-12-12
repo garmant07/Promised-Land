@@ -106,6 +106,8 @@ struct CharacterUnlockView: View {
     var onView: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.windowSize) private var windowSize
+    private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
     @State private var appeared = Date.now
     @State private var revealed = false
 
@@ -115,7 +117,13 @@ struct CharacterUnlockView: View {
 
     var body: some View {
         ZStack {
-            theme.characterPage.ignoresSafeArea()
+            if isWide {
+                ReaderIslandBackdrop().ignoresSafeArea()
+                Color(hex: ReaderTheme.tipsShadeHex).opacity(0.55).ignoresSafeArea()
+                    .onTapGesture { dismiss() }
+            } else {
+                theme.characterPage.ignoresSafeArea()
+            }
             if journey.rarity == .legendary {
                 RadialGradient(colors: [Earthy.gold.opacity(revealed ? 0.45 : 0), .clear], center: .center, startRadius: 10, endRadius: 360)
                     .ignoresSafeArea()
@@ -162,6 +170,9 @@ struct CharacterUnlockView: View {
                     }
                 }.padding(.horizontal, 24).padding(.top, 40).padding(.bottom, 24)
             }.scrollIndicators(.hidden)
+                .frame(maxWidth: isWide ? 560 : .infinity, maxHeight: isWide ? min(740, max(0, windowSize.height - 64)) : .infinity)
+                .background(theme.characterPage)
+                .clipShape(RoundedRectangle(cornerRadius: isWide ? 30 : 0))
         }
         .foregroundStyle(theme.finishInk)
         .preferredColorScheme(.dark)

@@ -12,6 +12,8 @@ struct ReaderSearchView: View {
     let target: ReaderSearchTarget
     let theme: ReaderTheme
     let navigate: (ReaderRoute) -> Void
+    var onBack: (() -> Void)? = nil
+    @Environment(\.isWideWindow) private var isWide
     @Environment(\.dismiss) private var dismiss
     @Environment(\.bibleService) private var bible
     @Query(filter: #Predicate<ChapterRead> { $0.checked }) private var reads: [ChapterRead]
@@ -21,10 +23,11 @@ struct ReaderSearchView: View {
     @State private var suggestedQuery: String?
     @FocusState private var fieldFocused: Bool
 
-    init(target: ReaderSearchTarget, theme: ReaderTheme, navigate: @escaping (ReaderRoute) -> Void) {
+    init(target: ReaderSearchTarget, theme: ReaderTheme, navigate: @escaping (ReaderRoute) -> Void, onBack: (() -> Void)? = nil) {
         self.target = target
         self.theme = theme
         self.navigate = navigate
+        self.onBack = onBack
         _query = State(initialValue: target.query)
     }
 
@@ -38,7 +41,8 @@ struct ReaderSearchView: View {
     var body: some View {
         VStack(spacing: 0) {
             SearchHeader(query: $query, focused: $fieldFocused, theme: theme,
-                         back: { dismiss() }, submit: submit)
+                         back: { if let onBack { onBack() } else { dismiss() } }, submit: submit,
+                         wide: isWide, done: { dismiss() })
                 .padding(.horizontal, 20).padding(.top, 12)
             if model.hasSubmitted && (!model.hits.isEmpty || model.isLoading || model.showsFallback || model.scope != .all) {
                 SearchFilters(model: model, theme: theme, select: {
@@ -151,14 +155,18 @@ private struct SearchHeader: View {
     let theme: ReaderTheme
     let back: () -> Void
     let submit: () -> Void
+    var wide = false
+    var done: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 10) {
+            if !wide {
             Button(action: back) {
                 Image(systemName: "chevron.left").font(.system(size: 20, weight: .bold))
                     .frame(width: 44, height: 44).background(theme.chip, in: Circle())
             }
             .buttonStyle(.plain).accessibilityLabel("Back")
+            }
             TextField("", text: $query, prompt: Text("Search the Bible").foregroundStyle(theme.secondary))
                 .font(ReaderFonts.ui(17, weight: .semibold)).focused(focused)
                 .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.search)
@@ -166,6 +174,9 @@ private struct SearchHeader: View {
                 .padding(.horizontal, 16).frame(height: 48)
                 .background(theme.card, in: Capsule())
                 .overlay { Capsule().strokeBorder(theme.text, lineWidth: 2) }
+            if wide {
+                Button("Done") { done?() }.buttonStyle(ReaderPillButtonStyle(theme: theme, filled: false))
+            }
         }
     }
 }

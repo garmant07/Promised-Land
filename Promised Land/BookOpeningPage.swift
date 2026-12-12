@@ -8,6 +8,9 @@ struct BookOpeningPage: View {
     @ProgressQuery private var progress: GameProgress
     @Environment(\.bibleService) private var bible
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.windowSize) private var windowSize
+    private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
+    private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     private var translation = TranslationChoice()
     @Query(filter: #Predicate<ChapterRead> { $0.checked }) private var checkedReads: [ChapterRead]
@@ -64,19 +67,32 @@ struct BookOpeningPage: View {
     var body: some View {
         ZStack {
             page.ignoresSafeArea()
+            if isLandscape {
+                GeometryReader { geometry in
+                    HStack(spacing: 0) {
+                        BookHeaderIllustration(bookID: book.id, ground: page, fillsTallColumn: true)
+                            .frame(width: geometry.size.width * 0.4, height: geometry.size.height)
+                            .clipped()
+                        ScrollView {
+                            content.padding(.horizontal, 32).padding(.top, 76).padding(.bottom, 32)
+                        }.scrollIndicators(.hidden)
+                    }
+                }
+            } else {
             ScrollView {
                 VStack(spacing: 0) {
                     BookHeaderIllustration(bookID: book.id, ground: page)
-                        .frame(height: 300)
+                        .frame(height: isWide ? 330 : 300)
                     content
-                        .padding(.horizontal, 20)
-                        .padding(.bottom, showsField ? 210 : 140)
+                        .padding(.horizontal, isWide ? 40 : 20)
+                        .padding(.bottom, isWide ? 32 : showsField ? 210 : 140)
                         .offset(y: -44)
                 }
             }
             .scrollIndicators(.hidden)
+            }
             controls
-            pinnedButton
+            if !isWide { pinnedButton }
         }
         .foregroundStyle(theme == .night ? Color(hex: "F1E3CC") : Color(hex: "FBEFE2"))
         .toolbar(.hidden, for: .navigationBar)
@@ -131,6 +147,12 @@ struct BookOpeningPage: View {
                 .padding(.top, 14)
             }
 
+            if isWide {
+                BookReadingActions(book: book, chapter: continueChapter, title: buttonTitle, theme: theme,
+                                   showsField: showsField, onRead: onRead,
+                                   chooseChapter: { chapterSheet = ChapterRef(bookID: book.id, chapter: continueChapter) })
+                    .padding(.top, 22)
+            }
             if showsFullOverview, let overview {
                 Text(overview.about)
                     .font(ReaderFonts.ui(19))
@@ -161,8 +183,15 @@ struct BookOpeningPage: View {
 
     private func overviewCards(_ overview: BookOverview) -> some View {
         VStack(spacing: 12) {
+            if isWide {
+                HStack(alignment: .top, spacing: 12) {
+                    OverviewCard(icon: "pencil", title: "WRITTEN BY", text: overview.writtenBy, card: card, secondary: secondary)
+                    OverviewCard(icon: "envelope", title: "WRITTEN TO", text: overview.writtenTo, card: card, secondary: secondary)
+                }
+            } else {
             OverviewCard(icon: "pencil", title: "WRITTEN BY", text: overview.writtenBy, card: card, secondary: secondary)
             OverviewCard(icon: "envelope", title: "WRITTEN TO", text: overview.writtenTo, card: card, secondary: secondary)
+            }
             OverviewCard(icon: "map", title: "COVERS", text: overview.covers, card: card, secondary: secondary)
             OverviewCard(icon: "eye", title: "LOOK FOR", text: overview.lookFor, card: card, secondary: secondary) {
                 if let quote {
@@ -299,6 +328,32 @@ struct BookOpeningPage: View {
     }
 }
 
+private struct BookReadingActions: View {
+    let book: Book
+    let chapter: Int
+    let title: String
+    let theme: ReaderTheme
+    let showsField: Bool
+    let onRead: ((ReaderRoute) -> Void)?
+    let chooseChapter: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            BookChapterLink(reference: ChapterRef(bookID: book.id, chapter: chapter), onRead: onRead) {
+                HStack {
+                    Text(title)
+                    Image(systemName: "arrow.right")
+                }
+            }
+            .buttonStyle(FinishActionStyle(theme: theme, onBrown: true))
+            if showsField {
+                Button("Read again", action: chooseChapter)
+                    .buttonStyle(FinishActionStyle(theme: theme, outlined: true, onBrown: true))
+            }
+        }
+    }
+}
+
 private struct KeyVerseQuote {
     let text: String
     let translation: String
@@ -346,6 +401,7 @@ private struct OverviewCard<Extra: View>: View {
 struct BookHeaderIllustration: View {
     let bookID: String
     let ground: Color
+    var fillsTallColumn = false
 
     var body: some View {
         if let image = UIImage(named: "book_\(bookID)") {
@@ -353,7 +409,7 @@ struct BookHeaderIllustration: View {
         } else if bookID != "genesis", let image = UIImage(named: "book_shared") {
             Image(uiImage: image).resizable().scaledToFill().clipped()
         } else {
-            BookLandscapeArt(bookID: bookID, ground: ground)
+            BookLandscapeArt(bookID: bookID, ground: ground, keepsTreeTogether: fillsTallColumn)
         }
     }
 }
@@ -361,6 +417,7 @@ struct BookHeaderIllustration: View {
 struct BookLandscapeArt: View {
     let bookID: String
     let ground: Color
+    var keepsTreeTogether = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -373,7 +430,7 @@ struct BookLandscapeArt: View {
                 HillShape(depth: 0.36).fill(Color(hex: "C9C99A"))
                 HillShape(depth: 0.56).fill(Color(hex: "9DB27A"))
                 if bookID == "genesis" {
-                    GenesisTrees()
+                    GenesisTrees(keepsTreeTogether: keepsTreeTogether)
                 } else {
                     Path { path in
                         path.move(to: CGPoint(x: size.width * 0.43, y: size.height))
@@ -423,15 +480,20 @@ private struct HillShape: Shape {
 }
 
 private struct GenesisTrees: View {
+    var keepsTreeTogether = false
+
     var body: some View {
         GeometryReader { proxy in
+            // The original short header keeps its exact positions. A tall book column uses
+            // the trunk as a common anchor so foliage cannot drift away as height increases.
+            let trunkY = proxy.size.height * 0.59
             ZStack {
                 Rectangle().fill(Color(hex: "7A4E32")).frame(width: 11, height: 76)
-                    .position(x: proxy.size.width * 0.20, y: proxy.size.height * 0.59)
+                    .position(x: proxy.size.width * 0.20, y: trunkY)
                 Circle().fill(Color(hex: "6E9450")).frame(width: 70, height: 70)
-                    .position(x: proxy.size.width * 0.20, y: proxy.size.height * 0.43)
+                    .position(x: proxy.size.width * 0.20, y: keepsTreeTogether ? trunkY - 48 : proxy.size.height * 0.43)
                 Circle().fill(Color(hex: "6E9450")).frame(width: 54, height: 54)
-                    .position(x: proxy.size.width * 0.26, y: proxy.size.height * 0.39)
+                    .position(x: proxy.size.width * 0.26, y: keepsTreeTogether ? trunkY - 60 : proxy.size.height * 0.39)
                 Path { path in
                     path.move(to: CGPoint(x: proxy.size.width * 0.62, y: proxy.size.height))
                     path.addCurve(to: CGPoint(x: proxy.size.width * 0.66, y: proxy.size.height * 0.53),

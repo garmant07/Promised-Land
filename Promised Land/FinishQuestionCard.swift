@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct FinishQuestionCard: View {
+    @Environment(\.isWideWindow) private var isWide
     let bookName: String
     let chapter: Int
     let question: ChapterQuestion
@@ -19,7 +20,7 @@ struct FinishQuestionCard: View {
                 .font(ReaderFonts.ui(13, weight: .semibold)).tracking(1.6)
                 .foregroundStyle(theme.secondary)
             HStack(alignment: .top) {
-                Text(question.prompt).font(ReaderFonts.ui(28, weight: .black))
+                Text(question.prompt).font(ReaderFonts.ui(isWide ? 32 : 28, weight: .black))
                     .fixedSize(horizontal: false, vertical: true)
                 DraftBadge(item: question)
             }

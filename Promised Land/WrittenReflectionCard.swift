@@ -9,7 +9,11 @@ struct WrittenReflectionCard: View {
     let onSaved: (Bool) -> Void
 
     @Environment(\.modelContext) private var context
-    @State private var selectedNotebook: JournalNotebook?
+    @Environment(\.isWideWindow) private var isWide
+    private var selectedNotebook: JournalNotebook? {
+        get { session.reflectionNotebook }
+        nonmutating set { session.reflectionNotebook = newValue }
+    }
     @State private var picker: JournalPickerRoute?
     @State private var newJournal: JournalSheetRoute?
     @State private var saving = false
@@ -23,8 +27,8 @@ struct WrittenReflectionCard: View {
             Text(prompt).font(ReaderFonts.ui(26, weight: .black))
                 .padding(.top, 8).padding(.bottom, 16)
             TextEditor(text: $session.reflection)
-                .font(ReaderFonts.bible(17, choice: .serif))
-                .scrollContentBackground(.hidden).frame(minHeight: 132)
+                .font(ReaderFonts.bible(isWide ? 19 : 17, choice: .serif))
+                .scrollContentBackground(.hidden).frame(minHeight: isWide ? 196 : 132)
                 .padding(12)
                 .background(theme.page, in: RoundedRectangle(cornerRadius: 18))
                 .overlay { RoundedRectangle(cornerRadius: 18).stroke(theme.text, lineWidth: 2) }
@@ -50,7 +54,9 @@ struct WrittenReflectionCard: View {
         }
         .foregroundStyle(theme.text)
         .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 24)
-        .onAppear { selectedNotebook = try? JournalStore.preferredNotebook(in: context, bookID: book.id) }
+        .onAppear {
+            if selectedNotebook == nil { selectedNotebook = try? JournalStore.preferredNotebook(in: context, bookID: book.id) }
+        }
         .sheet(item: $picker) { _ in
             JournalDestinationPicker(bookID: book.id, onSelected: { selectedNotebook = $0 },
                                      onNewJournal: { shelf in newJournal = JournalSheetRoute(kind: .newJournal(shelf?.id)) })

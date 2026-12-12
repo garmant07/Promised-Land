@@ -1674,7 +1674,124 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   windows keep iPhone numbers, per-orientation keys and defaults). Full suite: 536 of 537 pass; the
   known citation-corpus test is the failure.
 
+## Round: iPad handoff — Library clarification (stage 34, 11 Dec 2026)
+
+- Branch: `stage-34-ipad`; checkpoint 1 was committed before this handoff. The working tree was clean.
+- Checkpoint 2 is paused for an owner decision: §5b requires Library growth art, stage name,
+  note count and the next-stage progress line in Volumes; §11 says to preserve iPhone content,
+  but the iPad Library boards show only volume counts and small spines in the slim 84 pt landscape
+  row. Asked whether to retain the growth information accessibly or use the reduced board content.
+  No layout was chosen and no app code was changed.
+- Checkpoint 1 verification was requested again. Xcode reported a successful build, but its
+  full-suite test action had not returned results after roughly eight minutes; that is not a
+  confirmed test pass. The earlier 536/537 result above is from checkpoint 1, not this handoff.
+- Simulator: iPad Pro 13-inch (M5), iOS 27.2, Aa opened as an anchored popover and changing to
+  Clay updated the reader and popover immediately. Observed differences from the Aa board: no
+  FONT heading, a filled Serif/Sans segmented control instead of outlined tiles, and an extra
+  Serif value on the Text layout row. Done on colours, chapter All books/search, mini and iPhone
+  regressions remain unverified. No full-Bible FPS or memory measurement was made.
+
+## Round: iPad, checkpoint 2 — cards, books, Library and camera (stage 34, 11–12 Dec 2026)
+
+- **Status: incomplete; implementation stopped at a mockup mismatch.** After resizing, the native
+  verse presenter now points at the held verse and opens Share correctly, but its menu is a square
+  panel without the required rounded corners/arrow. Making the hosting view transparent did not
+  resolve it. This is a regression from the checkpoint 1 popover chrome and must be fixed before
+  checkpoint 2 is approved. See `VersePopoverPresenter.swift`; no substitute design was approved.
+- Branch: `stage-34-ipad`. Rome resolved the Library question above: the 84 pt landscape
+  Volumes card keeps its stage art, name, volumes, notes, next-stage progress and chapter total;
+  only the small chapter-spine row is omitted. Portrait keeps the full card. No commit was made.
+- Aa now has FONT and two outlined Serif/Sans choices with an accent outline on the selection;
+  Text layout has no value beside it. The chapter and colour popovers are capped at the boards'
+  470 pt height, so Done stays visible on mini in landscape. Extra custom highlight colours
+  scroll while the menu's ··· button stays visible.
+- Centred sheets use explicit presentation sizing: Go to 580 × 700, results 620 × 740,
+  share 620 × 720 with a 420 pt square preview, note 680, tips 560. Search replaces the book
+  list inside Go to's card and retains that result view across width changes. The iPad Share
+  button presents a UIKit activity popover anchored to the button; iPhone keeps ShareLink.
+- Questions use the full-window scene with a right-hand 620 pt card in landscape, centred in
+  portrait; written reflection uses 680 pt. Chapter, reread and book celebrations are 520 pt
+  cards over the saved island; a character joins in a 560 pt card with confetti outside it.
+  Question-container changes wait for dismissal before opening the replacement, without treating
+  a resize as Back/Skip. The finish session retains the answer, reflection, notebook and scroll state.
+  These are transient view/session fields, not SwiftData model or schema changes.
+- Wide book pages put the illustration in the left 40% in landscape, with field, crown, characters
+  and reading buttons on the right before the overview. Portrait keeps the top illustration and
+  puts Written by / Written to side by side. In the tall landscape illustration, fallback foliage
+  uses the trunk as a common anchor so the tree stays connected. The original short header's
+  positions are unchanged. Library spines are 60 pt, names 19 pt and counts 13 pt.
+- A wide island resize cancels the current drag, pinch or glide, reconciles the camera around
+  the same grid point, and clamps to the new limits. An untouched overview refits the whole island.
+  Wide double-tap resets; narrow-to-narrow resizing and iPhone double-tap behaviour keep the
+  existing path. Two camera tests cover focus, limits, overview and invalid geometry.
+- Builds observed successful, including after the final landscape-art adjustment. Full suite:
+  **539 results: 538 passed, 1 failed, 0 skipped, 0 unrun**. The only failure is the known
+  `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed versus 9,416; 518 fallbacks versus 96).
+  Final result bundle: `Test-Promised Land-2026.12.12_12-59-24--0800.xcresult` in the Xcode action artifacts.
+  An intermediate full run had 537 passes and two failures: the citation test and
+  `QuestionDataTests.fillInWordBank`, which samples random selections ten times. The latter passed
+  its targeted rerun and the final full run. Its production/test source was not changed here.
+  Existing Swift 6 isolation warnings remain in `BibleSearch.swift` and checkpoint 1's
+  `WindowLayout.swift`; this project still uses Swift 5 mode. They were not changed here.
+- Simulator checks already observed: mini Aa in all three themes and both orientations;
+  translation swaps inside Aa and Done returns; 8-column chapter popup; All books and chapter
+  word search open/close their cards; colour Done returns to the verse menu in place; Share
+  opens its activity popover with the styles fully visible; note card fits with a hardware
+  keyboard; Library 84 pt growth row and 60 pt spines; book portrait and landscape structure.
+  Final themed matrix and resize/regression results are recorded below when verification completes.
+- Performance evidence is in `/tmp/stage34-verification/`: isolated full-Bible Stage 30 `Island`
+  review case, one Canvas, Debug iOS 27.2. An initial Home + full-Bible-preview run had two
+  automated canvases and was discarded. There is no island-turn control in current code;
+  rotation measurements mean portrait/landscape device rotation. Physical footprint is sampled
+  with `task_vm_info` once per logged second; `sampledPeak` is the maximum sampled since launch.
+  Simulator timings do not establish an improvement or a real-device frame-rate target.
+
+| Pro 13-inch, Debug 27.2 | Before mean fps | After mean fps | Slowest second before / after | Worst gap ms before / after | Sampled peak MiB before / after |
+|---|---:|---:|---:|---:|---:|
+| Full-Bible pan | 20.13 | 19.40 | 20 / 14 | 66.7 / 283.4 | 171.3 / 171.0 |
+| Full-Bible zoom | 22.80 | 23.67 | 15 / 15 | 100.0 / 116.7 | 148.3 / 176.6 |
+| Device rotation | 53.33 | 55.47 | 2 / 22 | 709.7 / 662.0 | 169.6 / 168.6 |
+| Window resize | 41.00 | 36.13 | 1 / 7 | 1858.8 / 1042.7 | 169.6 / 168.6 |
+
+  Each row uses 15 unique logged seconds, excluding startup; rotation/resize include short settled
+  pauses. Pan/zoom used landscape 1376 × 1032. Resize used full → 516 × 581 → full. The after-pan
+  run overlapped an interrupted mini session: retain it as an observed run, not a controlled
+  performance comparison. Raw logs and current-footprint readings are in the artifact folder.
+  Mini performance and real iPhone 11 / SE performance have not been measured.
+- Final iPhone 17 regression: 44 pt controls, 28 pt sides, six-column chapter sheet and lifted
+  verse menu match the baseline; chapter word search still opens full screen below 700 pt.
+  Pro Go to retained its query, results and scroll through 516 pt and back; wide double-tap
+  returned from Find me to a centred whole-island overview after settling.
+- Pro's resized verse anchor position and menu-to-Share handoff passed, but the popover chrome
+  failed as described above. A selected question answer survived narrowing to 516 pt and widening
+  again, with Check still enabled. Reflection draft/notebook cross-width migration remains unverified.
+  Colour Done and Note handoff were not retested after replacing the final native presenter.
+  Pro book/Library/first-read screenshots still need a final refresh, and the complete capture matrix
+  has not had a final visual review; the gallery includes intermediate versions.
+- Remaining mockup differences / verification limits: checkpoint 1's finish panel is still
+  the in-page end card rather than a separately pinned replacement, and Text layout still opens
+  its existing sheet (checkpoint 3). Short landscape windows constrain card heights and scroll
+  longer content. Review fixtures use actual seeded progress/questions rather than the boards'
+  example numbers and short prompts; existing code/asset illustrations are retained. Some early
+  DEBUG captures include the API-usage badge; later captures disable that overlay.
+- Mini's main three-theme, two-orientation matrix, search and translation checks completed.
+  Latest book and Library refinements were refreshed in all six combinations. Five final reflection
+  captures and the new first-read fixture were not refreshed on mini after a shell-based screenshot
+  step returned `CreateProcess Rejected("rejected by user")`, without a more specific reason.
+  Mini's latest native-verse-anchor handoff, mini performance and the software keyboard remain
+  unverified. Completed captures remain in `/tmp/stage34-verification/mini/`.
+- No deployment target, language mode, signing, schemes, key handling, stored models, reading gate
+  or reading-history rules changed. The reading timer remains disabled. No new reviewable content.
+  `AGENTS.md` now records the already-enabled iPhone/iPad platform configuration. Checkpoint 3's
+  remaining readable-width screens, keyboard/hover work and Release archive/validation remain separate.
+
 ## Remove before release
+
+- **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases
+  and `-stage34Theme` handling in `Debug/Stage30Preview.swift`. They use only the existing in-memory
+  review store. The Stage 30 harness now supplies window geometry like the app root. The DEBUG-only
+  `-perfLog` physical-footprint reading in `FPSMeter.swift` samples the app task once per logged second;
+  its `sampledPeak` is a sampled maximum, not a claim about every allocation between samples.
 
 - **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
   `Bible/APIBibleService.swift` before release. It blocks only Bible HTTP requests; it never changes

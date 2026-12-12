@@ -22,6 +22,9 @@ struct LibraryHubView: View {
     @State private var filter = LibraryBookFilter.all
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @Environment(\.bibleService) private var bible
+    @Environment(\.windowSize) private var windowSize
+    private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
+    private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
     private var translation = TranslationChoice()
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
 
@@ -43,8 +46,18 @@ struct LibraryHubView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 22) {
                     header
-                    readingDesk
-                    volumesShelf
+                    if isLandscape {
+                        HStack(spacing: 14) {
+                            readingDesk
+                                .frame(width: max(0, windowSize.width - 94) * (1.25 / 2.25))
+                            Button { onFocusPlace("library") } label: {
+                                LibrarySlimGrowthCard(growth: growth, theme: theme)
+                            }.buttonStyle(.plain)
+                        }
+                    } else {
+                        readingDesk
+                        volumesShelf
+                    }
                     filterChips
                     ForEach(BookSection.all) { section in
                         bookShelf(section)
@@ -55,8 +68,10 @@ struct LibraryHubView: View {
                             .foregroundStyle(theme.secondary)
                     }
                 }
-                .padding(16)
-                .frame(maxWidth: 820)
+                .padding(.horizontal, isWide ? 40 : 16)
+                .padding(.top, isWide ? 10 : 16)
+                .padding(.bottom, isWide ? 40 : 16)
+                .frame(maxWidth: isWide ? .infinity : 820)
                 .frame(maxWidth: .infinity)
             }
             .background(theme.page.ignoresSafeArea())
@@ -111,7 +126,7 @@ struct LibraryHubView: View {
             }
             .foregroundStyle(theme.text)
             Text("The Library")
-                .font(ReaderFonts.ui(42, weight: .black))
+                .font(ReaderFonts.ui(isLandscape ? 36 : 42, weight: .black))
                 .foregroundStyle(theme.text)
                 .padding(.top, 8)
         }
@@ -137,7 +152,7 @@ struct LibraryHubView: View {
             if !books.isEmpty {
             LibrarySectionHeading(name: section.name, read: read, total: total, theme: theme)
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .bottom, spacing: 9) {
+                HStack(alignment: .bottom, spacing: isWide ? 11 : 9) {
                         ForEach(books) { book in
                             NavigationLink(value: book) {
                                 BookSpine(book: book, read: progress.chaptersRead(book.id), color: section.color,
@@ -146,10 +161,10 @@ struct LibraryHubView: View {
                             .buttonStyle(.plain)
                         }
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, isWide ? 0 : 20)
                 .padding(.top, 4)
             }
-            .padding(.horizontal, -16)
+            .padding(.horizontal, isWide ? 0 : -16)
             LibraryPlank()
             }
         }
@@ -162,10 +177,10 @@ struct LibraryHubView: View {
                     HStack(spacing: 8) {
                         ForEach(LibraryBookFilter.allCases) { option in
                             Button(option.rawValue) { filter = option }
-                                .font(ReaderFonts.ui(14, weight: .semibold))
+                                .font(ReaderFonts.ui(isWide ? 16 : 14, weight: .semibold))
                                 .foregroundStyle(filter == option ? theme.onText : theme.text)
-                                .padding(.horizontal, 14)
-                                .frame(height: 36)
+                                .padding(.horizontal, isWide ? 16 : 14)
+                                .frame(height: isWide ? 40 : 36)
                                 .background(filter == option ? theme.text : theme.chip, in: Capsule())
                         }
                     }
@@ -176,6 +191,7 @@ struct LibraryHubView: View {
                 .accessibilityLabel(LibraryHeaderDestination.goTo.accessibilityLabel)
                 .fixedSize()
             }
+            .frame(maxWidth: isWide ? 420 : .infinity, alignment: .leading)
             if filter != .all && !BibleCatalog.books.contains(where: { book in
                 filter.includes(book: book, readChapters: Set(book.chapterNumbers.filter { progress.isRead(book.id, chapter: $0) }))
             }) {
@@ -220,6 +236,8 @@ struct LibraryHubView: View {
         }
         .padding(14)
         .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 24))
+        .onTapGesture { if isWide { onFocusPlace("library") } }
     }
 
 }
@@ -298,6 +316,7 @@ struct BookSpine: View {
     let color: Color
     /// Journal entries about this book: shown as handwritten notes tucked into its top.
     var notes = 0
+    @Environment(\.isWideWindow) private var isWide
     @ScaledMetric(relativeTo: .caption) private var scaledNameSize: CGFloat = 14
     @ScaledMetric(relativeTo: .caption2) private var scaledCountSize: CGFloat = 11
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
@@ -311,13 +330,13 @@ struct BookSpine: View {
 
     private var fraction: CGFloat { CGFloat(min(read, book.chapterCount)) / CGFloat(max(1, book.chapterCount)) }
     private var nameFont: UIFont {
-        let base = UIFont.systemFont(ofSize: min(scaledNameSize, 18.2), weight: .semibold)
+        let base = UIFont.systemFont(ofSize: isWide ? 19 : min(scaledNameSize, 18.2), weight: .semibold)
         return UIFont(descriptor: base.fontDescriptor.withDesign(.serif) ?? base.fontDescriptor,
                       size: base.pointSize)
     }
 
     private var height: CGFloat {
-        let chapterHeight = 118 + CGFloat(min(book.chapterCount, 50)) * 0.9
+        let chapterHeight = isWide ? 180 + CGFloat(min(book.chapterCount, 50)) * 0.9 : 118 + CGFloat(min(book.chapterCount, 50)) * 0.9
         // Rotation does not change SwiftUI's layout bounds. Reserve the full name width
         // explicitly, with 54 points for the band, count and breathing room.
         let nameWidth = (book.name as NSString).size(withAttributes: [.font: nameFont]).width
@@ -349,12 +368,12 @@ struct BookSpine: View {
                     .frame(width: 32, height: height - 54)
                 Spacer(minLength: 0)
                 Text(read >= book.chapterCount ? "✓" : "\(book.chapterCount)")
-                    .font(.system(size: min(scaledCountSize, 14.3), weight: .bold).monospacedDigit())
+                    .font(.system(size: isWide ? 13 : min(scaledCountSize, 14.3), weight: .bold).monospacedDigit())
                     .foregroundStyle(Color(hex: "3B2417").opacity(0.8))
                     .padding(.bottom, 8)
             }
         }
-        .frame(width: 48, height: height)
+        .frame(width: isWide ? 60 : 48, height: height)
         .overlay(alignment: .top) {
             if notes > 0 { TuckedNotes(count: notes).offset(y: -12) }
         }
@@ -445,6 +464,41 @@ private struct LibraryHeaderIcon: View {
 }
 
 /// The Library's stage and progress, folded beneath its volume shelf.
+private struct LibrarySlimGrowthCard: View {
+    let growth: LibraryGrowth
+    let theme: ReaderTheme
+
+    var body: some View {
+        HStack(spacing: 12) {
+            LibraryStageThumbnail(stage: growth.stage)
+                .frame(width: 64, height: 64).scaleEffect(52 / 64)
+                .frame(width: 52, height: 52).clipShape(Circle())
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 8) {
+                    Text("\(growth.stage.name) · \(growth.volumes) volumes · \(growth.notes) notes")
+                        .font(ReaderFonts.ui(14, weight: .black))
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                    Text("\(growth.volumes) of \(BibleCatalog.totalChapters.formatted())")
+                        .font(ReaderFonts.ui(12, weight: .bold)).fixedSize()
+                }
+                ProgressView(value: growth.progressToNext).tint(Color(hex: "8FA866"))
+                Text(growth.stage.next.map { "\($0.name) in \(growth.pointsToNext ?? 0) more" }
+                     ?? "The grand central library: the heart of your island.")
+                    .font(ReaderFonts.ui(12)).foregroundStyle(theme.secondary)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity).frame(height: 84)
+        .foregroundStyle(theme.text)
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 22))
+        .overlay { RoundedRectangle(cornerRadius: 22).strokeBorder(theme.line, lineWidth: 1) }
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens the Library on your island")
+    }
+}
+
 private struct LibraryGrowthRow: View {
     let growth: LibraryGrowth
     let theme: ReaderTheme
@@ -569,11 +623,29 @@ private struct LibraryStreakPill: View {
 private struct LibraryContinueCard: View {
     let suggestion: ReadingSuggestion
     let theme: ReaderTheme
+    @Environment(\.windowSize) private var windowSize
+    private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
+    private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
 
     var body: some View {
         HStack(spacing: 0) {
             BookHeaderIllustration(bookID: suggestion.book.id, ground: Color(hex: "5A3524"))
-                .frame(width: 140)
+                .frame(width: isLandscape ? 84 : isWide ? (windowSize.width - 80) * 0.4 : 140)
+            if isLandscape {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(suggestion.kind == .continuing ? "CONTINUE READING" : "START HERE")
+                        .font(ReaderFonts.ui(12, weight: .bold)).tracking(1.4)
+                        .foregroundStyle(Color(hex: "F1DCC6"))
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text("\(suggestion.book.name) \(suggestion.chapter)")
+                            .font(ReaderFonts.ui(26, weight: .black)).lineLimit(1).minimumScaleFactor(0.75)
+                        Text("\(suggestion.read)/\(suggestion.book.chapterCount)")
+                            .font(ReaderFonts.ui(14)).foregroundStyle(Color(hex: "F1DCC6"))
+                    }
+                    ProgressView(value: Double(suggestion.read), total: Double(suggestion.book.chapterCount))
+                        .tint(Color(hex: "F2AE4E"))
+                }.padding(.horizontal, 18).padding(.vertical, 10)
+            } else {
             VStack(alignment: .leading, spacing: 6) {
                 Text(suggestion.kind == .continuing ? "CONTINUE READING" : "START HERE")
                     .font(ReaderFonts.ui(13, weight: .semibold))
@@ -591,9 +663,10 @@ private struct LibraryContinueCard: View {
                         .font(ReaderFonts.ui(13))
                 }
             }
-            .padding(16)
+            .padding(isLandscape ? 12 : 16)
+            }
         }
-        .frame(maxWidth: .infinity, minHeight: 148, maxHeight: 148)
+        .frame(maxWidth: .infinity, minHeight: isLandscape ? 84 : isWide ? 170 : 148, maxHeight: isLandscape ? 84 : isWide ? 170 : 148)
         .foregroundStyle(Color(hex: "FBEFE2"))
         .background(Color(hex: theme == .night ? "2E2118" : "5A3524"), in: RoundedRectangle(cornerRadius: 28))
         .clipShape(RoundedRectangle(cornerRadius: 28))

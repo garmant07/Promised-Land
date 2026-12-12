@@ -56,21 +56,38 @@ struct ReaderAaPopover: View {
                 ForEach(ReaderTheme.allCases) { item in themeTile(item) }
             }
             .padding(.top, 10)
-            ReaderSegmentedControl(selection: $fontRaw, theme: theme, options: [
-                (ReaderFontChoice.serif.rawValue, "Serif", ReaderFonts.bible(15, choice: .serif)),
-                (ReaderFontChoice.sans.rawValue, "Sans", ReaderFonts.ui(15, weight: .semibold))
-            ])
-            .padding(.top, 14)
+            label("FONT").padding(.top, 20)
+            HStack(spacing: 10) {
+                fontButton(.serif, title: "Serif")
+                fontButton(.sans, title: "Sans")
+            }
+            .padding(.top, 10)
             theme.line.frame(height: 1).padding(.top, 14)
             row("Translation", value: translation.current?.abbreviation ?? "ASV") { showsTranslations = true }
             theme.line.frame(height: 1)
-            row("Text layout", value: fontRaw == ReaderFontChoice.sans.rawValue ? "Sans" : "Serif", action: textLayout)
+            row("Text layout", value: "", action: textLayout)
         }
         .padding(20)
     }
 
     private func label(_ title: String) -> some View {
         Text(title).font(ReaderFonts.ui(12, weight: .black)).tracking(1.4).foregroundStyle(theme.secondary)
+    }
+
+    private func fontButton(_ choice: ReaderFontChoice, title: String) -> some View {
+        let selected = fontRaw == choice.rawValue
+        return Button { fontRaw = choice.rawValue } label: {
+            Text(title)
+                .font(choice == .serif ? ReaderFonts.bible(18, choice: .serif) : ReaderFonts.ui(18, weight: .semibold))
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .contentShape(RoundedRectangle(cornerRadius: 14))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 14)
+                        .strokeBorder(selected ? theme.accent : theme.line, lineWidth: selected ? 3 : 1)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func themeTile(_ item: ReaderTheme) -> some View {
@@ -120,7 +137,7 @@ struct ReaderChapterPopover: View {
     var body: some View {
         ChapterGridView(book: book, chapter: chapter, theme: theme, isRead: isRead, readCount: readCount,
                         navigate: navigate, allBooks: allBooks, columnCount: 8, onSearch: search)
-            .frame(width: 520, height: min(660, 250 + 80 * ceil(Double(book.chapterCount) / 8)))
+            .frame(width: 520, height: min(470, 250 + 80 * ceil(Double(book.chapterCount) / 8)))
             .foregroundStyle(theme.text)
             .tint(theme.text)
             .presentationCompactAdaptation(.popover)
@@ -152,7 +169,7 @@ struct VersePopover: View {
             case .menu: menu.frame(width: 380)
             case .colours:
                 HighlightColoursSheet(theme: theme) { page = .menu }
-                    .frame(width: 440, height: 680)
+                    .frame(width: 440, height: 470)
             }
         }
         .foregroundStyle(theme.text)
@@ -164,14 +181,19 @@ struct VersePopover: View {
     private var menu: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 10) {
                 ForEach(swatches) { swatch in swatchButton(swatch) }
+                    }
+                }
+                .scrollIndicators(.hidden)
+                .frame(height: 44)
                 Button { page = .colours } label: {
                     Text("···").font(ReaderFonts.ui(16, weight: .black)).frame(width: 40, height: 40)
                         .overlay { Circle().stroke(theme.line, lineWidth: 1.5) }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Manage highlight colours")
-                Spacer(minLength: 0)
             }
             .padding(.bottom, 12)
             HStack(spacing: 4) {
@@ -222,4 +244,9 @@ struct VersePopover: View {
         .buttonStyle(.plain)
         .accessibilityLabel(title)
     }
+}
+
+#Preview("iPad Aa") {
+    ReaderAaPopover(theme: .clay, themeRaw: .constant(ReaderTheme.clay.rawValue),
+                    textSize: .constant(26), fontRaw: .constant(ReaderFontChoice.serif.rawValue), textLayout: {})
 }

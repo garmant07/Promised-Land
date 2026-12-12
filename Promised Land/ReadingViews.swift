@@ -517,10 +517,10 @@ private struct ChapterReaderContent: View {
                     .padding(.horizontal, 28).padding(.bottom, 12)
             }
         }
-        .sheet(isPresented: $asking, onDismiss: finishSheetDismissed) {
+        .readerFinishPresentation(isPresented: $asking, onDismiss: finishSheetDismissed) {
             finishSheet(ownBibleFlow: false)
         }
-        .sheet(item: $ownBible, onDismiss: finishSheetDismissed) { _ in
+        .readerFinishPresentation(isPresented: Binding(get: { ownBible != nil }, set: { if !$0 { ownBible = nil } }), onDismiss: finishSheetDismissed) {
             finishSheet(ownBibleFlow: true)
         }
         .sheet(isPresented: Binding(get: { deepDive != nil }, set: { if !$0 { deepDive = nil } })) {
