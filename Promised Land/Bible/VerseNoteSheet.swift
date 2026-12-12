@@ -86,6 +86,7 @@ struct VerseNoteSheet: View {
                 }
                 .buttonStyle(.plain).padding(.top, 12)
                 Button("Save note", action: save)
+                    .keyboardShortcut(Shortcuts.saveNote.key, modifiers: Shortcuts.saveNote.modifiers)
                     .buttonStyle(FinishActionStyle(theme: theme))
                     .disabled(!canSave).opacity(canSave ? 1 : 0.55).padding(.top, 24)
             }

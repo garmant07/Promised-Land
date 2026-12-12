@@ -26,7 +26,7 @@ struct BookFieldView: View {
                             GeometryReader { geometry in
                                 SeedTile(chapter: chapter, count: counts[chapter] ?? 0, onBrown: true, size: max(12, geometry.size.width))
                             }.aspectRatio(1, contentMode: .fit)
-                        }.buttonStyle(.plain)
+                        }.buttonStyle(.plain).pointerHover(cornerRadius: 8)
                     }
                 }
                 HStack(spacing: 10) {
@@ -56,7 +56,7 @@ struct BookFieldView: View {
                             NavigationLink { JourneyMapView(journey: journey).readingDestinations() } label: {
                                 Text(journey.name).font(ReaderFonts.ui(13, weight: .semibold))
                                     .padding(.horizontal, 12).padding(.vertical, 8).background(theme.finishChip, in: Capsule())
-                            }.buttonStyle(.plain)
+                            }.buttonStyle(.plain).hoverEffect(.highlight)
                         }
                     }
                 }.scrollIndicators(.hidden)

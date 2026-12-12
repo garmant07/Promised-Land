@@ -48,6 +48,7 @@ struct WrittenReflectionCard: View {
             .buttonStyle(.plain).padding(.top, 12)
             Spacer(minLength: 24)
             Button("Save and count it", action: save)
+                .keyboardShortcut(Shortcuts.saveNote.key, modifiers: Shortcuts.saveNote.modifiers)
                 .buttonStyle(FinishActionStyle(theme: theme))
                 .disabled(!session.canSaveReflection || saving)
                 .opacity(session.canSaveReflection ? 1 : 0.55)

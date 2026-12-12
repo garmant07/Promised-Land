@@ -58,6 +58,20 @@ struct FinishQuestionCard: View {
         .foregroundStyle(theme.text)
         .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 24)
         .sensoryFeedback(answer.isRight ? .success : .error, trigger: answer.revealed)
+        .shortcuts(keyboardShortcuts)
+    }
+
+    /// 1–4 pick an answer; Return checks it, then goes on to the next question.
+    private var keyboardShortcuts: [(ShortcutSpec, () -> Void)] {
+        var items: [(ShortcutSpec, () -> Void)] = []
+        for (number, spec) in Shortcuts.answers.enumerated() where number < question.options.count {
+            items.append((spec, { if !answer.revealed { answer.choose(number) } }))
+        }
+        items.append((Shortcuts.checkAnswer, {
+            if answer.revealed { onContinue() }
+            else if answer.selected != nil { answer.check(correctIndex: question.answer) }
+        }))
+        return items
     }
 }
 
@@ -103,6 +117,7 @@ private struct FinishAnswerRow: View {
             .overlay { RoundedRectangle(cornerRadius: 18).stroke(border, lineWidth: marked || selected ? 2 : 1) }
         }
         .buttonStyle(.plain)
+        .pointerHover(cornerRadius: 18)
         .allowsHitTesting(!revealed)
         .accessibilityRemoveTraits(revealed ? .isButton : [])
         .accessibilityAddTraits(selected ? .isSelected : [])

@@ -449,8 +449,11 @@ struct HomeView: View {
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
                 .environment(\.readerExit, CloseReadingAction(action: { activeSheet = .read }))
-                .presentationDetents(sheet.detents, selection: detentBinding(sheet))
+                .presentationDetents(isWideWindow ? [.large] : sheet.detents,
+                                     selection: isWideWindow ? .constant(.large) : detentBinding(sheet))
                 .presentationDragIndicator(.visible)
+                // Wide windows: a centred card at a readable width, not a half-height sheet.
+                .readerCard(width: 700, height: 900)
         }
         // Reading covers the whole screen; the island stays mounted underneath.
         .fullScreenCover(item: activeSheetBinding(reading: true), onDismiss: handleSheetDismissed) { sheet in
@@ -1057,6 +1060,7 @@ private struct EditChipStyle: ButtonStyle {
             .padding(.horizontal, 14)
             .frame(minHeight: 44)
             .background(Color.card.opacity(configuration.isPressed ? 0.7 : 1), in: Capsule())
+            .hoverEffect(.highlight)
     }
 }
 

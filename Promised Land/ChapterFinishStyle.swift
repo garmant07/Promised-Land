@@ -33,6 +33,7 @@ struct FinishActionStyle: ButtonStyle {
             .background(outlined ? Color.clear : fill, in: Capsule())
             .overlay { Capsule().stroke(outlined ? ink.opacity(onBrown ? 0.5 : 1) : .clear, lineWidth: 1) }
             .opacity(configuration.isPressed ? 0.75 : 1)
+            .hoverEffect(.highlight)
     }
 }
 

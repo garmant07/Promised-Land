@@ -59,7 +59,7 @@ struct AvatarCreatorView: View {
 
         if onDone != nil || onBack != nil {
             NavigationStack {
-                ScrollView { content.padding(16) }
+                ScrollView { content.padding(16).readableWidth(640) }
                     .themedScreen()
                     .navigationTitle("Your character")
                     .navigationBarTitleDisplayMode(.inline)
@@ -197,6 +197,7 @@ private struct CreatorChipStyle: ButtonStyle {
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(Color.sand.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .hoverEffect(.highlight)
     }
 }
 

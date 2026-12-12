@@ -15,6 +15,14 @@ extension EnvironmentValues {
     @Entry var windowSize: CGSize = .zero
 }
 
+extension View {
+    /// Wide windows: lists, forms and text stay at a readable width, centred. Windows under 700 pt
+    /// are narrower than any cap used here, so the iPhone layout is exactly unchanged.
+    func readableWidth(_ maxWidth: CGFloat = 700) -> some View {
+        frame(maxWidth: maxWidth).frame(maxWidth: .infinity)
+    }
+}
+
 extension EnvironmentValues {
     var isWideWindow: Bool { WindowLayout.isWide(width: windowSize.width) }
 }

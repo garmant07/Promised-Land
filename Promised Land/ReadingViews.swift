@@ -370,6 +370,7 @@ private struct ChapterReaderContent: View {
                                      navigate: navigate,
                                      initialVerse: reviewRoute != nil ? reviewRoute?.verse : initialVerse,
                                      reviewJump: reviewJump,
+                                     keysEnabled: !asking && ownBible == nil && deepDive == nil,
                                      onDeepDive: { verse in
                                          if let dive = DeepDiveData.entry(bookID: displayedBook.id, chapter: text.chapter, verse: verse.number) {
                                              deepDive = (dive, verse.text + " (" + text.translation + ")")

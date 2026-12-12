@@ -140,6 +140,7 @@ struct ThroneRoomView: View {
                     }
                 }
                 .padding(20)
+                .readableWidth(560)
             }
             .themedScreen()
             .navigationTitle("Throne Room")

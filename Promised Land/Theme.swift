@@ -62,6 +62,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .primaryButtonAppearance(background: background, foreground: foreground)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .hoverEffect(.highlight)
     }
 }
 
@@ -101,6 +102,7 @@ struct SoftButtonStyle: ButtonStyle {
             .background(Color.sand, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .hoverEffect(.highlight)
     }
 }
 

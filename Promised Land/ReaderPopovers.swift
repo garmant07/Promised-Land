@@ -238,7 +238,8 @@ struct VersePopover: View {
     private func action(_ title: String, symbol: String, _ perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
             VStack(spacing: 6) {
-                Image(systemName: symbol).font(.system(size: 18))
+                // A fixed-size icon frame keeps Copy, Share and Note on one baseline.
+                Image(systemName: symbol).font(.system(size: 18)).frame(width: 24, height: 24)
                 Text(title).font(ReaderFonts.ui(13, weight: .semibold))
             }
             .frame(maxWidth: .infinity, minHeight: 60)

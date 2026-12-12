@@ -1927,6 +1927,59 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   change. No new reviewable content. Nothing new for "Remove before release" (the measuring used
   command-line overrides and launch arguments that already existed).
 
+## Round: iPad checkpoint 3 — every screen, keyboard, release check (stage 34, 12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit.
+- **Small fixes.** Copy / Share / Note in the verse menu now use a fixed 24 × 24 icon frame, so the three
+  labels share one baseline. The written-reflection card (iPad) is as tall as its content (measured with
+  `onGeometryChange`, ignoring bad or tiny values), so there is no empty space under Save; when the keyboard
+  shrinks the window it scrolls as before. Typing was checked on iPad mini (A20 Pro, iOS 27.2): text typed,
+  the device rotated landscape → portrait, text and caret stayed, typing carried on. **The on-screen
+  software keyboard did not appear** in the simulator (it used the hardware-keyboard route and the small
+  shortcut bar), so the mini's full software keyboard is still not verified.
+- **Readable widths.** New `readableWidth(_:)` (`WindowLayout.swift`): a max width, centred; windows under
+  700 pt are narrower than every cap, so the iPhone layout is unchanged. Applied to onboarding (560),
+  the "Characters just got an update" screen (560), the character creator (640), the Throne Room (560)
+  and a visited island's title bar (640). Place pages, visited insides already had a 720 cap. **Sheets in
+  wide windows are now centred cards**, not half-height sheets: Read / Journeys / Friends / Profile /
+  Basket / Insight cards use 700 × up to 900 pt, large only (`HomeView`). Nested sheets (settings, stats,
+  crowns, basket, quiz, memorise, journals and their editors, share preview, deep dive, build catalog) keep
+  the system's centred sheet on iPad. Text layout, the translation list and verse notes are centred cards
+  via `readerCard`. Below 700 pt every one of these is exactly the iPhone sheet.
+- **Keyboard** (`KeyboardShortcuts.swift`): invisible real shortcut buttons, so each one appears in the iPad
+  ⌘-hold overlay with a plain name. Reader: Space / Shift-Space page, ↑ ↓ scroll (through the reader's
+  `UIScrollView`, so no scroll state is added to the view), ← → previous / next chapter (on into the next
+  book), ⌘F opens Go to / search, ⌘[ and Esc go back. Questions: 1–4 pick, Return checks then goes on.
+  Search results: ↑ ↓ move (marked with an outline), Return opens. Notes and reflection: ⌘Return saves.
+  Shortcuts switch off while a card is open above the reader.
+- **Hold to finish**: holding Space or Return works like a finger (same fill, same 1.5 s). One finish only
+  (`KeyHoldTracker` + the existing `HoldToFinishState`); released key, lost focus or leaving the foreground
+  cancels with no finish. The button takes keyboard focus once it can finish. Trackpad click-and-hold already
+  works through the same long-press gesture. Hover effects (`.hoverEffect(.highlight)` / `pointerHover`) on
+  the shared button styles, chapter tiles, answer rows, search rows, Library spines and cards, book field tiles.
+- **Real bug found by the release check.** The iPad orientation build setting was written as
+  `INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad`, which Xcode ignores, so the shipped Info.plist
+  said portrait only (archive warning "All interface orientations must be supported unless the app requires
+  full screen" — the earlier validation failure). Renamed to `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad`
+  (both configurations). The archive's Info.plist now has `UISupportedInterfaceOrientations~ipad` with all four.
+- **Release archive and validation.** Release archive for generic iOS succeeded with the orientation warning
+  gone. `xcodebuild -exportArchive` (method app-store-connect, destination export, automatic signing, nothing
+  uploaded) succeeded: "Exported Promised Land to: /tmp/s34c3/archive/export", "** EXPORT SUCCEEDED **" (build 6,
+  cloud-managed Apple Distribution certificate, get-task-allow false). **App Store validation itself did not run:**
+  `xcrun altool --validate-app` stopped with "Either JWT (--api-issuer and --api-key) or username and app password
+  (--username, --app-password and --provider-public-id) authentication is required. (30)". Organizer's Validate
+  App needs a person.
+- **Tests.** New `KeyboardShortcutTests` (no clashing keys, plain names, spec keys, scroll clamping,
+  chapter stepping across books, search ↑ ↓ limits, key hold finishes once / cancels / shares one finish with a
+  touch hold). Width rule tests already existed (`WindowLayoutTests`: 375 … 1366). Full suite on iPhone 17 (27.2):
+  455 Swift Testing tests, **1 failed — the known `QuestionCitationTests.entireCorpus`**.
+- **Not verified.** Real key presses (no hardware keyboard could be driven; the handlers are unit-tested and
+  the shortcuts build, but ⌘-hold overlay, Space/Return hold and ↑ ↓ in search were not seen on screen);
+  trackpad hover; Split View ⅓ / ½ / ⅔, Slide Over and Stage Manager (no Simulator app or window-control
+  access in this session — only full-screen portrait/landscape was run, plus the earlier resize by corner in
+  checkpoint 2). Real iPad, iPhone 11 / SE not measured.
+- Nothing new for REVIEW.md. Nothing new for "Remove before release".
+
 ## Remove before release
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases

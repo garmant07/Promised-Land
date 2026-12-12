@@ -291,6 +291,7 @@ struct BookOpeningPage: View {
                         .background(theme == .night ? Color(hex: "F1E3CC") : Color(hex: "FBEFE2"), in: Capsule())
                     }
                     .buttonStyle(.plain)
+                    .hoverEffect(.highlight)
                     if showsField {
                         Button("Read a chapter again") { chapterSheet = ChapterRef(bookID: book.id, chapter: continueChapter) }
                             .buttonStyle(FinishActionStyle(theme: theme, outlined: true, onBrown: true))

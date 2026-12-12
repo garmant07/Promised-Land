@@ -75,6 +75,7 @@ struct OnboardingView: View {
                 .padding(.horizontal, 24)
             }
         }
+        .readableWidth(560)
         .padding(.bottom, 16)
         .background(Color.cream.ignoresSafeArea())
         .fullScreenCover(

@@ -21,6 +21,8 @@ struct ReaderSearchView: View {
     @State private var query: String
     @State private var scrolledByReader = false
     @State private var suggestedQuery: String?
+    /// The result the arrow keys are on (nil until a key is pressed).
+    @State private var highlightedHitID: BibleSearchHit.ID?
     @FocusState private var fieldFocused: Bool
 
     init(target: ReaderSearchTarget, theme: ReaderTheme, navigate: @escaping (ReaderRoute) -> Void, onBack: (() -> Void)? = nil) {
@@ -51,6 +53,7 @@ struct ReaderSearchView: View {
                 })
                     .padding(.horizontal, 20).padding(.top, 16)
             }
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     if model.showsFallback {
@@ -77,7 +80,7 @@ struct ReaderSearchView: View {
                                 .onAppear { if scrolledByReader { model.loadMore(service: service) } }
                         }
                     } else {
-                        SearchResultsList(model: model, counts: counts, theme: theme, navigate: open)
+                        SearchResultsList(model: model, counts: counts, theme: theme, highlighted: highlightedHitID, navigate: open)
                         if model.isLoading {
                             ProgressView().tint(theme.text).frame(maxWidth: .infinity).padding(16)
                         }
@@ -110,6 +113,11 @@ struct ReaderSearchView: View {
             } action: { _, atEnd in
                 if atEnd && scrolledByReader { model.loadMore(service: service) }
             }
+            .shortcuts([(Shortcuts.resultDown, { moveHighlight(1, proxy: proxy) }),
+                        (Shortcuts.resultUp, { moveHighlight(-1, proxy: proxy) }),
+                        (Shortcuts.openResult, openHighlighted)],
+                       enabled: !model.visibleHits.isEmpty && (highlightedHitID != nil || !fieldFocused))
+            }
         }
         .foregroundStyle(theme.text).tint(theme.text)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -117,6 +125,7 @@ struct ReaderSearchView: View {
         .preferredColorScheme(theme.colorScheme)
         .task { submit() }
         .onChange(of: query) { _, value in
+            highlightedHitID = nil
             let shouldSubmit = suggestedQuery == value
             suggestedQuery = nil
             if shouldSubmit { submit() } else { model.fieldChanged(value) }
@@ -134,6 +143,22 @@ struct ReaderSearchView: View {
         } else {
             model.submit(query, translation: target.translation, service: service)
         }
+    }
+
+    /// ↑ and ↓ move through the results; Return opens the one marked. The field lets go of the keyboard first.
+    private func moveHighlight(_ delta: Int, proxy: ScrollViewProxy) {
+        let hits = model.visibleHits
+        guard !hits.isEmpty else { return }
+        fieldFocused = false
+        let current = hits.firstIndex { $0.id == highlightedHitID }
+        let next = SearchKeyMove.index(current: current, delta: delta, count: hits.count)
+        highlightedHitID = hits[next].id
+        withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(hits[next].id, anchor: .center) }
+    }
+
+    private func openHighlighted() {
+        guard let hit = model.visibleHits.first(where: { $0.id == highlightedHitID }) else { return }
+        open(ReaderRoute(reference: ChapterRef(bookID: hit.bookID, chapter: hit.chapter), verse: hit.verse))
     }
 
     private func searchSuggestion(_ value: String) {
@@ -206,10 +231,20 @@ private struct SearchFilters: View {
     }
 }
 
+/// Where the arrow keys land in a list of results; stops at both ends.
+nonisolated enum SearchKeyMove {
+    static func index(current: Int?, delta: Int, count: Int) -> Int {
+        guard count > 0 else { return 0 }
+        guard let current else { return delta >= 0 ? 0 : count - 1 }
+        return min(max(current + delta, 0), count - 1)
+    }
+}
+
 private struct SearchResultsList: View {
     let model: BibleSearchModel
     let counts: [String: Int]
     let theme: ReaderTheme
+    var highlighted: BibleSearchHit.ID? = nil
     let navigate: (ReaderRoute) -> Void
 
     var body: some View {
@@ -224,6 +259,8 @@ private struct SearchResultsList: View {
                                     theme: theme) {
                         navigate(ReaderRoute(reference: ChapterRef(bookID: hit.bookID, chapter: hit.chapter), verse: hit.verse))
                     }
+                    .overlay { if hit.id == highlighted { RoundedRectangle(cornerRadius: 22).stroke(theme.text, lineWidth: 2.5) } }
+                    .id(hit.id)
                 }
             }
         }
@@ -257,6 +294,7 @@ private struct SearchResultRow: View {
             .contentShape(RoundedRectangle(cornerRadius: 22))
         }
         .buttonStyle(.plain)
+        .pointerHover(cornerRadius: 22)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens the chapter at this verse")
     }

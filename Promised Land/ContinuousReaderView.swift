@@ -111,6 +111,8 @@ struct ContinuousReaderView<Footer: View>: View {
     let navigate: (ReaderRoute) -> Void
     let initialVerse: Int?
     var reviewJump: ReaderVerseJump? = nil
+    /// False while a card above the reader (questions, deep dive) owns the keyboard.
+    var keysEnabled = true
     let onDeepDive: (Verse) -> Void
     let onReachedEnd: () -> Void
     @ViewBuilder let footer: () -> Footer
@@ -172,6 +174,7 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var resizing = false
     @State private var resizeGeneration = 0
     @State private var settledKey = ""
+    @State private var keyScroll = KeyScrollHandle()
 
     private var metrics: ReaderMetrics { ReaderMetrics(windowSize: windowSize) }
     private var textSize: Double {
@@ -266,6 +269,7 @@ struct ContinuousReaderView<Footer: View>: View {
                             }
                     }
                     .scrollTargetLayout()
+                    .background(KeyScrollFinder(handle: keyScroll))
                     .padding(.horizontal, metrics.sideMargin)
                     .padding(.top, 20)
                     .padding(.bottom, 28)
@@ -333,6 +337,7 @@ struct ContinuousReaderView<Footer: View>: View {
             if metrics.isWide { versePopoverAnchor }
         }
         .coordinateSpace(.named(readerCoordinateSpace))
+        .shortcuts(readerShortcuts, enabled: keysEnabled && !readerHasCardOpen)
         .environment(\.readerPress, press)
         .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin in
             if origin.x.isFinite, origin.y.isFinite { readerOrigin = origin }
@@ -370,11 +375,11 @@ struct ContinuousReaderView<Footer: View>: View {
                 navigate(route)
             })
         }
-        .sheet(isPresented: $showsMore) { ReaderFormattingView() }
+        .sheet(isPresented: $showsMore) { ReaderFormattingView().readerCard(width: 560, height: 700) }
         .sheet(isPresented: Binding(get: { showsColours && !metrics.isWide }, set: { showsColours = $0 })) { HighlightColoursSheet(theme: theme) }
         .sheet(item: $shareTarget) { VerseShareSheet(target: $0) }
         .sheet(item: $noteTarget) { VerseNoteSheet(target: $0, book: book, chapter: text.chapter, theme: theme) }
-        .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme) }
+        .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme).readerCard(width: 580, height: 700) }
         .onChange(of: showsQuick, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsMore, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsChapters, initial: true) { _, _ in updateCovered() }
@@ -572,6 +577,30 @@ struct ContinuousReaderView<Footer: View>: View {
             welcomeVerse = nil
             highlightedVerse = nil
         }
+    }
+
+    /// Something is open above the text, so Space and the arrows are not the reader's.
+    private var readerHasCardOpen: Bool {
+        showsQuick || showsMore || showsChapters || showsAllBooks || searchTarget != nil || showsColours
+            || shareTarget != nil || noteTarget != nil || notesRoute != nil || verseMenu != nil
+    }
+
+    /// Space, arrows, ⌘F and ⌘[ (see `Shortcuts.reader`).
+    private var readerShortcuts: [(ShortcutSpec, () -> Void)] {
+        [(Shortcuts.pageDown, { keyScroll.page(1) }),
+         (Shortcuts.pageUp, { keyScroll.page(-1) }),
+         (Shortcuts.lineDown, { keyScroll.scroll(by: KeyScroll.lineDelta) }),
+         (Shortcuts.lineUp, { keyScroll.scroll(by: -KeyScroll.lineDelta) }),
+         (Shortcuts.previousChapter, { stepChapter(-1) }),
+         (Shortcuts.nextChapter, { stepChapter(1) }),
+         (Shortcuts.search, { showsAllBooks = true }),
+         (Shortcuts.back, goBack),
+         (Shortcuts.escapeBack, goBack)]
+    }
+
+    private func stepChapter(_ delta: Int) {
+        guard let step = ChapterStepper.step(bookID: book.id, chapter: text.chapter, by: delta) else { return }
+        navigate(ReaderRoute(reference: ChapterRef(bookID: step.bookID, chapter: step.chapter)))
     }
 
     private func updateCovered() {
@@ -1659,6 +1688,7 @@ struct ReaderSegmentedControl: View {
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .hoverEffect(.highlight)
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
@@ -1677,6 +1707,7 @@ struct ReaderPillButtonStyle: ButtonStyle {
             .padding(.horizontal, 16).frame(minHeight: 44)
             .background(filled ? theme.text : theme.chip, in: Capsule())
             .opacity(configuration.isPressed ? 0.75 : 1)
+            .hoverEffect(.highlight)
     }
 }
 
@@ -1746,7 +1777,7 @@ private struct ReaderFormattingView: View {
                     .padding(.horizontal, 16).frame(minHeight: 52)
                     .background(theme.card, in: RoundedRectangle(cornerRadius: 18))
                 }
-                .sheet(isPresented: $showingTranslation) { TranslationPickerView(theme: theme) }
+                .sheet(isPresented: $showingTranslation) { TranslationPickerView(theme: theme).readerCard(width: 560, height: 700) }
                 .accessibilityLabel("Translation, \(translation.current?.name ?? "ASV")")
             }
             .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 20)
@@ -1899,6 +1930,7 @@ private struct ChapterTile: View {
                 }
         }
         .buttonStyle(.plain)
+        .pointerHover()
         .accessibilityValue(current ? "Reading now" : "")
     }
 }

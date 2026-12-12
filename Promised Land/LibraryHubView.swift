@@ -52,7 +52,7 @@ struct LibraryHubView: View {
                                 .frame(width: max(0, windowSize.width - 94) * (1.25 / 2.25))
                             Button { onFocusPlace("library") } label: {
                                 LibrarySlimGrowthCard(growth: growth, theme: theme)
-                            }.buttonStyle(.plain)
+                            }.buttonStyle(.plain).pointerHover(cornerRadius: 22)
                         }
                     } else {
                         readingDesk
@@ -139,6 +139,7 @@ struct LibraryHubView: View {
             LibraryContinueCard(suggestion: suggestion, theme: theme)
         }
         .buttonStyle(.plain)
+        .pointerHover(cornerRadius: 22)
     }
 
     private func bookShelf(_ section: BookSection) -> some View {
@@ -159,6 +160,7 @@ struct LibraryHubView: View {
                                           notes: notesByBook[book.id]?.count ?? 0)
                             }
                             .buttonStyle(.plain)
+                            .pointerHover(cornerRadius: 10)
                         }
                 }
                 .padding(.horizontal, isWide ? 0 : 20)

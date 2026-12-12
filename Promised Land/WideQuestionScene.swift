@@ -13,6 +13,13 @@ struct WideQuestionScene<Card: View>: View {
     var scrollPosition: Binding<ScrollPosition> = .constant(ScrollPosition())
     var isReflection = false
     @ViewBuilder let card: () -> Card
+    /// The written-reflection card is only as tall as its content (measured), so there is no empty space under Save.
+    @State private var contentHeight: CGFloat = 0
+
+    private func fitHeight(_ limit: CGFloat) -> CGFloat? {
+        guard isReflection, contentHeight > 0 else { return nil }
+        return min(contentHeight, limit)
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -32,10 +39,16 @@ struct WideQuestionScene<Card: View>: View {
                     }
                     ScrollView {
                         card()
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                                // Ignore bad values and tiny changes so the layout never loops.
+                                guard height.isFinite, height > 0, abs(height - contentHeight) > 0.5 else { return }
+                                contentHeight = height
+                            }
                     }
                     .scrollIndicators(.hidden)
+                    .scrollBounceBehavior(.basedOnSize)
                     .scrollPosition(scrollPosition)
-                    .frame(maxWidth: cardWidth, maxHeight: landscape ? .infinity : 640)
+                    .frame(maxWidth: cardWidth, maxHeight: fitHeight(landscape ? .infinity : 640) ?? (landscape ? .infinity : 640))
                     .background(theme.card, in: RoundedRectangle(cornerRadius: 30))
                     .clipShape(RoundedRectangle(cornerRadius: 30))
                 }

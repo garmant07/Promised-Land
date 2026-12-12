@@ -53,6 +53,11 @@ struct HoldToFinishButton: View {
     @State private var fillProgress = 0.0
     @State private var fillOpacity = 1.0
     @State private var hapticEvent = HapticEvent.none
+    // Keyboard: holding Space or Return works like holding a finger or a trackpad click.
+    @Environment(\.scenePhase) private var scenePhase
+    @FocusState private var focused: Bool
+    @State private var keyHold = KeyHoldTracker()
+    @State private var keyTimer: Task<Void, Never>?
 
     private enum HapticEvent: Equatable {
         case none
@@ -101,6 +106,19 @@ struct HoldToFinishButton: View {
         ) { pressing in
             updatePressing(pressing)
         }
+        .focusable(isEnabled)
+        .focused($focused)
+        .onKeyPress(keys: [.space, .return], phases: [.down, .up, .repeat]) { press in
+            handleKey(press.phase)
+        }
+        .onChange(of: focused) { _, isFocused in if !isFocused { cancelKeyHold() } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { cancelKeyHold() } }
+        .onChange(of: isEnabled, initial: true) { _, enabled in
+            // Once the button can finish, the keyboard is on it; until then Space still scrolls.
+            if enabled { focused = true } else { cancelKeyHold() }
+        }
+        .onDisappear { cancelKeyHold() }
+        .hoverEffect(.highlight)
         .accessibilityLabel("Hold to finish")
         .accessibilityHint("Press and hold to finish the chapter")
         .accessibilityAddTraits(.isButton)
@@ -117,6 +135,32 @@ struct HoldToFinishButton: View {
                 nil
             }
         }
+    }
+
+    private func handleKey(_ phase: KeyPress.Phases) -> KeyPress.Result {
+        guard isEnabled else { return .ignored }
+        if phase.contains(.down) {
+            guard keyHold.keyDown() else { return .handled }
+            updatePressing(true)
+            guard holdState.isHolding else { keyHold.cancel(); return .handled }
+            keyTimer?.cancel()
+            keyTimer = Task {
+                try? await Task.sleep(for: .seconds(Self.holdDuration))
+                guard !Task.isCancelled, keyHold.complete() else { return }
+                complete()
+            }
+        } else if phase.contains(.up) {
+            cancelKeyHold()
+        }
+        // Key repeat: the hold is already running.
+        return .handled
+    }
+
+    /// Key released, focus lost or app left the screen before the hold finished: back to rest, no finish.
+    private func cancelKeyHold() {
+        keyTimer?.cancel()
+        keyTimer = nil
+        if keyHold.cancel() { updatePressing(false) }
     }
 
     private func updatePressing(_ pressing: Bool) {
