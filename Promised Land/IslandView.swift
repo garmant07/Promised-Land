@@ -150,7 +150,7 @@ struct PlatformScene: View {
             let _ = depthOrder.update(island: island, layout: layout, overrides: overrides, hidden: moving)
             let ordered = depthOrder.all
             #if DEBUG
-            let _ = { if PerfProbe.enabled { RenderStats.nodes = island.items.count + life.villagers.count + life.travellers.count + characters.count } }()
+            let _ = { if PerfProbe.enabled { RenderStats.nodes = island.items.count + life.villagers.count + life.boats.count + life.travellers.count + characters.count } }()
             #endif
             // The still layers are always worked out from the camera now (position and zoom), so
             // whatever comes into view, zooming out too, is there at once.

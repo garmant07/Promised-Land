@@ -5,6 +5,7 @@ import SwiftUI
 /// collected. Calm, not busy. Positions are pure functions of time.
 struct IslandLife: Equatable {
     var villagers: [Villager] = []
+    var boats: [Villager] = []
     var travellers: [Traveller] = []
     /// Grid points of chimneys (smoke rises from these), with how high above the ground (in u).
     var chimneys: [(point: CGPoint, height: CGFloat)] = []
@@ -12,6 +13,7 @@ struct IslandLife: Equatable {
     var baskets: [Basket] = []
     /// Where each villager and traveller can be (grid rects), for culling before any pose maths.
     var villagerHomes: [CGRect] = []
+    var boatHomes: [CGRect] = []
     var travellerHomes: [CGRect] = []
     /// The island's extent in grid units (centre and half-size), for the birds' flight across it.
     var sky = CGRect(x: 0, y: 0, width: 8, height: 8)
@@ -24,16 +26,22 @@ struct IslandLife: Equatable {
     }
 
     static func == (a: IslandLife, b: IslandLife) -> Bool {
-        a.villagers == b.villagers && a.travellers == b.travellers && a.baskets == b.baskets
+        a.villagers == b.villagers && a.boats == b.boats && a.travellers == b.travellers && a.baskets == b.baskets
             && a.chimneys.map(\.point) == b.chimneys.map(\.point) && a.sky == b.sky
     }
 
-    var isEmpty: Bool { villagers.isEmpty && travellers.isEmpty && chimneys.isEmpty && baskets.isEmpty }
+    var isEmpty: Bool { villagers.isEmpty && boats.isEmpty && travellers.isEmpty && chimneys.isEmpty && baskets.isEmpty }
 
     /// Everything for an island; `baskets` maps complete books to what's waiting in them.
     static func make(island: Island, baskets: [String: Int] = [:]) -> IslandLife {
-        var life = IslandLife(villagers: VillagerData.villagers(island: island), travellers: Traveller.make(island: island))
+        let generatedVillagers = VillagerData.villagers(island: island)
+        var life = IslandLife(
+            villagers: generatedVillagers.filter { !$0.routine.waypoints.contains { $0.pose == .boat } },
+            boats: generatedVillagers.filter { $0.routine.waypoints.contains { $0.pose == .boat } },
+            travellers: Traveller.make(island: island)
+        )
         life.villagerHomes = life.villagers.map(\.bounds)
+        life.boatHomes = life.boats.map(\.bounds)
         life.travellerHomes = life.travellers.map(\.bounds)
         if let x0 = island.tiles.map(\.x).min(), let x1 = island.tiles.map(\.x).max(),
            let y0 = island.tiles.map(\.y).min(), let y1 = island.tiles.map(\.y).max() {
@@ -63,6 +71,11 @@ struct IslandLife: Equatable {
             let home = Self.screenRect(villagerHomes[i], layout: layout)
             guard home.intersects(viewport) else { continue }
             out.append(.init(id: "v\(i)", home: home, position: { t in let p = v.pose(at: t).point; return layout.point(p.x, p.y) }))
+        }
+        for (i, v) in boats.enumerated() {
+            let home = Self.screenRect(boatHomes[i], layout: layout)
+            guard home.intersects(viewport) else { continue }
+            out.append(.init(id: "b\(i)", home: home, position: { t in let p = v.pose(at: t).point; return layout.point(p.x, p.y) }))
         }
         for (i, tr) in travellers.enumerated() {
             let home = Self.screenRect(travellerHomes[i], layout: layout)
@@ -103,9 +116,9 @@ struct IslandLife: Equatable {
     static func drawFarBoats(_ c: inout GraphicsContext, life: IslandLife, director: LifeDirector, layout: IslandLayout,
                              time: TimeInterval, visible: CGRect) -> Int {
         var boats = 0
-        for (i, v) in life.villagers.enumerated() where boats < IslandLOD.farBoats && v.routine.waypoints.contains(where: { $0.pose == .boat }) {
-            guard screenRect(life.villagerHomes[i], layout: layout).intersects(visible) else { continue }
-            let p = v.pose(at: director.time("v\(i)", now: time))
+        for (i, v) in life.boats.enumerated() where boats < IslandLOD.farBoats {
+            guard screenRect(life.boatHomes[i], layout: layout).intersects(visible) else { continue }
+            let p = v.pose(at: director.time("b\(i)", now: time))
             guard p.pose == .boat else { continue }
             villager(&c, at: layout.point(p.point.x, p.point.y), pose: p, robe: v.robe, produce: v.produce, u: layout.u, time: time)
             boats += 1
@@ -120,6 +133,9 @@ struct IslandLife: Equatable {
         let u = layout.u
         if f.id.hasPrefix("v"), let i = Int(f.id.dropFirst()), life.villagers.indices.contains(i) {
             let v = life.villagers[i]
+            villager(&g, at: f.point, pose: v.pose(at: f.time), robe: v.robe, produce: v.produce, u: u, time: f.time)
+        } else if f.id.hasPrefix("b"), let i = Int(f.id.dropFirst()), life.boats.indices.contains(i) {
+            let v = life.boats[i]
             villager(&g, at: f.point, pose: v.pose(at: f.time), robe: v.robe, produce: v.produce, u: u, time: f.time)
         } else if f.id.hasPrefix("t"), let i = Int(f.id.dropFirst()), life.travellers.indices.contains(i) {
             let t = life.travellers[i]
