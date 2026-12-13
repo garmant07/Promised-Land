@@ -18,7 +18,7 @@ struct Book: Identifiable, Hashable {
     var hasSampleText: Bool { SampleText.chapters[id] != nil }
 }
 
-enum BibleCatalog {
+nonisolated enum BibleCatalog {
     static func book(id: String) -> Book? { byID[id] }
 
     private static let byID: [String: Book] = Dictionary(uniqueKeysWithValues: books.map { ($0.id, $0) })

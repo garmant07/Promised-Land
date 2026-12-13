@@ -155,7 +155,7 @@ final class BibleSearchModel {
     @ObservationIgnored private var generation = UUID()
     @ObservationIgnored private let local: any BibleSearching
 
-    init(local: any BibleSearching = LocalBibleService.shared) { self.local = local }
+    init(local: (any BibleSearching)? = nil) { self.local = local ?? LocalBibleService.shared }
 
     func fieldChanged(_ value: String) {
         // SwiftUI may deliver the field change after Return has already submitted this value.
