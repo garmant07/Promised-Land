@@ -129,12 +129,6 @@ enum RevealPlanner {
         let new = PlaceGrowth.after(b, spec: spec, chapters: book.chapterCount)
         var out: [RevealStep.Change] = []
         for (index, item) in island.items.enumerated() {
-            if SceneSystem.isSceneBook(bookID), item.source.bookID == bookID {
-                let chapters = BibleCatalog.book(id: bookID)?.chapterCount ?? 0
-                let f = CGFloat(max(0, min(a, chapters))), t = CGFloat(max(0, min(b, chapters)))
-                if f != t { out.append(.init(index: index, from: f, to: t)) }
-                continue
-            }
             switch item.source {
             case .place(bookID, let piece):
                 let f = CGFloat(old.pieces[piece] ?? 0), t = CGFloat(new.pieces[piece] ?? 0)
