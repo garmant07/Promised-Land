@@ -1980,6 +1980,115 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   checkpoint 2). Real iPad, iPhone 11 / SE not measured.
 - Nothing new for REVIEW.md. Nothing new for "Remove before release".
 
+## Stage 34 reader scroll persistence and ProMotion (13 Dec 2026, uncommitted)
+
+- Branch `stage-34-ipad`, based on `fd715d6`. Visible verse updates now stay in a plain,
+  reader-owned `ReaderPositionSaver`. UserDefaults writes happen when scrolling becomes idle,
+  when the scene leaves active (including backgrounding mid-scroll), when the reader disappears,
+  before chapter navigation, on a loaded chapter change, and before the finish action. Duplicate
+  writes are skipped. The existing verse > 1 / not-jumping eligibility and welcome-back rules remain.
+  These callbacks cover ordinary app closing/backgrounding; abrupt process termination without a
+  lifecycle callback cannot guarantee saving an in-memory mid-scroll position.
+- `ReaderChapterCache` builds word suffix totals once for the loaded chapter; the counter does an
+  indexed lookup. Blocks, rows and the drop-cap index are cached too and refreshed for changed text,
+  paragraph/verse layout or headings. These caches never touch reading history or SwiftData.
+- Root `Info.plist` enables `CADisableMinimumFrameDurationOnPhone`. Timing audit: hold-to-finish
+  uses a 1.5-second gesture/task/animation; camera interpolation uses elapsed monotonic time;
+  life clocks/fades, reveals, clouds and produce flights use elapsed time. PerfProbe's FrameCounter
+  counts callbacks divided by actual elapsed seconds, with measured gaps. No fixed 60 fps animation
+  increment or timer was found. Existing 30/12 Hz LOD throttles remain deliberate. LoadingGate's
+  12 consecutive smooth-frame readiness check is a frame-count criterion, with independent
+  0.9/8-second minimum/maximum; it does not convert frames to elapsed animation time.
+- Verification: Xcode Build Project succeeded. Full suite on iPhone 17 / iOS 27.2 Simulator:
+  **560 cases, 559 passed, one known `QuestionCitationTests.entireCorpus` failure** (8994 parsed
+  versus 9416 expected; 518 fallbacks versus 96 expected). All seven new boundary persistence,
+  resume-rule and cached word-count cases passed. These are unit tests of the saver used by the
+  callbacks; no physical-device lifecycle flow was exercised. `git diff --check` passed.
+- **Device findings still pending.** Rome's paired iPhone is an iPhone 16 Pro / iOS 27.0.1.
+  Sandboxed CoreDevice timed out; outside the sandbox it listed the device, then app inspection
+  failed once with connection reset by peer. The retry succeeded and listed only the two existing
+  Promised Land bundle IDs, with no identifiable separate perf app. No app was installed, replaced
+  or uninstalled. The prior iPhone measurement harness was not found among the available project
+  or temporary harness files; its path/command was requested. No same-harness fd715d6/fix John 3
+  or Psalm 119 measurements, hitch ms/s, worst gaps, fps, 120 Hz confirmation or Time Profiler
+  parent-body confirmation is claimed. Keep these as outstanding acceptance checks, including
+  uninstalling the disposable perf app after the eventual measurement. Release runtime unverified.
+- No REVIEW items, schema changes, new debug tooling or Remove-before-release items. No commit.
+
+## Stage 34 physical iPhone profiling follow-up (13 Dec 2026)
+
+- Rome authorised replacing the old harness comparison with manual scrolling of the current code.
+  Command-line `xcodebuild -configuration Release` for the connected iPhone succeeded, with `-O`
+  observed in the Swift compiler command. Scheme files were not changed. Products and matching
+  dSYM (UUID `45A8896D-A5E1-38C5-87FA-374E929FA13B`) are in
+  `/tmp/pl34-device-scroll/Build/Products/Release-iphoneos/`.
+- Installed successfully over the existing `com.Rome.PromisedLand` app, signed with the existing
+  team and development entitlements; no uninstall, reset, seed or data migration. The app was
+  launched normally. Built Info.plist confirms iOS 26 minimum and the ProMotion opt-in enabled.
+  This command-line product reports bundle version 5 (previously installed version was 6).
+- After USB reconnect, Instruments saw the iPhone online. Direct attachment by name and PID
+  still failed; device-wide recording succeeded with Animation Hitches + Time Profiler + Core
+  Animation FPS + SwiftUI, filtered to `Promised Land (7919)` for app findings. This adds profiling
+  overhead; it is one manual run, not a baseline comparison. The command requested 20 seconds;
+  some instruments retained events past that while stopping, so the primary hitch count below
+  explicitly uses trace timestamps **0–20 s**. John 3 scroll-start/stop were signalled in chat;
+  there is no signpost identifying every finger-down/deceleration interval.
+- **John 3: 19 app-attributed hitch events in 0–20 s**, counting each app row once, excluding the
+  duplicate SpringBoard/n/a rows for the same swap. Total reported hitch duration 1,133.49 ms;
+  largest 666.78 ms at 18.385640 s. This count includes phase boundaries; it is not a pure
+  finger-down-only count. For transparency, 5–14 s contains 3 hitches (25.00, 16.67, 29.17 ms).
+- **120 fps not confirmed.** Core Animation FPS reported 57–60 during the sustained activity
+  around 6–13 s, with lower values in other intervals, maximum 60 for the whole counter log.
+  Display VSync rows within 5–20 s include 314 gaps near 16.7 ms, 39 near 8.3 ms and 21 near
+  12.5 ms, plus longer gaps. Thus 120 Hz intervals occur, but the recording does not establish
+  sustained 120 fps app presentation. FPS is device-wide; VSync gaps are display intervals, not
+  a measurement of unique app frames.
+- Symbolicated CPU call tree for **3–20 s** contains reader work but **no HomeView or
+  LibraryHubView symbols**. SwiftUI events give the stronger qualification: HomeView updates
+  at 18.124576 s, LibraryHubView at 18.075301 and 18.157424 s. The first updates' recorded root
+  causes include ScrollPhaseProvider / OnScrollPhaseContextChangeModifier; the second Library
+  update includes sheet/environment changes. Neither parent has a recorded body update before
+  18 s in this trace. This supports removing repeated parent work during the earlier scrolling,
+  but does not establish that the parents never run throughout the captured interaction. Idle
+  saves intentionally publish UserDefaults changes. No claim that every parent update is proven
+  to be an idle save, or that absence from sampled stacks proves absence of execution.
+- Artifacts: `/tmp/pl34-john3-device.trace`, matching-symbol version
+  `/tmp/pl34-john3-symbolicated.trace`; extracted `/tmp/pl34-john3-cpu-symbolicated.md`,
+  `-hitches.md`, `-fps.md`, `-vsyncs.md`, `-home-updates.txt`, `-library-updates.txt` (same prefix).
+- **Psalm 119 recorded after Rome's ready signal**, with the same instruments and manual
+  scroll-start/stop instructions. Device trace `/tmp/pl34-psalm119-device.trace`; symbolicated
+  trace `/tmp/pl34-psalm119-symbolicated.trace`. Same dSYM UUID and running app PID as John 3.
+- **Psalm 119: 7 app-attributed hitch events starting in 0–20 s**. Listed durations are 12.50,
+  8.33, 8.33 ms, about 1.79 s, 16.67 ms, 12.50 ms, and about 1.60 s. The long events start
+  at 15.014374 and 19.948539 s. Sum of the displayed full event durations is about 3.45 s;
+  the final event crosses 20 s, so this is not hitch time clipped to the analysis window.
+  Hitches are counted by event start, with duplicate SpringBoard/n/a rows excluded. The first
+  part of the trace is idle/start latency; these are captured-window counts, not a precisely
+  marked finger-down-only benchmark. No baseline or repeatability claim.
+- Psalm 119's symbolicated **3–20 s Time Profiler** call tree includes reader work and has
+  **zero HomeView / LibraryHubView symbols**, with zero unresolved app frames. SwiftUI confirms
+  no recorded parent body updates within **0–20 s**. Its only HomeView update is at 30.070600 s;
+  LibraryHubView updates at 30.031229 and 30.087304 s, after the primary window. Root causes again
+  include scroll-phase changes (and sheet/environment changes for the second Library update).
+  Together with John 3 this supports removing repeated parent work while the reader scrolls,
+  while retaining parent updates at boundaries. The John 3 events at ~18 s prevent claiming
+  zero parent updates throughout both entire captured windows.
+- **120 fps remains unconfirmed for Psalm 119 too.** Core Animation FPS readings include 60 at
+  ~11–14 and 19 s, 41 and 35 at ~16–17 s, and zeros/one elsewhere; maximum 60. Display VSync
+  gaps in 5–20 s include 240 near 8.3 ms, 105 near 12.5 ms, 9 near 16.7 ms, 56 near 100 ms,
+  and other longer gaps. Thus the panel does use 120 Hz intervals, but device-wide FPS and
+  display cadence do not prove 120 unique app frames per second. The long stalls remain
+  unassigned to a cause; these recordings used multiple instruments with overhead. No further
+  app fixes were authorised or made as part of this measurement request.
+- Extracted Psalm files: `/tmp/pl34-psalm119-cpu-symbolicated.md`, `-hitches.md`, `-fps.md`,
+  `-vsyncs.md`, `-swiftui.txt`, `-home-updates.txt`, `-library-updates.txt`, `-metrics.json`
+  (same prefix). John metrics also saved as `/tmp/pl34-john3-metrics.json`.
+- Both requested chapter captures are now recorded and inspected. The desired sustained-120-fps
+  confirmation was not established; parent body absence is limited as described above. The normal
+  app remains installed. No scheme changes, new app code, resets, uninstall or commit in this
+  profiling follow-up. `git diff --check` passed. Tests were not rerun for this notes-only follow-up;
+  the earlier full-suite result remains 559 passed / one known citation-test failure.
+
 ## Remove before release
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases

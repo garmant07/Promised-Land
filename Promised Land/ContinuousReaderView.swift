@@ -98,6 +98,65 @@ extension EnvironmentValues {
     @Entry var readerExit: CloseReadingAction? = nil
 }
 
+/// Keeps scroll updates local; only lifecycle boundaries publish the latest eligible position.
+@MainActor
+final class ReaderPositionSaver {
+    enum Boundary { case idle, background, disappear, chapterChange, finish }
+    private var pending: (bookID: String, chapter: Int, verse: Int)?
+
+    func update(verse: Int, bookID: String, chapter: Int, jumping: Bool) {
+        // Preserve the existing resume rule: programmatic jumps and verse 1 do not replace it.
+        guard verse > 1, !jumping else { return }
+        pending = (bookID, chapter, verse)
+    }
+
+    func save(on boundary: Boundary, defaults: UserDefaults = .standard) {
+        guard let pending else { return }
+        if ReaderResumeStore.verse(bookID: pending.bookID, chapter: pending.chapter, defaults: defaults) != pending.verse {
+            ReaderResumeStore.save(verse: pending.verse, bookID: pending.bookID, chapter: pending.chapter, defaults: defaults)
+        }
+    }
+}
+
+/// One reader's derived chapter data. Formatting changes rebuild rows, never the word totals.
+@MainActor
+final class ReaderChapterCache {
+    private var text: ChapterText?
+    private var layout: ReaderTextLayout?
+    private var showHeadings: Bool?
+    private(set) var blocks: [PassageBlock] = []
+    private(set) var rows: [PassageRow] = []
+    private(set) var dropCapIndex: Int?
+    private var suffixWords: [Int] = []
+
+    func prepare(text: ChapterText, layout: ReaderTextLayout, showHeadings: Bool) {
+        let chapterChanged = self.text != text
+        if chapterChanged {
+            let last = text.verses.map(\.number).max() ?? 0
+            suffixWords = Array(repeating: 0, count: max(0, last) + 2)
+            for verse in text.verses where verse.number >= 0 {
+                suffixWords[verse.number] += ReadingGate.words([verse])
+            }
+            if last >= 0 {
+                for verse in stride(from: last, through: 0, by: -1) {
+                    suffixWords[verse] += suffixWords[verse + 1]
+                }
+            }
+        }
+        guard chapterChanged || self.layout != layout || self.showHeadings != showHeadings else { return }
+        self.text = text
+        self.layout = layout
+        self.showHeadings = showHeadings
+        blocks = PassageLayout.blocks(for: text, layout: layout, showHeadings: showHeadings)
+        rows = PassageLayout.rows(for: blocks)
+        dropCapIndex = PassageLayout.dropCapIndex(in: blocks)
+    }
+
+    func wordsLeft(at verse: Int) -> Int {
+        suffixWords.indices.contains(max(0, verse)) ? suffixWords[max(0, verse)] : 0
+    }
+}
+
 struct ContinuousReaderView<Footer: View>: View {
     let book: Book
     let text: ChapterText
@@ -115,8 +174,9 @@ struct ContinuousReaderView<Footer: View>: View {
     var keysEnabled = true
     let onDeepDive: (Verse) -> Void
     let onReachedEnd: () -> Void
-    @ViewBuilder let footer: () -> Footer
+    @ViewBuilder let footer: (@escaping () -> Void) -> Footer
 
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
     @Environment(\.readerExit) private var readerExit
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -140,6 +200,8 @@ struct ContinuousReaderView<Footer: View>: View {
     @Query(filter: #Predicate<JournalEntry> { $0.verseStart != nil }) private var verseNotes: [JournalEntry]
     @State private var controlsVisible = true
     @State private var scrollTracker = ReaderScrollTracker()
+    @State private var positionSaver = ReaderPositionSaver()
+    @State private var chapterCache = ReaderChapterCache()
     @State private var visibleVerse = 1
     @State private var scrollPhase = ScrollPhase.idle
     @State private var endAreaVisible = false
@@ -198,9 +260,10 @@ struct ContinuousReaderView<Footer: View>: View {
     private var title: String { book.id == "psalms" ? "Psalm \(text.chapter)" : "Chapter \(text.chapter)" }
 
     var body: some View {
-        let blocks = PassageLayout.blocks(for: text, layout: textLayout, showHeadings: showHeadings)
-        let rows = PassageLayout.rows(for: blocks)
-        let dropCapIndex = PassageLayout.dropCapIndex(in: blocks)
+        let _ = chapterCache.prepare(text: text, layout: textLayout, showHeadings: showHeadings)
+        let blocks = chapterCache.blocks
+        let rows = chapterCache.rows
+        let dropCapIndex = chapterCache.dropCapIndex
         let style = PassageStyle(theme: theme, size: textSize, fontChoice: fontChoice,
                                  showNumbers: showVerseNumbers, showItalics: showItalics,
                                  welcomeHighlight: welcomeVerse)
@@ -262,7 +325,7 @@ struct ContinuousReaderView<Footer: View>: View {
                                 }
                                 .id(row.id)
                         }
-                        footer()
+                        footer { positionSaver.save(on: .finish) }
                             .padding(.top, 24)
                             .onScrollVisibilityChange(threshold: 0.01) { isVisible in
                                 setEndAreaVisible(isVisible, rows: rows)
@@ -286,6 +349,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 }
                 .onScrollPhaseChange { _, newPhase, context in
                     scrollPhase = newPhase
+                    if newPhase == .idle { positionSaver.save(on: .idle) }
                     if newPhase == .interacting {
                         dismissVerseMenu()
                         dismissWelcome()
@@ -359,20 +423,20 @@ struct ContinuousReaderView<Footer: View>: View {
         .sheet(isPresented: Binding(get: { showsChapters && !metrics.isWide }, set: { showsChapters = $0 })) {
             ReaderNavigatorSheet(book: book, chapter: text.chapter, isRead: isRead, readCount: readCount) { route in
                 showsChapters = false
-                navigate(route)
+                navigateSavingPosition(route)
             }
         }
         // iPad: "All books" from the chapter popover opens Go to on its own.
         .sheet(isPresented: $showsAllBooks) {
             GoToView(currentBook: book, currentChapter: text.chapter, theme: theme) { route in
                 showsAllBooks = false
-                navigate(route)
+                navigateSavingPosition(route)
             }
         }
         .readerSearchPresentation(item: $searchTarget) { target in
             ReaderSearchView(target: target, theme: theme, navigate: { route in
                 searchTarget = nil
-                navigate(route)
+                navigateSavingPosition(route)
             })
         }
         .sheet(isPresented: $showsMore) { ReaderFormattingView().readerCard(width: 560, height: 700) }
@@ -389,7 +453,14 @@ struct ContinuousReaderView<Footer: View>: View {
         .onChange(of: shareTarget) { _, _ in updateCovered() }
         .onChange(of: noteTarget) { _, _ in updateCovered() }
         .onChange(of: notesRoute?.id) { _, _ in updateCovered() }
-        .onDisappear { isCovered = false }
+        .onDisappear {
+            positionSaver.save(on: .disappear)
+            isCovered = false
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { positionSaver.save(on: .background) }
+        }
+        .onChange(of: text) { _, _ in positionSaver.save(on: .chapterChange) }
     }
 
     // MARK: Verse actions and highlights
@@ -598,9 +669,14 @@ struct ContinuousReaderView<Footer: View>: View {
          (Shortcuts.escapeBack, goBack)]
     }
 
+    private func navigateSavingPosition(_ route: ReaderRoute) {
+        positionSaver.save(on: .chapterChange)
+        navigate(route)
+    }
+
     private func stepChapter(_ delta: Int) {
         guard let step = ChapterStepper.step(bookID: book.id, chapter: text.chapter, by: delta) else { return }
-        navigate(ReaderRoute(reference: ChapterRef(bookID: step.bookID, chapter: step.chapter)))
+        navigateSavingPosition(ReaderRoute(reference: ChapterRef(bookID: step.bookID, chapter: step.chapter)))
     }
 
     private func updateCovered() {
@@ -647,6 +723,7 @@ struct ContinuousReaderView<Footer: View>: View {
         if isVisible {
             scrollTracker.directionalTravel = 0
             visibleVerse = text.verses.last?.number ?? text.verses.count
+            positionSaver.update(verse: visibleVerse, bookID: book.id, chapter: text.chapter, jumping: jumping)
             setControlsVisible(true, respectingInterval: false)
         }
     }
@@ -669,9 +746,7 @@ struct ContinuousReaderView<Footer: View>: View {
         if settledKey == layoutKey { settledVerse = next }
         guard next != visibleVerse else { return }
         visibleVerse = next
-        if next > 1 && !jumping {
-            ReaderResumeStore.save(verse: next, bookID: book.id, chapter: text.chapter)
-        }
+        positionSaver.update(verse: next, bookID: book.id, chapter: text.chapter, jumping: jumping)
     }
 
     private func goBack() {
@@ -737,7 +812,7 @@ struct ContinuousReaderView<Footer: View>: View {
                     .accessibilityLabel("\(chapterName). Switch chapter")
                     .popover(isPresented: Binding(get: { showsChapters && metrics.isWide }, set: { showsChapters = $0 }), arrowEdge: .top) {
                         ReaderChapterPopover(book: book, chapter: text.chapter, theme: theme, isRead: isRead, readCount: readCount,
-                                             navigate: { route in showsChapters = false; navigate(route) },
+                                             navigate: { route in showsChapters = false; navigateSavingPosition(route) },
                                              allBooks: { showsChapters = false; showsAllBooks = true },
                                              search: { target in showsChapters = false; searchTarget = target })
                     }
@@ -771,7 +846,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 // iPad: at the end of the chapter the finish panel takes the counter's place.
                 if !(metrics.isWide && endAreaVisible) {
                 ReaderProgressPill(theme: theme, verse: visibleVerse, total: text.verses.count,
-                                   readCount: readCount(text.chapter), wordsLeft: text.verses.filter { $0.number >= visibleVerse }.reduce(0) { $0 + ReadingGate.words([$1]) },
+                                   readCount: readCount(text.chapter), wordsLeft: chapterCache.wordsLeft(at: visibleVerse),
                                    height: metrics.counterHeight)
                     .frame(maxWidth: metrics.counterMaxWidth)
                     .padding(.horizontal, 16).padding(.bottom, 8)

@@ -375,7 +375,7 @@ private struct ChapterReaderContent: View {
                                          if let dive = DeepDiveData.entry(bookID: displayedBook.id, chapter: text.chapter, verse: verse.number) {
                                              deepDive = (dive, verse.text + " (" + text.translation + ")")
                                          }
-                                     }, onReachedEnd: { if !reviewingOtherChapter { session.markReachedEnd() } }) {
+                                     }, onReachedEnd: { if !reviewingOtherChapter { session.markReachedEnd() } }) { savePosition in
                     if reviewRoute != nil {
                         Button("Back to question", action: returnToQuestion)
                             .buttonStyle(FinishActionStyle(theme: readerTheme))
@@ -386,7 +386,7 @@ private struct ChapterReaderContent: View {
                                 .tracking(1.6)
                                 .foregroundStyle(readerTheme.secondary)
                             textNotice(text)
-                            actions(compact: true)
+                            actions(compact: true, savePosition: savePosition)
                                 .padding(.horizontal, windowMetrics.isWide ? 0 : -12)
                                 .frame(maxWidth: windowMetrics.finishMaxWidth)
                                 .frame(maxWidth: .infinity)
@@ -571,7 +571,7 @@ private struct ChapterReaderContent: View {
 
     /// The end card stays inside the existing footer, leaving passage layout and focus rules alone.
     @ViewBuilder
-    private func actions(compact: Bool) -> some View {
+    private func actions(compact: Bool, savePosition: @escaping () -> Void = {}) -> some View {
         let hasText = loader.text != nil
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: Set(bookReads.filter(\.checked).map(\.chapterNumber)), chapter: chapter)
         VStack(spacing: 12) {
@@ -585,6 +585,7 @@ private struct ChapterReaderContent: View {
             }
             if !counted && hasText {
                 SessionFinishButton(session: session, readBefore: isRead, theme: readerTheme) {
+                    savePosition()
                     if finishSession.questions != nil { asking = true } else { startChapterReadMoment() }
                 }
             }
