@@ -4,15 +4,13 @@ import SwiftUI
 /// carts on the roads, smoke from chimneys, birds crossing, and baskets of produce waiting to be
 /// collected. Calm, not busy. Positions are pure functions of time.
 struct IslandLife: Equatable {
-    var villagers: [Villager] = []
     var boats: [Villager] = []
     var travellers: [Traveller] = []
     /// Grid points of chimneys (smoke rises from these), with how high above the ground (in u).
     var chimneys: [(point: CGPoint, height: CGFloat)] = []
     /// Baskets waiting above complete Places.
     var baskets: [Basket] = []
-    /// Where each villager and traveller can be (grid rects), for culling before any pose maths.
-    var villagerHomes: [CGRect] = []
+    /// Where each boat and traveller can be (grid rects), for culling before any pose maths.
     var boatHomes: [CGRect] = []
     var travellerHomes: [CGRect] = []
     /// The island's extent in grid units (centre and half-size), for the birds' flight across it.
@@ -26,21 +24,18 @@ struct IslandLife: Equatable {
     }
 
     static func == (a: IslandLife, b: IslandLife) -> Bool {
-        a.villagers == b.villagers && a.boats == b.boats && a.travellers == b.travellers && a.baskets == b.baskets
+        a.boats == b.boats && a.travellers == b.travellers && a.baskets == b.baskets
             && a.chimneys.map(\.point) == b.chimneys.map(\.point) && a.sky == b.sky
     }
 
-    var isEmpty: Bool { villagers.isEmpty && boats.isEmpty && travellers.isEmpty && chimneys.isEmpty && baskets.isEmpty }
+    var isEmpty: Bool { boats.isEmpty && travellers.isEmpty && chimneys.isEmpty && baskets.isEmpty }
 
     /// Everything for an island; `baskets` maps complete books to what's waiting in them.
     static func make(island: Island, baskets: [String: Int] = [:]) -> IslandLife {
-        let generatedVillagers = VillagerData.villagers(island: island)
         var life = IslandLife(
-            villagers: generatedVillagers.filter { !$0.routine.waypoints.contains { $0.pose == .boat } },
-            boats: generatedVillagers.filter { $0.routine.waypoints.contains { $0.pose == .boat } },
+            boats: VillagerData.boats(island: island),
             travellers: Traveller.make(island: island)
         )
-        life.villagerHomes = life.villagers.map(\.bounds)
         life.boatHomes = life.boats.map(\.bounds)
         life.travellerHomes = life.travellers.map(\.bounds)
         if let x0 = island.tiles.map(\.x).min(), let x1 = island.tiles.map(\.x).max(),
@@ -63,15 +58,10 @@ struct IslandLife: Equatable {
 
     // MARK: Drawing
 
-    /// The figures near the screen this frame, for the `LifeDirector` (ids "v<i>" villagers,
-    /// "t<i>" travellers). Anything whose home is off screen isn't even listed.
+    /// The boats and travellers near the screen this frame. Anything whose home is off screen
+    /// isn't even listed.
     func figures(layout: IslandLayout, viewport: CGRect) -> [LifeDirector.Figure] {
         var out: [LifeDirector.Figure] = []
-        for (i, v) in villagers.enumerated() {
-            let home = Self.screenRect(villagerHomes[i], layout: layout)
-            guard home.intersects(viewport) else { continue }
-            out.append(.init(id: "v\(i)", home: home, position: { t in let p = v.pose(at: t).point; return layout.point(p.x, p.y) }))
-        }
         for (i, v) in boats.enumerated() {
             let home = Self.screenRect(boatHomes[i], layout: layout)
             guard home.intersects(viewport) else { continue }
@@ -126,15 +116,12 @@ struct IslandLife: Equatable {
         return boats
     }
 
-    /// One villager or traveller the director chose, at its own time and fade.
+    /// One boat or traveller the director chose, at its own time and fade.
     static func drawFigure(_ c: inout GraphicsContext, _ f: LifeDirector.Shown, life: IslandLife, layout: IslandLayout) {
         var g = c
         g.opacity = f.opacity
         let u = layout.u
-        if f.id.hasPrefix("v"), let i = Int(f.id.dropFirst()), life.villagers.indices.contains(i) {
-            let v = life.villagers[i]
-            villager(&g, at: f.point, pose: v.pose(at: f.time), robe: v.robe, produce: v.produce, u: u, time: f.time)
-        } else if f.id.hasPrefix("b"), let i = Int(f.id.dropFirst()), life.boats.indices.contains(i) {
+        if f.id.hasPrefix("b"), let i = Int(f.id.dropFirst()), life.boats.indices.contains(i) {
             let v = life.boats[i]
             villager(&g, at: f.point, pose: v.pose(at: f.time), robe: v.robe, produce: v.produce, u: u, time: f.time)
         } else if f.id.hasPrefix("t"), let i = Int(f.id.dropFirst()), life.travellers.indices.contains(i) {
@@ -148,7 +135,7 @@ struct IslandLife: Equatable {
         }
     }
 
-    /// The screen rect a villager or traveller covers (for depth against buildings).
+    /// The screen rect a boat or traveller covers (for depth against buildings).
     static func figureRect(_ f: LifeDirector.Shown, u: CGFloat) -> CGRect {
         CGRect(x: f.point.x - 4 * u, y: f.point.y - 15 * u, width: 8 * u, height: 15 * u)
     }

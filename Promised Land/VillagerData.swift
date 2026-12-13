@@ -1,12 +1,8 @@
 import CoreGraphics
 import Foundation
 
-// Villagers: once a Place is complete, a few simple chibi villagers move in, each walking a
-// short looping routine tied to the Place's story (a fisherman rows out and brings the catch
-// home; someone harvests wheat and carries it to the mill). Routines are waypoint loops with
-// idle pauses, written in Place-local coordinates (fractions of the footprint, with its bay
-// on the +x side). Positions are a pure function of time, so
-// nothing needs updating: what's off screen simply isn't drawn.
+// Boats use waypoint loops tied to complete harbour and coastal Places. Positions are pure
+// functions of time, so nothing needs updating: what's off screen simply isn't drawn.
 
 nonisolated enum VillagerPose: Sendable { case walk, boat, work, idle }
 
@@ -105,9 +101,6 @@ struct Villager: Identifiable, Equatable {
 }
 
 enum VillagerData {
-    /// Caps, so the island stays calm and smooth.
-    static let perPlace = 4
-    static let maxVisible = 40
     static let maxTravellers = 6
 
     // MARK: Routines
@@ -121,75 +114,31 @@ enum VillagerData {
         Waypoint(1.04, 0.5, carry: true),
         Waypoint(0.3, 0.72, pause: 2.5, .idle, carry: true),
     ])
-    static let family = Routine(name: "Waits by the house", waypoints: [
-        Waypoint(0.28, 0.78, pause: 4, .idle), Waypoint(0.36, 0.7, pause: 2, .idle), Waypoint(0.22, 0.68, pause: 3, .idle),
-    ], speed: 0.3)
-    static let child = Routine(name: "Plays by the water", waypoints: [
-        Waypoint(0.88, 0.25, pause: 0.6), Waypoint(0.9, 0.62, pause: 0.4), Waypoint(0.78, 0.4, pause: 0.8),
-    ], speed: 0.8)
-    static let trader = Routine(name: "Keeps a market stall", waypoints: [
-        Waypoint(0.72, 0.22, pause: 5, .work), Waypoint(0.8, 0.3, pause: 3, .idle),
-    ], speed: 0.3)
-    static let harvester = Routine(name: "Harvests wheat and carries it to the mill", waypoints: [
-        Waypoint(0.22, 0.8, pause: 3, .work), Waypoint(0.3, 0.7, pause: 2, .work),
-        Waypoint(0.8, 0.5, pause: 2, .work, carry: true), Waypoint(0.76, 0.76, pause: 1.5, .idle),
-    ])
-    static let baker = Routine(name: "Brings bread from the oven", waypoints: [
-        Waypoint(0.8, 0.55, pause: 3, .work), Waypoint(0.5, 0.58, pause: 2, .idle, carry: true), Waypoint(0.55, 0.42, pause: 2, .idle),
-    ], speed: 0.35)
-    static let gardener = Routine(name: "Tends the plants", waypoints: [
-        Waypoint(0.4, 0.45, pause: 3, .work), Waypoint(0.25, 0.3, pause: 3, .work), Waypoint(0.7, 0.3, pause: 3, .work),
-        Waypoint(0.62, 0.65, pause: 2, .idle),
-    ], speed: 0.3)
-    static let shepherd = Routine(name: "Walks with the flock", waypoints: [
-        Waypoint(0.3, 0.75, pause: 2, .idle), Waypoint(0.75, 0.8, pause: 2, .idle), Waypoint(0.8, 0.35, pause: 2, .idle),
-    ], speed: 0.3)
-    static let townsfolk = Routine(name: "Strolls through town", waypoints: [
-        Waypoint(0.5, 0.62, pause: 2, .idle), Waypoint(0.2, 0.5, pause: 1), Waypoint(0.4, 0.25, pause: 2, .idle),
-        Waypoint(0.78, 0.3, pause: 1), Waypoint(0.78, 0.7, pause: 2, .idle),
-    ], speed: 0.4)
     static let sailor = Routine(name: "Brings a ship into the harbour", waypoints: [
         Waypoint(2.6, 0.2, pause: 1, .boat), Waypoint(1.35, 0.5, pause: 4, .boat), Waypoint(2.6, 0.8, pause: 6, .boat),
     ], speed: 0.4)
-    /// The crowd that gathers in the plaza (local to the 2 × 2 starting square).
-    static let crowd = Routine(name: "Gathers in the plaza", waypoints: [
-        Waypoint(0.3, 0.4, pause: 3, .idle), Waypoint(0.6, 0.3, pause: 4, .idle), Waypoint(0.7, 0.7, pause: 3, .idle),
-    ], speed: 0.25)
-
-    /// Who lives in a complete Place of each style, in the order they move in.
-    static func routines(for style: PlaceStyle) -> [Routine] {
-        switch style {
-        case .fishingVillage, .coastTown: [fisherman, family, child, trader]
-        case .harbour: [sailor, fisherman, family, trader]
-        case .farmstead: [harvester, baker, family, child]
-        case .garden, .musicGarden, .vineyard, .oasis, .newJerusalem: [gardener, townsfolk, gardener, child]
-        case .camp, .shepherds, .mountain: [shepherd, family, shepherd, child]
-        default: [townsfolk, trader, family, child]
-        }
-    }
-
-    /// Villagers for every complete Place (1 + richness, up to 4 each), and the plaza crowd.
-    static func villagers(island: Island) -> [Villager] {
+    /// Boats for complete coastal Places, in the same order and with the same placement as before.
+    static func boats(island: Island) -> [Villager] {
         var out: [Villager] = []
         for plot in island.plots {
             guard let index = island.placeIndex(plot.bookID) else { continue }
             let item = island.items[index]
             guard item.total > 0, item.progress >= item.total else { continue }
             let spec = PlaceData.spec(for: plot.bookID)
-            let count = min(perPlace, 1 + max(1, item.level))
-            for (i, routine) in routines(for: spec.style).prefix(count).enumerated() {
+            let count = min(4, 1 + max(1, item.level))
+            let routines: [Routine]
+            switch spec.style {
+            case .fishingVillage, .coastTown:
+                routines = [fisherman]
+            case .harbour:
+                routines = [sailor, fisherman]
+            default:
+                routines = []
+            }
+            for (i, routine) in routines.prefix(count).enumerated() {
                 out.append(Villager(id: "\(plot.bookID)-\(i)", routine: routine, origin: CGPoint(x: plot.x, y: plot.y),
                                     size: CGFloat(plot.size), phase: Double(Island.hash("\(plot.bookID)\(i)") % 97),
                                     robe: Island.hash(plot.bookID) + i, produce: spec.produce))
-            }
-        }
-        // A small crowd gathers in the plaza once any Place is complete.
-        if !out.isEmpty {
-            let crowdSize = min(6, 2 + out.count / 6)
-            for i in 0..<crowdSize {
-                out.append(Villager(id: "crowd-\(i)", routine: crowd, origin: CGPoint(x: IslandPlacer.start.x, y: IslandPlacer.start.y),
-                                    size: CGFloat(IslandPlacer.start.size), phase: Double(i) * 3.7, robe: i * 3,
-                                    produce: .bread))
             }
         }
         return out

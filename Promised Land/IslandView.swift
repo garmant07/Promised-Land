@@ -150,7 +150,7 @@ struct PlatformScene: View {
             let _ = depthOrder.update(island: island, layout: layout, overrides: overrides, hidden: moving)
             let ordered = depthOrder.all
             #if DEBUG
-            let _ = { if PerfProbe.enabled { RenderStats.nodes = island.items.count + life.villagers.count + life.boats.count + life.travellers.count + characters.count } }()
+            let _ = { if PerfProbe.enabled { RenderStats.nodes = island.items.count + life.boats.count + life.travellers.count + characters.count } }()
             #endif
             // The still layers are always worked out from the camera now (position and zoom), so
             // whatever comes into view, zooming out too, is there at once.
@@ -791,8 +791,6 @@ struct PlatformScene: View {
                         editing.onSelect(nil)
                     } else if let book = basket(at: value.location, layout: layout, fallbackOnly: false) {
                         onBasket?(book)
-                    } else if onCrowd != nil, crowdTapped(value.location, layout: layout) {
-                        onCrowd?()
                     } else if playerIsTapped(at: value.location, layout: layout) {
                         playerSelected.toggle()
                         speaking = nil
@@ -909,14 +907,6 @@ struct PlatformScene: View {
             let s = IslandLife.basketPoint(layout.point(b.point.x, b.point.y), u: layout.u, time: t)
             return hypot(s.x - p.x, s.y - p.y) < radius
         }?.bookID
-    }
-
-    /// A tap on the plaza's crowd.
-    private func crowdTapped(_ location: CGPoint, layout: IslandLayout) -> Bool {
-        guard life.villagers.contains(where: { $0.id.hasPrefix("crowd") }) else { return false }
-        let g = layout.grid(CGPoint(x: location.x - pan.width, y: location.y - pan.height))
-        return CGRect(x: IslandPlacer.start.x, y: IslandPlacer.start.y, width: IslandPlacer.start.size, height: IslandPlacer.start.size)
-            .insetBy(dx: -0.2, dy: -0.2).contains(g)
     }
 
     private func characterCandidates(layout: IslandLayout) -> [HitCandidate<String>] {

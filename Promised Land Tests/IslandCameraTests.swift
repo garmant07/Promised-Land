@@ -10,7 +10,19 @@ struct IslandCameraTests {
     static let size = CGSize(width: 390, height: 844)
     static let insets = EdgeInsets(top: 120, leading: 8, bottom: 118, trailing: 8)
     static let island = LODTests.island
-    static let life = LODTests.life
+    static let life: IslandLife = {
+        var life = LODTests.life
+        let x0 = CGFloat(island.tiles.map(\.x).min() ?? 0)
+        let x1 = CGFloat(island.tiles.map(\.x).max() ?? 0)
+        let y0 = CGFloat(island.tiles.map(\.y).min() ?? 0)
+        let y1 = CGFloat(island.tiles.map(\.y).max() ?? 0)
+        let boat = Villager(id: "camera-fixture-boat", routine: Routine(name: "Camera fixture", waypoints: [
+            Waypoint(0.5, 0.5, pause: 100, .boat), Waypoint(0.5, 0.5, pause: 100, .boat)
+        ]), origin: CGPoint(x: (x0 + x1) / 2, y: (y0 + y1) / 2), size: 1, phase: 0, robe: 0, produce: .bread)
+        life.boats.insert(boat, at: 0)
+        life.boatHomes.insert(boat.bounds, at: 0)
+        return life
+    }()
 
     /// The tall buildings that have a footprint (Place pieces, the Library).
     static var buildings: [Island.Item] {

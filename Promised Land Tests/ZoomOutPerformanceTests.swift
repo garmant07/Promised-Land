@@ -65,7 +65,7 @@ struct ZoomOutPerformanceTests {
         let life = LODTests.life
         var counts: [(zoom: CGFloat, drawn: Int)] = []
         for zoom: CGFloat in [8, 4, 2, 1] {
-            // Items and pictures drawn, plus villagers and travellers showing (after their fades settle).
+            // Items and pictures drawn, plus boats and travellers showing (after their fades settle).
             let layout = IslandLayout(island: Self.island, size: Self.size, insets: Self.insets, zoom: zoom)
             let screen = CGRect(origin: .zero, size: Self.size)
             var shown: [LifeDirector.Shown] = []
@@ -78,7 +78,7 @@ struct ZoomOutPerformanceTests {
             counts.append((zoom, (f?.layers.count ?? 0) + (f?.ground.count ?? 0) + shown.count))
         }
         #expect(counts.last!.drawn < counts.first!.drawn, "\(counts)")
-        // Far out: no villagers or travellers at all, and buildings come as part of the ground.
+        // Far out: no travellers, and buildings come as part of the ground.
         let far = IslandLayout(island: Self.island, size: Self.size, insets: Self.insets, zoom: 1)
         #expect(IslandLOD.tier(u: far.u, previous: .middle) == .far)
         #expect(frame(zoom: 1, pan: .zero, )?.layers.isEmpty == true)

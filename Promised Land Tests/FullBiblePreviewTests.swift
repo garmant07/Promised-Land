@@ -34,7 +34,7 @@ struct FullBiblePreviewTests {
         #expect(try reopened.mainContext.fetch(FetchDescriptor<ChapterRead>()).count == 1)
     }
 
-    @Test("The full island has every Place complete, with villagers, roads and the throne room")
+    @Test("The full island has every Place complete, with boats, roads and the throne room")
     func fullIsland() {
         let island = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne],
                                   richnessOverride: 5)
@@ -42,8 +42,8 @@ struct FullBiblePreviewTests {
         #expect(island.completed.count == 66)
         #expect(island.roads.count == island.allPlots.count)
         #expect(island.items.contains { $0.kind == .throne })
-        let villagers = VillagerData.villagers(island: island)
-        #expect(villagers.filter { !$0.id.hasPrefix("crowd") }.count == 66 * VillagerData.perPlace)
+        let boats = VillagerData.boats(island: island)
+        #expect(!boats.isEmpty && boats.allSatisfy { $0.routine.waypoints.contains { $0.pose == .boat } })
         // Replay: a prefix of the books builds a smaller island.
         let half = Island.build(chapters: FullBiblePreviewData.reads(firstBooks: 20), quizzes: [], verses: [])
         #expect(half.plots.count == 20)

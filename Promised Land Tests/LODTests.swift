@@ -17,6 +17,20 @@ struct LODTests {
         IslandLayout(island: Self.island, size: Self.size, zoom: zoom)
     }
 
+    /// Use the remaining moving island life for director tests, centred so the LOD assertions
+    /// continue to exercise boats and travellers after villagers are removed.
+    func remainingLifeFigures() -> [LifeDirector.Figure] {
+        let home = CGRect(origin: .zero, size: Self.size)
+        let centre = CGPoint(x: Self.size.width / 2, y: Self.size.height / 2)
+        let boats = Self.life.boats.indices.map { i in
+            LifeDirector.Figure(id: "b\(i)", home: home, position: { _ in centre })
+        }
+        let travellers = Self.life.travellers.indices.map { i in
+            LifeDirector.Figure(id: "t\(i)", home: home, position: { _ in centre })
+        }
+        return boats + travellers
+    }
+
     /// Runs the director for `frames` frames at a steady 60 fps and returns the last frame.
     func run(_ director: LifeDirector, layout: IslandLayout, frames: Int = 30, from t0: Double = 1000) -> [LifeDirector.Shown] {
         let viewport = CGRect(origin: .zero, size: Self.size)
@@ -24,12 +38,12 @@ struct LODTests {
         for f in 0..<frames {
             let t = t0 + Double(f) / 60
             director.begin(now: t, u: layout.u)
-            shown = director.plan(Self.life.figures(layout: layout, viewport: viewport), now: t, viewport: viewport)
+            shown = director.plan(remainingLifeFigures(), now: t, viewport: viewport)
         }
         return shown
     }
 
-    @Test("Far out, no villagers or travellers show")
+    @Test("Far out, no boats or travellers show")
     func far() {
         let l = layout(zoom: 1)
         #expect(l.u < IslandLOD.middleHide)

@@ -83,14 +83,6 @@ struct PerformanceTests {
         #expect(first.map(\.x) == again.map(\.x) && first.map(\.y) == again.map(\.y))
     }
 
-    @Test("Villagers follow the same routine as before (legs worked out once per pose)")
-    func villagerPeriodMatches() {
-        guard let v = Self.life.villagers.first(where: { $0.routine.waypoints.count > 1 }) else { return }
-        // At its own period it's back where it started.
-        let a = v.pose(at: 10).point, b = v.pose(at: 10 + v.period).point
-        #expect(abs(a.x - b.x) < 0.0001 && abs(a.y - b.y) < 0.0001)
-    }
-
     @Test("Produce baskets are cached pictures, not redrawn every frame")
     func basketsCached() {
         let wasEnabled = PerfProbe.enabled

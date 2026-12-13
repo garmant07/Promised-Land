@@ -52,22 +52,11 @@ struct VillagerTests {
         return Island.build(chapters: all, quizzes: [], verses: [], features: [.library])
     }
 
-    @Test("Villagers move in only when a Place is complete, a few per Place (more with rereads)")
-    func moveIn() {
-        #expect(VillagerData.villagers(island: island([("ruth", 1...3, 1)])).isEmpty)
-        let once = VillagerData.villagers(island: island([("ruth", 1...4, 1)])).filter { $0.id.hasPrefix("ruth") }
-        let rich = VillagerData.villagers(island: island([("ruth", 1...4, 5)])).filter { $0.id.hasPrefix("ruth") }
-        #expect(once.count == 2)
-        #expect(rich.count == VillagerData.perPlace)
-        // A crowd gathers in the plaza.
-        #expect(VillagerData.villagers(island: island([("ruth", 1...4, 1)])).contains { $0.id.hasPrefix("crowd") })
-    }
-
     @Test("A fisherman rows out onto the bay and comes home with the catch")
     func fisherman() {
         let i = island([("jonah", 1...4, 1), ("john", 1...21, 1)])
         let plot = i.plots.first { $0.bookID == "john" }!
-        let fisher = VillagerData.villagers(island: i).first { $0.id == "john-0" }!
+        let fisher = VillagerData.boats(island: i).first { $0.id == "john-0" }!
         var boat = false, carrying = false
         for t in stride(from: 0.0, to: fisher.period, by: 0.25) {
             let p = fisher.pose(at: t)
