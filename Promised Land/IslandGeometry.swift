@@ -181,6 +181,7 @@ enum IslandHitTester {
 // MARK: - Painter hit geometry
 
 extension IslandPainter {
+    /// The visible art region, using a cached alpha mask for sprite-backed Place art.
     static func artRegion(of item: Island.Item, layout: IslandLayout) -> HitRegion? {
         let base = layout.point(item.gx, item.gy)
         if case .place = item.source, SceneSystem.isSceneBook(item.source.bookID ?? "") {
