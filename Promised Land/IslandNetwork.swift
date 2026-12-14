@@ -32,11 +32,8 @@ enum IslandNetwork {
     /// Rebuilds routes from current plot positions. No route data is stored.
     static func build(plots: [Island.Plot], library: Island.Plot?, land: Set<Island.Tile>,
                       blocked: Set<Island.Tile>) -> Result {
-        let plaza = Island.Plot(bookID: "plaza", x: IslandPlacer.start.x, y: IslandPlacer.start.y,
-                                size: IslandPlacer.start.size)
-        let allPlots = [library, plaza].compactMap { $0 } + plots
+        let allPlots = (library.map { [$0] } ?? []) + plots
         let plotIDs = allPlots.map(\.bookID)
-        let indexByID = Dictionary(uniqueKeysWithValues: plotIDs.enumerated().map { ($1, $0) })
         let exceptionIDs = walkingExceptionPlotIDs.intersection(plotIDs)
 
         var inner: [Island.Tile: String] = [:]
@@ -67,6 +64,7 @@ enum IslandNetwork {
             for (x, y, dx, dy) in candidates {
                 let tile = Island.Tile(x: x, y: y)
                 guard walkable(tile) else { continue }
+                guard entryOwner[tile] == nil else { continue }
                 entryOwner[tile] = index
                 entryDirection[tile] = (dx, dy)
                 entriesByPlot[index].append(tile)
@@ -90,7 +88,7 @@ enum IslandNetwork {
         func route(from sources: [Island.Tile], accepting: (Int) -> Bool) -> [Island.Tile]? {
             var parents: [Island.Tile: Island.Tile?] = [:]
             var queue: [Island.Tile] = []
-            for source in sources where parents[source] == nil {
+            for source in sources where !parents.keys.contains(source) {
                 parents[source] = nil
                 queue.append(source)
             }
@@ -195,7 +193,6 @@ enum IslandNetwork {
         let reachedIDs = Set(allPlots.indices.filter { inTree[$0] }.map { allPlots[$0].bookID })
         let unreached = allPlots.filter { !reachedIDs.contains($0.bookID) }.map(\.bookID)
         _ = routeCells
-        _ = indexByID
         return Result(routes: routes, entries: routeEntries, reached: reachedIDs, unreached: unreached)
     }
 
