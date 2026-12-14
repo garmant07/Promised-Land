@@ -1072,8 +1072,8 @@ struct PassageStyle: Equatable {
         let font = ReaderFonts.uiUIFont(numberSize, weight: .black)
         return max(26, ceil(("888" as NSString).size(withAttributes: [.font: font]).width) + 4)
     }
-    var highlight: Color { welcomeHighlight == nil ? theme.accent.opacity(0.28) : Color(hex: "F7D96B") }
-    var highlightInk: Color? { welcomeHighlight == nil ? nil : Color(hex: "2B1A10") }
+    var highlight: Color { Color(hex: HighlightPalette.display(base: "E9B949", theme: theme)) }
+    var highlightInk: Color? { Color(hex: HighlightPalette.ink) }
 }
 
 /// One piece of a passage: running text or a verse number, in the order it is shown.

@@ -2167,6 +2167,41 @@ runs (and the 4g build has the preload problem above), so both are measured agai
 - No SwiftData/schema, reading history, gate, timing, signing, keys, scheme or reviewable content
   changes. Nothing new for REVIEW.md or Remove before release. Checkpoints B and C remain pending.
 
+## Stage 35 checkpoint B — full pass and performance (partial, 14 Dec 2026)
+
+- Branch `stage-35-polish`; no commit. Checkpoint B is **partly done** (see "Not done"). Screenshots in `/tmp/stage35-B/`.
+- A5 confirmed on iPhone 17 simulator (Night): journey map Continue opens the full-screen reader with no island strip,
+  Back → Library (also verified on iPad mini in checkpoint A). No new test: the app has no UI-test target and
+  presentation can't be unit-tested; this is simulator evidence only.
+- The three items noticed in checkpoint A: (1) the DEBUG API badge is now a fixed 10 pt, one line, shrinks to fit, opaque
+  cream with theme-safe ink, so it no longer grows with system text (DEBUG only; no Release badge). (2) The temporary
+  welcome/jump verse now uses the §8 Wheat for the theme with dark ink (`PassageStyle.highlight` / `highlightInk`);
+  covered by `ReaderPolishThemeTests`. (3) The iPad welcome pill over the heading: **not changed** (see below).
+- **Removed part of the earlier WIP:** the previous agent's heading-hiding for the welcome pill (`onGeometryChange` +
+  `ReaderWelcomeLayout` + its test) was removed because it broke the saved-verse jump. With it, opening John 3 with a
+  saved verse 6 stayed at the top while the counter said "Verse 6" and no pill appeared (iPhone 17 and iPhone SE
+  simulators); without it, verse 6 is centred with Wheat marking and the pill. Cause is most likely the state write
+  during the first layout. The original code is kept at `/tmp/stage35-wip-before-heading-removal.patch`. The pill
+  floating over text is how the mockup draws it (`iPadResume`), so the overlap with "Chapter 1"/ASV on a very early
+  saved verse is left for Rome (an option: dismiss the pill as soon as the reader scrolls).
+- Fix: on Clay and Night the app uses the dark colour scheme, which made system text on always-cream screens white on
+  cream (journey map title "Ruth" was nearly invisible, back button faint). `themedScreen()` now sets
+  `toolbarColorScheme(.light, for: .navigationBar)`. Verified on the journey map (Night). Other cream screens that use
+  `themedScreen()` get the same fix but were not each re-checked; body text using default colours is not audited.
+- Profile journey sheet gets a Done button (previous WIP, kept).
+- Full suite: **565 cases, 564 passed, 1 failed** — the known `QuestionCitationTests.entireCorpus`.
+- Optimised build for a real iPhone: `xcodebuild -configuration Release -destination generic/platform=iOS` (normal
+  bundle ID, existing signing, throwaway derived data `/tmp/pl35-release-dd`) → **BUILD SUCCEEDED**. Not installed.
+- **Not done:** Rome's iPhone 16 Pro and iPad are paired but `unavailable` to Xcode (last connected 11:20 this morning),
+  so there are **no device numbers**: no hitches in John 3 / Psalm 119 / island, no 120 Hz confirmation, no 10-minute
+  memory. Install later with `xcrun devicectl device install app --device <id> "/tmp/pl35-release-dd/Build/Products/Release-iphoneos/Promised Land.app"`.
+  Also not done: the full screen × theme × device matrix (only the screens above plus iPhone SE and iPad mini John 3),
+  largest Dynamic Type / Bold Text sweep, VoiceOver audit, Reduce Motion / Reduce Transparency.
+- **Needs Rome:** (a) the home island on Night shows a white status bar over a pale daytime sea (seen on iPhone 17);
+  the spec says light icons on Clay/Night everywhere, but the island's colour follows time of day. (b) the pill overlap above.
+- No schema, reading history, gate, signing, keys, scheme, or reviewable-content changes. Nothing new for REVIEW.md or
+  Remove before release.
+
 ## Remove before release
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases

@@ -135,7 +135,11 @@ extension View {
         self
             .background(Color.cream.ignoresSafeArea())
             .toolbarBackground(Color.cream, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)        #else
+            .toolbarBackground(.visible, for: .navigationBar)
+            // These screens are always cream, so their bar text stays dark even when Clay or Night
+            // makes the app's colour scheme dark (otherwise titles turn white on cream).
+            .toolbarColorScheme(.light, for: .navigationBar)
+        #else
         self.background(Color.cream.ignoresSafeArea())
         #endif
     }

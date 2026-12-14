@@ -121,11 +121,13 @@ struct APIUsageBadge: View {
     var body: some View {
         let calls = usage.calls()
         Text("API.Bible \(calls) / \(APIUsage.monthlyLimit.formatted()) this month · ESV search \(ESVSearchUsage.shared.calls) / 5,000 today")
-            .font(.caption2.monospacedDigit().weight(.bold))
-            .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.olive : Color.terracotta)
+            .font(.system(size: 10, weight: .bold, design: .monospaced))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.primaryBrown : Color(hex: ReaderTheme.cream.accentHex))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(Color.cream.opacity(0.92), in: Capsule())
+            .background(Color.cream, in: Capsule())
             .accessibilityHidden(true)
     }
 }

@@ -266,3 +266,15 @@ struct ReaderLargeVerseNumberTests {
         #expect(hidden.numberColumn == 0)
     }
 }
+
+@MainActor
+struct ReaderPolishThemeTests {
+    @Test("Temporary verse marks use the same Wheat and ink as saved highlights", arguments: ReaderTheme.allCases)
+    func temporaryHighlight(theme: ReaderTheme) {
+        for welcome in [nil, 6] as [Int?] {
+            let style = PassageStyle(theme: theme, size: 19, fontChoice: .serif, showNumbers: true, showItalics: true, welcomeHighlight: welcome)
+            #expect(UIColor(style.highlight) == UIColor(Color(hex: HighlightPalette.display(base: "E9B949", theme: theme))))
+            #expect(style.highlightInk.map(UIColor.init) == UIColor(Color(hex: HighlightPalette.ink)))
+        }
+    }
+}

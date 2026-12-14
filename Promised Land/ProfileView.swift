@@ -66,7 +66,15 @@ struct ProfileView: View {
             .sheet(item: $sharing) { SharePreviewSheet(image: $0.image) }
             .sheet(item: $openJourney) { link in
                 if let journey = CharacterJourneys.journey(id: link.id) {
-                    NavigationStack { JourneyMapView(journey: journey).readingDestinations() }
+                    NavigationStack {
+                        JourneyMapView(journey: journey)
+                            .readingDestinations()
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    Button("Done") { openJourney = nil }
+                                }
+                            }
+                    }
                 }
             }
         }
