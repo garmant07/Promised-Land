@@ -403,3 +403,16 @@ stay at a readable width (max about 700 pt) and centred, or open as a centred ca
 - Hold to finish works with a trackpad click-and-hold and by holding Space or Return.
 - Buttons, chips, tiles and spines show the standard pointer hover effect.
 - Apple Pencil handwriting works in the search and note fields (system default; nothing to build).
+
+
+## 12. Polish rules added 14 Dec (Stage 35)
+
+- **Welcome back** (`PolishResume`): the saved verse opens **in the middle of the screen**, with the verses before
+  it visible above, not pinned to the top. Very first verses of a chapter can't centre; they sit as high as the
+  chapter allows. Same for any jump to a verse (search result, note mark, Go to John 3:16).
+- **Marker strokes, first line:** every line of a highlight, including the first line of a paragraph, has the same
+  height and vertical position around its text (`HlPolish`): 2 pt above and below the words, rounded corners,
+  never stretching up into the paragraph spacing or out to the right margin past the words.
+- **Journeys open the full reader:** reading a chapter from a journey (journey map, stop card, Insight Card) opens
+  the same full-screen reader as everywhere else, on iPhone and iPad — never a smaller sheet or pop-up version.
+  Back follows the §3 rule (to the Library).
