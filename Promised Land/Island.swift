@@ -22,36 +22,37 @@ enum IslandPainter {
              layout.point(CGFloat(t.x + 1), CGFloat(t.y + 1)), layout.point(CGFloat(t.x), CGFloat(t.y + 1))]
         }
         let round = StrokeStyle(lineWidth: layout.u * 3, lineJoin: .round)
-        let down = layout.depth, half = layout.depth * 0.42
+        let wallHeight = layout.scale * (14 / 16.8)
 
         // Shallow water and foam around the shore, at sea level.
         let base = Path { p in
-            for t in tiles { p.addLines(corners(t).map { CGPoint(x: $0.x, y: $0.y + down) }); p.closeSubpath() }
+            for t in tiles { p.addLines(corners(t)); p.closeSubpath() }
         }
         c.stroke(base, with: .color(Earthy.shallow), style: StrokeStyle(lineWidth: layout.u * 30, lineJoin: .round))
         c.stroke(base, with: .color(Earthy.foam), style: StrokeStyle(lineWidth: layout.u * 9, lineJoin: .round))
 
-        // Earth sides where the edge faces you: an upper and a lower layer, left lighter.
-        func side(_ a: CGPoint, _ b: CGPoint, top: Color, bottom: Color) {
-            let upper = Path { $0.addLines([a, b, CGPoint(x: b.x, y: b.y + half), CGPoint(x: a.x, y: a.y + half)]); $0.closeSubpath() }
-            let lower = Path { $0.addLines([CGPoint(x: a.x, y: a.y + half), CGPoint(x: b.x, y: b.y + half),
-                                            CGPoint(x: b.x, y: b.y + down), CGPoint(x: a.x, y: a.y + down)]); $0.closeSubpath() }
-            c.fill(lower, with: .color(bottom)); c.stroke(lower, with: .color(bottom), style: round)
-            c.fill(upper, with: .color(top)); c.stroke(upper, with: .color(top), style: round)
-        }
-        // Neighbour across each edge (corner i to i + 1).
-        let across = [(0, -1), (1, 0), (0, 1), (-1, 0)]
-        for t in tiles.sorted(by: { corners($0).map(\.y).max()! < corners($1).map(\.y).max()! }) {
-            let q = corners(t)
-            let bottom = q.indices.max { q[$0].y < q[$1].y }!
-            // The two edges meeting at the lowest corner face the viewer.
-            for edge in [(bottom + 3) % 4, bottom] {
-                let n = across[edge]
-                guard !set.contains(Island.Tile(x: t.x + n.0, y: t.y + n.1)) else { continue }
-                let a = q[edge], b = q[(edge + 1) % 4]
-                let isLeft = min(a.x, b.x) < q[bottom].x - 0.5
-                side(a.x < b.x ? a : b, a.x < b.x ? b : a, top: isLeft ? Earthy.strataLeftTop : Earthy.strataRightTop,
-                     bottom: isLeft ? Earthy.strataLeft : Earthy.strataRight)
+        // Builder rule: every ground cell gets only its two front walls, and only where the
+        // neighbouring cell is open water.
+        for t in tiles {
+            if !set.contains(Island.Tile(x: t.x + 1, y: t.y)) {
+                let a = layout.point(CGFloat(t.x + 1), CGFloat(t.y))
+                let b = layout.point(CGFloat(t.x + 1), CGFloat(t.y + 1))
+                let wall = Path { p in
+                    p.addLines([a, b, CGPoint(x: b.x, y: b.y + wallHeight),
+                                CGPoint(x: a.x, y: a.y + wallHeight)])
+                    p.closeSubpath()
+                }
+                c.fill(wall, with: .color(Earthy.wallRight))
+            }
+            if !set.contains(Island.Tile(x: t.x, y: t.y + 1)) {
+                let a = layout.point(CGFloat(t.x), CGFloat(t.y + 1))
+                let b = layout.point(CGFloat(t.x + 1), CGFloat(t.y + 1))
+                let wall = Path { p in
+                    p.addLines([a, b, CGPoint(x: b.x, y: b.y + wallHeight),
+                                CGPoint(x: a.x, y: a.y + wallHeight)])
+                    p.closeSubpath()
+                }
+                c.fill(wall, with: .color(Earthy.wallLeft))
             }
         }
         // The top, as one seamless sheet of sand.
