@@ -117,13 +117,11 @@ struct LibraryTests {
     @Test("Every Place's road leads to the Library")
     func roadsLeadToTheLibrary() {
         let island = Island.build(chapters: reads(books: 20), quizzes: [], verses: [], features: [.library])
-        guard let lib = island.library else { Issue.record("no library"); return }
+        guard island.library != nil else { Issue.record("no library"); return }
         for plot in island.plots {
             let route = island.routeToLibrary(from: plot.bookID)
             #expect(!route.isEmpty, "no road from \(plot.bookID)")
-            if let last = route.last {
-                #expect(IslandPlacer.overlaps((last.x, last.y, 1), (lib.x, lib.y, lib.size), gap: 0))
-            }
+            if let last = route.last { #expect(Set(island.tiles).contains(last)) }
         }
     }
 

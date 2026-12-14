@@ -118,7 +118,7 @@ struct Island: Equatable {
     var library: Plot?
     /// The forest's spot, once a tree chapter has been read.
     var forest: Plot?
-    /// Dirt roads joining every Place, as runs of tiles.
+    /// Builder path runs joining the Places, as runs of tiles.
     var roads: [[Tile]] = []
     /// Plots placed on top of (or too close to) another: only while editing.
     var conflicts: Set<String> = []
@@ -132,8 +132,9 @@ struct Island: Equatable {
     var libraryGrowth = LibraryGrowth.empty
     /// The Library's first tile (the hut's corner): where it's anchored as it grows.
     var libraryHut: Tile?
-    /// Which road leaves each plot, and where it leads (towards the Library).
-    var roadLinks: IslandRoads.Links = [:]
+    /// The in-memory builder network used to draw paths and choose walking routes.
+    /// It is rebuilt from the current plot positions and is never persisted.
+    var routeNetwork: IslandNetwork.Result?
 
     static func == (a: Island, b: Island) -> Bool {
         a.signature == b.signature && a.signature != 0 ? true
@@ -142,9 +143,39 @@ struct Island: Equatable {
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
     }
 
-    /// The walk from a Place (by key) along the roads to the Library (empty if there's no road).
+    /// The walk from a Place (by key) through the builder network to the Library.
     func routeToLibrary(from key: String) -> [Tile] {
-        IslandRoads.toLibrary(from: key, roads: roads, links: roadLinks)
+        guard let routeNetwork, let library else { return [] }
+        let target = library.bookID
+        guard key != target else { return [] }
+
+        var edges: [String: [(to: String, cells: [Tile])]] = [:]
+        for route in routeNetwork.routes {
+            edges[route.from, default: []].append((route.to, route.cells))
+            edges[route.to, default: []].append((route.from, route.cells.reversed()))
+        }
+        var queue = [key]
+        var parent: [String: (from: String, cells: [Tile])] = [:]
+        var seen: Set<String> = [key]
+        var head = 0
+        while head < queue.count {
+            let current = queue[head]
+            head += 1
+            if current == target { break }
+            for edge in edges[current] ?? [] where seen.insert(edge.to).inserted {
+                parent[edge.to] = (current, edge.cells)
+                queue.append(edge.to)
+            }
+        }
+        guard seen.contains(target) else { return [] }
+
+        var segments: [[Tile]] = []
+        var current = target
+        while current != key, let step = parent[current] {
+            segments.append(step.cells)
+            current = step.from
+        }
+        return segments.reversed().flatMap { $0 }
     }
 
     /// Every plot's current place (books, the Library and the forest), for edit mode.
@@ -322,9 +353,9 @@ struct Island: Equatable {
         let tiles = placer.tiles(features: features)
         let land = Set(tiles)
         let water = placer.water.subtracting(land)
-        let network = IslandRoads.network(plots: plots + (forestPlot.map { [$0] } ?? []), library: library, land: land,
-                                          blocked: placer.blocked)
-        let roads = network.roads
+        let routeNetwork = IslandNetwork.build(plots: plots + (forestPlot.map { [$0] } ?? []), library: library,
+                                               land: land, blocked: placer.blocked)
+        let roads = routeNetwork.routes.map(\.cells)
         var conflicts = placer.conflicts
         for extra in extras {
             // An extra must stand on open land: not in the sea, not inside a Place.
@@ -337,7 +368,7 @@ struct Island: Equatable {
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
-        island.roadLinks = network.links
+        island.routeNetwork = routeNetwork
         return island
     }
 

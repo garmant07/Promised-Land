@@ -145,7 +145,7 @@ enum VillagerData {
     }
 }
 
-/// Someone walking a road between villages, or a cart rolling along it.
+    /// Someone walking a builder path between Places, or a cart rolling along it.
 struct Traveller: Equatable {
     let road: [Island.Tile]
     let cart: Bool
@@ -161,7 +161,7 @@ struct Traveller: Equatable {
         return CGRect(x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1)
     }
 
-    /// Out and back along the road at a stroll, with a rest at each end.
+    /// Out and back along the path at a stroll, with a rest at each end.
     func position(at time: TimeInterval) -> (point: CGPoint, facingLeft: Bool) {
         guard road.count > 1 else { return (CGPoint(x: CGFloat(road.first?.x ?? 0) + 0.5, y: CGFloat(road.first?.y ?? 0) + 0.5), false) }
         let speed = cart ? 0.3 : 0.4
@@ -180,17 +180,21 @@ struct Traveller: Equatable {
         return (p, CGFloat((b.x - a.x) - (b.y - a.y)) * CGFloat(dir) < 0)
     }
 
-    /// The longest roads get travellers (at most `VillagerData.maxTravellers`). Once the Library
-    /// has two storeys, readers also walk the roads to it from the furthest Places.
+    /// The longest builder paths get travellers (at most `VillagerData.maxTravellers`). Once the
+    /// Library has two storeys, readers also use the new network's Library routes.
     static func make(island: Island) -> [Traveller] {
-        var out = island.roads.filter { $0.count >= 4 }.sorted { ($0.count, $0.first?.x ?? 0) > ($1.count, $1.first?.x ?? 0) }
+        let paths = island.routeNetwork?.routes.map(\.cells) ?? island.roads
+        var out = paths.filter { $0.count >= 4 }.sorted { ($0.count, $0.first?.x ?? 0) > ($1.count, $1.first?.x ?? 0) }
             .prefix(VillagerData.maxTravellers).enumerated()
             .map { Traveller(road: $1, cart: $0 % 3 == 1, phase: Double($0) * 11.3, robe: $0 * 5 + 2) }
         if island.library != nil, island.libraryGrowth.stage >= .upperFloor {
             let readers = island.libraryGrowth.stage == .upperFloor ? 2 : 4
-            let routes = island.plots.map { island.routeToLibrary(from: $0.bookID) }.filter { $0.count >= 6 }
-                .sorted { ($0.count, $0.first?.x ?? 0, $0.first?.y ?? 0) > ($1.count, $1.first?.x ?? 0, $1.first?.y ?? 0) }
-            for (i, route) in routes.prefix(readers).enumerated() {
+            let libraryID = IslandPlacement.libraryKey
+            let routes = island.routeNetwork?.routes
+                .filter { $0.from == libraryID || $0.to == libraryID }
+                .map(\.cells).filter { $0.count >= 6 } ?? []
+            let sortedRoutes = routes.sorted { ($0.count, $0.first?.x ?? 0, $0.first?.y ?? 0) > ($1.count, $1.first?.x ?? 0, $1.first?.y ?? 0) }
+            for (i, route) in sortedRoutes.prefix(readers).enumerated() {
                 out.append(Traveller(road: route, cart: false, phase: Double(i) * 17.9, robe: i * 3 + 1, carrying: .bread))
             }
         }

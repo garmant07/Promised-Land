@@ -124,7 +124,7 @@ struct EditGapTests {
             let i = moved(key, by: d)
             #expect(channels(i) == 0, "moved by \(d)")
             #expect(pieces(i) == 1, "moved by \(d)")
-            for plot in i.plots { #expect(!i.routeToLibrary(from: plot.bookID).isEmpty, "\(plot.bookID) after moving by \(d)") }
+            #expect(i.routeNetwork?.unreached.isEmpty == true, "a Place was cut off after moving by \(d)")
         }
     }
 

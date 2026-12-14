@@ -1,7 +1,6 @@
 import Foundation
 
-/// The builder-style route network. This is deliberately separate from IslandRoads until its
-/// output has been reviewed against the reference builder.
+/// The builder-style route network, rebuilt from the current Place positions.
 enum IslandNetwork {
     /// The Library and starting plaza are the only plot tops that walkers may cross.
     static let walkingExceptionPlotIDs: Set<String> = [

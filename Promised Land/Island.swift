@@ -70,7 +70,7 @@ enum IslandPainter {
             c.fill(yard, with: .color(tint.opacity(0.7)))
             c.stroke(yard, with: .color(tint.opacity(0.7)), style: StrokeStyle(lineWidth: layout.u * 14, lineJoin: .round))
         }
-        drawRoads(&c, island: island, layout: layout)
+        drawPaths(&c, island: island, layout: layout)
         // A few light patches, so the sand isn't flat.
         for t in tiles where Noise.hash(t.x, t.y, seed: 41) > 0.9 {
             let p = layout.point(CGFloat(t.x) + 0.5, CGFloat(t.y) + 0.5)
@@ -79,17 +79,49 @@ enum IslandPainter {
         }
     }
 
-    /// Soft dirt roads between Places, through the middle of their tiles.
-    static func drawRoads(_ c: inout GraphicsContext, island: Island, layout: IslandLayout) {
-        guard !island.roads.isEmpty else { return }
-        let path = Path { p in
-            for road in island.roads where road.count > 1 {
-                p.move(to: layout.point(CGFloat(road[0].x) + 0.5, CGFloat(road[0].y) + 0.5))
-                for t in road.dropFirst() { p.addLine(to: layout.point(CGFloat(t.x) + 0.5, CGFloat(t.y) + 0.5)) }
+    /// Builder-style path pieces: a small centre square and straight bars to each joined side.
+    static func drawPaths(_ c: inout GraphicsContext, island: Island, layout: IslandLayout) {
+        guard let network = island.routeNetwork else { return }
+        let cells = Set(network.routes.flatMap(\.cells))
+        let topCells = Set(island.allPlots.flatMap { plot in
+            (plot.y..<(plot.y + plot.size)).flatMap { y in
+                (plot.x..<(plot.x + plot.size)).map { x in Island.Tile(x: x, y: y) }
             }
+        })
+        let halfWidth = CGFloat(1.0 / 6.0)
+        let colour = Color(hex: "#DCD8CC")
+
+        func fill(_ points: [(CGFloat, CGFloat)]) {
+            let path = Path { p in
+                p.addLines(points.map { layout.point($0.0, $0.1) })
+                p.closeSubpath()
+            }
+            c.fill(path, with: .color(colour))
         }
-        c.stroke(path, with: .color(Earthy.groundWarm), style: StrokeStyle(lineWidth: layout.scale * 0.62, lineCap: .round, lineJoin: .round))
-        c.stroke(path, with: .color(Earthy.path), style: StrokeStyle(lineWidth: layout.scale * 0.42, lineCap: .round, lineJoin: .round))
+
+        for tile in cells {
+            let x = CGFloat(tile.x), y = CGFloat(tile.y)
+            let cx = x + 0.5, cy = y + 0.5
+            let entry = network.entries[tile]
+            func joins(_ dx: Int, _ dy: Int) -> Bool {
+                cells.contains(Island.Tile(x: tile.x + dx, y: tile.y + dy))
+                    || (entry?.dx == dx && entry?.dy == dy
+                        && topCells.contains(Island.Tile(x: tile.x + dx, y: tile.y + dy)))
+            }
+            let east = joins(1, 0), west = joins(-1, 0), south = joins(0, 1), north = joins(0, -1)
+            guard east || west || south || north else { continue }
+
+            fill([(cx - halfWidth, cy - halfWidth), (cx + halfWidth, cy - halfWidth),
+                  (cx + halfWidth, cy + halfWidth), (cx - halfWidth, cy + halfWidth)])
+            if east { fill([(cx, cy - halfWidth), (x + 1, cy - halfWidth),
+                              (x + 1, cy + halfWidth), (cx, cy + halfWidth)]) }
+            if west { fill([(x, cy - halfWidth), (cx, cy - halfWidth),
+                              (cx, cy + halfWidth), (x, cy + halfWidth)]) }
+            if south { fill([(cx - halfWidth, cy), (cx + halfWidth, cy),
+                               (cx + halfWidth, y + 1), (cx - halfWidth, y + 1)]) }
+            if north { fill([(cx - halfWidth, y), (cx + halfWidth, y),
+                               (cx + halfWidth, cy), (cx - halfWidth, cy)]) }
+        }
     }
 
     /// Gentle waves on the sea around the island (drawn under it, animated by `time`). Their
