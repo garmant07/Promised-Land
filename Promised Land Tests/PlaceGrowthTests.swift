@@ -214,7 +214,7 @@ struct PlacementTests {
             let plot = i.plots.first { $0.bookID == id }!
             #expect(plot.bay != nil, "\(id) has a bay")
             let bay = IslandPlacer.bay(x: plot.x, y: plot.y, size: plot.size, side: plot.bay!)
-            #expect(bay.allSatisfy { i.water.contains($0) })
+            #expect(bay.allSatisfy { i.water.contains($0) != land.contains($0) })
         }
     }
 

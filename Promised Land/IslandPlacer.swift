@@ -252,58 +252,6 @@ struct IslandPlacer {
         }
     }
 
-    /// Joins every separate piece of land to the piece with the starting square, by the shortest
-    /// strip (three tiles wide) over tiles that aren't water.
-    private static func joinPieces(_ out: inout [Island.Tile], _ seen: inout Set<Island.Tile>, water: Set<Island.Tile>) {
-        let steps = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-        for _ in 0..<20 {
-            // The main piece: everything connected to the starting square.
-            guard let first = out.first else { return }
-            var main: Set<Island.Tile> = [first]
-            var stack = [first]
-            while let t = stack.popLast() {
-                for (dx, dy) in steps {
-                    let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                    if seen.contains(n), main.insert(n).inserted { stack.append(n) }
-                }
-            }
-            guard let stray = out.first(where: { !main.contains($0) }) else { return }
-            // Shortest walk from the stray piece to the main piece, over anything but water.
-            var piece: Set<Island.Tile> = [stray]
-            stack = [stray]
-            while let t = stack.popLast() {
-                for (dx, dy) in steps {
-                    let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                    if seen.contains(n), piece.insert(n).inserted { stack.append(n) }
-                }
-            }
-            var came: [Island.Tile: Island.Tile] = [:]
-            var visited = piece
-            var queue = Array(piece).sorted { ($0.y, $0.x) < ($1.y, $1.x) }
-            var head = 0
-            var reached: Island.Tile?
-            while head < queue.count, reached == nil {
-                let t = queue[head]
-                head += 1
-                for (dx, dy) in steps {
-                    let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                    guard !water.contains(n), visited.insert(n).inserted, visited.count < 20_000 else { continue }
-                    came[n] = t
-                    if main.contains(n) { reached = n; break }
-                    queue.append(n)
-                }
-            }
-            guard var t = reached else { return }
-            while let prev = came[t], !piece.contains(prev) {
-                for (dx, dy) in [(0, 0)] + steps {
-                    let w = Island.Tile(x: prev.x + dx, y: prev.y + dy)
-                    if !water.contains(w), seen.insert(w).inserted { out.append(w) }
-                }
-                t = prev
-            }
-        }
-    }
-
     private func fits(_ x: Int, _ y: Int, _ size: Int, gap: Int) -> Bool {
         for ty in (y - gap)..<(y + size + gap) {
             for tx in (x - gap)..<(x + size + gap) where core.contains(Island.Tile(x: tx, y: ty)) { return false }
@@ -341,97 +289,68 @@ struct IslandPlacer {
 
     // MARK: Land
 
-    /// Land: the plaza and every Place, each with a one-tile border (where roads run), and any
-    /// gaps enclosed by land filled in. The starting square comes first.
+    /// Land: fixed 7 × 7 tile footprints plus the builder's gap fill.
     func tiles(features: Set<Island.Feature>) -> [Island.Tile] {
-        var shown = [Self.start] + regions
-        if features.contains(.library) { shown.append((libraryRect.x, libraryRect.y, libraryRect.size)) }
+        var starts = [(Self.start.x, Self.start.y)] + regions.map { ($0.x, $0.y) }
+        if features.contains(.library) { starts.append((libraryRect.x, libraryRect.y)) }
         var seen: Set<Island.Tile> = []
         var out: [Island.Tile] = []
-        for ty in Self.start.y..<(Self.start.y + Self.start.size) {
-            for tx in Self.start.x..<(Self.start.x + Self.start.size) {
-                let t = Island.Tile(x: tx, y: ty)
-                if seen.insert(t).inserted { out.append(t) }
-            }
-        }
-        for r in shown {
-            for ty in (r.y - 1)...(r.y + r.size) {
-                for tx in (r.x - 1)...(r.x + r.size) {
+        for (x, y) in starts {
+            for ty in (y - 1)...(y + 5) {
+                for tx in (x - 1)...(x + 5) {
                     let t = Island.Tile(x: tx, y: ty)
-                    if !water.contains(t), seen.insert(t).inserted { out.append(t) }
+                    if seen.insert(t).inserted { out.append(t) }
                 }
             }
         }
-        // A waterside Place's land runs down both sides of its bay to the end of the water, so the
-        // bay reads as its own small body of water (open to the sea only at its far end).
-        for bay in bays where !bay.tiles.isEmpty {
-            let xs = bay.tiles.map(\.x), ys = bay.tiles.map(\.y)
-            let x0 = xs.min()!, x1 = xs.max()!, y0 = ys.min()!, y1 = ys.max()!
-            let flanks: [Island.Tile] = bay.side % 2 == 0
-                ? (y0...y1).flatMap { [Island.Tile(x: x0 - 1, y: $0), Island.Tile(x: x1 + 1, y: $0)] }
-                : (x0...x1).flatMap { [Island.Tile(x: $0, y: y0 - 1), Island.Tile(x: $0, y: y1 + 1)] }
-            for t in flanks where !water.contains(t) && seen.insert(t).inserted { out.append(t) }
-        }
-        // Close the gaps between neighbouring Places: any straight gap of up to three tiles between
-        // two pieces of land, and any notch (a sea tile with land on three sides), is land too, so
-        // moving a Place never leaves a channel or an inlet cutting into the island. Bays stay water.
         func add(_ t: Island.Tile) {
-            if !water.contains(t), seen.insert(t).inserted { out.append(t) }
+            if seen.insert(t).inserted { out.append(t) }
         }
-        /// Beside a bay: left as sea, so the bay keeps its mouth onto open water.
-        func byBay(_ t: Island.Tile) -> Bool {
-            [(1, 0), (0, 1), (-1, 0), (0, -1)].contains { water.contains(Island.Tile(x: t.x + $0.0, y: t.y + $0.1)) }
-        }
-        func closeGaps() {
-            for _ in 0..<2 {
-                for t in Array(out) {
-                    for (dx, dy) in [(1, 0), (0, 1)] {
-                        for gap in 1...3 {
-                            let far = Island.Tile(x: t.x + (gap + 1) * dx, y: t.y + (gap + 1) * dy)
-                            guard seen.contains(far) else { continue }
-                            let between = (1...gap).map { Island.Tile(x: t.x + $0 * dx, y: t.y + $0 * dy) }
-                            if between.allSatisfy({ !seen.contains($0) && !water.contains($0) && !byBay($0) }) { between.forEach(add) }
-                            break
+        /// The builder's gap fill: channels use ground, while interiors use tile land only.
+        func fillBuilderGaps() {
+            let land = Set(out)
+            var filled: Set<Island.Tile> = []
+            let ground: (Island.Tile) -> Bool = { t in land.contains(t) || filled.contains(t) }
+            let channel: (Island.Tile, Int, Int) -> Bool = { t, dx, dy in
+                var a = 0
+                var b = 0
+                for distance in 1...4 where a == 0 {
+                    if ground(Island.Tile(x: t.x - dx * distance, y: t.y - dy * distance)) { a = distance }
+                }
+                for distance in 1...4 where b == 0 {
+                    if ground(Island.Tile(x: t.x + dx * distance, y: t.y + dy * distance)) { b = distance }
+                }
+                return a > 0 && b > 0 && a + b - 1 <= 3
+            }
+            let interior: (Island.Tile) -> Bool = { t in
+                let sideCount = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+                    .count { land.contains(Island.Tile(x: t.x + $0.0, y: t.y + $0.1)) }
+                guard sideCount >= 2 else { return false }
+                let ringCount = (-1...1).reduce(0) { count, dx in
+                    count + (-1...1).filter { dy in
+                        (dx != 0 || dy != 0)
+                            && land.contains(Island.Tile(x: t.x + dx, y: t.y + dy))
+                    }.count
+                }
+                return ringCount >= 6
+            }
+            var changed = true
+            while changed {
+                changed = false
+                for x in -40...44 {
+                    for y in -40...44 {
+                        let t = Island.Tile(x: x, y: y)
+                        guard !land.contains(t), !filled.contains(t) else { continue }
+                        if channel(t, 1, 0) || channel(t, 0, 1) || interior(t) {
+                            filled.insert(t)
+                            add(t)
+                            changed = true
                         }
                     }
                 }
             }
-            for _ in 0..<3 {
-                var notches: [Island.Tile] = []
-                for t in out {
-                    for (dx, dy) in [(1, 0), (0, 1), (-1, 0), (0, -1)] {
-                        let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                        guard !seen.contains(n), !water.contains(n), !byBay(n) else { continue }
-                        let sides = [(1, 0), (0, 1), (-1, 0), (0, -1)].filter { seen.contains(Island.Tile(x: n.x + $0.0, y: n.y + $0.1)) }.count
-                        if sides >= 3 { notches.append(n) }
-                    }
-                }
-                if notches.isEmpty { break }
-                notches.forEach(add)
-            }
         }
-        closeGaps()
-        // A Place dragged out on its own is joined to the island by a strip of land (then any gaps
-        // beside the strip are closed too).
-        Self.joinPieces(&out, &seen, water: water)
-        closeGaps()
-        // Fill any gaps enclosed by land (but not the bays), so there are no holes.
-        let xs = out.map(\.x), ys = out.map(\.y)
-        guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return out }
-        var outside: Set<Island.Tile> = []
-        var queue = [Island.Tile(x: x0 - 1, y: y0 - 1)]
-        while let t = queue.popLast() {
-            guard t.x >= x0 - 1, t.x <= x1 + 1, t.y >= y0 - 1, t.y <= y1 + 1,
-                  !seen.contains(t), outside.insert(t).inserted else { continue }
-            queue += [Island.Tile(x: t.x + 1, y: t.y), Island.Tile(x: t.x - 1, y: t.y),
-                      Island.Tile(x: t.x, y: t.y + 1), Island.Tile(x: t.x, y: t.y - 1)]
-        }
-        for ty in y0...y1 {
-            for tx in x0...x1 {
-                let t = Island.Tile(x: tx, y: ty)
-                if !seen.contains(t), !outside.contains(t), !water.contains(t) { out.append(t) }
-            }
-        }
+        fillBuilderGaps()
         return out
     }
 }

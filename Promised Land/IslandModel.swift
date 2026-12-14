@@ -321,6 +321,7 @@ struct Island: Equatable {
         }
         let tiles = placer.tiles(features: features)
         let land = Set(tiles)
+        let water = placer.water.subtracting(land)
         let network = IslandRoads.network(plots: plots + (forestPlot.map { [$0] } ?? []), library: library, land: land,
                                           blocked: placer.blocked)
         let roads = network.roads
@@ -332,7 +333,7 @@ struct Island: Equatable {
             items.append(Item(kind: .extra(extra.kind), gx: extra.x, gy: extra.y, seed: hash(extra.id), source: .extra(extra.id),
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
-        var island = Island(tiles: tiles, items: items, plots: plots, water: placer.water, library: library, forest: forestPlot,
+        var island = Island(tiles: tiles, items: items, plots: plots, water: water, library: library, forest: forestPlot,
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
