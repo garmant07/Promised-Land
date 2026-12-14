@@ -101,16 +101,18 @@ struct ChapterFinishTests {
         #expect(mock.requests == 0)
     }
 
-    @Test("End and built cards share Genesis's first scene caption with the reveal")
-    func sharedGenesisCaption() {
+    @Test("The growth card uses Place growth instead of Genesis's scene caption")
+    func growthCardUsesPlaceCaption() {
         let book = BibleCatalog.books[0]
         let end = ChapterGrowthStep.next(book: book, checkedChapters: [], chapter: 1)
         let result = ChapterReadResult(growth: end, chapter: 1, firstRead: true, detail: "3 questions answered", streak: 1)
         let island = Island.build(chapters: [("genesis", 1, Date())], quizzes: [], verses: [])
         let reveal = RevealPlanner.plan(island: island, before: [:], chapterOrder: ["genesis": [1]]).steps
-        #expect(end.caption == "The tree of life sprouts")
-        #expect(result.growth.caption == end.caption)
-        #expect(reveal.first?.caption == "Genesis 1: \(end.caption)")
+        let spec = PlaceData.spec(for: book.id)
+        let expected = spec.pieces[end.changedPieceIndices[0]].caption
+        #expect(end.cardCaption == expected)
+        #expect(result.growth.cardCaption == end.cardCaption)
+        #expect(reveal.first?.caption == "Genesis 1: The tree of life sprouts")
         #expect(end.sprite == "obj_genesis_life_1")
     }
 
@@ -119,20 +121,99 @@ struct ChapterFinishTests {
         let book = try #require(BibleCatalog.book(id: "psalms"))
         let expected = PlaceData.spec(for: book.id).pieces[0].caption
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: [], chapter: 1)
-        #expect(growth.caption == expected)
+        #expect(growth.cardCaption == expected)
         let island = Island.build(chapters: [(book.id, 1, Date())], quizzes: [], verses: [])
         let reveal = RevealPlanner.plan(island: island, before: [:], chapterOrder: [book.id: [1]])
         #expect(reveal.steps.first?.caption == "Psalms 1: \(expected)")
         #expect(growth.sprite == nil)
     }
 
-    @Test("Cards match reveal text for scene and Place books", arguments: ["genesis", "exodus", "ruth", "psalms"])
+    @Test("Growth cards use the changed Place caption for scene and Place books", arguments: ["genesis", "exodus", "ruth", "psalms"])
     func captionsMatch(bookID: String) throws {
         let book = try #require(BibleCatalog.book(id: bookID))
-        let island = Island.build(chapters: [(bookID, 1, Date()), (bookID, 2, Date())], quizzes: [], verses: [])
-        let plan = RevealPlanner.plan(island: island, before: [bookID: 1], chapterOrder: [bookID: [1, 2]])
         let end = ChapterGrowthStep.next(book: book, checkedChapters: [1], chapter: 2)
-        #expect(plan.steps.first?.caption == "\(book.name) 2: \(end.caption)")
+        let spec = PlaceData.spec(for: bookID)
+        let after = PlaceGrowth.after(end.step, spec: spec, chapters: book.chapterCount)
+        let before = PlaceGrowth.after(end.step - 1, spec: spec, chapters: book.chapterCount)
+        let expected: String
+        if after.lastPieces.isEmpty {
+            expected = "flowers bloom across \(spec.name)"
+        } else if after.lastPieces.allSatisfy({ before.pieces[$0] == nil }) {
+            expected = after.lastPieces.map { spec.pieces[$0].caption }.joined(separator: ", and ")
+        } else {
+            expected = after.lastPieces.map { spec.pieces[$0].growCaption ?? spec.pieces[$0].caption }.joined(separator: ", and ")
+        }
+        #expect(end.cardCaption == expected)
+    }
+
+    @Test("A chapter that changes one piece records that piece at its new level")
+    func oneChangedPiece() throws {
+        var found: (Book, Int)?
+        search: for book in BibleCatalog.books {
+            let spec = PlaceData.spec(for: book.id)
+            for step in 1...book.chapterCount {
+                let after = PlaceGrowth.after(step, spec: spec, chapters: book.chapterCount)
+                if after.lastPieces.count == 1 {
+                    found = (book, step)
+                    break search
+                }
+            }
+        }
+        let (book, step) = try #require(found)
+        let growth = ChapterGrowthStep(book: book, step: step)
+        let spec = PlaceData.spec(for: book.id)
+        let after = PlaceGrowth.after(step, spec: spec, chapters: book.chapterCount)
+        #expect(growth.changedPieceIndices == after.lastPieces)
+        #expect(after.pieces[growth.changedPieceIndices[0]] != nil)
+    }
+
+    @Test("A chapter that changes two pieces records both pieces")
+    func twoChangedPieces() throws {
+        var found: (Book, Int)?
+        search: for book in BibleCatalog.books {
+            let spec = PlaceData.spec(for: book.id)
+            for step in 1...book.chapterCount {
+                let after = PlaceGrowth.after(step, spec: spec, chapters: book.chapterCount)
+                if after.lastPieces.count == 2 {
+                    found = (book, step)
+                    break search
+                }
+            }
+        }
+        let (book, step) = try #require(found)
+        let growth = ChapterGrowthStep(book: book, step: step)
+        #expect(growth.changedPieceIndices.count == 2)
+        #expect(growth.flourishCount == 0)
+    }
+
+    @Test("A flourish-only chapter records flowers instead of a piece")
+    func flourishOnlyChapter() throws {
+        var found: (Book, Int)?
+        search: for book in BibleCatalog.books {
+            let spec = PlaceData.spec(for: book.id)
+            for step in 1...book.chapterCount {
+                let after = PlaceGrowth.after(step, spec: spec, chapters: book.chapterCount)
+                if after.lastPieces.isEmpty, after.flourish > 0 {
+                    found = (book, step)
+                    break search
+                }
+            }
+        }
+        let (book, step) = try #require(found)
+        let growth = ChapterGrowthStep(book: book, step: step)
+        let placeName = PlaceData.spec(for: book.id).name
+        #expect(growth.changedPieceIndices.isEmpty)
+        #expect(growth.flourishCount > 0)
+        #expect(growth.cardCaption == "flowers bloom across \(placeName)")
+    }
+
+    @Test("A zero-growth state records no changed piece and no flourish")
+    func noChange() {
+        let book = BibleCatalog.books[0]
+        let spec = PlaceData.spec(for: book.id)
+        let growth = PlaceGrowth.after(0, spec: spec, chapters: book.chapterCount)
+        #expect(growth.lastPieces.isEmpty)
+        #expect(growth.flourish == 0)
     }
 
     @Test("Next growth is based on distinct checked chapters, even when reading out of order")
@@ -152,7 +233,7 @@ struct ChapterFinishTests {
         #expect(plan.steps.map(\.duration) == [3.4, 2.8, 2.8])
         for (offset, step) in plan.steps.enumerated() {
             #expect(step.changes == RevealPlanner.changes(island: island, bookID: "genesis", from: offset, to: offset + 1))
-            #expect(step.focus == island.placeIndex("genesis"))
+            #expect(step.focus == step.changes.first?.index)
             #expect(step.progress == Double(offset + 1) / 50)
         }
         #expect(plan.initial[plan.steps[0].focus] == 0)

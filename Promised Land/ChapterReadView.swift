@@ -71,11 +71,11 @@ struct ChapterBuiltCard: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            ChapterGrowthPicture(growth: growth, size: 96)
+            ChapterPieceArt(growth: growth, size: 96)
             VStack(alignment: .leading, spacing: 6) {
                 Text("BUILT IN YOUR \(growth.placeName.uppercased())")
                     .font(ReaderFonts.ui(13, weight: .semibold)).tracking(1.4).foregroundStyle(theme.secondary)
-                Text(growth.caption).font(ReaderFonts.ui(22, weight: .black)).fixedSize(horizontal: false, vertical: true)
+                Text(growth.cardCaption).font(ReaderFonts.ui(22, weight: .black)).fixedSize(horizontal: false, vertical: true)
                 Text("\(book.name) · \(growth.step) of \(book.chapterCount)")
                     .font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary)
             }

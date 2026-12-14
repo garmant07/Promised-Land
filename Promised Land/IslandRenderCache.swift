@@ -389,7 +389,9 @@ final class IslandRenderCache {
             if SceneSystem.isSceneBook(plot.bookID) {
                 var bounds = CGRect.null
                 for index in indices {
-                    bounds = bounds.union(IslandPainter.drawnBounds(of: island.items[index], layout: lb))
+                    let item = island.items[index]
+                    bounds = bounds.union(IslandPainter.drawnBounds(of: item, layout: lb))
+                    bounds = bounds.union(IslandHitTester.shape(of: item, base: lb.point(item.gx, item.gy), u: lb.u))
                 }
                 rect = bounds.isNull
                     ? placeRect(plot, layout: lb)

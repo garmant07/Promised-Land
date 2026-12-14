@@ -22,9 +22,8 @@ struct RevealTests {
         #expect(step.caption == "Ruth 2: Ruth gleans in Boaz's field")
         #expect(step.progressLabel == "The Farmstead · 2 of 4 chapters")
         #expect(step.kind == .grow)
-        // The scene's single book-level item crossfades to the new authored stage.
-        #expect(step.changes.contains { $0.index == step.focus && $0.from == 1 && $0.to == 2 })
-        #expect(plan.initial[step.focus] == 1)
+        #expect(step.changes == [.init(index: 2, from: 0, to: 1)])
+        #expect(plan.initial[step.focus] == 0)
     }
 
     @Test("Founding and completing are bigger moments")
@@ -70,7 +69,6 @@ struct RevealTests {
     func genesisCrossfade() {
         let (i, order) = island((1...11).map { ("genesis", $0) })
         let step = RevealPlanner.plan(island: i, before: ["genesis": 10], chapterOrder: order).steps[0]
-        #expect(step.changes.contains { $0.from == 10 && $0.to == 11 })
-        #expect(SceneSystem.revealKind(from: 10, to: 11) == .crossfade)
+        #expect(step.changes == [.init(index: 3, from: 2, to: 3)])
     }
 }

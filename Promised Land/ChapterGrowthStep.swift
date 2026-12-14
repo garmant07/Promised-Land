@@ -6,7 +6,10 @@ struct ChapterGrowthStep: Equatable {
     let bookID: String
     let step: Int
     let caption: String
+    let cardCaption: String
     let sprite: String?
+    let changedPieceIndices: [Int]
+    let flourishCount: Int
 
     init(book: Book, step: Int) {
         bookID = book.id
@@ -14,22 +17,35 @@ struct ChapterGrowthStep: Equatable {
         self.step = step
         let spec = PlaceData.spec(for: book.id)
         let events = SceneSystem.layout(for: book.id)?.events.filter { $0.chapter == step } ?? []
+        // Keep scene data for the reveal. The card has its own Place-growth caption and art.
         sprite = events.first(where: { $0.caption != nil })?.sprite ?? events.first?.sprite
-        let sceneCaption = events.compactMap(\.caption).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        if !sceneCaption.isEmpty {
-            caption = sceneCaption.joined(separator: ", and ")
+        let sceneCaptions = events.compactMap(\.caption).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+        let after = PlaceGrowth.after(self.step, spec: spec, chapters: book.chapterCount)
+        let before = PlaceGrowth.after(self.step - 1, spec: spec, chapters: book.chapterCount)
+        changedPieceIndices = after.lastPieces
+        flourishCount = after.flourish
+
+        if !sceneCaptions.isEmpty {
+            caption = sceneCaptions.joined(separator: ", and ")
         } else if !ContentGate.isVisible(spec) {
             caption = "\(spec.name) grows"
+        } else if after.lastPieces.isEmpty {
+            caption = "flowers bloom across \(spec.name)"
+        } else if after.lastPieces.allSatisfy({ before.pieces[$0] == nil }) {
+            caption = after.lastPieces.map { spec.pieces[$0].caption }.joined(separator: ", and ")
         } else {
-            let after = PlaceGrowth.after(self.step, spec: spec, chapters: book.chapterCount)
-            let before = PlaceGrowth.after(self.step - 1, spec: spec, chapters: book.chapterCount)
-            if after.lastPieces.isEmpty {
-                caption = "flowers bloom across \(spec.name)"
-            } else if after.lastPieces.allSatisfy({ before.pieces[$0] == nil }) {
-                caption = after.lastPieces.map { spec.pieces[$0].caption }.joined(separator: ", and ")
-            } else {
-                caption = after.lastPieces.map { spec.pieces[$0].growCaption ?? spec.pieces[$0].caption }.joined(separator: ", and ")
-            }
+            caption = after.lastPieces.map { spec.pieces[$0].growCaption ?? spec.pieces[$0].caption }.joined(separator: ", and ")
+        }
+
+        if !ContentGate.isVisible(spec) {
+            cardCaption = "\(spec.name) grows"
+        } else if after.lastPieces.isEmpty {
+            cardCaption = "flowers bloom across \(spec.name)"
+        } else if after.lastPieces.allSatisfy({ before.pieces[$0] == nil }) {
+            cardCaption = after.lastPieces.map { spec.pieces[$0].caption }.joined(separator: ", and ")
+        } else {
+            cardCaption = after.lastPieces.map { spec.pieces[$0].growCaption ?? spec.pieces[$0].caption }.joined(separator: ", and ")
         }
     }
 

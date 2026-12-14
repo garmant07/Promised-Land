@@ -235,9 +235,16 @@ struct GenesisSceneTests {
             let layout = IslandLayout(island: island, size: CGSize(width: 390, height: 844), zoom: 4)
             let plot = island.plots[0]
             let point = layout.point(CGFloat(plot.x) + 0.5, CGFloat(plot.y) + 0.5)
-            #expect(IslandHitTester.hit(point: point, layout: layout, items: island.items, plots: island.plots) == 0,
-                    "\(bookID) land did not select its Place")
-            #expect(island.items[0].source.bookID == bookID)
+            guard let hit = IslandHitTester.hit(point: point, layout: layout, items: island.items, plots: island.plots) else {
+                Issue.record("\(bookID) land did not select an item")
+                continue
+            }
+            #expect(island.items[hit].source.bookID == bookID)
+            if case .place = island.items[hit].source {
+                // Scene books use their ordinary Place pieces for land selection.
+            } else {
+                Issue.record("\(bookID) land selected a non-Place item")
+            }
         }
     }
 

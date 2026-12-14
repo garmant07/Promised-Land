@@ -40,7 +40,7 @@ struct ChapterPieceArt: View {
         return Canvas { context, canvasSize in
             guard spec.pieces.indices.contains(index), let pieceGrowth = finalGrowth.pieces[index] else { return }
             let piece = spec.pieces[index]
-            let item = pieceItem(index: index, piece: piece, growth: pieceGrowth)
+            let item = pieceItem(index: index, piece: piece, growthLevel: pieceGrowth)
             let ground = CGPoint(x: canvasSize.width / 2, y: canvasSize.height * 0.78)
             if let art = ArtAssets.place(growth.bookID, piece: String(index), level: richness) {
                 ArtAssets.draw(art, in: &context, at: ground, tileWidth: canvasSize.width * 0.9)
@@ -65,7 +65,7 @@ struct ChapterPieceArt: View {
                 total: growth.step,
                 level: richness,
                 growth: CGFloat(growth.flourishCount),
-                span: spec.size
+                span: CGFloat(spec.size)
             )
             var fallback = context
             fallback.translateBy(x: canvasSize.width / 2, y: canvasSize.height * 0.78)
@@ -73,7 +73,7 @@ struct ChapterPieceArt: View {
         }
     }
 
-    private func pieceItem(index: Int, piece: PlacePiece, growth: Int) -> Island.Item {
+    private func pieceItem(index: Int, piece: GrowthPiece, growthLevel: Int) -> Island.Item {
         var item = Island.Item(
             kind: .piece(piece.kind),
             gx: 0,
@@ -83,9 +83,9 @@ struct ChapterPieceArt: View {
             progress: growth.step,
             total: BibleCatalog.book(id: growth.bookID)?.chapterCount ?? growth.step,
             level: richness,
-            growth: CGFloat(growth),
+            growth: CGFloat(growthLevel),
             cap: piece.cap,
-            span: spec.size
+            span: CGFloat(spec.size)
         )
         item.facing = 1
         return item

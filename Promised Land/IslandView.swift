@@ -1394,7 +1394,14 @@ struct PlatformScene: View {
         }) where island.items.indices.contains(change.index) {
             var item = island.items[change.index]
             let e = 1 - pow(1 - t, 3)
-            if item.source.bookID.map(SceneSystem.isSceneBook) == true {
+            let isOrdinaryPlace: Bool
+            switch item.source {
+            case .place:
+                isOrdinaryPlace = true
+            default:
+                isOrdinaryPlace = false
+            }
+            if !isOrdinaryPlace, item.source.bookID.map(SceneSystem.isSceneBook) == true {
                 SceneSystem.drawReveal(&c, item: item, u: layout.u, from: Int(change.from), to: Int(change.to), progress: CGFloat(e))
             } else if item.kind == .library {
                 // The new stage rises out of the old: the old fades as the new one grows up.

@@ -146,10 +146,6 @@ enum IslandPainter {
         let pen = IsoPen(c: c, u: u)
         switch item.kind {
         case .piece(let kind):
-            if case .place = item.source, SceneSystem.isSceneBook(item.source.bookID ?? "") {
-                SceneSystem.draw(&c, item: item, u: u, layer: sceneLayer)
-                return
-            }
             if case .place(let bookID, _) = item.source,
                let custom = ArtAssets.place(bookID, piece: kind.rawValue, level: max(1, item.level)) {
                 drawCustom(&c, custom, tileWidth: tileWidth)

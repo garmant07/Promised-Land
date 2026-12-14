@@ -571,10 +571,10 @@ private struct ChapterReaderContent: View {
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: Set(bookReads.filter(\.checked).map(\.chapterNumber)), chapter: chapter)
         VStack(spacing: 12) {
             HStack(spacing: 12) {
-                ChapterGrowthPicture(growth: growth, size: 40)
+                ChapterPieceArt(growth: growth, size: 40)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Finish to grow your \(growth.placeName)").font(ReaderFonts.ui(13))
-                    Text(growth.caption).font(ReaderFonts.ui(16, weight: .black))
+                    Text(growth.cardCaption).font(ReaderFonts.ui(16, weight: .black))
                 }
                 Spacer(minLength: 0)
             }

@@ -155,8 +155,8 @@ enum PlaceArt {
         var top: CGFloat = 0 // where a banner goes, if rich
         switch kind {
         case .soil:
-            patch(pen, radius: 0.32 * k, colour: Color(hex: "#C9A577"), shade: Color(hex: "#B48F62"))
-            rows(pen, radius: 0.32 * k, count: 5, colour: Color(hex: "#A98257"))
+            // Soil is the plain island sand.
+            break
         case .tent:
             pen.shadow(0, 0, rx: 14 * k)
             top = pen.cone(0, 0, r: 0.26 * k, h: 22 * k, light: Earthy.cloth, dark: Earthy.clothShade)
