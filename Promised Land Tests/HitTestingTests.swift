@@ -13,7 +13,7 @@ enum Fixture {
     static let insets = EdgeInsets(top: 70, leading: 8, bottom: 118, trailing: 8)
 
     static func item(_ kind: Island.Kind, _ gx: CGFloat, _ gy: CGFloat, chapter: Int) -> Island.Item {
-        Island.Item(kind: kind, gx: gx, gy: gy, seed: chapter, source: .forest(book: "john", chapter: chapter),
+        Island.Item(kind: kind, gx: gx, gy: gy, seed: chapter, source: .extra("hit-testing"),
                     footprint: CGRect(x: gx - 0.18, y: gy - 0.18, width: 0.36, height: 0.36))
     }
 
@@ -43,16 +43,14 @@ struct HitTestingTests {
     nonisolated static let zooms: [CGFloat] = [1, 4] // IslandLayout.minZoom, IslandLayout.baseMaxZoom
     nonisolated static let pans: [CGSize] = [.zero, CGSize(width: 63, height: -41)]
 
-    @Test("Tapping a tree's canopy picks the tree, even where it covers a flower behind it",
-          arguments: zooms, pans)
-    func overlappingPicksFrontMost(zoom: CGFloat, pan: CGSize) {
+    @Test("Shared forest trees have no tap target", arguments: zooms, pans)
+    func forestTreesAreNotTappable(zoom: CGFloat, pan: CGSize) {
         let layout = Fixture.layout(zoom: zoom)
-        // Exactly on the hidden flower's base, which the tree's canopy is drawn over.
-        let onFlower = Fixture.screenPoint(Fixture.behindFlower, layout: layout, pan: pan)
-        #expect(IslandHitTester.hit(point: onFlower, layout: layout, pan: pan, items: Fixture.island.items) == 1)
-        // High on the canopy.
-        let canopy = Fixture.screenPoint(Fixture.tree, layout: layout, pan: pan, lift: 16 * layout.u)
-        #expect(IslandHitTester.hit(point: canopy, layout: layout, pan: pan, items: Fixture.island.items) == 1)
+        let tree = Island.Item(kind: .tree, gx: 12.72, gy: 12.72, seed: 2,
+                               source: .forest(book: "john", chapter: 2),
+                               footprint: CGRect(x: 12.54, y: 12.54, width: 0.36, height: 0.36))
+        let point = Fixture.screenPoint(tree, layout: layout, pan: pan)
+        #expect(IslandHitTester.hit(point: point, layout: layout, pan: pan, items: [tree]) == nil)
     }
 
     @Test("Adjacent items each get their own taps", arguments: zooms, pans)

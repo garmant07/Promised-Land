@@ -60,7 +60,7 @@ enum IslandPainter {
         c.stroke(top, with: .color(Earthy.ground), style: round)
 
         // Each Place gets a soft, warmer patch of ground.
-        for plot in island.allPlots {
+        for plot in island.allPlots where plot.bookID != IslandPlacement.forestKey {
             let inset: CGFloat = 0.3
             let x0 = CGFloat(plot.x) + inset, y0 = CGFloat(plot.y) + inset
             let x1 = CGFloat(plot.x + plot.size) - inset, y1 = CGFloat(plot.y + plot.size) - inset
@@ -125,6 +125,7 @@ enum IslandPainter {
 
     static func drawItem(_ c: inout GraphicsContext, _ item: Island.Item, layout: IslandLayout, scale: CGFloat = 1,
                          sceneLayer: SceneLayer = .all) {
+        if case .forest = item.source { return }
         let p = layout.point(item.gx, item.gy)
         var g = c
         g.translateBy(x: p.x, y: p.y)

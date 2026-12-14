@@ -141,7 +141,10 @@ enum IslandHitTester {
     static func candidates(at p: CGPoint, layout: IslandLayout, items: [Island.Item],
                            plots: [Island.Plot] = []) -> [HitCandidate<Int>] {
         let g = layout.grid(p)
-        return items.enumerated().map { i, item in
+        return items.enumerated().filter { _, item in
+            if case .forest = item.source { return false }
+            return true
+        }.map { i, item in
             let bookID = item.source.bookID
             let plot = bookID.flatMap { id in plots.first { $0.bookID == id } }
             let isPlace = item.source.isPlace
