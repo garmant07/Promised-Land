@@ -11,7 +11,7 @@ struct IslandPlacer {
     /// The starting square (2 × 2 tiles from the origin), where your character begins.
     static let start = (x: 0, y: 0, size: 2)
     /// The Library's default spot, beside the starting square: together they are the plaza.
-    static let library = (x: -3, y: -3, size: 2)
+    static let library = (x: -3, y: -3, size: 3)
     static let forestSize = 5
 
     /// Tiles taken by Places, the plaza and bays (nothing else may be built on them).

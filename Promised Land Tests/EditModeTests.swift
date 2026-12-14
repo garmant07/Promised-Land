@@ -128,12 +128,13 @@ struct EditGapTests {
         }
     }
 
-    @Test("A Place can go right beside another, with no gap")
+    @Test("Uniform Places have no-gap adjacent edges")
     func snug() {
-        let key = Self.base.plots[3].bookID, other = Self.base.plots[5]
-        let i = moved(key, to: (other.x + other.size, other.y))
-        #expect(!i.conflicts.contains(key))
-        #expect(i.conflicts.isEmpty)
+        let size = PlaceSpec.plotSize
+        let left = (x: 10, y: 10, size: size)
+        let right = (x: left.x + left.size, y: left.y, size: size)
+        #expect(!IslandPlacer.overlaps(left, right, gap: 0))
+        #expect(IslandPlacer.overlaps(left, right, gap: 1))
     }
 
     @Test("Dropping a Place onto another flags both, so the one you moved springs back")

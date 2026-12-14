@@ -136,11 +136,9 @@ struct PlaceSpec: Equatable, ReviewableContent {
     let source: String
     var reviewed = false
 
-    /// Side of the square footprint in tiles: longer books get more room.
-    var size: Int {
-        let n = BibleCatalog.book(id: bookID)?.chapterCount ?? 1
-        return n <= 4 ? 3 : n <= 13 ? 4 : n <= 36 ? 5 : 6
-    }
+    /// Side of every book Place's square footprint, in tiles.
+    static let plotSize = 5
+    var size: Int { Self.plotSize }
 
     var produce: ProduceKind { style.produce }
     var isWaterside: Bool { style.isWaterside }

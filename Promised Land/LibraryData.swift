@@ -133,6 +133,7 @@ nonisolated struct LibraryGrowth: Equatable, Sendable {
 /// a size smaller where it does fit, so it never overlaps anything.
 nonisolated enum LibraryFootprint {
     /// The square for a stage, anchored at the hut (`hut` = the hut's top-left tile).
+    /// The Library plot is fixed at 3 × 3 for now; stage sizes remain data for later growth.
     static func rect(hutX: Int, hutY: Int, size: Int, shift: (dx: Int, dy: Int) = (0, 0)) -> (x: Int, y: Int, size: Int) {
         (hutX + 2 - size + shift.dx, hutY + 2 - size + shift.dy, size)
     }
@@ -146,7 +147,7 @@ nonisolated enum LibraryFootprint {
                 r.x - 1 < a.x + a.size && a.x < r.x + r.size + 1 && r.y - 1 < a.y + a.size && a.y < r.y + r.size + 1
             }
         }
-        var size = stage.size
+        var size = 3
         while size > 2 {
             // Try the natural spot first, then shifts that still cover the hut, nearest first.
             let room = size - 2

@@ -48,8 +48,8 @@ struct LibraryTests {
         #expect(waiting.libraryGrowth.stage == .hut)
     }
 
-    @Test("Its footprint and height grow with every stage")
-    func footprintGrows() {
+    @Test("Its plot stays 3 × 3 while its stage data and art continue to grow")
+    func footprintStaysUniform() {
         var lastSize = 0, lastHeight: CGFloat = 0
         for stage in LibraryStage.allCases {
             #expect(stage.size > lastSize)
@@ -57,11 +57,8 @@ struct LibraryTests {
             lastSize = stage.size
             lastHeight = LibraryArt.size(stage).height
             let island = Island.build(chapters: reads(toReach: stage), quizzes: [], verses: [], features: [.library])
-            #expect(island.library?.size == stage.size)
+            #expect(island.library?.size == 3)
         }
-        // The grand library is the biggest thing on the island.
-        let full = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne])
-        #expect((full.library?.size ?? 0) > (full.plots.map(\.size).max() ?? 0))
     }
 
     @Test("It never overlaps anything, at any stage, and never covers the plaza")
@@ -81,12 +78,10 @@ struct LibraryTests {
         }
     }
 
-    @Test("It grows around things you moved yourself, which stay exactly where you put them")
+    @Test("A moved Place stays exactly where it was put beside the fixed Library plot")
     func respectsUserMoved() {
         let chapters = reads(toReach: .grand)
-        // A Place moved by hand right where the grand library would grow.
-        let grand = LibraryFootprint.rect(hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y, size: LibraryStage.grand.size)
-        let spot = IslandPlacement(x: grand.x, y: grand.y, rotation: 0, moved: true)
+        let spot = IslandPlacement(x: IslandPlacer.library.x + 5, y: IslandPlacer.library.y + 5, rotation: 0, moved: true)
         let island = Island.build(chapters: chapters, quizzes: [], verses: [], features: [.library], placements: ["ruth": spot])
         guard let ruth = island.plots.first(where: { $0.bookID == "ruth" }), let lib = island.library else {
             Issue.record("missing plots"); return
@@ -94,9 +89,7 @@ struct LibraryTests {
         #expect(ruth.x == spot.x && ruth.y == spot.y)
         #expect(!overlaps(lib, ruth, gap: 1))
         #expect(!island.conflicts.contains("ruth"))
-        // It still covers its hut.
-        #expect(lib.x <= IslandPlacer.library.x && lib.y <= IslandPlacer.library.y)
-        #expect(lib.x + lib.size >= IslandPlacer.library.x + 2 && lib.y + lib.size >= IslandPlacer.library.y + 2)
+        #expect(lib.size == 3)
     }
 
     @Test("Auto-placed Places in its way are nudged outward; the rest stay put")

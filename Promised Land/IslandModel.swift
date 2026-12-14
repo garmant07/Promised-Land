@@ -305,8 +305,8 @@ struct Island: Equatable {
             library = plot
             // First in the list, so things added later are always at the end.
             var item = Self.featureItem(.library, at: plot)
-            // The stage it shows: the one earned, or a size smaller if boxed in by things you moved.
-            let shown = LibraryStage.allCases.last { $0 <= stage && $0.size <= plot.size } ?? .hut
+            // The plot stays 3 × 3 for now; the earned stage still controls the building art.
+            let shown = stage
             item.growth = CGFloat(shown.rawValue + 1)
             item.level = libraryGrowth.touches.count
             item.span = CGFloat(plot.size)

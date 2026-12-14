@@ -18,6 +18,7 @@ struct PlaceGrowthTests {
         #expect(Set(PlaceData.specs.map(\.bookID)) == Set(BibleCatalog.books.map(\.id)))
         for spec in PlaceData.all {
             #expect(!spec.reviewed && !spec.reference.isEmpty && !spec.source.isEmpty)
+            #expect(spec.size == 5, "all books use the uniform 5 × 5 plot")
             #expect(spec.pieces.first?.at == 0, "\(spec.bookID) is founded by its first piece")
             #expect(spec.pieces.allSatisfy { !$0.caption.isEmpty })
             #expect(spec.pieces.allSatisfy { !$0.isGrowable || $0.growCaption != nil || $0.cap == 1 })
