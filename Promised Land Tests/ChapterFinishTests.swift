@@ -112,8 +112,8 @@ struct ChapterFinishTests {
         let expected = spec.pieces[end.changedPieceIndices[0]].caption
         #expect(end.cardCaption == expected)
         #expect(result.growth.cardCaption == end.cardCaption)
-        #expect(reveal.first?.caption == "Genesis 1: The tree of life sprouts")
-        #expect(end.sprite == "obj_genesis_life_1")
+        #expect(reveal.first?.caption == "Genesis 1: bare soil is turned")
+        #expect(end.sprite == nil)
     }
 
     @Test("A book without scene captions keeps the current Place caption on cards and reveal")
