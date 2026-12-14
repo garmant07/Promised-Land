@@ -100,7 +100,7 @@ struct IslandGroundLayer: View, Equatable {
         let k = key
         let canvas = PanStep.canvasSize(k.size)
         let layout = IslandLayout(island: island, size: k.size, insets: k.insets, zoom: k.zoom).panned(k.pan)
-        let cached = PerfProbe.measure("scene.plan") {
+        let cached = PerfProbe.measure("cache.plan") {
             IslandRenderCache.shared.frame(island: island, size: k.size, insets: k.insets, zoom: k.zoom,
                                            pan: k.pan, overrides: k.overrides, hidden: k.hidden, bake: !k.editing,
                                            viewport: CGRect(origin: .zero, size: canvas), deferMissing: true)

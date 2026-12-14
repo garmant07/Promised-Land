@@ -62,7 +62,6 @@ struct RevealTests {
         let (i, order) = island([("genesis", 1)])
         let step = RevealPlanner.plan(island: i, before: [:], chapterOrder: order).steps[0]
         #expect(step.changes.contains { $0.from == 0 && $0.to == 1 })
-        #expect(SceneSystem.revealKind(from: 0, to: 1) == .pop)
     }
 
     @Test("Genesis grows an existing slot with a crossfade reveal")

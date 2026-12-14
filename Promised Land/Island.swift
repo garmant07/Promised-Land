@@ -123,23 +123,21 @@ enum IslandPainter {
                                                  sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: fill.scale))
     }
 
-    static func drawItem(_ c: inout GraphicsContext, _ item: Island.Item, layout: IslandLayout, scale: CGFloat = 1,
-                         sceneLayer: SceneLayer = .all) {
+    static func drawItem(_ c: inout GraphicsContext, _ item: Island.Item, layout: IslandLayout, scale: CGFloat = 1) {
         if case .forest = item.source { return }
         let p = layout.point(item.gx, item.gy)
         var g = c
         g.translateBy(x: p.x, y: p.y)
         g.scaleBy(x: scale, y: scale)
-        draw(&g, item, u: layout.u, tileWidth: layout.scale * 2, sceneLayer: sceneLayer)
+        draw(&g, item, u: layout.u, tileWidth: layout.scale * 2)
     }
 
     /// Draws an item around the context's origin (its ground point), as `drawItem` does.
-    static func drawAtOrigin(_ c: inout GraphicsContext, _ item: Island.Item, u: CGFloat, sceneLayer: SceneLayer = .all) {
-        draw(&c, item, u: u, tileWidth: u * 44, sceneLayer: sceneLayer)
+    static func drawAtOrigin(_ c: inout GraphicsContext, _ item: Island.Item, u: CGFloat) {
+        draw(&c, item, u: u, tileWidth: u * 44)
     }
 
-    private static func draw(_ c: inout GraphicsContext, _ item: Island.Item, u: CGFloat, tileWidth: CGFloat,
-                             sceneLayer: SceneLayer = .all) {
+    private static func draw(_ c: inout GraphicsContext, _ item: Island.Item, u: CGFloat, tileWidth: CGFloat) {
         if let art = art(for: item) {
             c.draw(Image(decorative: art.image, scale: 2), in: imageRect(art, item: item, tileWidth: tileWidth))
             return

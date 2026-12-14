@@ -237,8 +237,6 @@ struct ChapterFinishTests {
             #expect(step.progress == Double(offset + 1) / 50)
         }
         #expect(plan.initial[plan.steps[0].focus] == 0)
-        #expect(SceneSystem.revealKind(from: 0, to: 1) == .pop)
-        #expect(SceneSystem.revealKind(from: 1, to: 2) == .crossfade)
     }
 
     @Test("Read it again targets the cited line inside a long prose paragraph")

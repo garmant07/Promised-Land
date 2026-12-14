@@ -233,7 +233,7 @@ struct PlatformScene: View {
                             IslandGroundLayer(key: .init(signature: island.signature, zoom: zoom, pan: drawPan, size: geo.size,
                                                          insets: insets, selected: selected.wrappedValue, editing: editing != nil,
                                                          editSelected: editing?.selected, overrides: overrides, hidden: moving,
-                                                         rendered: IslandRenderProgress.shared.generation + SceneSystem.renderGeneration),
+                                                         rendered: IslandRenderProgress.shared.generation),
                                               island: island, ordered: ordered, editing: editing)
                                 .equatable()
                                 .zIndex(-1)
@@ -277,11 +277,7 @@ struct PlatformScene: View {
                                             g.clip(to: Path(person.rect.insetBy(dx: -1, dy: -1)))
                                             for i in over[k] {
                                                 // Mid-zoom, drawn directly rather than rendering a new picture each step.
-                                                if nearItems[i].item.source.bookID.map(SceneSystem.isSceneBook) == true {
-                                                    let item = nearItems[i].item
-                                                    let sceneDepth = IslandWorld.sceneDepth(for: person.feet, item: item, layout: layout)
-                                                    IslandRenderCache.shared.drawItem(&g, item, layout: layout, sceneLayer: .front(sceneDepth))
-                                                } else if zooming {
+                                                if zooming {
                                                     IslandPainter.drawItem(&g, nearItems[i].item, layout: layout)
                                                 } else {
                                                     IslandRenderCache.shared.drawItem(&g, nearItems[i].item, layout: layout)
@@ -1394,16 +1390,7 @@ struct PlatformScene: View {
         }) where island.items.indices.contains(change.index) {
             var item = island.items[change.index]
             let e = 1 - pow(1 - t, 3)
-            let isOrdinaryPlace: Bool
-            switch item.source {
-            case .place:
-                isOrdinaryPlace = true
-            default:
-                isOrdinaryPlace = false
-            }
-            if !isOrdinaryPlace, item.source.bookID.map(SceneSystem.isSceneBook) == true {
-                SceneSystem.drawReveal(&c, item: item, u: layout.u, from: Int(change.from), to: Int(change.to), progress: CGFloat(e))
-            } else if item.kind == .library {
+            if item.kind == .library {
                 // The new stage rises out of the old: the old fades as the new one grows up.
                 if t < 1 {
                     var old = item

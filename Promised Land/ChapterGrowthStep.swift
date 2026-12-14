@@ -16,19 +16,14 @@ struct ChapterGrowthStep: Equatable {
         let step = max(1, min(step, book.chapterCount))
         self.step = step
         let spec = PlaceData.spec(for: book.id)
-        let events = SceneSystem.layout(for: book.id)?.events.filter { $0.chapter == step } ?? []
-        // Keep scene data for the reveal. The card has its own Place-growth caption and art.
-        sprite = events.first(where: { $0.caption != nil })?.sprite ?? events.first?.sprite
-        let sceneCaptions = events.compactMap(\.caption).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        sprite = nil
 
         let after = PlaceGrowth.after(self.step, spec: spec, chapters: book.chapterCount)
         let before = PlaceGrowth.after(self.step - 1, spec: spec, chapters: book.chapterCount)
         changedPieceIndices = after.lastPieces
         flourishCount = after.flourish
 
-        if !sceneCaptions.isEmpty {
-            caption = sceneCaptions.joined(separator: ", and ")
-        } else if !ContentGate.isVisible(spec) {
+        if !ContentGate.isVisible(spec) {
             caption = "\(spec.name) grows"
         } else if after.lastPieces.isEmpty {
             caption = "flowers bloom across \(spec.name)"
