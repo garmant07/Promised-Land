@@ -97,17 +97,37 @@ nonisolated enum ReaderResumeRule {
 
 enum ReaderResumeStore {
     private static let prefix = "reader.resume."
+    static let defaults: UserDefaults = {
+        guard let store = UserDefaults(suiteName: "PromisedLand.ReaderPosition") else {
+            preconditionFailure("Cannot open reader position preferences")
+        }
+        migrate(from: .standard, to: store)
+        return store
+    }()
 
-    static func verse(bookID: String, chapter: Int, defaults: UserDefaults = .standard) -> Int? {
+    /// Copy once without publishing a standard-defaults change or deleting the old positions.
+    static func migrate(from legacy: UserDefaults, to store: UserDefaults) {
+        let marker = "migration.standardPositionsCopied"
+        guard !store.bool(forKey: marker) else { return }
+        for (key, value) in legacy.dictionaryRepresentation() where key.hasPrefix(prefix) {
+            if store.object(forKey: key) == nil { store.set(value, forKey: key) }
+        }
+        store.set(true, forKey: marker)
+    }
+
+    static func verse(bookID: String, chapter: Int, defaults: UserDefaults? = nil) -> Int? {
+        let defaults = defaults ?? Self.defaults
         let value = defaults.integer(forKey: key(bookID: bookID, chapter: chapter))
         return value > 0 ? value : nil
     }
 
-    static func save(verse: Int, bookID: String, chapter: Int, defaults: UserDefaults = .standard) {
+    static func save(verse: Int, bookID: String, chapter: Int, defaults: UserDefaults? = nil) {
+        let defaults = defaults ?? Self.defaults
         defaults.set(max(1, verse), forKey: key(bookID: bookID, chapter: chapter))
     }
 
-    static func clear(bookID: String, chapter: Int, defaults: UserDefaults = .standard) {
+    static func clear(bookID: String, chapter: Int, defaults: UserDefaults? = nil) {
+        let defaults = defaults ?? Self.defaults
         defaults.removeObject(forKey: key(bookID: bookID, chapter: chapter))
     }
 

@@ -111,6 +111,7 @@ struct JourneyMapView: View {
     @ProgressQuery private var progress: GameProgress
     @CurrentAvatar private var avatar: Avatar
     @State private var openStop: JourneyStopData?
+    @State private var readingChapter: ChapterRef?
 
     private let rowHeight: CGFloat = 118
 
@@ -121,7 +122,7 @@ struct JourneyMapView: View {
                 header(p)
                 path(p)
                 if let next = p.nextChapter {
-                    NavigationLink(value: next) {
+                    Button { readingChapter = next } label: {
                         Label("Continue: \(BibleCatalog.book(id: next.bookID)?.name ?? next.bookID) \(next.chapter)", systemImage: "book")
                     }
                     .buttonStyle(PrimaryButtonStyle())
@@ -139,6 +140,7 @@ struct JourneyMapView: View {
         .navigationTitle(journey.name)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $openStop) { stop in StopCardView(stop: stop, journey: journey) }
+        .fullScreenReading(item: $readingChapter)
     }
 
     private func header(_ p: JourneyProgress) -> some View {
@@ -249,6 +251,7 @@ struct StopCardView: View {
     let journey: CharacterJourney
     @ProgressQuery private var progress: GameProgress
     @Environment(\.dismiss) private var dismiss
+    @State private var readingChapter: ChapterRef?
 
     /// Unreviewed text is shown only in DEBUG (with a Draft badge).
     private var showsText: Bool { stop.reviewed || ContentGate.showsDrafts }
@@ -268,7 +271,7 @@ struct StopCardView: View {
                         Text("Chapters").font(.headline).foregroundStyle(Color.bodyText)
                         ForEach(chapters, id: \.self) { ref in
                             let n = progress.readCount(ref.bookID, chapter: ref.chapter)
-                            NavigationLink(value: ref) {
+                            Button { readingChapter = ref } label: {
                                 HStack {
                                     Image(systemName: n > 0 ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(n > 0 ? Color.olive : Color.lavender)
@@ -279,6 +282,7 @@ struct StopCardView: View {
                                         .foregroundStyle(n == 0 ? Color.primaryBrown : Color.secondaryText)
                                 }
                                 .frame(minHeight: 44)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
@@ -315,6 +319,7 @@ struct StopCardView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Color.primaryBrown) }
             }
         }
+        .fullScreenReading(item: $readingChapter)
     }
 
     private var chapters: [ChapterRef] {

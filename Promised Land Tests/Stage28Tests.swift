@@ -209,3 +209,33 @@ struct ReaderScrollPersistenceTests {
         }
     }
 }
+
+@MainActor
+struct ReaderPositionMigrationTests {
+    @Test("Position migration copies only resume keys once and preserves newer suite positions")
+    func migration() throws {
+        let legacyName = "ReaderPositionLegacy.\(UUID().uuidString)"
+        let positionName = "ReaderPositionSuite.\(UUID().uuidString)"
+        let legacy = try #require(UserDefaults(suiteName: legacyName))
+        let positions = try #require(UserDefaults(suiteName: positionName))
+        defer {
+            legacy.removePersistentDomain(forName: legacyName)
+            positions.removePersistentDomain(forName: positionName)
+        }
+        legacy.set(6, forKey: "reader.resume.john.3")
+        legacy.set(14, forKey: "reader.resume.genesis.1")
+        legacy.set("Night", forKey: "reader.theme")
+        positions.set(16, forKey: "reader.resume.john.3")
+        let original = legacy.dictionaryRepresentation()
+        ReaderResumeStore.migrate(from: legacy, to: positions)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: positions) == 16)
+        #expect(ReaderResumeStore.verse(bookID: "genesis", chapter: 1, defaults: positions) == 14)
+        #expect(positions.object(forKey: "reader.theme") == nil)
+        #expect(NSDictionary(dictionary: original).isEqual(to: legacy.dictionaryRepresentation()))
+        ReaderResumeStore.clear(bookID: "genesis", chapter: 1, defaults: positions)
+        ReaderResumeStore.migrate(from: legacy, to: positions)
+        #expect(ReaderResumeStore.verse(bookID: "genesis", chapter: 1, defaults: positions) == nil)
+        ReaderResumeStore.save(verse: 9, bookID: "john", chapter: 3, defaults: positions)
+        #expect(legacy.integer(forKey: "reader.resume.john.3") == 6)
+    }
+}

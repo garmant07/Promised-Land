@@ -449,6 +449,8 @@ struct HomeView: View {
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
                 .environment(\.readerExit, CloseReadingAction(action: { activeSheet = .read }))
+                .environment(\.closeReading, CloseReadingAction(action: { activeSheet = nil }))
+                .environment(\.focusReadPlace, FocusReadPlaceAction(action: { placeFocus.request($0) }))
                 .presentationDetents(isWideWindow ? [.large] : sheet.detents,
                                      selection: isWideWindow ? .constant(.large) : detentBinding(sheet))
                 .presentationDragIndicator(.visible)

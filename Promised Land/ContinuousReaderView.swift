@@ -110,7 +110,7 @@ final class ReaderPositionSaver {
         pending = (bookID, chapter, verse)
     }
 
-    func save(on boundary: Boundary, defaults: UserDefaults = .standard) {
+    func save(on boundary: Boundary, defaults: UserDefaults? = nil) {
         guard let pending else { return }
         if ReaderResumeStore.verse(bookID: pending.bookID, chapter: pending.chapter, defaults: defaults) != pending.verse {
             ReaderResumeStore.save(verse: pending.verse, bookID: pending.bookID, chapter: pending.chapter, defaults: defaults)
@@ -202,7 +202,16 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var scrollTracker = ReaderScrollTracker()
     @State private var positionSaver = ReaderPositionSaver()
     @State private var chapterCache = ReaderChapterCache()
-    @State private var visibleVerse = 1
+    @State private var measuredVerse: Int?
+    @State private var followsScroll = false
+    private var visibleVerse: Int {
+        get {
+            measuredVerse ?? initialVerse ?? ReaderResumeRule.welcomeVerse(
+                savedVerse: ReaderResumeStore.verse(bookID: book.id, chapter: text.chapter),
+                lastVerse: text.verses.last?.number ?? text.verses.count, openedAtVerse: initialVerse) ?? 1
+        }
+        nonmutating set { measuredVerse = newValue }
+    }
     @State private var scrollPhase = ScrollPhase.idle
     @State private var endAreaVisible = false
     @State private var showsQuick = false
@@ -239,19 +248,21 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var keyScroll = KeyScrollHandle()
 
     private var metrics: ReaderMetrics { ReaderMetrics(windowSize: windowSize) }
-    private var textSize: Double {
+    @ScaledMetric(relativeTo: .body) private var systemTextScale = 1.0
+    private var textSize: Double { baseTextSize * min(systemTextScale, 2) }
+    private var baseTextSize: Double {
         guard metrics.isWide else { return phoneTextSize }
         return metrics.isLandscape ? padLandscapeTextSize : padPortraitTextSize
     }
     private var textSizeBinding: Binding<Double> {
-        Binding(get: { textSize }, set: { value in
+        Binding(get: { baseTextSize }, set: { value in
             if !metrics.isWide { phoneTextSize = value }
             else if metrics.isLandscape { padLandscapeTextSize = value }
             else { padPortraitTextSize = value }
         })
     }
     /// Changes whenever the window or (on iPad) the text size changes the line breaks.
-    private var layoutKey: String { "\(Int(windowSize.width))x\(Int(windowSize.height))-\(metrics.isWide ? Int(textSize) : 0)" }
+    private var layoutKey: String { "\(Int(windowSize.width))x\(Int(windowSize.height))-\(Int(textSize * 100))" }
 
     private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
     private var fontChoice: ReaderFontChoice { ReaderFontChoice(rawValue: fontRaw) ?? .serif }
@@ -351,6 +362,7 @@ struct ContinuousReaderView<Footer: View>: View {
                     scrollPhase = newPhase
                     if newPhase == .idle { positionSaver.save(on: .idle) }
                     if newPhase == .interacting {
+                        followsScroll = true
                         dismissVerseMenu()
                         dismissWelcome()
                         scrollTracker.previousOffsetBucket = Int((context.geometry.contentOffset.y + context.geometry.contentInsets.top) / 2)
@@ -364,7 +376,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onAppear {
                     if let request = reviewJump {
                         if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
-                        else { proxy.scrollTo("reader-top", anchor: .top) }
+                        else { visibleVerse = 1; followsScroll = true; proxy.scrollTo("reader-top", anchor: .top) }
                     } else {
                         open(in: blocks, proxy: proxy)
                     }
@@ -374,6 +386,8 @@ struct ContinuousReaderView<Footer: View>: View {
                         if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
                         else {
                             highlightedVerse = nil
+                            visibleVerse = 1
+                            followsScroll = true
                             proxy.scrollTo("reader-top", anchor: .top)
                         }
                     }
@@ -383,6 +397,9 @@ struct ContinuousReaderView<Footer: View>: View {
                     if let welcomeVerse {
                         WelcomeBackPill(verse: welcomeVerse, theme: theme) {
                             dismissWelcome()
+                            visibleVerse = 1
+                            settledVerse = 1
+                            followsScroll = false
                             jumping = true
                             proxy.scrollTo("reader-top", anchor: .top)
                             Task {
@@ -579,7 +596,7 @@ struct ContinuousReaderView<Footer: View>: View {
             savedVerse: saved,
             lastVerse: text.verses.last?.number ?? text.verses.count,
             openedAtVerse: initialVerse
-        ) else { return }
+        ) else { followsScroll = true; return }
         welcomeVerse = verse
         jump(to: verse, in: blocks, proxy: proxy, clearsHighlight: false)
         Task {
@@ -588,12 +605,14 @@ struct ContinuousReaderView<Footer: View>: View {
         }
     }
 
-    /// Opened at a verse ("jn 3:16"): bring its paragraph to the top (so a verse late in a long
-    /// paragraph is still on screen), keep the controls showing, and highlight the verse briefly.
+    /// Centre the verse line, retaining earlier text above it, and mark it briefly.
     private func jump(to verse: Int?, in blocks: [PassageBlock], proxy: ScrollViewProxy,
                       clearsHighlight: Bool = true) {
         guard let verse, let index = PassageLayout.blockIndex(containing: verse, in: blocks) else { return }
         highlightedVerse = verse
+        visibleVerse = verse
+        settledVerse = verse
+        followsScroll = false
         jumping = true
         Task {
             defer { jumping = false }
@@ -603,14 +622,14 @@ struct ContinuousReaderView<Footer: View>: View {
             // Rows are identified by their offset in the ForEach; the lazy stack can only reach
             // rows it hasn't drawn yet by that identity.
             let id = index
-            let anchor = UnitPoint.top
+            let anchor = UnitPoint.center
             proxy.scrollTo(id, anchor: anchor)
             // The lazy stack only estimates rows it hasn't drawn; once they are laid out, settle again.
             try? await Task.sleep(for: .milliseconds(250))
             guard scrollPhase != .interacting, scrollPhase != .decelerating else { return }
-            proxy.scrollTo(ReaderVerseAnchorID(verse: verse), anchor: .top)
+            proxy.scrollTo(ReaderVerseAnchorID(verse: verse), anchor: .center)
             try? await Task.sleep(for: .milliseconds(80))
-            visibleVerse = blocks[index].firstVerse ?? verse
+            visibleVerse = verse
             try? await Task.sleep(for: .milliseconds(300))
             jumping = false
             if clearsHighlight {
@@ -658,10 +677,10 @@ struct ContinuousReaderView<Footer: View>: View {
 
     /// Space, arrows, ⌘F and ⌘[ (see `Shortcuts.reader`).
     private var readerShortcuts: [(ShortcutSpec, () -> Void)] {
-        [(Shortcuts.pageDown, { keyScroll.page(1) }),
-         (Shortcuts.pageUp, { keyScroll.page(-1) }),
-         (Shortcuts.lineDown, { keyScroll.scroll(by: KeyScroll.lineDelta) }),
-         (Shortcuts.lineUp, { keyScroll.scroll(by: -KeyScroll.lineDelta) }),
+        [(Shortcuts.pageDown, { followsScroll = true; keyScroll.page(1) }),
+         (Shortcuts.pageUp, { followsScroll = true; keyScroll.page(-1) }),
+         (Shortcuts.lineDown, { followsScroll = true; keyScroll.scroll(by: KeyScroll.lineDelta) }),
+         (Shortcuts.lineUp, { followsScroll = true; keyScroll.scroll(by: -KeyScroll.lineDelta) }),
          (Shortcuts.previousChapter, { stepChapter(-1) }),
          (Shortcuts.nextChapter, { stepChapter(1) }),
          (Shortcuts.search, { showsAllBooks = true }),
@@ -720,7 +739,7 @@ struct ContinuousReaderView<Footer: View>: View {
     private func setEndAreaVisible(_ isVisible: Bool, rows: [PassageRow]) {
         guard isVisible != endAreaVisible else { return }
         endAreaVisible = isVisible
-        if isVisible {
+        if isVisible, followsScroll, !jumping {
             scrollTracker.directionalTravel = 0
             visibleVerse = text.verses.last?.number ?? text.verses.count
             positionSaver.update(verse: visibleVerse, bookID: book.id, chapter: text.chapter, jumping: jumping)
@@ -733,7 +752,7 @@ struct ContinuousReaderView<Footer: View>: View {
         // last reading position until a real row (or the finish area) supplies the next one.
         guard !visibleRows.isEmpty || endAreaVisible else { return }
         // While the window is being resized the lines re-flow; don't treat that as the reader moving.
-        guard !resizing else { return }
+        guard !resizing, !jumping, followsScroll else { return }
         let next = ReaderVerseCounter.verse(
             visibleRows: visibleRows,
             rows: rows,
@@ -1047,6 +1066,12 @@ struct PassageStyle: Equatable {
     var lineSpacing: CGFloat { max(0, size * 1.7 - bodyFont.lineHeight) }
     var numberSize: CGFloat { max(10, size * 0.58) }
     var numberRaise: CGFloat { size * 0.32 }
+    /// Three-digit verses still fit when Dynamic Type scales the Aa base size.
+    var numberColumn: CGFloat {
+        guard showNumbers else { return 0 }
+        let font = ReaderFonts.uiUIFont(numberSize, weight: .black)
+        return max(26, ceil(("888" as NSString).size(withAttributes: [.font: font]).width) + 4)
+    }
     var highlight: Color { welcomeHighlight == nil ? theme.accent.opacity(0.28) : Color(hex: "F7D96B") }
     var highlightInk: Color? { welcomeHighlight == nil ? nil : Color(hex: "2B1A10") }
 }
@@ -1175,7 +1200,7 @@ private struct PassageBlockView: View, Equatable {
         // its baseline a little above the line's first baseline.
         let numberFont = ReaderFonts.uiUIFont(style.numberSize, weight: .black)
         let numberTop = style.bodyFont.ascender - numberFont.ascender - style.numberRaise * 0.5
-        let column: CGFloat = style.showNumbers ? 26 : 0
+        let column = style.numberColumn
         // A highlighted verse's stroke runs back over its number, which sits in the gutter.
         let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse)
         let numberInk = marks[verse ?? 0] != nil ? Color(hex: HighlightPalette.ink) : theme.accent
@@ -1615,8 +1640,19 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
                 let kept = self.trimmed(characters, in: string)
                 guard kept.length > 0 else { return }
                 let keptGlyphs = self.layoutManager.glyphRange(forCharacterRange: kept, actualCharacterRange: nil)
-                let box = self.layoutManager.boundingRect(forGlyphRange: keptGlyphs, in: self.container)
-                let baseline = fragment.minY + self.layoutManager.location(forGlyphAt: keptGlyphs.location).y
+                // A range starting with a raised number can include the whole line fragment.
+                // Measure individual glyphs and take the baseline from the unraised body text.
+                var box = CGRect.null
+                var baselineGlyph = keptGlyphs.location
+                for glyph in keptGlyphs.location..<NSMaxRange(keptGlyphs) {
+                    let character = self.layoutManager.characterIndexForGlyph(at: glyph)
+                    let attributes = self.storage.attributes(at: character, effectiveRange: nil)
+                    if ((attributes[.baselineOffset] as? NSNumber)?.doubleValue ?? 0) == 0 {
+                        baselineGlyph = glyph
+                    }
+                    box = box.union(self.layoutManager.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: self.container))
+                }
+                let baseline = fragment.minY + self.layoutManager.location(forGlyphAt: baselineGlyph).y
                 var left = box.minX
                 // A verse number in the gutter beside the first line belongs to the same stroke.
                 if self.leadingReach > 0, fragmentGlyphs.location == 0, keptGlyphs.location == fragmentGlyphs.location { left = -self.leadingReach }
@@ -2402,7 +2438,7 @@ extension ReaderVerseLocation {
             case "q1": block.firstVerse == nil ? 22 : 0
             default: 0
             }
-            let number: CGFloat = style.showNumbers ? 26 : 0
+            let number = style.numberColumn
             textOrigin.x = number + indent
             textWidth = max(1, width - number - indent)
         } else if block.kind == "pi" {

@@ -252,3 +252,17 @@ struct ReaderPassageTests {
         #expect(supplied.isEmpty || displayed.contains(supplied.split(separator: " ").first.map(String.init) ?? ""))
     }
 }
+
+@MainActor
+struct ReaderLargeVerseNumberTests {
+    @Test("Poetry leaves room for a three-digit verse at the largest reader size")
+    func threeDigitGutter() {
+        let style = PassageStyle(theme: .cream, size: 60, fontChoice: .serif, showNumbers: true, showItalics: true)
+        let number = "100" as NSString
+        let width = number.size(withAttributes: [.font: ReaderFonts.uiUIFont(style.numberSize, weight: .black)]).width
+        #expect(style.numberColumn >= ceil(width) + 4)
+        #expect(style.numberColumn > 26)
+        let hidden = PassageStyle(theme: .cream, size: 60, fontChoice: .serif, showNumbers: false, showItalics: true)
+        #expect(hidden.numberColumn == 0)
+    }
+}

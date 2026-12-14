@@ -129,8 +129,32 @@ extension View {
             }
     }
 
+    /// Reading opened inside another sheet still gets the full-screen Library stack.
+    func fullScreenReading(item: Binding<ChapterRef?>) -> some View {
+        modifier(FullScreenReading(item: item))
+    }
+
     /// Adds a ✕ that closes reading straight back to the home page (when reading was opened from there).
     func closeReadingButton() -> some View { modifier(CloseReadingButton()) }
+}
+
+private struct FullScreenReading: ViewModifier {
+    @Binding var item: ChapterRef?
+    @Environment(\.closeReading) private var closeReading
+    @Environment(\.focusReadPlace) private var focusReadPlace
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(item: $item) { ref in
+            LibraryHubView(onClose: {
+                item = nil
+                closeReading?()
+            }, onFocusPlace: { bookID in
+                item = nil
+                focusReadPlace?(bookID)
+                closeReading?()
+            }, startAt: ref)
+        }
+    }
 }
 
 /// Closes the whole reading area. Always compares equal, so passing it down

@@ -2089,6 +2089,84 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   profiling follow-up. `git diff --check` passed. Tests were not rerun for this notes-only follow-up;
   the earlier full-suite result remains 559 passed / one known citation-test failure.
 
+## Stage 35 checkpoint A — reader fixes (14 Dec 2026)
+
+- Branch `stage-35-polish`; started with a clean tree. Checkpoint A only; no commit.
+- Marker strokes now take their baseline from a body glyph rather than the raised verse number,
+  and join individual glyph bounds instead of accepting a full TextKit fragment rectangle. This
+  keeps the first line aligned with subsequent lines and ends each rounded stroke at the words.
+  Padding stays 2 pt vertically / 3 pt horizontally; theme colours, drop-cap tile and text layout stay.
+- Saved positions and explicit verse jumps use the verse's internal line target at the vertical
+  centre. The row is reached first so lazy paragraphs can lay out, then the exact line settles.
+  The counter starts at the requested/saved verse and ignores intermediate layout callbacks until
+  the reader scrolls. A swipe still wins over a delayed jump. From the start resets to verse 1;
+  keyboard scrolling resumes the ordinary counter updates. Resize restoration remains separate.
+- Bible text scales the Aa base size with the system body metric, capped at 2× (19 becomes up to
+  38 pt; the 30 pt Aa maximum becomes up to 60 pt). iPad keeps its orientation-specific base sizes.
+  The same effective size drives TextKit, highlights, hit locations and layout restoration; Aa
+  still displays/changes the unscaled base. Bible-text Dynamic Type source audit: PASS. This is
+  not an accessibility-label claim for the whole app (checkpoint B).
+- Journey Continue, stop-card chapters and Insight Card Read now present a full-screen Library
+  stack with the chapter over it, including when reached through the profile's journey sheet.
+  Reader Back pops to the Library; its island/back and focus actions forward to the enclosing
+  reading/island presentation. This removes the non-reading sheet's island strip above the reader.
+- `ReaderResumeStore` uses `UserDefaults(suiteName: "PromisedLand.ReaderPosition")`. On first use,
+  only `reader.resume.*` keys are copied from standard defaults; existing suite values win and
+  the completion marker lives in the new suite. Legacy keys are retained, never overwritten.
+  Scrolling still stays in `ReaderPositionSaver` memory until a lifecycle boundary; saving at that
+  boundary writes only the new suite. Source audit found no other standard-defaults writes in the
+  scroll/idle callbacks or the reached-end callback. First tips, highlight tips and settings still
+  save on their explicit actions; API usage saves on requests, not scrolling. Parent invalidation
+  has not been re-profiled here. The existing DEBUG erase-everything action also clears the new
+  suite when the owner explicitly uses that action; no erase/reset action was run on real data.
+- Quote-label audit: no `WEB` label remains in Swift source. Built-in chapter labels use their
+  translation abbreviation; question evidence, wrong-answer quotes and book Look for use the
+  actual quoted chapter's translation (ASV fallback is labelled ASV). No quote code change needed.
+- Initial full suite: **561 cases, 559 passed, 2 failed**. Known `QuestionCitationTests.entireCorpus`
+  mismatch (8,994 parsed / 518 fallbacks); `QuestionDataTests.fillInWordBank` also failed to find
+  its randomly sampled fill-in question, the same flake documented in Stage 34. Neither source
+  was changed. The new migration test passed (copy once, preserve newer positions, leave standard
+  defaults unchanged, don't resurrect a cleared position). Build Project succeeded before this run
+  and again after the final navigation/keyboard follow-up.
+- Largest-type verification found Psalm 119's three-digit verse numbers wrapping in the fixed
+  26 pt gutter. `PassageStyle.numberColumn` now measures room for three digits, shared by drawing
+  and touch measurement. At system accessibility XXXL + Aa 30, verse 100 stays on one line;
+  the counter and controls remain readable. The new gutter regression test passes.
+- Full suite on iPhone 17 / iOS 27.2: **562 cases, 561 passed, one failed**, the known
+  citation-corpus expectation above. The random fill-in test passed. A further full run after the
+  final stop-card hit-area fix gave the same counts (no skips or unrun cases). Latest result bundle:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/C6A5B5B3-D71F-4874-8830-6685768FFDD8/RunAllTests/Test-Promised Land-2026.12.14_10-58-48--0800.xcresult`.
+- Simulator evidence (`/tmp/stage35-A/`): BEFORE John 3:6 at the top with counter 1;
+  AFTER the verse centred with verses 3–5 above and counter 6. Small 20/60 pt scrolls retained 6.
+  Chapter-picker reference John 3:16 centred; From the start returned to the opening and counter 1.
+  Journey stop → Ruth 1 is full screen, Back → Library → island worked. Exodus 1:8 first-line
+  height/end bounds checked in Cream, Clay and Night. Ruth 1's drop-cap/mid-line markers and
+  Psalm 23:4's wrapped poetry markers also passed in all three themes (Aa 19, system Large).
+  Explicit John 3:2 stayed top-clamped with the chapter header and verse 1 above, counter 2.
+  Screenshots establish the captured states, not frame-by-frame flash exclusion. Normal and maximum
+  type runs used per-launch overrides; no persistent system text-size change. Both device sessions
+  were closed. No physical device, Release runtime, performance or 10-minute memory check here;
+  these remain checkpoint B. Owner device follow-up: reopen a part-read John 3, try John 3:16,
+  maximum system text + Aa 30 / Psalm 119:100, and journey/profile/Insight Read → Back → Library.
+- iPad mini / iOS 27.2: journey-map Continue, Insight Read, and Profile → journey → stop → chapter
+  all open the full-window reader with no island strip, Back → Library. The profile's stop row
+  exposed an empty centre hit area: the label worked, but the row's centre did not. Added a rectangular
+  content shape to the whole 44 pt row; the latest build opened the reader on the first centre tap.
+  Only FirstTips was dismissed on this simulator; no avatar edit, reading reset or completion.
+- Tooling interruption: trying two simulator sessions in parallel replaced Xcode's shared run target,
+  closed the iPhone stdout and produced a Crashed state / target-mismatch error. This is not evidence
+  of a source crash. Sessions were closed and verification resumed with one active target at a time.
+- **NOTICED BUT NOT FIXED:** the existing DEBUG API usage badge becomes oversized at the largest
+  system text size and can cover the top controls. Hidden via its existing preference for the
+  largest-reader check; no Release badge exists. Leave its UI polish for checkpoint B.
+  The existing temporary welcome/jump tint also does not consistently use the theme-specific
+  Wheat tokens from §8 (`PassageStyle.highlight` / `highlightInk`); this pass preserves its existing
+  colours while fixing stroke geometry. Include it in checkpoint B's theme audit. On the iPad
+  early saved-verse capture, the welcome pill also partly covers the chapter heading; include that
+  placement in checkpoint B's overlap pass (`ipad-profile-journey-reader.png`).
+- No SwiftData/schema, reading history, gate, timing, signing, keys, scheme or reviewable content
+  changes. Nothing new for REVIEW.md or Remove before release. Checkpoints B and C remain pending.
+
 ## Remove before release
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases

@@ -18,6 +18,7 @@ struct ObjectInsightCard: View {
     @State private var memorising = false
     @State private var reflecting = false
     @State private var writingNote = false
+    @State private var readingChapter: ChapterRef?
 
     init(subject: InsightSubject) {
         self.subject = subject
@@ -45,7 +46,7 @@ struct ObjectInsightCard: View {
                     if insight.latestQuiz != nil || (learning != nil && insight.totalReads > 0) { quiz(insight) }
                     if insight.memorised != nil || (learning != nil && quizPassed) { memorised(insight) }
                     journalSection(insight)
-                    NavigationLink(value: ChapterRef(bookID: subject.bookID, chapter: chapterToRead)) {
+                    Button { readingChapter = ChapterRef(bookID: subject.bookID, chapter: chapterToRead) } label: {
                         Label(insight.totalReads == 0 ? "Read \(subject.chapterLabel)" : "Read again", systemImage: "book")
                     }
                     .buttonStyle(PrimaryButtonStyle())
@@ -64,6 +65,7 @@ struct ObjectInsightCard: View {
                     Button("Done") { dismiss() }.tint(Color.primaryBrown)
                 }
             }
+            .fullScreenReading(item: $readingChapter)
             .sheet(isPresented: $takingQuiz) {
                 if let landmark, let learning { QuizView(landmark: landmark, learning: learning) }
             }

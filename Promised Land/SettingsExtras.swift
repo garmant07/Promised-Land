@@ -164,6 +164,7 @@ struct DebugToolsSection: View {
         try? context.delete(model: PlacedItem.self)
         try? context.save()
         if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
+        UserDefaults.standard.removePersistentDomain(forName: "PromisedLand.ReaderPosition")
         message = "Everything was erased."
     }
 }
