@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal · shelf view · Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{cursor:pointer}
+a{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #211710; color: #F1E3CC; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 54px 16px 0">
+<button aria-label="Journals and shelves" style="height: 44px; padding: 0 16px 0 12px; border-radius: 22px; border: 0; background: #3A2A1F; color: #F1E3CC; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Journals</button>
+<button aria-label="Sort and view options" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #3A2A1F; color: #F1E3CC; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="18" cy="12" r="1.8"></circle></svg></button>
+</div>
+<div style="padding: 10px 20px 0">
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.5px">Journal</h1>
+<div style="margin-top: 12px; height: 40px; border-radius: 12px; background: #3A2A1F; color: #BFA88E; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Search titles, notes, verses</span></div>
+<section aria-label="By book" style="margin-top: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px"><span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800"><span style="color: #EBA07D; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"></path></svg></span>By book</span><span style="font-size: 12px; color: #BFA88E; font-weight: 600">automatic</span></div>
+<div style="display: flex; align-items: flex-end; gap: 9px; margin-top: 6px"><button aria-label="Genesis, 6 entries" style="width: 48px; height: 123px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #E3B3A0; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">Genesis</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">6</span></button><button aria-label="John, 4 entries" style="width: 48px; height: 121px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #F2CFA0; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">John</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">4</span></button><button aria-label="Psalms, 3 entries" style="width: 48px; height: 120px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #D4C2E6; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">Psalms</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">3</span></button><button aria-label="Ruth, 2 entries" style="width: 48px; height: 119px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #CFE0B4; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">Ruth</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">2</span></button></div>
+<div aria-hidden="true" style="height: 8px; border-radius: 4px; background: #C79B72; margin-top: 2px"></div>
+</section>
+<section aria-label="My journals" style="margin-top: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px"><span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800"><span style="color: #EBA07D; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12 19l4-14M18 19V9"></path></svg></span>My journals</span><button aria-label="More options for My journals" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F1E3CC; display: flex; align-items: center; justify-content: center; margin-right: -10px"><span style="width: 28px; height: 28px; border-radius: 14px; background: #2E2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="18" cy="12" r="1.8"></circle></svg></span></button></div>
+<div style="display: flex; align-items: flex-end; gap: 9px; margin-top: 6px"><button aria-label="My notes, 5 entries" style="width: 48px; height: 122px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #A98BD1; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">My notes</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">5</span></button><button aria-label="Prayer, 6 entries" style="width: 48px; height: 123px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #C98B8B; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(59,36,23,0.18)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #3B2417; white-space: nowrap">Prayer</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(59,36,23,0.8)">6</span></button><button aria-label="New journal on My journals" style="width: 48px; height: 122px; flex: none; border-radius: 6px; border: 2px dashed #4A3628; background: transparent; color: #BFA88E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div aria-hidden="true" style="height: 8px; border-radius: 4px; background: #C79B72; margin-top: 2px"></div>
+</section>
+<section aria-label="Church" style="margin-top: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px"><span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800"><span style="color: #EBA07D; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12 19l4-14M18 19V9"></path></svg></span>Church</span><button aria-label="More options for Church" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F1E3CC; display: flex; align-items: center; justify-content: center; margin-right: -10px"><span style="width: 28px; height: 28px; border-radius: 14px; background: #2E2118; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="18" cy="12" r="1.8"></circle></svg></span></button></div>
+<div style="display: flex; align-items: flex-end; gap: 9px; margin-top: 6px"><button aria-label="Youth group, 4 entries" style="width: 48px; height: 139px; flex: none; border: 0; padding: 0; border-radius: 6px; background: #A84A28; position: relative; overflow: hidden; box-shadow: 1px 0 1.5px rgba(59,36,23,0.12); font-family: inherit">
+<span style="position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: rgba(255,246,234,0.3)"></span>
+<span style="position: absolute; left: 0; right: 0; top: 18px; bottom: 28px; display: flex; align-items: center; justify-content: center"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: Literata, Georgia, serif; font-size: 14px; font-weight: 600; color: #FFF6EA; white-space: nowrap">Youth group</span></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; font-weight: 800; color: rgba(255,246,234,0.85)">4</span></button><button aria-label="New journal on Church" style="width: 48px; height: 122px; flex: none; border-radius: 6px; border: 2px dashed #4A3628; background: transparent; color: #BFA88E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div aria-hidden="true" style="height: 8px; border-radius: 4px; background: #C79B72; margin-top: 2px"></div>
+</section>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(to bottom, rgba(0,0,0,0), #211710 70%)"></div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; font-weight: 600; color: #BFA88E">24 entries</span>
+<button aria-label="New entry" style="width: 56px; height: 56px; border-radius: 28px; border: 0; background: #F1E3CC; color: #2B1A10; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(40,20,10,0.25)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"></path></svg></button>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
