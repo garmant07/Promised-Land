@@ -251,7 +251,18 @@ struct Island: Equatable {
         }
 
         let libraryGrowth = LibraryGrowth(volumes: reads.distinct.values.reduce(0, +), notes: journalNotes)
-        let stage = features.contains(.library) ? libraryGrowth.stage : .hut
+        let earnedStage = features.contains(.library) ? libraryGrowth.stage : .hut
+        let libraryPlacement = placements[IslandPlacement.libraryKey]
+        let hut = libraryPlacement.map { (x: $0.x, y: $0.y) } ?? (x: IslandPlacer.library.x, y: IslandPlacer.library.y)
+        // Edit mode passes an empty libraryAvoid while a draft drop is being checked. The draft
+        // is not saved, so it must remain a conflict rather than shrinking the displayed Library.
+        let growthPlacements = libraryAvoid ?? placements
+        let movedBooks = growthPlacements.compactMap { key, placement -> (x: Int, y: Int, size: Int)? in
+            guard key != IslandPlacement.libraryKey, placement.moved,
+                  let size = IslandPlacer.size(of: key) else { return nil }
+            return (placement.x, placement.y, size)
+        }
+        let stage = LibraryFootprint.cappedStage(earnedStage, hutX: hut.x, hutY: hut.y, movedBooks: movedBooks)
         // Where everything stood around the hut: as the Library grows, only the Places in its
         // way move (to the nearest free spot outward), so the island never reshuffles.
         var before: [String: (x: Int, y: Int)] = [:]

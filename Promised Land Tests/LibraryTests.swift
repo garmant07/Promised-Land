@@ -48,6 +48,27 @@ struct LibraryTests {
         #expect(waiting.libraryGrowth.stage == .hut)
     }
 
+    @Test("A moved book beyond the grand footprint still allows the grand stage")
+    func capAllowsGrandWhenClear() {
+        let grand = LibraryFootprint.rect(hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y, size: LibraryStage.grand.size)
+        let book = (x: grand.x, y: grand.y - 6, size: 5)
+        #expect(LibraryFootprint.cappedStage(.grand, hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y,
+                                             movedBooks: [book]) == .grand)
+    }
+
+    @Test("A moved book inside the room footprint caps the Library at the hut")
+    func capStopsBeforeMovedBook() {
+        let room = LibraryFootprint.rect(hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y, size: LibraryStage.room.size)
+        #expect(LibraryFootprint.cappedStage(.grand, hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y,
+                                             movedBooks: [(x: room.x, y: room.y, size: 5)]) == .hut)
+    }
+
+    @Test("The Library cap never goes below the hut")
+    func capNeverBelowHut() {
+        #expect(LibraryFootprint.cappedStage(.grand, hutX: IslandPlacer.library.x, hutY: IslandPlacer.library.y,
+                                             movedBooks: [(x: -20, y: -20, size: 40)]) == .hut)
+    }
+
     @Test("Its footprint and height grow with every stage")
     func footprintGrows() {
         var lastSize = 0, lastHeight: CGFloat = 0
@@ -92,11 +113,21 @@ struct LibraryTests {
             Issue.record("missing plots"); return
         }
         #expect(ruth.x == spot.x && ruth.y == spot.y)
-        #expect(!overlaps(lib, ruth, gap: 1))
+        #expect(lib.size == LibraryStage.hut.size)
+        #expect(!overlaps(lib, ruth, gap: 0))
         #expect(!island.conflicts.contains("ruth"))
         // It still covers its hut.
         #expect(lib.x <= IslandPlacer.library.x && lib.y <= IslandPlacer.library.y)
         #expect(lib.x + lib.size >= IslandPlacer.library.x + LibraryStage.hut.size && lib.y + lib.size >= IslandPlacer.library.y + LibraryStage.hut.size)
+    }
+
+    @Test("Building does not write back an unmoved saved position")
+    func buildDoesNotChangeSavedUnmovedPosition() {
+        let original = IslandPlacement(x: -9, y: -9, rotation: 0, moved: false)
+        let saved = ["ruth": original]
+        _ = Island.build(chapters: reads(toReach: .grand), quizzes: [], verses: [], features: [.library], placements: saved)
+        #expect(saved["ruth"]?.x == original.x)
+        #expect(saved["ruth"]?.y == original.y)
     }
 
     @Test("Auto-placed Places in its way are nudged outward; the rest stay put")

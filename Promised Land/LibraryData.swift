@@ -136,6 +136,21 @@ nonisolated enum LibraryFootprint {
         (hutX + LibraryStage.hut.size - size + shift.dx, hutY + LibraryStage.hut.size - size + shift.dy, size)
     }
 
+    /// The largest earned stage whose natural footprint leaves a one-tile gap from every moved book.
+    /// This is a display rule only: it never changes the saved Library placement or growth history.
+    static func cappedStage(_ earned: LibraryStage, hutX: Int, hutY: Int,
+                            movedBooks: [(x: Int, y: Int, size: Int)]) -> LibraryStage {
+        for candidate in LibraryStage.allCases.reversed() where candidate <= earned {
+            let footprint = rect(hutX: hutX, hutY: hutY, size: candidate.size)
+            let clear = movedBooks.allSatisfy { book in
+                !(footprint.x - 1 < book.x + book.size && book.x < footprint.x + footprint.size + 1 &&
+                  footprint.y - 1 < book.y + book.size && book.y < footprint.y + footprint.size + 1)
+            }
+            if clear { return candidate }
+        }
+        return .hut
+    }
+
     /// The footprint for `stage`, avoiding `avoid` (tile squares, with a one-tile gap).
     /// - Returns: the square, and the size actually used (smaller than the stage only when boxed in).
     static func place(hutX: Int, hutY: Int, stage: LibraryStage, avoid: [(x: Int, y: Int, size: Int)])
