@@ -2312,8 +2312,42 @@ runs (and the 4g build has the preload problem above), so both are measured agai
 - No signing, keys, stored models, saved reading history, reading timing or reviewable content
   changes. Nothing new for REVIEW.md. Permanent DEBUG tools are listed below.
 
+## Stage 35 image cache follow-up (14 Dec 2026, uncommitted)
+
+- **Budget:** the island picture cache was 512 MiB on every device. It now follows RAM
+  (`IslandRenderCache.imageBudget(forPhysicalMemory:)`): 256 MiB at 6 GB and up, 192 MiB at 4–6 GB,
+  128 MiB below that. The iPhone 16 Pro (8 GB) gets 256 MiB.
+- **Fallbacks bounded:** `lastPlacePictures` (the stand-in for a Place while a new zoom is made) was
+  unbounded. It is now least-recently-used, capped at a fifth of the budget; what is on screen is
+  touched every frame so it is never dropped. Half-made chunks (`partial`) are dropped as soon as no
+  queued job wants them.
+- **Purge:** `purge(keepingOnScreen:)` empties the cache, fallbacks, half-made pictures and the queue.
+  A memory warning keeps the pictures on screen (so the next frame looks the same); going to the
+  background keeps nothing (coming back makes what the first frame needs, in that frame).
+  Nothing is lost for good: pictures are always redrawn from the island. No saved data is touched.
+- **Tests:** `purgeRecovers` and `budgetsAreBounded` in `PanGlitchTests.swift`; the existing
+  `survivesMemoryWarning` now goes through the real purge. Full suite: 562 of 563 pass. The one
+  failure, `QuestionCitationTests/entireCorpus` (parsed 8994 vs 9416, fallback 518 vs 96), is in the
+  question corpus, not the renderer. I did not re-run it on a clean tree to confirm it is pre-existing.
+- **iPhone 16 Pro, Rome's own island (not the full Bible), Debug, 10 min** with `-autoPan -autoZoom`
+  and a simulated memory warning every 120 s: 60 fps average (616 s logged; 2 seconds under 55, min 47);
+  slowest second 227 ms (the first seconds after launch), p99 33 ms. Footprint plateaus around
+  515–535 MiB on average per two-minute window with peaks of 639, 658, 647, 677, 714 and 722 MiB: the
+  peak still creeps up slightly over the run. Each warning drops the footprint by about 200 MiB, it is
+  back within about 4 s, and fps stays 58–60 (worst frame up to 44 ms) while it does. No crash or error
+  in the log. I did not look at the screen, so "no visual glitches" is not confirmed by eye.
+  There is **no before-number** on this device for the old 512 MiB cache.
+- **Full Bible not measured on the iPhone.** `-fullBiblePreview` was removed in checkpoint C, and
+  `-seedAll` writes reads into the real store, so it was not run on Rome's phone. A full-Bible
+  simulator run (Stage35 SE, `-seedAll 1`) was started; at 211 s it averaged about 50 fps with the
+  footprint flat at 96–121 MiB. It had not reached 10 minutes when this was written. Simulator numbers
+  are not device numbers.
+- Added `-memoryWarningEvery N` (DEBUG only): posts the system memory-warning notification every N
+  seconds, as Xcode's Simulate Memory Warning does. It is a permanent DEBUG tool, not for removal.
+
 ## Permanent DEBUG tools
 
+- `-memoryWarningEvery N` posts a simulated memory warning every N seconds (see the cache follow-up above).
 - `-seedAll`, `-seedHighlights` and `-resetProgress` remain development tools. Seeding and reset
   write progress only when explicitly requested; they are not used on the owner's phone for profiling.
 - `-perfLog`, the FPS overlay, `-autoPan`, `-autoZoom`, `-autoZoomOut` and `-autoTurn` remain

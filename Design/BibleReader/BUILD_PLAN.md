@@ -40,3 +40,13 @@ Stage numbers continue from the app's earlier stages (last was 25).
 - Before stage 31: Promised Land's own API keys — a free ESV API key (api.esv.org) and a free API.Bible Starter app key with ESV not included and NIV, NLT, CSB selected — in `Secrets.xcconfig` (never committed).
 - Before stage 34: approve the iPad mockups (portrait, landscape, Split View).
 - Before monetizing: upgrade the translation licences (Crossway, Biblica, API.Bible Pro).
+
+## Follow-ups after Stage 35 (14 Dec)
+
+- Full-Bible island memory on a real iPhone: 10 min pan/zoom with `-memoryWarningEvery 120`, using the separate
+  `com.Rome.PromisedLand.perf` app and `-seedAll` there only (never on the normal app). Check peaks level off.
+- Test on an older/smaller iPhone (SE/11) and a real iPad.
+- Quiz: ask Tyler about the 518 questions without verse references (QuestionCitationTests.entireCorpus).
+- Prophet art: bundle once Tyler confirms.
+- TestFlight: first upload; add Tyler as an internal tester.
+- Before charging or ads: upgrade translation licences (Crossway, Biblica, API.Bible Pro).

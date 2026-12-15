@@ -16,7 +16,36 @@ final class IslandRenderCache {
     private let images = NSCache<NSString, ImageBox>()
     private var placeKeys: (signature: Int, keys: [String: Int]) = (0, [:])
     /// The last complete picture for each Place, retained while a new zoom bucket is pending.
-    private var lastPlacePictures: [String: CGImage] = [:]
+    /// Bounded: the least recently used are dropped past `fallbackByteLimit` (what's on screen is
+    /// touched every frame, so it is never the one dropped).
+    private var lastPlacePictures: [String: (image: CGImage, tick: Int)] = [:]
+    private var lastPlaceBytes = 0
+    private var lastPlaceTick = 0
+    /// Fallback pictures are a stand-in only: a fraction of the main budget.
+    private var fallbackByteLimit: Int { Self.deviceImageBudget / 5 }
+
+    private static func bytes(_ image: CGImage) -> Int { image.bytesPerRow * image.height }
+
+    private func rememberPlace(_ key: String, _ image: CGImage) {
+        lastPlaceTick += 1
+        if let old = lastPlacePictures[key] { lastPlaceBytes -= Self.bytes(old.image) }
+        lastPlacePictures[key] = (image, lastPlaceTick)
+        lastPlaceBytes += Self.bytes(image)
+        guard lastPlaceBytes > fallbackByteLimit else { return }
+        // Oldest first, until it fits (never the one just stored).
+        for (k, v) in lastPlacePictures.sorted(by: { $0.value.tick < $1.value.tick }) where k != key {
+            lastPlacePictures[k] = nil
+            lastPlaceBytes -= Self.bytes(v.image)
+            if lastPlaceBytes <= fallbackByteLimit { break }
+        }
+    }
+
+    private func fallbackPlace(_ key: String) -> CGImage? {
+        guard let entry = lastPlacePictures[key] else { return nil }
+        lastPlaceTick += 1
+        lastPlacePictures[key] = (entry.image, lastPlaceTick)
+        return entry.image
+    }
 
     private func placePictureKey(island: Island, plot: Island.Plot, content: Int, scale: CGFloat,
                                  stage: Int?) -> NSString {
@@ -45,8 +74,59 @@ final class IslandRenderCache {
     private(set) var renders = 0
     #endif
 
-    /// The cache also empties itself under memory pressure.
-    private init() { images.totalCostLimit = 512 * 1024 * 1024 }
+    /// How much picture memory the cache may use, from the device's RAM: 256 MiB on 6 GB and up,
+    /// 192 MiB on 4–6 GB, 128 MiB on 3–4 GB and below.
+    static func imageBudget(forPhysicalMemory bytes: UInt64) -> Int {
+        let gib = Double(bytes) / 1_073_741_824
+        let mib = gib >= 5.5 ? 256 : gib >= 3.5 ? 192 : 128
+        return mib * 1024 * 1024
+    }
+
+    static let deviceImageBudget = imageBudget(forPhysicalMemory: ProcessInfo.processInfo.physicalMemory)
+
+    /// The cache also empties itself under memory pressure, and `purge` does on a memory warning
+    /// and when the app goes to the background.
+    private init() {
+        images.totalCostLimit = Self.deviceImageBudget
+        Task { @MainActor [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didReceiveMemoryWarningNotification) {
+                self?.purge(keepingOnScreen: true)
+            }
+        }
+        Task { @MainActor [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) {
+                self?.purge(keepingOnScreen: false)
+            }
+        }
+        #if DEBUG
+        // "-memoryWarningEvery 120" posts the system's memory-warning notification that often (seconds),
+        // as Xcode's Simulate Memory Warning does, so a device run can check recovery.
+        if let every = OpenTiming.argument("-memoryWarningEvery").flatMap(Double.init), every > 0 {
+            Task { @MainActor in
+                while true {
+                    try? await Task.sleep(for: .seconds(every))
+                    print("MEMWARN posted")
+                    NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+                }
+            }
+        }
+        #endif
+    }
+
+    /// Frees what can be made again. On a memory warning the pictures on screen are kept (so the next
+    /// frame looks the same); in the background nothing is kept (the next frame after coming back
+    /// makes what it needs). Nothing is lost for good: pictures are always redrawn from the island.
+    func purge(keepingOnScreen: Bool) {
+        images.removeAllObjects()
+        lastPlacePictures = [:]
+        lastPlaceBytes = 0
+        partial = [:]
+        pending = []
+        groundExtents = [:]
+        if !keepingOnScreen { held = [:] }
+        // Draw again: the island picks up the cache as it is now.
+        IslandRenderProgress.shared.generation += 1
+    }
 
     final class ImageBox {
         let image: CGImage
@@ -247,7 +327,7 @@ final class IslandRenderCache {
             #if DEBUG
             if !wasCached { PerfProbe.scenePictureBuild(key: key) }
             #endif
-            lastPlacePictures[String(key)] = image
+            rememberPlace(String(key), image)
         }
         return true
     }
@@ -514,7 +594,7 @@ final class IslandRenderCache {
                 }
             }
             if let image = picture(key, using: &used) {
-                lastPlacePictures[String(key)] = image
+                rememberPlace(String(key), image)
                 #if DEBUG
                 if SceneSystem.isSceneBook(plot.bookID) {
                     PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: String(key), drawn: "cached picture")
@@ -523,7 +603,7 @@ final class IslandRenderCache {
                 layers.append((depth, .picture(image, dest)))
                 continue
             }
-            if let image = lastPlacePictures[String(key)], !SceneSystem.isSceneBook(plot.bookID) {
+            if !SceneSystem.isSceneBook(plot.bookID), let image = fallbackPlace(String(key)) {
                 layers.append((depth, .picture(image, dest)))
                 if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
                 continue
@@ -618,7 +698,12 @@ final class IslandRenderCache {
 
     /// For tests: what the system does under memory pressure (the cache is emptied; what's on
     /// screen is held).
-    func simulateMemoryWarning() { images.removeAllObjects() }
+    func simulateMemoryWarning() { purge(keepingOnScreen: true) }
+
+    /// For tests: how many bytes of fallback pictures are retained.
+    var fallbackBytesForTesting: Int { lastPlaceBytes }
+    var fallbackLimitForTesting: Int { fallbackByteLimit }
+    var partialCountForTesting: Int { partial.count }
 
     // MARK: Rendering in the background
 
@@ -659,6 +744,11 @@ final class IslandRenderCache {
         let wanted = Set(queued.map { $0.key })
         let current = queued.map { job -> Pending in var j = job; j.epoch = epoch; return j }
         pending = current + pending.filter { !wanted.contains($0.key) && $0.epoch == epoch }.prefix(48)
+        // A half-made picture nobody is waiting for any more is dropped (each is a whole chunk's size).
+        if !partial.isEmpty {
+            let waiting = Set(pending.map { $0.key })
+            partial = partial.filter { waiting.contains($0.key) }
+        }
         drain()
     }
 
@@ -843,6 +933,7 @@ final class IslandRenderCache {
         images.removeAllObjects()
         held = [:]
         lastPlacePictures = [:]
+        lastPlaceBytes = 0
         bakedMode = nil
         groundSize = nil
         previousGroundSize = nil
