@@ -12,9 +12,8 @@ nonisolated enum LibraryStage: Int, CaseIterable, Comparable, Sendable {
 
     static func < (a: LibraryStage, b: LibraryStage) -> Bool { a.rawValue < b.rawValue }
 
-    /// Side of its square footprint, in tiles. The grand library is the biggest thing on the island
-    /// (the biggest Places are 6 × 6).
-    var size: Int { [2, 3, 4, 5, 6, 7][rawValue] }
+    /// Side of its square footprint, in tiles. The hut is the first stage.
+    var size: Int { [3, 4, 5, 6, 7, 8][rawValue] }
 
     /// How tall it stands, relative to the hut.
     var height: CGFloat { [1.0, 1.25, 1.45, 1.9, 2.5, 2.9][rawValue] }
@@ -134,7 +133,7 @@ nonisolated struct LibraryGrowth: Equatable, Sendable {
 nonisolated enum LibraryFootprint {
     /// The square for a stage, anchored at the hut (`hut` = the hut's top-left tile).
     static func rect(hutX: Int, hutY: Int, size: Int, shift: (dx: Int, dy: Int) = (0, 0)) -> (x: Int, y: Int, size: Int) {
-        (hutX + 2 - size + shift.dx, hutY + 2 - size + shift.dy, size)
+        (hutX + LibraryStage.hut.size - size + shift.dx, hutY + LibraryStage.hut.size - size + shift.dy, size)
     }
 
     /// The footprint for `stage`, avoiding `avoid` (tile squares, with a one-tile gap).
@@ -147,9 +146,9 @@ nonisolated enum LibraryFootprint {
             }
         }
         var size = stage.size
-        while size > 2 {
+        while size > LibraryStage.hut.size {
             // Try the natural spot first, then shifts that still cover the hut, nearest first.
-            let room = size - 2
+            let room = size - LibraryStage.hut.size
             var shifts: [(dx: Int, dy: Int)] = []
             for dy in 0...room { for dx in 0...room { shifts.append((dx, dy)) } }
             shifts.sort { ($0.dx + $0.dy, $0.dy) < ($1.dx + $1.dy, $1.dy) }
@@ -159,6 +158,6 @@ nonisolated enum LibraryFootprint {
             }
             size -= 1
         }
-        return (hutX, hutY, 2)
+        return (hutX, hutY, LibraryStage.hut.size)
     }
 }

@@ -83,11 +83,11 @@ struct HitTestingTests {
         let piece = Island.Item(kind: .piece(.soil), gx: 12.5, gy: 12.5, seed: 1,
                                 source: .place(book: "john", piece: 0),
                                 footprint: CGRect(x: 12.45, y: 12.45, width: 0.1, height: 0.1),
-                                span: 3)
-        let plot = Island.Plot(bookID: "john", x: 11, y: 11, size: 3)
+                                span: 5)
+        let plot = Island.Plot(bookID: "john", x: 11, y: 11, size: 5)
         #expect(IslandHitTester.hit(point: layout.point(12.1, 12.1), layout: layout,
                                     items: [piece], plots: [plot]) == 0)
-        #expect(IslandHitTester.hit(point: layout.point(10.5, 10.5), layout: layout,
+        #expect(IslandHitTester.hit(point: layout.point(9.5, 9.5), layout: layout,
                                     items: [piece], plots: [plot]) == nil)
     }
 

@@ -11,7 +11,7 @@ struct IslandPlacer {
     /// The starting square (2 × 2 tiles from the origin), where your character begins.
     static let start = (x: 0, y: 0, size: 2)
     /// The Library's default spot, beside the starting square: together they are the plaza.
-    static let library = (x: -3, y: -3, size: 2)
+    static let library = (x: -4, y: -4)
     static let forestSize = 5
 
     /// Tiles taken by Places, the plaza and bays (nothing else may be built on them).
@@ -49,7 +49,7 @@ struct IslandPlacer {
         // What the Library must grow around: the plaza, and everything you moved yourself
         // (with its bay), except anything sitting on the hut itself (that's a conflict instead).
         var avoid: [(x: Int, y: Int, size: Int)] = [(Self.start.x, Self.start.y, Self.start.size)]
-        let hutRect = (x: hut.0, y: hut.1, size: Self.library.size)
+        let hutRect = (x: hut.0, y: hut.1, size: LibraryStage.hut.size)
         for (key, p) in libraryAvoid ?? placements where key != IslandPlacement.libraryKey && p.moved {
             guard let size = Self.size(of: key) else { continue }
             let square = (x: p.x, y: p.y, size: size)
@@ -61,7 +61,7 @@ struct IslandPlacer {
                 }
             }
         }
-        libraryRect = library == .hut ? (hut.0, hut.1, Self.library.size)
+        libraryRect = library == .hut ? (hut.0, hut.1, LibraryStage.hut.size)
             : LibraryFootprint.place(hutX: hut.0, hutY: hut.1, stage: library, avoid: avoid)
         mark(Self.start.x, Self.start.y, Self.start.size)
         var reserved: [(key: String, x: Int, y: Int, size: Int, bay: [Island.Tile], side: Int?)] = [

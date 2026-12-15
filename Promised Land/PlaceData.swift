@@ -155,11 +155,8 @@ struct PlaceSpec: Equatable, ReviewableContent {
         self.reviewed = reviewed
     }
 
-    /// Side of the square footprint in tiles: longer books get more room.
-    var size: Int {
-        let n = BibleCatalog.book(id: bookID)?.chapterCount ?? 1
-        return n <= 4 ? 3 : n <= 13 ? 4 : n <= 36 ? 5 : 6
-    }
+    /// Side of the square footprint in tiles. Every book uses the same core size.
+    var size: Int { 5 }
 
     var produce: ProduceKind { style.produce }
     var isWaterside: Bool { style.isWaterside }

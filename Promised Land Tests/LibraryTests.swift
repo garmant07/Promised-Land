@@ -96,7 +96,7 @@ struct LibraryTests {
         #expect(!island.conflicts.contains("ruth"))
         // It still covers its hut.
         #expect(lib.x <= IslandPlacer.library.x && lib.y <= IslandPlacer.library.y)
-        #expect(lib.x + lib.size >= IslandPlacer.library.x + 2 && lib.y + lib.size >= IslandPlacer.library.y + 2)
+        #expect(lib.x + lib.size >= IslandPlacer.library.x + LibraryStage.hut.size && lib.y + lib.size >= IslandPlacer.library.y + LibraryStage.hut.size)
     }
 
     @Test("Auto-placed Places in its way are nudged outward; the rest stay put")
