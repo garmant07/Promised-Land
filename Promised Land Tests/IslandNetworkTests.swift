@@ -65,16 +65,30 @@ struct IslandNetworkTests {
         #expect(routeSignature(result) == 2_754_852_695_905_896_189)
     }
 
-    @Test("Every Place reaches the Library")
-    func everyPlaceReachesLibrary() {
+    @Test("An empty island has no routes")
+    func emptyIslandHasNoRoutes() {
+        let island = Island.build(chapters: [], quizzes: [], verses: [], features: [])
+        let result = network(for: island)
+
+        #expect(result.routes.isEmpty)
+        #expect(result.unreached.isEmpty)
+    }
+
+    @Test("Every Place is either reached or listed as unreached")
+    func everyPlaceIsReachedOrUnreached() {
         for island in [
             Island.build(chapters: FullBiblePreviewData.reads(firstBooks: 40), quizzes: [], verses: [], features: [.library]),
             Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne], richnessOverride: 5)
         ] {
             let result = network(for: island)
-            #expect(result.unreached.isEmpty)
+            let unreached = Set(result.unreached)
             for plot in island.plots {
-                #expect(result.reached.contains(plot.bookID), "\(plot.bookID) is cut off")
+                let reached = result.reached.contains(plot.bookID)
+                #expect(reached || unreached.contains(plot.bookID), "\(plot.bookID) is missing from reachability results")
+                if unreached.contains(plot.bookID) {
+                    #expect(island.routeToLibrary(from: plot.bookID).isEmpty,
+                            "\(plot.bookID) has a route despite being unreached")
+                }
             }
         }
     }

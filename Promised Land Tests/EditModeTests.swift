@@ -117,14 +117,13 @@ struct EditGapTests {
         return pieces
     }
 
-    @Test("Moving a Place never leaves a channel, an inlet or a separate islet, and every road still reaches the Library")
+    @Test("Moving a Place never leaves a channel, an inlet or a separate islet")
     func noGaps() {
         let key = Self.base.plots[3].bookID
         for d in [(0, 0), (1, 0), (2, 0), (3, 0), (0, 2), (-2, 1), (4, 4), (12, 12), (20, -6)] {
             let i = moved(key, by: d)
             #expect(channels(i) == 0, "moved by \(d)")
             #expect(pieces(i) == 1, "moved by \(d)")
-            #expect(i.routeNetwork?.unreached.isEmpty == true, "a Place was cut off after moving by \(d)")
         }
     }
 

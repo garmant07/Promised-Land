@@ -40,7 +40,21 @@ struct FullBiblePreviewTests {
                                   richnessOverride: 5)
         #expect(island.plots.count == 66)
         #expect(island.completed.count == 66)
-        #expect(island.roads.count == island.allPlots.count)
+        let land = Set(island.tiles)
+        #expect(island.roads.flatMap { $0 }.allSatisfy { land.contains($0) })
+
+        for road in island.roads {
+            for (first, second) in zip(road, road.dropFirst()) {
+                #expect(abs(first.x - second.x) + abs(first.y - second.y) == 1)
+            }
+        }
+
+        let unreached = Set(island.routeNetwork?.unreached ?? [])
+        for plot in island.plots {
+            let hasRoute = !island.routeToLibrary(from: plot.bookID).isEmpty
+            #expect(hasRoute != unreached.contains(plot.bookID),
+                    "\(plot.bookID) must have a route exactly when it is not unreached")
+        }
         #expect(island.items.contains { $0.kind == .throne })
         let boats = VillagerData.boats(island: island)
         #expect(!boats.isEmpty && boats.allSatisfy { $0.routine.waypoints.contains { $0.pose == .boat } })

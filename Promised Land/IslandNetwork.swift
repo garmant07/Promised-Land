@@ -32,6 +32,9 @@ enum IslandNetwork {
     static func build(plots: [Island.Plot], library: Island.Plot?, land: Set<Island.Tile>,
                       blocked: Set<Island.Tile>) -> Result {
         let allPlots = (library.map { [$0] } ?? []) + plots
+        guard !allPlots.isEmpty else {
+            return Result(routes: [], entries: [:], reached: [], unreached: [])
+        }
         let plotIDs = allPlots.map(\.bookID)
         let exceptionIDs = walkingExceptionPlotIDs.intersection(plotIDs)
 

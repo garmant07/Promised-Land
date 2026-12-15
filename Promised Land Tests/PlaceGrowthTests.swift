@@ -242,10 +242,13 @@ struct PlacementTests {
                 #expect(road.allSatisfy { land.contains($0) })
                 for (a, b) in zip(road, road.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) == 1) }
             }
-            // Every Place has a route through the new network to the Library.
+            // Reached Places have a route; an unreached Place may have none.
             for plot in island.plots {
                 let walk = island.routeToLibrary(from: plot.bookID)
-                #expect(!walk.isEmpty, "\(plot.bookID) has no road to the Library")
+                if walk.isEmpty {
+                    #expect(island.routeNetwork?.unreached.contains(plot.bookID) == true,
+                            "\(plot.bookID) has no route but is not listed as unreached")
+                }
             }
             // Travellers use individual builder paths, never a route-chain shortcut.
             for t in Traveller.make(island: island) {

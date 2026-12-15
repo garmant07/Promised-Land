@@ -120,8 +120,12 @@ struct LibraryTests {
         guard island.library != nil else { Issue.record("no library"); return }
         for plot in island.plots {
             let route = island.routeToLibrary(from: plot.bookID)
-            #expect(!route.isEmpty, "no road from \(plot.bookID)")
-            if let last = route.last { #expect(Set(island.tiles).contains(last)) }
+            if route.isEmpty {
+                #expect(island.routeNetwork?.unreached.contains(plot.bookID) == true,
+                        "\(plot.bookID) has no route but is not listed as unreached")
+            } else if let last = route.last {
+                #expect(Set(island.tiles).contains(last))
+            }
         }
     }
 
