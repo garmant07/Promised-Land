@@ -9,7 +9,18 @@ import SwiftUI
 /// plaza (the starting square and the Library), joined by dirt roads (see IslandPlacer).
 /// Everything is worked out from the reading history, so the island never changes on its own.
 struct Island: Equatable {
-    struct Tile: Hashable { let x: Int; let y: Int }
+    struct Tile: Hashable {
+        let x: Int
+        let y: Int
+        var colour: LandColour = .sand
+
+        static func == (lhs: Tile, rhs: Tile) -> Bool { lhs.x == rhs.x && lhs.y == rhs.y }
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(x)
+            hasher.combine(y)
+        }
+    }
 
     enum Kind: Hashable {
         /// One growth piece of a book's Place.
@@ -198,6 +209,7 @@ struct Island: Equatable {
                       journalNotes: Int = 0,
                       libraryAvoid: [String: IslandPlacement]? = nil) -> Island {
         var hasher = Hasher()
+        hasher.combine(LandColourRules.version)
         for r in chapters { hasher.combine(r.book); hasher.combine(r.chapter); hasher.combine(r.date) }
         hasher.combine(-2)
         for q in quizzes { hasher.combine(q.book); hasher.combine(q.date) }
@@ -332,6 +344,43 @@ struct Island: Equatable {
         }
         let tiles = placer.tiles(features: features)
         let land = Set(tiles)
+        func coreCells(_ plot: Island.Plot) -> Set<Tile> {
+            Set((plot.y..<(plot.y + plot.size)).flatMap { y in
+                (plot.x..<(plot.x + plot.size)).map { x in Tile(x: x, y: y) }
+            })
+        }
+        func skirtCells(_ plot: Island.Plot) -> Set<Tile> {
+            let expanded = Set((plot.y - 1...plot.y + plot.size).flatMap { y in
+                (plot.x - 1...plot.x + plot.size).map { x in Tile(x: x, y: y) }
+            })
+            return expanded.subtracting(coreCells(plot))
+        }
+        var grassCells = Set((IslandPlacer.start.y..<(IslandPlacer.start.y + IslandPlacer.start.size)).flatMap { y in
+            (IslandPlacer.start.x..<(IslandPlacer.start.x + IslandPlacer.start.size)).map { Tile(x: $0, y: y) }
+        })
+        var sandCells: Set<Tile> = []
+        var grassSkirt: Set<Tile> = []
+        var sandSkirt: Set<Tile> = []
+        for plot in plots {
+            if PlaceData.spec(for: plot.bookID).biome == .grass {
+                grassCells.formUnion(coreCells(plot))
+                grassSkirt.formUnion(skirtCells(plot))
+            } else {
+                sandCells.formUnion(coreCells(plot))
+                sandSkirt.formUnion(skirtCells(plot))
+            }
+        }
+        if let library {
+            grassCells.formUnion(coreCells(library))
+            grassSkirt.formUnion(skirtCells(library))
+        }
+        let resolvedColours = LandColourRules.resolve(land: land, grass: grassCells, sand: sandCells,
+                                                       grassSkirt: grassSkirt, sandSkirt: sandSkirt)
+        let colouredTiles = tiles.map { tile -> Tile in
+            var tile = tile
+            tile.colour = resolvedColours[tile] ?? .sand
+            return tile
+        }
         let network = IslandRoads.network(plots: plots + (forestPlot.map { [$0] } ?? []), library: library, land: land,
                                           blocked: placer.blocked)
         let roads = network.roads
@@ -343,7 +392,7 @@ struct Island: Equatable {
             items.append(Item(kind: .extra(extra.kind), gx: extra.x, gy: extra.y, seed: hash(extra.id), source: .extra(extra.id),
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
-        var island = Island(tiles: tiles, items: items, plots: plots, water: placer.water, library: library, forest: forestPlot,
+        var island = Island(tiles: colouredTiles, items: items, plots: plots, water: placer.water, library: library, forest: forestPlot,
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
@@ -363,7 +412,19 @@ struct Island: Equatable {
         var water: Set<Tile> = []
         for ty in -1...spec.size { for tx in -1...spec.size { tiles.append(Tile(x: tx, y: ty)) } }
         if spec.isWaterside { for t in IslandPlacer.bay(x: 0, y: 0, size: spec.size, side: 1) { water.insert(t) } }
-        return Island(tiles: tiles, items: items, plots: [plot], water: water, growth: [bookID: growth])
+        let land = Set(tiles)
+        let core = Set((0..<spec.size).flatMap { y in (0..<spec.size).map { x in Tile(x: x, y: y) } })
+        let skirt = land.subtracting(core)
+        let colours = LandColourRules.resolve(land: land, grass: spec.biome == .grass ? core : [],
+                                               sand: spec.biome == .sand ? core : [],
+                                               grassSkirt: spec.biome == .grass ? skirt : [],
+                                               sandSkirt: spec.biome == .sand ? skirt : [])
+        let colouredTiles = tiles.map { tile -> Tile in
+            var tile = tile
+            tile.colour = colours[tile] ?? .sand
+            return tile
+        }
+        return Island(tiles: colouredTiles, items: items, plots: [plot], water: water, growth: [bookID: growth])
     }
 
     /// Where a piece stands, as a grid point in the fixed footprint orientation.

@@ -51,9 +51,9 @@ final class IslandRenderCache {
                                  stage: Int?) -> NSString {
         if let scene = SceneSystem.layout(for: plot.bookID), let stage {
             let bucket = Int(Self.sizeBucket(scale) * 1000)
-            return "scene|\(plot.bookID)|\(scene.identity)|stage:\(stage)|bucket:\(bucket)" as NSString
+            return "scene|\(LandColourRules.version)|\(plot.bookID)|\(scene.identity)|stage:\(stage)|bucket:\(bucket)" as NSString
         }
-        return "p\(island.signature)|\(plot.bookID)|\(content)|stage:all|\(Int(scale * 100))" as NSString
+        return "p\(LandColourRules.version)|\(island.signature)|\(plot.bookID)|\(content)|stage:all|\(Int(scale * 100))" as NSString
     }
 
     #if DEBUG
@@ -184,6 +184,7 @@ final class IslandRenderCache {
     func groundSignature(_ island: Island) -> Int {
         if let known = groundSignatures[island.signature], island.signature != 0 { return known }
         var h = Hasher()
+        h.combine(LandColourRules.version)
         h.combine(island.tiles.count)
         for t in island.tiles { h.combine(t.x); h.combine(t.y) }
         for road in island.roads { h.combine(road.count); for t in road { h.combine(t.x); h.combine(t.y) } }
@@ -244,8 +245,8 @@ final class IslandRenderCache {
         let baked = bakedOverride ?? (bake && lb.lodU < IslandLOD.middleShow && overrides.isEmpty && hidden.isEmpty)
         // Plain ground depends only on the land: a building growing never re-bakes it. Far out,
         // the still things are baked in too, so those chunks follow the whole island.
-        let landKey = baked ? "b\(island.signature)" : "l\(groundSignature(island))"
-        let groundKey = "\(landKey)|\(Int(lb.scale * 100))|\(Int(size.width))x\(Int(size.height))"
+        let landKey = baked ? "b\(LandColourRules.version)|\(island.signature)" : "l\(LandColourRules.version)|\(groundSignature(island))"
+        let groundKey = "\(LandColourRules.version)|\(landKey)|\(Int(lb.scale * 100))|\(Int(size.width))x\(Int(size.height))"
         // The ground's extent only changes with the island, zoom bucket and size: worked out once.
         let bounds: CGRect
         if let known = groundExtents[groundKey] { bounds = known } else {
@@ -903,6 +904,7 @@ final class IslandRenderCache {
     func cacheKeyForTesting(_ item: Island.Item, layout: IslandLayout) -> String {
         let ub = Self.sizeBucket(layout.u)
         var h = Hasher()
+        h.combine(LandColourRules.version)
         h.combine(item.kind); h.combine(item.growth); h.combine(item.level); h.combine(item.facing)
         h.combine(item.seed); h.combine(item.progress); h.combine(item.total); h.combine(item.libraryTouches); h.combine(item.span)
         h.combine(item.cap); h.combine(item.source.bookID)
@@ -978,7 +980,7 @@ final class IslandRenderCache {
         let plots = Dictionary(island.allPlots.map { ($0.bookID, $0) }, uniquingKeysWith: { a, _ in a })
         for item in island.items {
             guard let key = item.plotKey, let plot = plots[key] else { continue }
-            var h = hashers[key] ?? { var h = Hasher(); h.combine(key); h.combine(plot.size); h.combine(plot.bay); return h }()
+            var h = hashers[key] ?? { var h = Hasher(); h.combine(LandColourRules.version); h.combine(key); h.combine(plot.size); h.combine(plot.bay); return h }()
             h.combine(item.kind)
             h.combine(Int(((item.gx - CGFloat(plot.x)) * 1000).rounded()))
             h.combine(Int(((item.gy - CGFloat(plot.y)) * 1000).rounded()))
