@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · Appearance · Night</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{cursor:pointer}
+a{color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #211710; color: #F1E3CC; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="display: flex; align-items: center; padding: 54px 16px 0; gap: 12px">
+<button aria-label="Back to Settings" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #3A2A1F; color: #F1E3CC; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h1 style="margin: 0; font-size: 22px; font-weight: 800">Appearance</h1>
+</div>
+<div style="padding: 26px 20px 0">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #BFA88E; margin: 0 4px 12px">THEME</div>
+<div role="radiogroup" aria-label="Theme" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px">
+<button aria-pressed="{{o_match.pressed}}" onClick="{{o_match.tap}}" style="border: 0; padding: 0; background: transparent; color: #F1E3CC; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<span style="display: block; height: 96px; border-radius: 16px; overflow: hidden; box-shadow: {{o_match.ring}}; position: relative"><svg width="100%" height="100%" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true" style="display: block"><rect width="150" height="96" fill="#F7EEDD"></rect><path d="M150 0 L150 96 L0 96 Z" fill="#211710"></path><text x="14" y="34" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#A84A28">Aa</text><text x="104" y="82" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#EBA07D">Aa</text><circle cx="124" cy="26" r="9" fill="none" stroke="#F1E3CC" stroke-width="2"></circle><path d="M124 17a9 9 0 0 0 0 18z" fill="#F1E3CC"></path></svg><span style="position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 12px; background: #EBA07D; color: #211710; display: {{o_match.check}}; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></span>
+<span style="font-size: 15px; font-weight: 800">Match iPhone</span><span style="font-size: 12px; line-height: 1.35; color: #BFA88E; margin-top: -4px">Cream by day, Night when your iPhone is dark</span>
+</button><button aria-pressed="{{o_cream.pressed}}" onClick="{{o_cream.tap}}" style="border: 0; padding: 0; background: transparent; color: #F1E3CC; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<span style="display: block; height: 96px; border-radius: 16px; overflow: hidden; box-shadow: {{o_cream.ring}}; position: relative"><svg width="100%" height="100%" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true" style="display: block"><rect width="150" height="96" fill="#F7EEDD"></rect><text x="14" y="34" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#A84A28">Aa</text><rect x="14" y="50" width="110" height="6" rx="3" fill="#3B2417" opacity="0.8"></rect><rect x="14" y="64" width="90" height="6" rx="3" fill="#3B2417" opacity="0.8"></rect><rect x="14" y="78" width="100" height="6" rx="3" fill="#3B2417" opacity="0.5"></rect></svg><span style="position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 12px; background: #EBA07D; color: #211710; display: {{o_cream.check}}; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></span>
+<span style="font-size: 15px; font-weight: 800">Cream</span>
+</button><button aria-pressed="{{o_clay.pressed}}" onClick="{{o_clay.tap}}" style="border: 0; padding: 0; background: transparent; color: #F1E3CC; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<span style="display: block; height: 96px; border-radius: 16px; overflow: hidden; box-shadow: {{o_clay.ring}}; position: relative"><svg width="100%" height="100%" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true" style="display: block"><rect width="150" height="96" fill="#8C5847"></rect><text x="14" y="34" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#FFDDC9">Aa</text><rect x="14" y="50" width="110" height="6" rx="3" fill="#FBEFE2" opacity="0.8"></rect><rect x="14" y="64" width="90" height="6" rx="3" fill="#FBEFE2" opacity="0.8"></rect><rect x="14" y="78" width="100" height="6" rx="3" fill="#FBEFE2" opacity="0.5"></rect></svg><span style="position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 12px; background: #EBA07D; color: #211710; display: {{o_clay.check}}; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></span>
+<span style="font-size: 15px; font-weight: 800">Clay</span>
+</button><button aria-pressed="{{o_night.pressed}}" onClick="{{o_night.tap}}" style="border: 0; padding: 0; background: transparent; color: #F1E3CC; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<span style="display: block; height: 96px; border-radius: 16px; overflow: hidden; box-shadow: {{o_night.ring}}; position: relative"><svg width="100%" height="100%" viewBox="0 0 150 96" preserveAspectRatio="none" aria-hidden="true" style="display: block"><rect width="150" height="96" fill="#211710"></rect><text x="14" y="34" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#EBA07D">Aa</text><rect x="14" y="50" width="110" height="6" rx="3" fill="#F1E3CC" opacity="0.8"></rect><rect x="14" y="64" width="90" height="6" rx="3" fill="#F1E3CC" opacity="0.8"></rect><rect x="14" y="78" width="100" height="6" rx="3" fill="#F1E3CC" opacity="0.5"></rect></svg><span style="position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 12px; background: #EBA07D; color: #211710; display: {{o_night.check}}; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></span>
+<span style="font-size: 15px; font-weight: 800">Night</span>
+</button>
+</div>
+<p style="margin: 16px 4px 0; font-size: 13px; line-height: 1.45; color: #BFA88E">Your theme colours the whole app. On the island, only the bars change; the island stays as it is.</p>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #BFA88E; margin: 26px 4px 12px">FEEL</div>
+<div style="border-radius: 20px; background: #2E2118; padding: 14px 16px; display: flex; align-items: center; gap: 14px">
+<div style="flex: 1"><div style="font-size: 16px; font-weight: 600">Haptics</div><div style="font-size: 13px; line-height: 1.4; color: #BFA88E; margin-top: 2px">Small taps when you select, save and finish</div></div>
+<button role="switch" aria-checked="{{haptics.on}}" aria-label="Haptics" onClick="{{haptics.tap}}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{haptics.bg}}; display: flex; justify-content: {{haptics.side}}"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const sel = st.sel || 'night';
+const hap = st.hap === undefined ? true : st.hap;
+const o = (id) => ({ pressed: sel === id ? 'true' : 'false', check: sel === id ? 'flex' : 'none', ring: sel === id ? '0 0 0 3px #EBA07D' : 'inset 0 0 0 1px #4A3628', tap: () => this.setState({ sel: id }) });
+return { o_match: o('match'), o_cream: o('cream'), o_clay: o('clay'), o_night: o('night'),
+ haptics: { on: hap ? 'true' : 'false', bg: hap ? '#6E9A4A' : '#4A3628', side: hap ? 'flex-end' : 'flex-start', tap: () => this.setState({ hap: !hap }) } };
+}
+}
+</script>
+</body>
+</html>
