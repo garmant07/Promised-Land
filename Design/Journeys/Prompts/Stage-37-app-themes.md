@@ -143,3 +143,12 @@ Move every entry that isn't (a) or (b) to the resolved theme's tokens, using thi
 Then report as `AGENTS.md` §9 describes: what changed in each checkpoint, files touched, test results, screenshots,
 the list of (b) items for Rome to decide, anything left, and a suggested commit message
 (`Themes: Cream, Clay, Night and Match iPhone on every screen; character presets match the new art`). Don't commit.
+
+---
+
+## Clarifications (15 Dec, Rome)
+1. **ThemePicker tiles:** the `source/ThemePicker*.dc.html` files are the reference. Use their tile details
+   ("Aa" lettering and sample lines) in every theme. The Clay and Night PNGs are missing them by mistake.
+2. **Selected MainBar item:** the IslandNav mockups only show the bar with nothing selected. When a sheet is open
+   and its item is selected, use a `theme.text` fill with `theme.onText` icon and label, keeping today's shape
+   (18 pt rounded rectangle). Unselected items have no fill and use `theme.text`.
