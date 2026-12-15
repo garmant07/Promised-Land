@@ -46,8 +46,7 @@ struct ChapterUnavailableView<Actions: View>: View {
     let error: BibleError
     var retry: () -> Void
     @ViewBuilder var actions: () -> Actions
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         ScrollView {

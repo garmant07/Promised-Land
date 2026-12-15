@@ -53,6 +53,7 @@ enum ActiveSheet: Identifiable, Equatable {
 /// The main screen: your island, always full screen, with a small status in the corner and a
 /// floating bar for Read, Journeys, Friends and Profile. Features unlock as buildings on the island.
 struct HomeView: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.isWideWindow) private var isWideWindow
     @CurrentAvatar private var avatar: Avatar
     @ProgressQuery private var progress: GameProgress
@@ -517,23 +518,23 @@ struct HomeView: View {
             HStack(spacing: 6) {
                 Label("\(progress.streak)", systemImage: "flame.fill")
                     .accessibilityLabel("Reading streak: \(progress.streak) \(progress.streak == 1 ? "day" : "days")")
-                Text("·").foregroundStyle(Color.secondaryText.opacity(0.5))
+                Text("·").foregroundStyle(theme.text.opacity(0.5))
                 Label("\(progress.startedCount)", systemImage: "mappin.and.ellipse")
                     .accessibilityLabel("\(progress.startedCount) \(progress.startedCount == 1 ? "place" : "places") begun")
             }
             .font(.footnote.weight(.semibold).monospacedDigit())
-            .foregroundStyle(Color.secondaryText)
+            .foregroundStyle(theme.text)
             .labelStyle(CompactLabelStyle())
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(Color.card.opacity(0.85), in: Capsule())
+            .modifier(IslandBarGlass(shape: Capsule()))
             if let toast {
                 Label(toast, systemImage: "basket.fill")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color.olive)
+                    .foregroundStyle(theme.text)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
-                    .background(Color.card.opacity(0.85), in: Capsule())
+                    .modifier(IslandBarGlass(shape: Capsule()))
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -1073,7 +1074,7 @@ private struct EditChipStyle: ButtonStyle {
 private struct CompactLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 4) {
-            configuration.icon.foregroundStyle(Color.terracotta)
+            configuration.icon
             configuration.title
         }
     }
@@ -1083,6 +1084,7 @@ private struct CompactLabelStyle: LabelStyle {
 
 /// The floating bar: Read, Journeys, Friends, Profile.
 struct MainBar: View {
+    @Environment(\.appTheme) private var theme
     let active: ActiveSheet?
     var open: (ActiveSheet) -> Void
 
@@ -1106,9 +1108,9 @@ struct MainBar: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                     }
-                    .foregroundStyle(selected ? Color.onPrimary : Color.primaryBrown)
+                    .foregroundStyle(selected ? theme.onText : theme.text)
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .background(selected ? Color.primaryBrown : Color.clear,
+                    .background(selected ? theme.text : Color.clear,
                                 in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
@@ -1120,8 +1122,7 @@ struct MainBar: View {
         // Like the system tab bar, the bar stops growing at a large size so a label never breaks mid-word.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(6)
-        .background(Color.cream.opacity(0.96), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .shadow(color: Color.primaryBrown.opacity(0.14), radius: 14, y: 4)
+        .modifier(IslandBarGlass(shape: RoundedRectangle(cornerRadius: 26, style: .continuous)))
     }
 }
 
@@ -1250,5 +1251,37 @@ struct RevealCaption: View {
         .background(Color.cream.opacity(0.97), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .shadow(color: Color.primaryBrown.opacity(0.16), radius: 12, y: 4)
         .accessibilityElement(children: .combine)
+    }
+}
+
+
+/// Only the island's controls wear this glass; the world beneath them keeps its own palette.
+private struct IslandBarGlass<S: InsettableShape>: ViewModifier {
+    let shape: S
+    @Environment(\.appTheme) private var theme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    private var opacity: Double {
+        switch theme { case .cream: 0.66; case .clay: 0.70; case .night: 0.72 }
+    }
+
+    private var edge: Color {
+        switch theme {
+        case .cream: .white.opacity(0.70)
+        case .clay: theme.accent.opacity(0.35)
+        case .night: theme.text.opacity(0.16)
+        }
+    }
+
+    func body(content: Content) -> some View {
+        Group {
+            if reduceTransparency {
+                content.background(theme.card, in: shape)
+            } else {
+                content.glassEffect(.regular.tint(theme.card.opacity(opacity)), in: shape)
+            }
+        }
+        .overlay { shape.strokeBorder(edge, lineWidth: 1) }
+        .shadow(color: Color(hex: "28140A").opacity(0.20), radius: 14, y: 10)
     }
 }

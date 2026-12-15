@@ -111,9 +111,8 @@ struct CharacterUnlockView: View {
     @State private var appeared = Date.now
     @State private var revealed = false
 
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var showsLook = false
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         ZStack {

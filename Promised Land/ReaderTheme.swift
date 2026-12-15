@@ -1,6 +1,33 @@
 import SwiftUI
 import UIKit
 
+enum AppThemeChoice: String, CaseIterable, Identifiable {
+    case system, cream, clay, night
+
+    var id: String { rawValue }
+    var title: String { self == .system ? "Match iPhone" : rawValue.capitalized }
+
+    func resolved(for style: UIUserInterfaceStyle) -> ReaderTheme {
+        switch self {
+        case .system: style == .dark ? .night : .cream
+        case .cream: .cream
+        case .clay: .clay
+        case .night: .night
+        }
+    }
+
+    /// A missing key distinguishes an existing Cream user from a new installation.
+    static func initializeDefault(in defaults: UserDefaults = .standard) {
+        guard defaults.object(forKey: ReaderSettings.theme) == nil else { return }
+        defaults.set(defaults.bool(forKey: StorageKeys.hasOnboarded) ? cream.rawValue : system.rawValue,
+                     forKey: ReaderSettings.theme)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var appTheme: ReaderTheme = .cream
+}
+
 enum ReaderTheme: String, CaseIterable, Identifiable {
     case cream
     case clay
@@ -63,14 +90,14 @@ enum ReaderTheme: String, CaseIterable, Identifiable {
     static let bookMarkerHex = "E7B9A3"
 }
 
-/// The app root's colour scheme follows the stored theme (the one Aa and the Library theme button
-/// write), so the status bar has dark icons on Cream and light icons on Clay and Night on every screen.
-/// Applied once at the app root and on stacks and sheets that carry their own scheme.
+/// Uses the app root's resolved theme, so Match iPhone also reaches sheets and system controls.
+/// The status bar has dark icons on Cream and light icons on Clay and Night; the island keeps its sky rule.
+/// Applied at the app root and on stacks and sheets that carry their own scheme.
 struct ReaderAppearanceScheme: ViewModifier {
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
+    @Environment(\.appTheme) private var theme
     func body(content: Content) -> some View {
         content.preferredColorScheme(IslandSkyStatusBar.scheme(
-            showingIsland: IslandSkyState.shared.showingIsland, theme: ReaderTheme(rawValue: themeRaw) ?? .cream))
+            showingIsland: IslandSkyState.shared.showingIsland, theme: theme))
     }
 }
 

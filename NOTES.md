@@ -2345,6 +2345,94 @@ runs (and the 4g build has the preload problem above), so both are measured agai
 - Added `-memoryWarningEvery N` (DEBUG only): posts the system memory-warning notification every N
   seconds, as Xcode's Simulate Memory Warning does. It is a permanent DEBUG tool, not for removal.
 
+## Stage 37 — Checkpoint A (15 Dec 2026, uncommitted)
+
+- **One shared choice.** `AppThemeChoice` keeps `reader.theme` and adds `system` alongside
+  `cream`, `clay` and `night`. `MyApp` initializes a missing key before the first screen:
+  onboarded users get Cream, new users get Match iPhone, and an existing choice is retained.
+  Each window resolves the choice once and supplies `EnvironmentValues.appTheme`. The reader,
+  Library, reading questions, book openings and character welcome now consume that value;
+  only controls that write the choice retain their theme storage binding. New screens use
+  the theme tokens from the start. The remaining screen conversion is Checkpoint B.
+- **The system appearance trap.** On the iPhone 17 Simulator, with the system in Light and
+  the app in Clay, both scene and window reported Dark while the screen still reported Light.
+  `preferredColorScheme` therefore makes scene traits unsuitable too. The root reads
+  `view.window.windowScene.screen.traitCollection`, independently for each window. It refreshes
+  on that scene's activation and checks once a second only while Match iPhone is selected in
+  an active foreground window, because UIScreen offers no public appearance-change registration.
+  Fixed choices and inactive windows do not run that task. Content waits for the initial reading
+  of the system appearance. Temporary diagnostic logging was removed.
+- **Controls.** Settings opens Appearance, with the four source-defined tiles, the split Aa
+  preview and the exact explanatory copy. There is no Haptics row. Both Aa panels offer the
+  same four choices; their existing phone and iPad tile heights are preserved. The Library
+  button still advances the resolved Cream → Clay → Night cycle, leaving Match iPhone on
+  the first tap. The existing Cream/Clay/Night status-bar rule and the island's sky rule remain.
+- **Island bars only.** The status chip, toast and MainBar use system glass tinted with the
+  theme card at 0.66 / 0.70 / 0.72, source-defined light edges and shadow. Reduce Transparency
+  uses a solid card instead. Unselected labels use theme text; the selected item uses theme
+  text as fill and onText for its label and icon, as Rome clarified. No renderer, sky, sea,
+  ground, Place or sprite drawing code changed, and no palette tokens were added. Final
+  screenshot review also removed CompactLabelStyle's old terracotta override, so status
+  icons inherit the same theme text colour as their counts.
+- **Character presets.** Added `lighterTan` (#DBA67E) between warm and tan, and `black`
+  (#2E2420) first among hair colours. All original raw values remain. The 13 presets change
+  only skin and hair colour per D11; their other parts stay unchanged. Old JSON avatars retain
+  their choices. The older hex-colour migration keeps its original nearest-colour palette,
+  excluding the new swatches, so even players without saved AvatarConfig JSON keep their look.
+  Tests cover both old-avatar paths, the resolver, defaults and all 13 presets.
+- **Build and tests.** Final Xcode Build Project passed on Stage35 SE with no reported errors
+  (log `BuildProject-Log-20261215-140723.txt`). The full suite ran 569 tests: 568 passed,
+  one failed, none skipped or unrun. The only failure is the expected
+  `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed / 518 fallbacks, expected
+  9,416 / 96). All five new tests passed. Result:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/1F7C2338-B916-4476-BECB-3DF4A0832C6C/RunAllTests/Test-Promised Land-2026.12.15_14-07-27--0800.xcresult`.
+  A separate Release Simulator build was attempted with the same project settings, but the
+  shell sandbox blocked CoreSimulator and Swift macro execution (`sandbox_apply: Operation
+  not permitted`, followed by malformed macro-plugin responses). That build was interrupted;
+  Release compilation and Release UI behaviour remain unverified. Log: `/tmp/stage37-A-release.log`.
+- **Simulator checks.** iPhone 17 / iOS 27.2 Debug: Appearance and island captures in
+  Cream, Clay, Night and Match iPhone in system Light and Dark. Returning from Simulator
+  Settings updated the still-running app both ways, including the open Appearance page and
+  the island. All split Aa details are visible in the refreshed captures, and the actual
+  accessibility button names are Match iPhone / Cream / Clay / Night. Phone Aa fixed choices
+  update live. SE / iOS 27.2 Debug (375 pt): all four Aa choices fit at default and the maximum
+  accessibility text size; lighter tan appears between warm and tan, Black is the first hair
+  swatch and the player's Brown remains selected. Reduce Transparency was checked on: the
+  chip and MainBar use solid card fills. Text size and transparency were restored afterward.
+  iPad mini / iOS 27.2 Debug: all four 72.5 × 64 pt Aa tiles fit the existing 360 pt popover;
+  Match iPhone resolves Cream in system Light, and the first Library cycle changes it to Clay.
+  Reopening Aa confirms fixed Clay selected and Match iPhone off. Screenshots:
+  `/tmp/stage37-checkpoint-a/{iphone17,se,ipad}/`.
+  The iPhone 17 island matrix was refreshed after the status-icon fix, using the same existing
+  DEBUG camera arguments (`-islandZoom 1 -islandPan 0,0`, default turn) for all five captures.
+  These final comparison captures used relaunches; the live system-switch checks above did not.
+  The sky still has dark
+  status-bar icons, including with Match iPhone in system Dark. Native reset confirmations
+  were opened and canceled: light in Cream, dark in Clay/Night. No reset was performed.
+  All interaction sessions were closed and Xcode's original Stage35 SE destination restored.
+- **Image comparison limits.** The world remains animated in the screenshots (waves and
+  figures move), so the captures do not establish whole-image pixel equality. No physical
+  device, simultaneous iPad windows or scheduled system change while continuously foreground
+  has been checked. The once-per-second foreground path is implemented; the observed live
+  system checks used Settings and return, without relaunching the app.
+  The toast was not triggered (no waiting baskets on the iPhone 17 fixture); its foreground
+  and shared glass modifier were checked in code. The selected MainBar item is covered by
+  the presented sheet, so its specified text/onText styling was checked in code. Other native
+  menus were not exercised; the full inventory pass is deferred to B/C.
+- **NOTICED BUT NOT FIXED.** At maximum accessibility text size on SE, the existing avatar
+  introduction clips its title/subtitle and Female label; the editor's Female label wraps.
+  These screens were not changed in A. The new swatch rows were checked at the default size.
+  The known question-corpus test failure remains. The wider screen/theme accessibility pass
+  and the existing screen conversion belong to B/C.
+- **Scope.** Checkpoints B and C have not started. No SwiftData schema, reading history,
+  reading gate, signing, keys or reviewable content changed. No REVIEW.md or removal-list
+  additions, and no new DEBUG tools. Nothing has been committed.
+- **Files.** `ReaderTheme.swift`, `MyApp.swift`, `SettingsView.swift`, `SettingsExtras.swift`,
+  `ReaderPopovers.swift`, `HomeView.swift`, `AvatarParts.swift`; environment consumers in
+  `Bible/BibleViews.swift`, `BookOpeningPage.swift`, `ContinuousReaderView.swift`,
+  `IslandCharacters.swift`, `LibraryHubView.swift`, `ReadingQuestionView.swift`, `ReadingViews.swift`;
+  new `Promised Land Tests/AppThemeChoiceTests.swift`, and this note.
+
 ## Permanent DEBUG tools
 
 - `-memoryWarningEvery N` posts a simulated memory warning every N seconds (see the cache follow-up above).

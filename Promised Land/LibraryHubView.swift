@@ -26,7 +26,7 @@ struct LibraryHubView: View {
     private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
     private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
     private var translation = TranslationChoice()
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     init(onClose: @escaping () -> Void, onFocusPlace: @escaping (String) -> Void = { _ in }, startAt: ChapterRef? = nil) {
         self.onClose = onClose
@@ -321,8 +321,7 @@ struct BookSpine: View {
     @Environment(\.isWideWindow) private var isWide
     @ScaledMetric(relativeTo: .caption) private var scaledNameSize: CGFloat = 14
     @ScaledMetric(relativeTo: .caption2) private var scaledCountSize: CGFloat = 11
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     static let nameInk = Color(hex: "3B2417")
 
@@ -395,8 +394,7 @@ private struct RoomObject: View {
     let detail: String
     let symbol: String
     let color: Color
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {

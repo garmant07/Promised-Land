@@ -11,7 +11,6 @@ struct BookOpeningPage: View {
     @Environment(\.windowSize) private var windowSize
     private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
     private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     private var translation = TranslationChoice()
     @Query(filter: #Predicate<ChapterRead> { $0.checked }) private var checkedReads: [ChapterRead]
     @State private var chapterSheet: ChapterRef?
@@ -19,7 +18,7 @@ struct BookOpeningPage: View {
     @State private var selectedRoute: ReaderRoute?
     @State private var quote: KeyVerseQuote?
 
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
     private var overview: BookOverview? { BookOverviewStore.overview(for: book.id) }
     private var readChapters: Set<Int> {
         Set(book.chapterNumbers.filter { progress.isRead(book.id, chapter: $0) })

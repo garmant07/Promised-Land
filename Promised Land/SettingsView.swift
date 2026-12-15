@@ -36,6 +36,12 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    NavigationLink { AppAppearanceView() } label: {
+                        Label("Appearance", systemImage: "circle.lefthalf.filled")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(SoftButtonStyle())
+
                     section("Your journey") {
                         if !playerName.isEmpty {
                             Text(playerName)

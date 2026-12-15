@@ -185,8 +185,7 @@ struct ChapterReaderView: View {
         }
     }
 
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 }
 
 private struct ChapterReaderContent: View {
@@ -257,8 +256,7 @@ private struct ChapterReaderContent: View {
         _bookReads = Query(filter: #Predicate<ChapterRead> { $0.bookID == id })
     }
 
-    @AppStorage(ReaderSettings.theme) private var readerThemeRaw = ReaderTheme.cream.rawValue
-    private var readerTheme: ReaderTheme { ReaderTheme(rawValue: readerThemeRaw) ?? .cream }
+    @Environment(\.appTheme) private var readerTheme
     private var usesReaderPage: Bool { if case .ownBible = loader.state { false } else { true } }
 
     private var isRead: Bool { !reads.isEmpty }

@@ -22,12 +22,13 @@ extension AvatarOption {
 }
 
 nonisolated enum SkinTone: String, AvatarSwatch {
-    case porcelain, light, warm, tan, brown, deep
+    case porcelain, light, warm, lighterTan, tan, brown, deep
     var hex: String {
         switch self {
         case .porcelain: "#F8E0C8"
         case .light: "#F4CDA8"
         case .warm: "#EDBB92"
+        case .lighterTan: "#DBA67E"
         case .tan: "#CF9670"
         case .brown: "#9C6847"
         case .deep: "#6E4630"
@@ -40,9 +41,10 @@ nonisolated enum HairStyle: String, AvatarOption {
 }
 
 nonisolated enum HairColour: String, AvatarSwatch {
-    case darkBrown, brown, auburn, lightBrown, grey, white
+    case black, darkBrown, brown, auburn, lightBrown, grey, white
     var hex: String {
         switch self {
+        case .black: "#2E2420"
         case .darkBrown: "#4A3326"
         case .brown: "#6E4A33"
         case .auburn: "#9A5536"
@@ -186,46 +188,46 @@ enum AvatarPresets {
         a.cloak = .none; a.head = .none; a.sash = .none; a.item = .none; a.beard = .none
         switch id {
         case "jesus":
-            a.skin = .warm; a.hair = .longWavy; a.hairColour = .auburn; a.beard = .full
+            a.skin = .tan; a.hair = .longWavy; a.hairColour = .black; a.beard = .full
             a.robe = .longRobe; a.robeColour = .cream; a.sash = .redSash
         case "mary":
-            a.skin = .light; a.hair = .longStraight; a.hairColour = .brown; a.head = .veil; a.headColour = .cream
+            a.skin = .lighterTan; a.hair = .longStraight; a.hairColour = .black; a.head = .veil; a.headColour = .cream
             a.robe = .longRobe; a.robeColour = .skyBlue
         case "david":
-            a.skin = .warm; a.hair = .shortCurly; a.hairColour = .auburn; a.head = .headband; a.headColour = .ochre
+            a.skin = .tan; a.hair = .shortCurly; a.hairColour = .auburn; a.head = .headband; a.headColour = .ochre
             a.robe = .kneeTunic; a.robeColour = .cream; a.cloak = .shoulderCloak; a.cloakColour = .sage
             a.sash = .brownBelt; a.item = .shepherdsCrook
         case "abraham":
-            a.skin = .warm; a.hair = .longStraight; a.hairColour = .white; a.beard = .longFlowing
+            a.skin = .tan; a.hair = .longStraight; a.hairColour = .white; a.beard = .longFlowing
             a.head = .headdress; a.headColour = .cream; a.robe = .longRobe; a.robeColour = .cream
             a.cloak = .coat; a.cloakColour = .ochre; a.item = .staff
         case "sarah":
-            a.skin = .light; a.hair = .longStraight; a.hairColour = .lightBrown; a.head = .veilWithWrap; a.headColour = .rose
+            a.skin = .lighterTan; a.hair = .longStraight; a.hairColour = .black; a.head = .veilWithWrap; a.headColour = .rose
             a.robe = .longRobe; a.robeColour = .rose; a.sash = .brownBelt
         case "ruth":
-            a.skin = .light; a.hair = .longStraight; a.hairColour = .brown; a.head = .veil; a.headColour = .cream
+            a.skin = .lighterTan; a.hair = .longStraight; a.hairColour = .black; a.head = .veil; a.headColour = .cream
             a.robe = .robeWithPanel; a.robeColour = .sage; a.item = .wheatBundle
         case "daniel":
-            a.skin = .warm; a.hair = .shortCurly; a.hairColour = .lightBrown
+            a.skin = .lighterTan; a.hair = .shortCurly; a.hairColour = .black
             a.robe = .robeWithPanel; a.robeColour = .slatePurple; a.sash = .goldTrim
         case "samson":
-            a.skin = .tan; a.hair = .longWavy; a.hairColour = .auburn; a.beard = .full; a.head = .headband; a.headColour = .ochre
+            a.skin = .tan; a.hair = .longWavy; a.hairColour = .black; a.beard = .full; a.head = .headband; a.headColour = .ochre
             a.robe = .sleevelessTunic; a.robeColour = .sand; a.sash = .brownBelt
         case "solomon":
-            a.skin = .warm; a.hair = .shortCurly; a.hairColour = .auburn; a.head = .crown
+            a.skin = .lighterTan; a.hair = .shortCurly; a.hairColour = .black; a.head = .crown
             a.robe = .longRobe; a.robeColour = .cream; a.cloak = .redCape; a.sash = .brownBelt; a.item = .scepter
         case "paul":
-            a.skin = .warm; a.hair = .baldWithSides; a.hairColour = .brown; a.beard = .full
+            a.skin = .tan; a.hair = .baldWithSides; a.hairColour = .black; a.beard = .full
             a.robe = .longRobe; a.robeColour = .cream; a.cloak = .longCloak; a.cloakColour = .slatePurple; a.item = .book
         case "john":
-            a.skin = .warm; a.hair = .shortCurly; a.hairColour = .auburn
+            a.skin = .lighterTan; a.hair = .shortCurly; a.hairColour = .black
             a.robe = .longRobe; a.robeColour = .sage; a.item = .scroll
         case "moses":
-            a.skin = .warm; a.hair = .longStraight; a.hairColour = .white; a.beard = .longFlowing
+            a.skin = .tan; a.hair = .longStraight; a.hairColour = .white; a.beard = .longFlowing
             a.robe = .longRobe; a.robeColour = .cream; a.cloak = .coat; a.cloakColour = .terracotta
             a.sash = .brownBelt; a.item = .staff
         case "jonah":
-            a.skin = .warm; a.hair = .shortCurly; a.hairColour = .darkBrown; a.beard = .short
+            a.skin = .tan; a.hair = .shortCurly; a.hairColour = .black; a.beard = .short
             a.robe = .longRobe; a.robeColour = .cream; a.cloak = .longCloak; a.cloakColour = .skyBlue
             a.sash = .brownBelt; a.item = .pouch
         default:
@@ -243,9 +245,10 @@ extension AvatarConfig {
     static func migrated(robe: String, skin: String, hair: String, hairColor: String, sash: String,
                          sandals: String, beard: String, covering: String, coveringColor: String) -> AvatarConfig {
         var a = AvatarConfig()
-        a.skin = nearest(SkinTone.allCases, to: skin)
+        // Keep the original migration palette: adding creator swatches must not recolour old players.
+        a.skin = nearest(SkinTone.allCases.filter { $0 != .lighterTan }, to: skin)
         a.robeColour = nearest(ClothColour.allCases, to: robe)
-        a.hairColour = nearest(HairColour.allCases, to: hairColor)
+        a.hairColour = nearest(HairColour.allCases.filter { $0 != .black }, to: hairColor)
         switch hair {
         case "bald": a.hair = .bald
         case "short", "curly": a.hair = .shortCurly
@@ -278,7 +281,7 @@ extension AvatarConfig {
         return a
     }
 
-    private static func nearest<S: AvatarSwatch>(_ options: S.AllCases, to hex: String) -> S {
+    private static func nearest<S: AvatarSwatch>(_ options: [S], to hex: String) -> S {
         let target = RGBValue(hex: hex)
         return options.min { RGBValue(hex: $0.hex).distance(to: target) < RGBValue(hex: $1.hex).distance(to: target) }!
     }

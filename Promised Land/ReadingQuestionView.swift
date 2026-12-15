@@ -37,7 +37,6 @@ struct ReadingQuestionView: View {
 
     @Environment(\.bibleService) private var bible
     @Environment(\.isWideWindow) private var isWide
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var loadedEvidence: QuestionVerseEvidence?
     private var translation = TranslationChoice()
     @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
@@ -47,7 +46,7 @@ struct ReadingQuestionView: View {
         firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
     }
 
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         GeometryReader { geometry in
