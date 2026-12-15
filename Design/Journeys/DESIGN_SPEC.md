@@ -1,0 +1,73 @@
+# Themes, Verse Taps, Journal & Journeys — Design Spec
+
+Plain-language rules behind the mockups. The screen images and `source/` files are the reference for exact
+layout; this file explains the system and the behaviour. Theme tokens (page, card, chip, text, secondary,
+faded, accent, line) and fonts are the reader's: `../BibleReader/DESIGN_SPEC.md` §1–2.
+
+## 1. Themes everywhere (Stage 37, `screens/8-app-themes/`)
+
+• Island: only the status chip (top) and the main bar (bottom) take the theme, as a tint on iOS glass, not a solid fill. The island, sea and sprites are identical in every theme: compare the three rows.
+• Settings › Appearance: Match iPhone, Cream, Clay, Night. One setting for the whole app; also in the reader's Aa panel. Match iPhone is the default for new users; existing users keep their choice.
+• Match iPhone = Cream when the iPhone is light, Night when it's dark, switching live.
+• Every other screen (Settings, Library, journals, journeys, quizzes, celebrations, friends, share) uses the reader's colours.
+• Haptics switch (Stage 38) under Feel, on by default. The iPhone's own System Haptics setting always wins.
+
+- **Glass bars:** status chip and main bar use the system glass material tinted with the theme's card colour
+  (Cream ≈ 66 %, Clay ≈ 70 %, Night ≈ 72 % opacity in the mockup), a 1 pt light edge and a soft shadow.
+  Icons and labels use the theme's main text colour. See `IslandNav*` source for exact values.
+- **Contrast:** body text and controls 4.5:1 against their background, large titles 3:1, in every theme.
+
+## 2. Haptics (Stage 38)
+
+See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appearance › Feel, `ThemePicker`).
+
+## 3. Verse taps (Stage 39, `screens/9-verse-taps/`)
+
+• Tap a verse to select it. Tap more to add them, even far apart. Tap a selected verse to deselect it.
+• Tap the margin or empty space to show or hide the bars. That never selects.
+• Selected = soft accent tint + accent underline, so it never looks like a highlight.
+• While verses are selected, the action bar replaces the progress pill: reference (Genesis 1:3, 5), count, Done, highlight colours, Copy, Share, Note. Picking a colour highlights every selected verse and clears the selection.
+• Copy keeps today's format (verses in order, … between gaps, reference and translation at the end) and shows "Copied Genesis 1:3, 5".
+• Press and hold opens Apple's standard menu: light on Cream, dark on Clay and Night (same rule as the status bar). Deep Dive is greyed out with "Coming soon" and switches on later.
+• The tip shows once, the first time the reader opens after this update.
+• Must keep: Copy and Note from the bar and from the menu, for one verse or many.
+
+## 4. Journal (Stages 40–41, `screens/10-journal/`)
+
+• Home is All entries, grouped by date (Pinned, Today, Previous 7 days, Previous 30 days, then months). Filters: All, Recently edited, Pinned, Books. Book journals are automatic filters, not folders to manage.
+• View as (••• menu): List or Shelves. Shelves is today's look: each shelf with its journals standing as spines, a + spine to add a journal, and the plank. Spines are exactly the Library's Bible book spines (48 pt wide, 14 pt Literata name, 11 pt count at the bottom, thin line at the top, 9 pt apart, 8 pt #C79B72 plank; height from the entry count, never shorter than the name needs). Name text turns light on dark journal colours. Book journals use that book's Library colour. A 'By book' shelf comes first and fills itself. The choice is remembered. Tapping a spine opens that journal as a list.
+• A row shows the title (or the first line when there's no title, like Apple Notes), time and a preview, the journal colour, and the verse reference.
+• Journals screen (top left): All entries, Recently edited, Pinned; By book (automatic); My shelves with their journals and counts. New journal, New shelf.
+• Editor: optional title, 'Edited' time at the top, the quoted verses at the top of a note made from verses. Verses that skip show '…' between them. 'Open' goes to the reader. The bottom bar moves the entry to another journal, pins, shares. Standard text box, so dictation and Writing Tools work.
+• Search: one field for titles, notes and verse references ("John 3"), matches highlighted, All journals or the current one, offline.
+• View and sort menu (•••): View as List or Shelves; Sort by Date edited, Date created, Title; Group by date; Select entries; New journal. Apple's menu: light on Cream, dark on Clay and Night.
+• Swipe left: Pin, Move, Delete. Delete always asks first.
+• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked).
+• Nothing here changes reading history, quiz progress or the island.
+
+## 5. Continue reading (Stage 42, `screens/11-continue-reading/`)
+
+• Island: a glass Continue button sits just above the main bar, showing the next chapter, progress and time left. One tap opens that chapter in the reader. Hidden while editing the island.
+• Widgets: small (streak + Continue), medium (verse of the day + streak + Continue), and Lock Screen (streak circle, Continue rectangle). They follow the app's theme; Match iPhone follows light/dark. Lock Screen widgets are always the system's single colour.
+• Tapping a widget opens that chapter. Verse of the day is in the reader's chosen translation.
+• Siri and Shortcuts: "Continue my reading" and "New journal entry" (no screens; they open the same places).
+
+## 6. Journeys (Stages 43–45, `screens/12-journeys/`)
+
+• Meet: up to 3 short swipe cards, Start journey and Skip. Reopen any time from the person button on the journey.
+• Timeline keeps today's map (numbered stops, dashed path, your avatar at your last stop) and adds: a date and Bible reference under each stop, and the 'Where am I in history?' strip (AD 30–70, gold up to now, the emperor at that time).
+• Letter stops are small gold scroll tiles on the path: 'Paul writes 1 & 2 Thessalonians · from Corinth', with Read now or Save for later. Locked letter stops are dashed.
+• Letters button (bottom left) opens Letters to read. Saved letters still count toward the journey.
+• Stop sheet: What happened (from the Bible), then 'The world back then' with Political, Cultural and Spiritual tabs, each with its sources.
+• Sources sheet: scholar, degree, book, page, and what each source supports. Only Christian scholars with an MDiv, ThD, PhD or DPhil.
+• 'Draft · not reviewed' shows only in debug builds. Unreviewed content never ships.
+
+- Journey text in the mockups (Corinth, Meet Paul, sources) is a draft for layout only.
+- Paul's stops, dates and letter placement: `BUILD_PLAN.md`, "Pilot: Paul's journey in historical order".
+
+## 7. Characters (D11)
+
+- Skin: tan `#CF9670` (Abraham, Moses, Samson, David, Jonah, Jesus, Paul) or lighter tan `#DBA67E` (Sarah, Ruth,
+  Mary, Solomon, Daniel, John). Hair black `#2E2420`, except David (auburn) and Abraham and Moses (white).
+  Eyes one shade darker than before.
+- The `char_*` pictures are already updated. Stage 37 adds the matching avatar options and presets.
