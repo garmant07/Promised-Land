@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Island tile builder</title>
+<meta name="claude:search" content="A grid board for laying out an island of flat grass and sand tiles on water. Click to place single grass, sand or blend cells, place or move 5-by-5 tiles, or remove them. Gap fill-in is drawn automatically. Good for testing island layouts and copying them out as text.">
+<style>
+:root{--bg:#f6f4ee;--fg:#2b2a26;--muted:#6d6a60;--card:#ffffff;--line:#d9d4c7;--btn:#ffffff;--btnfg:#2b2a26;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1a;--fg:#ece9df;--muted:#a7a396;--card:#2a2924;--line:#4a4840;--btn:#34332d;--btnfg:#ece9df;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1e1a;--fg:#ece9df;--muted:#a7a396;--card:#2a2924;--line:#4a4840;--btn:#34332d;--btnfg:#ece9df;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Inter",sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:860px;margin:0 auto;padding-block:24px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.lede{color:var(--muted);margin:0 0 16px;max-width:64ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;color:var(--btnfg);background:var(--btn);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{outline:2px solid #B99A5A;outline-offset:1px}
+button:focus-visible{outline:2px solid #B99A5A}
+.card{background:var(--card);border-radius:14px;padding:12px;box-sizing:border-box}
+.card svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover{fill:rgba(60,50,20,.10);stroke:#5b4a2a;stroke-width:1}
+.status{color:var(--muted);margin:10px 0 0;min-height:1.5em}
+.msg{color:#A4502F;margin:4px 0 0;min-height:1.5em}
+textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:64px}
+details{margin-top:14px;color:var(--muted)}
+summary{cursor:pointer;margin-bottom:8px}
+.pop{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.pop input{width:64px;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Island tile builder</h1>
+<p class="lede">Pick a mode, then click the grid. Grass, sand and blend cells are single squares. Grass tile and Sand tile place a full 5-by-5 core with a one-cell skirt. Library tile places the 3-by-3 Library core with its skirt. Move drags a tile, and Remove deletes a tile or a single cell.</p>
+
+<div class="bar" role="group" aria-label="Mode">
+<button type="button" data-mode="g" aria-pressed="true">Grass cell</button>
+<button type="button" data-mode="s" aria-pressed="false">Sand cell</button>
+<button type="button" data-mode="b" aria-pressed="false">Blend cell</button>
+<button type="button" data-mode="gt" aria-pressed="false">Grass tile</button>
+<button type="button" data-mode="st" aria-pressed="false">Sand tile</button>
+<button type="button" data-mode="lib" aria-pressed="false">Library tile</button>
+<button type="button" data-mode="m" aria-pressed="false">Move</button>
+<button type="button" data-mode="x" aria-pressed="false">Remove</button>
+<button type="button" id="reset">Reset to current island</button>
+<button type="button" id="clear">Clear all</button>
+<label class="pop">Tiles to add <input id="count" type="number" min="1" max="10" value="3"></label>
+<button type="button" id="populate">Populate</button>
+</div>
+
+<div class="bar" role="group" aria-label="View">
+<button type="button" id="zoomOut" aria-label="Zoom out">Zoom out</button>
+<button type="button" id="zoomIn" aria-label="Zoom in">Zoom in</button>
+<button type="button" id="zoomReset">Reset view</button>
+<button type="button" id="spriteToggle">Hide sprites</button>
+<button type="button" id="pathToggle">Hide paths</button>
+<button type="button" id="panL" aria-label="Pan left">&larr;</button>
+<button type="button" id="panU" aria-label="Pan up">&uarr;</button>
+<button type="button" id="panD" aria-label="Pan down">&darr;</button>
+<button type="button" id="panR" aria-label="Pan right">&rarr;</button>
+</div>
+
+<div class="card"><svg id="board" viewBox="-480 -220 1460 760" role="img" aria-label="Island tile board"></svg></div>
+<p class="msg" id="msg"></p>
+<p class="status" id="status"></p>
+
+<details open>
+<summary>Layout: copy it to share, or paste one in and press Load</summary>
+<textarea id="json" spellcheck="false"></textarea>
+<div class="bar"><button type="button" id="copy">Copy layout</button><button type="button" id="load">Load pasted layout</button></div>
+</details>
+</main>
+
+<script>
+const OX = 240, OY = 80;
+const P = (a, b) => [OX + (a - b) * 16.8, OY + (a + b) * 8.4];
+const r1 = v => Math.round(v * 10) / 10;
+const pts = ps => ps.map(p => r1(p[0]) + "," + r1(p[1])).join(" ");
+const diamond = (i, j) => [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
+const K = (i, j) => i + "," + j;
+const SZ = t => t.n || 5; // core size: 5 for book tiles, 3 for the Library
+const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const GRASS = "#E3DCA6", SAND = "#F3DFB5", BLEND = "#EDDAAA";
+const AUTO_FILL = true; // automatic gap fill-in on: a one-cell channel with land on two opposite sides is filled
+const SHOW_WALLS = true; // front-facing walls, drawn wherever a tile edge faces open water
+const PIECE_COLOR = { g: GRASS, s: SAND, b: BLEND };
+// The layout the owners sent: tile positions and hand-placed cells.
+const PRESET = [
+  { a: 0, b: 0, t: "g", n: 3 }, // the Library: 3x3 core, one-cell skirt (5x5 footprint), grass
+  { a: 1, b: 7, t: "g" },
+  { a: 8, b: -1, t: "s" },
+  { a: 0, b: -7, t: "g" },
+  { a: -7, b: 3, t: "g" },
+  { a: 10, b: -8, t: "s" },
+  { a: -7, b: -6, t: "s" },
+  { a: 8, b: 8, t: "g" },
+  { a: -5, b: 11, t: "g" },
+  { a: 14, b: 5, t: "s" },
+  { a: 6, b: 14, t: "g" },
+  { a: 17, b: 11, t: "g" },
+  { a: 6, b: -16, t: "g" },
+  { a: 14, b: 17, t: "s" },
+  { a: -13, b: -2, t: "s" },
+  { a: -9, b: -12, t: "s" },
+  { a: -2, b: -15, t: "g" },
+  { a: 13, b: -15, t: "g" },
+  { a: 16, b: -1, t: "s" },
+  { a: -12, b: 11, t: "s" },
+  { a: -10, b: 19, t: "s" },
+  { a: -2, b: 17, t: "s" },
+  { a: 18, b: -8, t: "g" },
+  { a: -15, b: 4, t: "s" }
+];
+const PRESET_MANUAL = {
+  "-3,1": "g", "-4,1": "g", "-5,1": "g", "-3,0": "b", "-4,0": "b", "-5,0": "b",
+  "7,-3": "b", "8,-4": "b", "7,-4": "b", "8,-5": "b", "6,-3": "g", "6,-4": "g",
+  "6,-5": "g", "7,-5": "g", "8,6": "g", "9,6": "g", "7,5": "b", "8,5": "b",
+  "9,5": "b", "-2,-8": "b", "10,14": "none", "14,11": "b", "11,6": "b", "10,6": "b",
+  "10,5": "s", "11,5": "s", "14,3": "s", "14,-2": "s", "20,17": "none", "14,13": "g",
+  "15,13": "g", "14,12": "g", "15,14": "b", "15,12": "b", "20,9": "none", "5,-9": "g",
+  "6,-6": "g", "6,-7": "g", "7,-8": "g", "7,-7": "g", "7,-6": "g", "8,-7": "b",
+  "8,-6": "b", "13,-10": "g", "-6,0": "b", "-6,1": "g", "-9,-6": "none", "-9,-4": "none",
+  "-9,4": "b", "20,5": "none", "-4,-14": "none", "2,15": "b", "3,15": "b", "14,15": "b",
+  "13,15": "b", "8,-10": "g", "8,-9": "b", "8,-8": "b", "4,-9": "g", "4,-10": "g",
+  "-2,-9": "g", "5,-10": "g", "6,-9": "g", "7,-10": "b", "6,-10": "g", "6,-8": "g",
+  "7,-9": "b", "12,-10": "g", "16,-9": "g", "14,14": "g", "12,13": "g", "13,14": "g",
+  "12,15": "g", "4,14": "g", "4,15": "g", "3,14": "g", "2,13": "g", "3,13": "g",
+  "1,14": "g", "2,14": "g", "22,-2": "none", "19,-10": "none", "-14,10": "none"
+};
+const KEY = "island-builder-v10";
+let storedRoutes = [];   // paths kept from the last calculation, so existing paths stay put when tiles change
+let tiles = [];
+let manual = {}; // single hand-placed cells: "i,j" -> "g" | "s" | "b"
+let mode = "g";
+
+function readLayout(value) {
+  // Accepts {tiles, manual}, the older {tiles, blends} with blend keys, or a plain array of tiles.
+  if (Array.isArray(value)) return { tiles: value, manual: {} };
+  if (value && Array.isArray(value.tiles)) {
+    const m = {};
+    if (value.manual && typeof value.manual === "object") Object.assign(m, value.manual);
+    if (Array.isArray(value.blends)) value.blends.forEach(k => { m[k] = "b"; });
+    return { tiles: value.tiles, manual: m, routes: Array.isArray(value.routes) ? value.routes : [] };
+  }
+  return null;
+}
+
+try {
+  const saved = readLayout(JSON.parse(localStorage.getItem(KEY) || "null"));
+  if (saved) { tiles = saved.tiles; manual = saved.manual; storedRoutes = saved.routes || []; }
+  else { tiles = PRESET.map(t => ({ ...t })); manual = { ...PRESET_MANUAL }; }
+} catch (e) {
+  tiles = PRESET.map(t => ({ ...t }));
+  manual = { ...PRESET_MANUAL };
+}
+
+const board = document.getElementById("board");
+// View: the board is drawn at the same size; zoom changes how much of it is shown.
+const VIEW_BASE = { w: 1460, h: 760 };
+const view = { cx: -480 + 1460 / 2, cy: -220 + 760 / 2, zoom: 1 };
+function applyView() {
+  const w = VIEW_BASE.w / view.zoom, h = VIEW_BASE.h / view.zoom;
+  board.setAttribute("viewBox", `${view.cx - w / 2} ${view.cy - h / 2} ${w} ${h}`);
+}
+function zoomBy(f) { view.zoom = Math.min(4, Math.max(0.5, view.zoom * f)); applyView(); }
+function panBy(dx, dy) {
+  const step = 0.2 * VIEW_BASE.w / view.zoom;
+  view.cx += dx * step; view.cy += dy * step; applyView();
+}
+document.getElementById("zoomIn").addEventListener("click", () => zoomBy(1.25));
+document.getElementById("zoomOut").addEventListener("click", () => zoomBy(0.8));
+document.getElementById("zoomReset").addEventListener("click", () => {
+  view.cx = -480 + VIEW_BASE.w / 2; view.cy = -220 + VIEW_BASE.h / 2; view.zoom = 1; applyView();
+});
+document.getElementById("spriteToggle").addEventListener("click", e => {
+  showSprites = !showSprites;
+  e.currentTarget.textContent = showSprites ? "Hide sprites" : "Show sprites";
+  render();
+});
+document.getElementById("pathToggle").addEventListener("click", e => {
+  showPaths = !showPaths;
+  e.currentTarget.textContent = showPaths ? "Hide paths" : "Show paths";
+  render();
+});
+document.getElementById("panL").addEventListener("click", () => panBy(-1, 0));
+document.getElementById("panR").addEventListener("click", () => panBy(1, 0));
+document.getElementById("panU").addEventListener("click", () => panBy(0, -1));
+document.getElementById("panD").addEventListener("click", () => panBy(0, 1));
+const json = document.getElementById("json");
+const msgEl = document.getElementById("msg");
+const statusEl = document.getElementById("status");
+
+function msg(text) { msgEl.textContent = text; }
+
+function footprintMap(list) {
+  const m = new Map();
+  list.forEach((t, k) => {
+    for (let i = t.a - 1; i <= t.a + SZ(t); i++)
+      for (let j = t.b - 1; j <= t.b + SZ(t); j++) m.set(K(i, j), k);
+  });
+  return m;
+}
+
+// Only the flat 5x5 inner areas decide whether two tiles collide. Skirts may touch or share a cell.
+function innerMap(list) {
+  const m = new Map();
+  list.forEach((t, k) => {
+    for (let i = t.a; i < t.a + SZ(t); i++)
+      for (let j = t.b; j < t.b + SZ(t); j++) m.set(K(i, j), k);
+  });
+  return m;
+}
+
+// Tiles always keep one cell of skirt between their flat tops: the new tile's skirt ring
+// (its 5x5 top plus one cell on every side) may not reach another tile's flat top.
+function runsIntoTile(list, a, b, skip, n = 5) {
+  const inn = innerMap(list.filter((_, k) => k !== skip));
+  for (let i = a - 1; i <= a + n; i++)
+    for (let j = b - 1; j <= b + n; j++)
+      if (inn.has(K(i, j))) return true;
+  return false;
+}
+
+// A cell is ground if a tile covers it, the page fills it in, or it was placed by hand (and not hidden).
+// A wall is drawn on a tile edge only when the cell beyond it is open water.
+function isGround(fp, inf, i, j) {
+  const key = K(i, j);
+  if (fp.has(key) || inf.has(key)) return true;
+  return manual[key] !== undefined && manual[key] !== "none";
+}
+
+// Gap fill. Land is a tile or a hand-placed cell that is not hidden. Filled cells count as ground too,
+// so a pocket closed off by earlier fills is filled in the next pass. The pass repeats until nothing changes.
+function fillCells(fp) {
+  const inf = new Set();
+  const isHand = key => manual[key] !== undefined && manual[key] !== "none";
+  const land = (i, j) => fp.has(K(i, j)) || isHand(K(i, j));
+  const ground = (i, j) => land(i, j) || inf.has(K(i, j));
+  // A channel: a run of up to three empty cells with ground at both ends.
+  const channel = (i, j, di, dj) => {
+    let a = 0, b = 0;
+    for (let k = 1; k <= 4 && !a; k++) if (ground(i - di * k, j - dj * k)) a = k;
+    for (let k = 1; k <= 4 && !b; k++) if (ground(i + di * k, j + dj * k)) b = k;
+    return a > 0 && b > 0 && a + b - 1 <= 3;
+  };
+  // Inside the island: land on two or more sides AND most of the 8 surrounding cells. A lone corner piece stays empty.
+  const interior = (i, j) => {
+    let sides = 0, ring = 0;
+    for (const [di, dj] of N4) if (land(i + di, j + dj)) sides++;
+    if (sides < 2) return false;
+    for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) if ((di || dj) && land(i + di, j + dj)) ring++;
+    return ring >= 6;
+  };
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = -40; i <= 44; i++)
+      for (let j = -40; j <= 44; j++) {
+        const key = K(i, j);
+        if (fp.has(key) || isHand(key) || inf.has(key)) continue; // a hidden cell inside the island still fills in
+        if (channel(i, j, 1, 0) || channel(i, j, 0, 1) || interior(i, j)) { inf.add(key); changed = true; }
+      }
+  }
+  return inf;
+}
+
+// Colour rules. Grass wins every contested skirt cell. Grass meeting sand always leaves exactly one blend cell:
+//   gap 1: the single shared cell is blend
+//   gap 2: the grass skirt cell stays grass; the sand skirt cell beside it becomes blend
+//   gap 3: sand skirt, one blend cell in the middle, grass skirt (each side stays pure)
+// Sand core cells are never blend; the blend only ever sits on skirt or filled cells.
+function colourMaps() {
+  const gS = new Set(), sS = new Set(), core = new Map();
+  tiles.forEach(t => {
+    const n = SZ(t);
+    for (let i = t.a - 1; i <= t.a + n; i++)
+      for (let j = t.b - 1; j <= t.b + n; j++) (t.t === "g" ? gS : sS).add(K(i, j));
+    for (let i = t.a; i < t.a + n; i++)
+      for (let j = t.b; j < t.b + n; j++) core.set(K(i, j), t.t);
+  });
+  return { gS, sS, core };
+}
+// Returns "g" (grass), "s" (sand) or "b" (blend) for a ground cell.
+function cellKind(M, i, j) {
+  const key = K(i, j);
+  if (M.core.has(key)) return M.core.get(key);
+  const inG = M.gS.has(key), inS = M.sS.has(key);
+  if (inG && inS) return "b";                                           // gap 1: the shared cell
+  const nearG = N4.some(([x, y]) => M.gS.has(K(i + x, j + y)));
+  const nearS = N4.some(([x, y]) => M.sS.has(K(i + x, j + y)));
+  if (inS) return nearG ? "b" : "s";                                    // gap 2: sand skirt beside grass skirt
+  if (inG) return "g";                                                  // grass wins every other skirt cell
+  if (nearG && nearS) return "b";                                       // gap 3: the one blend cell in the middle
+  return nearS && !nearG ? "s" : "g";
+}
+// Wall colours by the top cell above: [left face, right face]. Grass top gives a dirt wall.
+const WALL = { g: ["#8C6A48", "#A88764"], s: ["#D9B07E", "#E8C89E"], b: ["#C6A777", "#D9BF94"] };
+function kindOf(M, key) {
+  const v = manual[key];
+  if (v && v !== "none") return v;
+  const [i, j] = key.split(",").map(Number);
+  return cellKind(M, i, j);
+}
+
+// Code-drawn sample sprites: simple trees, palms, rocks, a mud-brick house, pebbles and a campfire.
+// Each sits on a tile's flat top at its own spot, has no outline and no shadow, and follows the 2:1 isometric angle.
+let showSprites = true;
+const SPOTS = [[1.3, 3.7], [3.7, 1.3], [1.3, 1.3], [3.7, 3.7]];
+function spriteTree(x, y) {
+  return `<rect x="${x - 2}" y="${y - 14}" width="4" height="14" fill="#7a5a34"/>` +
+    `<ellipse cx="${x}" cy="${y - 24}" rx="13" ry="11" fill="#7d8a4a"/>` +
+    `<ellipse cx="${x - 3}" cy="${y - 27}" rx="6" ry="5" fill="#97a45c"/>`;
+}
+function spritePalm(x, y) {
+  return `<path d="M${x} ${y} Q${x + 4} ${y - 18} ${x + 1} ${y - 32}" stroke="#9b7448" stroke-width="3" fill="none"/>` +
+    `<path d="M${x + 1} ${y - 32} Q${x + 14} ${y - 42} ${x + 22} ${y - 30} Q${x + 12} ${y - 34} ${x + 1} ${y - 32}Z" fill="#6f8a3e"/>` +
+    `<path d="M${x + 1} ${y - 32} Q${x - 12} ${y - 40} ${x - 20} ${y - 28} Q${x - 10} ${y - 34} ${x + 1} ${y - 32}Z" fill="#6f8a3e"/>` +
+    `<path d="M${x + 1} ${y - 32} Q${x + 4} ${y - 44} ${x - 2} ${y - 46} Q${x} ${y - 38} ${x + 1} ${y - 32}Z" fill="#7d9a4a"/>`;
+}
+function spriteRocks(x, y) {
+  const stone = (cx, cy, rw, rh) =>
+    `<polygon points="${cx},${cy - rh} ${cx + rw},${cy} ${cx},${cy + rh} ${cx - rw},${cy}" fill="#c9ad85"/>` +
+    `<polygon points="${cx - rw},${cy} ${cx},${cy + rh} ${cx},${cy + rh + 6} ${cx - rw},${cy + 6}" fill="#a88a62"/>` +
+    `<polygon points="${cx + rw},${cy} ${cx},${cy + rh} ${cx},${cy + rh + 6} ${cx + rw},${cy + 6}" fill="#b89a70"/>`;
+  return stone(x - 8, y - 4, 9, 5) + stone(x + 7, y - 6, 7, 4) + stone(x, y + 2, 6, 3);
+}
+function spriteHouse(x, y) {
+  return `<polygon points="${x - 18},${y - 9} ${x},${y} ${x},${y - 22} ${x - 18},${y - 31}" fill="#e3c49a"/>` +
+    `<polygon points="${x},${y} ${x + 18},${y - 9} ${x + 18},${y - 31} ${x},${y - 22}" fill="#cfa97c"/>` +
+    `<polygon points="${x - 18},${y - 31} ${x},${y - 40} ${x + 18},${y - 31} ${x},${y - 22}" fill="#c49a6c"/>` +
+    `<polygon points="${x + 5},${y - 2} ${x + 11},${y - 5} ${x + 11},${y - 14} ${x + 5},${y - 11}" fill="#6b4a2e"/>`;
+}
+function spriteCampfire(x, y) {
+  let s = "";
+  for (let k = 0; k < 6; k++) {
+    const an = k * Math.PI / 3;
+    s += `<ellipse cx="${(x + Math.cos(an) * 9).toFixed(1)}" cy="${(y - 2 + Math.sin(an) * 4).toFixed(1)}" rx="3" ry="2" fill="#9c8561"/>`;
+  }
+  return s + `<path d="M${x - 5} ${y - 3} Q${x - 2} ${y - 18} ${x} ${y - 22} Q${x + 2} ${y - 18} ${x + 5} ${y - 3}Z" fill="#d9803a"/>` +
+    `<path d="M${x - 2} ${y - 3} Q${x} ${y - 11} ${x} ${y - 13} Q${x + 1} ${y - 9} ${x + 2} ${y - 3}Z" fill="#f2c15c"/>`;
+}
+function spritePebbles(x, y) {
+  return `<ellipse cx="${x - 6}" cy="${y}" rx="3" ry="2" fill="#b7a07a"/>` +
+    `<ellipse cx="${x + 2}" cy="${y - 3}" rx="2.5" ry="1.8" fill="#a48a63"/>` +
+    `<ellipse cx="${x + 7}" cy="${y + 2}" rx="3" ry="2" fill="#b7a07a"/>`;
+}
+// Which sprite a tile gets. Chosen from its position, so it never changes between redraws.
+function spriteFor(t, k) {
+  const h = Math.abs(t.a * 7 + t.b * 13 + k * 5) % 6;
+  if (t.t === "g") return [spriteTree, spriteTree, spritePalm, spriteHouse, null, spriteTree][h];
+  return [spriteRocks, spritePebbles, spriteCampfire, spriteRocks, null, spritePebbles][h];
+}
+
+// Paths: a land route network through the ground around the tiles (never across a tile top).
+// Every tile is linked to the rest by the shortest routes that join them all (a spanning network),
+// so every tile connects to at least one other tile, and all tiles connect to each other.
+let showPaths = true;
+const LIBRARY_TILE = 1; // the tile number used as the hub for the note in the status line
+const PATH_COLOR = "#cdb07c";
+let pathCache = { key: "", cells: new Set(), links: [], entries: new Map(), note: "" };
+const PIECE_GRAY = "#DCD8CC";
+function computePaths(fp, inf) {
+  const key = JSON.stringify([tiles, manual]);
+  if (key === pathCache.key) return pathCache;
+  const inner = innerMap(tiles);
+  const hand = k => manual[k] !== undefined && manual[k] !== "none";
+  const walk = k => (fp.has(k) || inf.has(k) || hand(k)) && !inner.has(k);
+  const step = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const n = tiles.length;
+  // Each tile has up to four side entries: the open cell in the middle outside each side.
+  // A route runs from one entry to another, so every route joins two tiles once and never branches.
+  const entryOf = new Map(), entryDir = new Map(), entriesByTile = tiles.map(() => []);
+  const indexOf = new Map();
+  tiles.forEach((t, ti) => {
+    indexOf.set(t.a + "," + t.b, ti);
+    const n = SZ(t), mid = (n - 1) / 2;
+    [[t.a + mid, t.b - 1, 0, 1], [t.a + mid, t.b + n, 0, -1], [t.a - 1, t.b + mid, 1, 0], [t.a + n, t.b + mid, -1, 0]].forEach(([x, y, di, dj]) => {
+      const k = K(x, y);
+      if (!walk(k)) return;
+      entryOf.set(k, ti); entryDir.set(k, [di, dj]); entriesByTile[ti].push(k);
+    });
+  });
+  const used = new Set();    // cells already on a route
+  const cells = new Set();
+  const entries = new Map(); // entry cells that a route joins
+  const routes = [];         // each route as its list of cells, from one entry to the other
+  const pairs = new Set();   // tile pairs already joined by a path, so no two tiles get a second path between them
+  const pairKey = (x, y) => (x < y ? x + "-" + y : y + "-" + x);
+  const nearUsed = k => { const [i, j] = k.split(",").map(Number); return step.some(([di, dj]) => used.has(K(i + di, j + dj))); };
+  // Breadth-first search from the sources to the nearest free entry that passes ok(tile).
+  // Routes keep one empty cell from every other route, so two routes never touch and never branch off each other.
+  const route = (sources, ok) => {
+    const par = new Map(), queue = [];
+    for (const s of sources) if (!par.has(s)) { par.set(s, null); queue.push(s); }
+    for (let q = 0; q < queue.length; q++) {
+      const cur = queue[q];
+      if (entryOf.has(cur) && ok(entryOf.get(cur)) && !used.has(cur) && !nearUsed(cur)) {
+        const path = [];
+        for (let c = cur; c !== null; c = par.get(c)) path.push(c);
+        return path.reverse();
+      }
+      const [i, j] = cur.split(",").map(Number);
+      for (const [di, dj] of step) {
+        const nk = K(i + di, j + dj);
+        if (par.has(nk) || !walk(nk) || used.has(nk) || nearUsed(nk)) continue;
+        if (entryOf.has(nk) && !ok(entryOf.get(nk))) continue;
+        par.set(nk, cur); queue.push(nk);
+      }
+    }
+    return null;
+  };
+  const commit = path => {
+    routes.push(path);
+    pairs.add(pairKey(entryOf.get(path[0]), entryOf.get(path[path.length - 1])));
+    path.forEach(k => { used.add(k); cells.add(k); });
+    [path[0], path[path.length - 1]].forEach(k => entries.set(k, entryDir.get(k)));
+  };
+  const freeEntries = ti => entriesByTile[ti].filter(k => !used.has(k) && !nearUsed(k));
+  // 0. Keep the stored paths that still fit: both ends still sit on the same tiles' sides,
+  //    every cell is still open, and nothing touches another kept path. Anything else is worked out again.
+  for (const r of storedRoutes) {
+    const cs = r.cells || [];
+    const ia = indexOf.get(r.ta.join(",")), ib = indexOf.get(r.tb.join(","));
+    if (ia === undefined || ib === undefined || cs.length < 2) continue;
+    if (entryOf.get(cs[0]) !== ia || entryOf.get(cs[cs.length - 1]) !== ib) continue;
+    if (!cs.every((c, idx) => walk(c) && (idx === 0 || idx === cs.length - 1 || !entryOf.has(c)))) continue;
+    const own = new Set(cs);
+    const clash = cs.some(c => used.has(c) || step.some(([di, dj]) => {
+      const [i, j] = c.split(",").map(Number);
+      const nb = K(i + di, j + dj);
+      return used.has(nb) && !own.has(nb);
+    }));
+    if (clash) continue;
+    commit(cs);
+  }
+  // Which tiles are already joined through the kept paths.
+  const parent = tiles.map((_, i) => i);
+  const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  routes.forEach(p => { parent[find(entryOf.get(p[0]))] = find(entryOf.get(p[p.length - 1])); });
+  const inTree = tiles.map((_, ti) => find(ti) === find(0));
+  const joinGroup = ti => tiles.forEach((_, t) => { if (find(t) === find(ti)) inTree[t] = true; });
+  const links = [];
+  // 1. Join any tile that isn't reached yet with one route from a free side of a joined tile.
+  while (true) {
+    const sources = [], owner = new Map();
+    inTree.forEach((on, ti) => { if (on) freeEntries(ti).forEach(k => { sources.push(k); owner.set(k, ti); }); });
+    const path = route(sources, ti => !inTree[ti]);
+    if (!path) break;
+    const dst = entryOf.get(path[path.length - 1]);
+    links.push([owner.get(path[0]), dst]);
+    commit(path); joinGroup(dst);
+  }
+  // 2. Central tiles get 3 linked sides, some 4; the outer tiles get 2 where their open ground allows it.
+  const cxs = tiles.reduce((s, t) => s + t.a + 2.5, 0) / n, cys = tiles.reduce((s, t) => s + t.b + 2.5, 0) / n;
+  const dists = tiles.map(t => Math.hypot(t.a + 2.5 - cxs, t.b + 2.5 - cys));
+  const median = [...dists].sort((x, y) => x - y)[Math.floor(n / 2)];
+  for (let ti = 0; ti < n; ti++) {
+    if (!inTree[ti]) continue;
+    const t = tiles[ti];
+    const want = dists[ti] <= median ? 3 + (Math.abs(t.a * 3 + t.b * 5) % 2) : 2; // stable per tile, so it doesn't reshuffle on every edit
+    const sided = () => entriesByTile[ti].filter(k => entries.has(k)).length;
+    while (sided() < want) {
+      const sources = freeEntries(ti);
+      if (!sources.length) break;
+      const path = route(sources, o => o !== ti && !pairs.has(pairKey(ti, o)));
+      if (!path) break;
+      links.push([ti, entryOf.get(path[path.length - 1])]);
+      commit(path);
+    }
+  }
+  const unlinked = inTree.filter(on => !on).length;
+  const note = unlinked === 0
+    ? `Paths: all ${n} tiles are linked (tile ${LIBRARY_TILE} is the hub of the network).`
+    : `Paths: ${unlinked} tile${unlinked === 1 ? "" : "s"} can't reach the rest by land.`;
+  const anchorOf = k => [tiles[entryOf.get(k)].a, tiles[entryOf.get(k)].b];
+  storedRoutes = routes.map(p => ({ ta: anchorOf(p[0]), tb: anchorOf(p[p.length - 1]), cells: p }));
+  pathCache = { key, cells, links, entries, note };
+  return pathCache;
+}
+
+// Path pieces: straight and very light gray, one third of a cell wide. Each path cell gets a centre square
+// plus a straight bar toward every neighbour that carries a path or a flat top, so lines run straight and corners turn.
+function pathPieces(cells, entries) {
+  const topCells = new Set();
+  for (const t of tiles) for (let x = 0; x < SZ(t); x++) for (let y = 0; y < SZ(t); y++) topCells.add((t.a + x) + "," + (t.b + y));
+  const H = 1 / 6;
+  const shape = pts2 => `<polygon points="${pts(pts2.map(([x, y]) => P(x, y)))}" fill="${PIECE_GRAY}"/>`;
+  let out = "";
+  for (const key of cells) {
+    const [i, j] = key.split(",").map(Number);
+    const cx = i + 0.5, cy = j + 0.5;
+    const ent = entries.get(key);
+    const joins = (di, dj) => cells.has((i + di) + "," + (j + dj)) ||
+      (!!ent && ent[0] === di && ent[1] === dj && topCells.has((i + di) + "," + (j + dj)));
+    const e = joins(1, 0), w = joins(-1, 0), s = joins(0, 1), n = joins(0, -1);
+    if (!(e || w || s || n)) continue;
+    out += shape([[cx - H, cy - H], [cx + H, cy - H], [cx + H, cy + H], [cx - H, cy + H]]);
+    if (e) out += shape([[cx, cy - H], [i + 1, cy - H], [i + 1, cy + H], [cx, cy + H]]);
+    if (w) out += shape([[i, cy - H], [cx, cy - H], [cx, cy + H], [i, cy + H]]);
+    if (s) out += shape([[cx - H, cy], [cx + H, cy], [cx + H, j + 1], [cx - H, j + 1]]);
+    if (n) out += shape([[cx - H, j], [cx + H, j], [cx + H, cy], [cx - H, cy]]);
+  }
+  return out;
+}
+
+function render() {
+  const fp = footprintMap(tiles);
+  const M = colourMaps();
+  const inf = AUTO_FILL ? fillCells(fp) : new Set();
+
+  // Every ground cell gets walls on its front edges where open water lies beyond:
+  // tile skirts, filled-in gaps, hand-placed cells and blend cells alike.
+  const groundKeys = new Set([...fp.keys(), ...inf, ...Object.keys(manual).filter(k => manual[k] !== "none")]);
+  const walls = [];
+  for (const key of groundKeys) {
+    const [i, j] = key.split(",").map(Number);
+    const wc = WALL[kindOf(M, key)];
+    if (!isGround(fp, inf, i + 1, j)) {
+      const A = P(i + 1, j), B = P(i + 1, j + 1);
+      walls.push(`<polygon points="${pts([A, B, [B[0], B[1] + 14], [A[0], A[1] + 14]])}" fill="${wc[0]}"/>`);
+    }
+    if (!isGround(fp, inf, i, j + 1)) {
+      const A = P(i, j + 1), B = P(i + 1, j + 1);
+      walls.push(`<polygon points="${pts([A, B, [B[0], B[1] + 14], [A[0], A[1] + 14]])}" fill="${wc[1]}"/>`);
+    }
+  }
+
+  const cells = new Set([...fp.keys(), ...inf, ...Object.keys(manual)]);
+  let blendCount = 0;
+  const isPiece = key => manual[key] && manual[key] !== "none";
+  const ground = [...cells].filter(key => fp.has(key) || inf.has(key) || manual[key] !== "none").map(key => {
+    const [i, j] = key.split(",").map(Number);
+    const kind = isPiece(key) ? manual[key] : cellKind(M, i, j);
+    const c = PIECE_COLOR[kind];
+    if (kind === "b") blendCount++;
+    return `<polygon points="${pts(diamond(i, j))}" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/>`;
+  });
+
+  const inner = tiles.map((t, k) => {
+    const n = SZ(t);
+    const corners = [P(t.a, t.b), P(t.a + n, t.b), P(t.a + n, t.b + n), P(t.a, t.b + n)];
+    const g = t.t === "g";
+    const m = P(t.a + 2.5, t.b + 2.5);
+    const lifted = dragK === k;
+    return `<polygon points="${pts(corners)}" fill="${g ? GRASS : "#EFD8AA"}" stroke="${lifted ? "#B99A5A" : (g ? "#D3C98F" : "#D9BD8E")}" stroke-width="${lifted ? 3 : 1}"/>`;
+  }).join("");
+
+  const sprites = showSprites ? tiles.map((t, k) => {
+    const draw = spriteFor(t, k);
+    if (!draw) return "";
+    const sp = SPOTS[Math.abs(t.a * 3 + t.b * 5 + k) % SPOTS.length];
+    const q = P(t.a + sp[0], t.b + sp[1]);
+    return `<g>${draw(q[0], q[1])}</g>`;
+  }).join("") : "";
+
+  const pathInfo = computePaths(fp, inf);
+  const pathDraw = showPaths ? pathPieces(pathInfo.cells, pathInfo.entries) : "";
+  const labels = tiles.map((t, k) => {
+    const m = P(t.a + SZ(t) / 2, t.b + SZ(t) / 2);
+    return `<text x="${r1(m[0])}" y="${r1(m[1]) + 4}" text-anchor="middle" font-size="12" fill="#5b4a2a">${k + 1}</text>`;
+  }).join("");
+
+  let hits = "";
+  // Click and drag targets cover every cell on the visible board, so far-out tiles can be moved too.
+  for (let i = -34; i <= 38; i++)
+    for (let j = -34; j <= 38; j++) {
+      const x = OX + (i - j) * 16.8, y = OY + (i + j + 1) * 8.4;
+      if (x < -540 || x > 1040 || y < -280 || y > 600) continue;
+      hits += `<polygon class="hit" data-i="${i}" data-j="${j}" points="${pts(diamond(i, j))}"/>`;
+    }
+
+  applyView();
+  board.innerHTML =
+    `<rect x="-4000" y="-4000" width="8000" height="8000" fill="#B9D3DA"/>` +
+    (SHOW_WALLS ? walls.join("") : "") + ground.join("") + inner + pathDraw + labels + sprites + hits;
+
+  const cellCount = Object.keys(manual).length;
+  statusEl.textContent = `${tiles.length} tiles, ${cellCount} single cells placed by hand, ${blendCount} blend cells in total.` + (showPaths && pathInfo.note ? ` ${pathInfo.note}` : "");
+}
+
+function save() {
+  render();   // works out the paths for the layout that just changed
+  const data = { tiles, manual };
+  try { localStorage.setItem(KEY, JSON.stringify({ ...data, routes: storedRoutes })); } catch (e) {}
+  json.value = JSON.stringify(data);
+}
+
+function place(i, j) {
+  const fp = footprintMap(tiles);
+  const hit = fp.get(K(i, j));
+  const key = K(i, j);
+  const inside = innerMap(tiles).has(key);
+
+  if (mode === "g" || mode === "s" || mode === "b") {
+    if (inside) { msg("That cell is inside a tile. Remove the tile first to place here."); return; }
+    if (manual[key] === mode) delete manual[key]; else manual[key] = mode;
+    msg("");
+  } else if (mode === "x") {
+    // Order: put back a hidden cell, remove a hand-placed cell, remove a whole tile, or hide a filled-in cell.
+    if (manual[key] === "none") { delete manual[key]; msg("Put back that filled cell."); }
+    else if (manual[key]) { delete manual[key]; msg(""); }
+    else if (hit !== undefined) { tiles.splice(hit, 1); msg(""); }
+    else if (fillCells(fp).has(key)) { msg("That cell is part of the island, so it fills in on its own."); }
+    else msg("Nothing to remove there.");
+  } else {
+    // gt / st: a full 5-by-5 core with its skirt; lib: the 3-by-3 Library core with its skirt
+    const n = mode === "lib" ? 3 : 5;
+    if (inside) { msg("That spot is already inside a tile. Remove it first to place here."); return; }
+    if (runsIntoTile(tiles, i, j, -1, n)) { msg("That tile would run into an existing tile. Try one cell further away."); return; }
+    tiles.push(n === 5 ? { a: i, b: j, t: mode === "st" ? "s" : "g" } : { a: i, b: j, t: "g", n });
+    msg("");
+  }
+  save();
+}
+
+board.addEventListener("click", e => {
+  if (mode === "m") return;
+  const el = e.target.closest(".hit");
+  if (!el) return;
+  place(Number(el.dataset.i), Number(el.dataset.j));
+});
+
+// Move mode: press a tile, drag it to a new spot. The fill updates as it moves.
+let drag = null;
+let dragK = -1;
+function cellAt(e) {
+  const pt = board.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const s = pt.matrixTransform(board.getScreenCTM().inverse());
+  const u = (s.x - OX) / 16.8;
+  const v = (s.y - OY) / 8.4;
+  return [Math.floor((u + v) / 2), Math.floor((v - u) / 2)];
+}
+board.addEventListener("pointerdown", e => {
+  if (mode !== "m") return;
+  const el = e.target.closest(".hit");
+  if (!el) return;
+  const i = Number(el.dataset.i), j = Number(el.dataset.j);
+  const k = footprintMap(tiles).get(K(i, j));
+  if (k === undefined) return;
+  const [gi, gj] = cellAt(e);
+  drag = { k, ta: tiles[k].a, tb: tiles[k].b, gi, gj };
+  dragK = k;
+  board.setPointerCapture(e.pointerId);
+  e.preventDefault();
+  msg("");
+  render();
+});
+board.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const [ci, cj] = cellAt(e);
+  const na = drag.ta + (ci - drag.gi), nb = drag.tb + (cj - drag.gj);
+  const t = tiles[drag.k];
+  if (na === t.a && nb === t.b) return;
+  if (runsIntoTile(tiles, na, nb, drag.k, SZ(t))) { msg("That spot would run into another tile. The tile stays where it was."); return; }
+  // Edit limit: a moved tile may sit at most five cells of gap (core edge to core edge) from the nearest other core.
+  const movedGaps = tiles.filter((_, k) => k !== drag.k).map(o => gapBetween({ a: na, b: nb, n: SZ(t) }, o)).filter(g => g >= 0);
+  if (!movedGaps.length || Math.min(...movedGaps) > 5) { msg("That spot is more than five cells from the nearest tile. The tile stays where it was."); return; }
+  t.a = na; t.b = nb;
+  msg("");
+  render();
+});
+function endDrag() {
+  if (!drag) return;
+  drag = null;
+  dragK = -1;
+  save();
+}
+board.addEventListener("pointerup", endDrag);
+board.addEventListener("pointercancel", endDrag);
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    board.style.touchAction = mode === "m" ? "none" : "manipulation";
+    msg(mode === "m" ? "Press a tile and drag it to move it." : "");
+  });
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  tiles = PRESET.map(t => ({ ...t }));
+  manual = { ...PRESET_MANUAL };
+  msg("");
+  save();
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  tiles = [];
+  manual = {};
+  msg("");
+  save();
+});
+
+document.getElementById("copy").addEventListener("click", () => {
+  json.select();
+  navigator.clipboard.writeText(json.value)
+    .then(() => msg("Copied."))
+    .catch(() => msg("Copy was blocked here. The text is selected, so copy it by hand."));
+});
+
+document.getElementById("load").addEventListener("click", () => {
+  try {
+    const parsed = readLayout(JSON.parse(json.value));
+    const ok = parsed && parsed.tiles.every(t =>
+      Number.isInteger(t.a) && Number.isInteger(t.b) && (t.t === "g" || t.t === "s")) &&
+      Object.values(parsed.manual).every(v => v === "g" || v === "s" || v === "b" || v === "none");
+    if (!ok) { msg("That text is not a layout. Tiles need a, b and t (g or s); cells need g, s or b."); return; }
+    const incoming = parsed.tiles.map(t => (SZ(t) === 5 ? { a: t.a, b: t.b, t: t.t } : { a: t.a, b: t.b, t: t.t, n: SZ(t) }));
+    const clash = incoming.findIndex((t, k) => runsIntoTile(incoming, t.a, t.b, k, SZ(t)));
+    if (clash !== -1) { msg(`Tile ${clash + 1} is too close to another tile. Tiles need one cell of skirt between them.`); return; }
+    tiles = incoming;
+    manual = parsed.manual;
+    msg("");
+    save();
+  } catch (e) {
+    msg("That text is not valid layout text.");
+  }
+});
+
+// ---- Populate: places tiles that follow the layout rules ----
+// Empty cells between two flat tops (Chebyshev), or -1 when their tops overlap.
+function gapBetween(p, q) {
+  const pn = SZ(p), qn = SZ(q);
+  const gx = q.a > p.a + pn - 1 ? q.a - (p.a + pn - 1) - 1 : (p.a > q.a + qn - 1 ? p.a - (q.a + qn - 1) - 1 : -1);
+  const gy = q.b > p.b + pn - 1 ? q.b - (p.b + pn - 1) - 1 : (p.b > q.b + qn - 1 ? p.b - (q.b + qn - 1) - 1 : -1);
+  if (gx < 0 && gy < 0) return -1;
+  return Math.max(gx, gy);
+}
+
+// Parallel rule: two tiles on the same row or column (edges on one line) need at least 3 empty cells between them.
+function parallelClash(list, a, b, skip) {
+  const p = { a, b };
+  return list.some((o, k) => {
+    if (k === skip) return false;
+    if (o.a !== a && o.b !== b) return false;
+    const g = gapBetween(p, o);
+    return g >= 0 && g <= 2;
+  });
+}
+
+function hasHandCellInside(a, b) {
+  for (let i = a; i <= a + 4; i++)
+    for (let j = b; j <= b + 4; j++) {
+      const v = manual[K(i, j)];
+      if (v && v !== "none") return true;
+    }
+  return false;
+}
+
+// Each axis check takes a start and a core size for both tiles.
+function axisGap(p0, n0, q0, n1) {
+  if (q0 > p0 + n0 - 1) return q0 - (p0 + n0 - 1) - 1;
+  if (p0 > q0 + n1 - 1) return p0 - (q0 + n1 - 1) - 1;
+  return -1;
+}
+function axisOverlap(p0, n0, q0, n1) {
+  return Math.max(0, Math.min(p0 + n0 - 1, q0 + n1 - 1) - Math.max(p0, q0) + 1);
+}
+// True when a neighbour 1 or 2 empty cells away faces this spot edge-on, sharing at least 3 cells of edge.
+function edgeNeighbour(list, a, b, gaps, n = 5) {
+  return list.some(o => {
+    const on = SZ(o);
+    const ga = axisGap(a, n, o.a, on), gb = axisGap(b, n, o.b, on);
+    if (gaps.includes(ga) && axisOverlap(b, n, o.b, on) >= 3) return true;
+    if (gaps.includes(gb) && axisOverlap(a, n, o.a, on) >= 3) return true;
+    return false;
+  });
+}
+
+function populate(count) {
+  const cands = [];
+  // Any spot whose tile would appear on the visible board (centre inside the drawing area).
+  for (let a = -30; a <= 34; a++)
+    for (let b = -30; b <= 34; b++) {
+      const x = OX + ((a + 2) - (b + 2)) * 16.8, y = OY + ((a + 2) + (b + 2)) * 8.4;
+      if (x >= -480 && x <= 980 && y >= -220 && y <= 540) cands.push([a, b]);
+    }
+  // Closest to the middle of the island first. A little randomness keeps repeat presses from picking the same spots.
+  const cx = tiles.reduce((s, t) => s + t.a + 2.5, 0) / tiles.length;
+  const cy = tiles.reduce((s, t) => s + t.b + 2.5, 0) / tiles.length;
+  const score = ([a, b]) => (a + 2.5 - cx) ** 2 + (b + 2.5 - cy) ** 2 + Math.random() * 4;
+  cands.sort((p, q) => score(p) - score(q));
+  let added = 0;
+  while (added < count) {
+    // Pick the gap first (1, 2 or 3 empty cells, in random order), then the spot. This stops the closest gap
+    // from winning every time just because more spots happen to sit one cell out.
+    let placed = false;
+    for (const g of [1, 2, 3].sort(() => Math.random() - 0.5)) {
+      for (const [a, b] of cands) {
+        if (hasHandCellInside(a, b)) continue;          // never hide a hand-placed cell
+        if (runsIntoTile(tiles, a, b, -1)) continue;     // skirt rule: one cell of skirt between tops
+        if (parallelClash(tiles, a, b, -1)) continue;    // parallel rule
+        if (!edgeNeighbour(tiles, a, b, [g])) continue;  // lines up with a neighbour's edge (3+ cells shared) at this gap
+        tiles.push({ a, b, t: Math.random() < 0.5 ? "g" : "s" });
+        added++; placed = true;
+        break;
+      }
+      if (placed) break;
+    }
+    if (!placed) break;
+  }
+  return added;
+}
+
+document.getElementById("populate").addEventListener("click", () => {
+  const want = Math.max(1, Math.min(10, Number(document.getElementById("count").value) || 3));
+  const added = populate(want);
+  msg(added < want ? `Only ${added} tile${added === 1 ? "" : "s"} fit the rules.` : `Added ${added} tile${added === 1 ? "" : "s"}.`);
+  save();
+});
+
+save();
+</script>
+</body>
+</html>

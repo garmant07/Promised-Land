@@ -11,6 +11,11 @@ import Foundation
 // built"), not a historical claim; anything that does point to the text is listed in
 // REVIEW.md. Art-swap names: `place_<book>_<piece>_<level>` (see ART_ASSETS.md).
 
+/// The fixed ground biome owned by a book's Place.
+nonisolated enum Biome: String, Sendable, CaseIterable {
+    case grass, sand
+}
+
 /// The overall look of a Place, which also sets its produce and its villagers' routine.
 nonisolated enum PlaceStyle: String, Sendable, CaseIterable {
     case garden, camp, courts, farmstead, musicGarden, wisdomHouse, harbour, fishingVillage
@@ -130,11 +135,25 @@ struct PlaceSpec: Equatable, ReviewableContent {
     let name: String
     let style: PlaceStyle
     let pieces: [GrowthPiece]
+    let biome: Biome
     /// What rereads add (shown in the Place's card).
     let richness: String
     let reference: String
     let source: String
     var reviewed = false
+
+    init(bookID: String, name: String, style: PlaceStyle, pieces: [GrowthPiece], richness: String,
+         reference: String, source: String, biome: Biome = .grass, reviewed: Bool = false) {
+        self.bookID = bookID
+        self.name = name
+        self.style = style
+        self.pieces = pieces
+        self.biome = biome
+        self.richness = richness
+        self.reference = reference
+        self.source = source
+        self.reviewed = reviewed
+    }
 
     /// Side of the square footprint in tiles: longer books get more room.
     var size: Int {
@@ -251,7 +270,24 @@ enum PlaceData {
         let book = BibleCatalog.book(id: id)
         let ref = book.map { $0.chapterCount == 1 ? "\($0.name) 1" : "\($0.name) 1–\($0.chapterCount)" } ?? id
         return PlaceSpec(bookID: id, name: name, style: style, pieces: pieces, richness: richness, reference: ref,
-                         source: "An illustration of \(book?.name ?? id) (ASV); the buildings are design choices")
+                         source: "An illustration of \(book?.name ?? id) (ASV); the buildings are design choices", biome: biome(for: id))
+    }
+
+    private static func biome(for bookID: String) -> Biome {
+        switch bookID {
+        case "genesis", "ezra", "deuteronomy", "joshua", "judges", "ruth", "1samuel", "2samuel", "1kings", "2kings",
+             "esther", "job", "psalms", "proverbs", "ecclesiastes", "songofsongs", "jeremiah", "ezekiel", "daniel",
+             "hosea", "joel", "amos", "micah", "nahum", "habakkuk", "haggai", "zechariah", "malachi", "matthew",
+             "luke", "john", "galatians", "philippians", "colossians", "romans", "1thessalonians", "titus", "philemon",
+             "james", "2john", "1john", "3john", "revelation":
+            .grass
+        case "exodus", "leviticus", "numbers", "1chronicles", "2chronicles", "nehemiah", "lamentations",
+             "zephaniah", "isaiah", "obadiah", "mark", "acts", "1corinthians", "2corinthians", "ephesians",
+             "2thessalonians", "1timothy", "2timothy", "hebrews", "1peter", "2peter", "jonah", "jude":
+            .sand
+        default:
+            preconditionFailure("Missing biome for book: \(bookID)")
+        }
     }
 
     /// A fishing village by the water (the Gospels).
