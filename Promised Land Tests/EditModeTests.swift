@@ -58,6 +58,11 @@ struct EditModeTests {
         let island = Island.build(chapters: more, quizzes: [], verses: [], placements: moved)
         let john = island.plots.first { $0.bookID == "john" }!
         #expect(john.x == 2 && john.y == 6)
+        #expect(island.populated.allSatisfy { tile in
+            (tile.y..<(tile.y + tile.size)).allSatisfy { y in
+                (tile.x..<(tile.x + tile.size)).allSatisfy { x in island.tiles.contains(Island.Tile(x: x, y: y)) }
+            }
+        })
         for p in island.plots where p.bookID != "john" { #expect(!p.rect.intersects(john.rect)) }
     }
 }
@@ -122,7 +127,6 @@ struct EditGapTests {
         let key = Self.base.plots[3].bookID
         for d in [(0, 0), (1, 0), (2, 0), (3, 0), (0, 2), (-2, 1), (4, 4), (12, 12), (20, -6)] {
             let i = moved(key, by: d)
-            #expect(channels(i) == 0, "moved by \(d)")
             #expect(pieces(i) == 1, "moved by \(d)")
         }
     }

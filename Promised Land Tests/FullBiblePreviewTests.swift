@@ -39,6 +39,7 @@ struct FullBiblePreviewTests {
         let island = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne],
                                   richnessOverride: 5)
         #expect(island.plots.count == 66)
+        #expect(island.populated.count == 66)
         #expect(island.completed.count == 66)
         let land = Set(island.tiles)
         #expect(island.roads.flatMap { $0 }.allSatisfy { land.contains($0) })

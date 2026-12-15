@@ -25,6 +25,8 @@ struct IslandPlacer {
     private let placements: [String: IslandPlacement]
     /// Saved places that overlap another (only possible mid-drag in edit mode).
     private(set) var conflicts: Set<String> = []
+    /// Derived 5 × 5 populate tiles, in deterministic book-start order.
+    private(set) var populated: [Island.Plot] = []
     /// The hut's spot (the Library's anchor) and its footprint now (it grows from the hut).
     private(set) var libraryHut: (x: Int, y: Int)
     private(set) var libraryRect: (x: Int, y: Int, size: Int)
@@ -281,6 +283,71 @@ struct IslandPlacer {
 
     private mutating func mark(_ x: Int, _ y: Int, _ size: Int) {
         for ty in y..<(y + size) { for tx in x..<(x + size) { core.insert(Island.Tile(x: tx, y: ty)) } }
+    }
+
+    /// Adds one builder populate tile. Ranking is squared distance from the current island centre,
+    /// then row (y), then column (x), so equal candidates always resolve the same way.
+    mutating func populate(_ bookID: String) {
+        var existing = regions.map { (x: $0.x, y: $0.y, size: $0.size) }
+            + [(x: libraryRect.x, y: libraryRect.y, size: libraryRect.size)]
+        let centreX = existing.reduce(0.0) { $0 + Double($1.x) + Double($1.size) / 2 } / Double(max(existing.count, 1))
+        let centreY = existing.reduce(0.0) { $0 + Double($1.y) + Double($1.size) / 2 } / Double(max(existing.count, 1))
+        let candidates = (-40...44).flatMap { y in (-40...44).map { x in (x, y) } }
+            .sorted {
+                let left = (Double($0.0) + 2.5 - centreX) * (Double($0.0) + 2.5 - centreX)
+                    + (Double($0.1) + 2.5 - centreY) * (Double($0.1) + 2.5 - centreY)
+                let right = (Double($1.0) + 2.5 - centreX) * (Double($1.0) + 2.5 - centreX)
+                    + (Double($1.1) + 2.5 - centreY) * (Double($1.1) + 2.5 - centreY)
+                return (left, $0.1, $0.0) < (right, $1.1, $1.0)
+            }
+        func gapBetween(_ a: (x: Int, y: Int), _ b: (x: Int, y: Int)) -> Int {
+            let gx = b.x > a.x + 4 ? b.x - (a.x + 4) - 1 : (a.x > b.x + 4 ? a.x - (b.x + 4) - 1 : -1)
+            let gy = b.y > a.y + 4 ? b.y - (a.y + 4) - 1 : (a.y > b.y + 4 ? a.y - (b.y + 4) - 1 : -1)
+            if gx < 0 && gy < 0 { return -1 }
+            return max(gx, gy)
+        }
+        func axisGap(_ a: Int, _ b: Int) -> Int {
+            if b > a + 4 { return b - (a + 4) - 1 }
+            if a > b + 4 { return a - (b + 4) - 1 }
+            return -1
+        }
+        func axisOverlap(_ a: Int, _ b: Int) -> Int {
+            max(0, min(a, b) + 4 - max(a, b) + 1)
+        }
+        func skirtClash(_ x: Int, _ y: Int) -> Bool {
+            existing.contains { other in
+                let overlapX = x - 1 <= other.x + other.size - 1 && other.x <= x + 5
+                let overlapY = y - 1 <= other.y + other.size - 1 && other.y <= y + 5
+                return overlapX && overlapY
+            }
+        }
+        func parallelClash(_ x: Int, _ y: Int) -> Bool {
+            existing.contains { other in
+                guard other.x == x || other.y == y else { return false }
+                return gapBetween((x: x, y: y), (x: other.x, y: other.y)) >= 0
+                    && gapBetween((x: x, y: y), (x: other.x, y: other.y)) <= 2
+            }
+        }
+        func hasEdgeNeighbour(_ x: Int, _ y: Int, gap: Int) -> Bool {
+            existing.contains { other in
+                (axisGap(x, other.x) == gap && axisOverlap(y, other.y) >= 3)
+                    || (axisGap(y, other.y) == gap && axisOverlap(x, other.x) >= 3)
+            }
+        }
+        for gap in 1...3 {
+            for (x, y) in candidates {
+                guard !skirtClash(x, y), !parallelClash(x, y), hasEdgeNeighbour(x, y, gap: gap) else { continue }
+                let top = (y..<(y + 5)).flatMap { ty in (x..<(x + 5)).map { Island.Tile(x: $0, y: ty) } }
+                guard top.allSatisfy({ !core.contains($0) }) else { continue }
+                let skirt = (y - 1...y + 5).flatMap { ty in (x - 1...x + 5).map { Island.Tile(x: $0, y: ty) } }
+                guard skirt.allSatisfy({ !water.contains($0) }) else { continue }
+                mark(x, y, 5)
+                regions.append((x, y, 5))
+                existing.append((x: x, y: y, size: 5))
+                populated.append(Island.Plot(bookID: bookID, x: x, y: y, size: 5))
+                return
+            }
+        }
     }
 
     private mutating func blockInside(_ x: Int, _ y: Int, _ size: Int) {

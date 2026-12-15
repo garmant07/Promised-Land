@@ -135,12 +135,15 @@ struct Island: Equatable {
     /// The in-memory builder network used to draw paths and choose walking routes.
     /// It is rebuilt from the current plot positions and is never persisted.
     var routeNetwork: IslandNetwork.Result?
+    /// Derived 5 × 5 land tiles added when books are first started.
+    var populated: [Plot] = []
 
     static func == (a: Island, b: Island) -> Bool {
         a.signature == b.signature && a.signature != 0 ? true
             : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.water == b.water && a.library == b.library
                 && a.forest == b.forest && a.roads == b.roads && a.conflicts == b.conflicts && a.growth == b.growth
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
+                && a.populated == b.populated
     }
 
     /// The walk from a Place (by key) through the builder network to the Library.
@@ -231,6 +234,7 @@ struct Island: Equatable {
         var hasher = Hasher()
         for r in chapters { hasher.combine(r.book); hasher.combine(r.chapter); hasher.combine(r.date) }
         hasher.combine(-2)
+        for s in started { hasher.combine(s.book); hasher.combine(s.date) }
         for q in quizzes { hasher.combine(q.book); hasher.combine(q.date) }
         hasher.combine(-3)
         for v in verses { hasher.combine(v.book); hasher.combine(v.date) }
@@ -252,7 +256,7 @@ struct Island: Equatable {
         }
         let key = hasher.finalize()
         if let memo, memo.key == key { return memo.island }
-        var island = make(chapters: chapters, quizzes: quizzes, verses: verses, features: features,
+        var island = make(chapters: chapters, started: started, quizzes: quizzes, verses: verses, features: features,
                           placements: placements, unchecked: unchecked, extras: extras, richnessOverride: richnessOverride,
                           journalNotes: journalNotes, libraryAvoid: libraryAvoid)
         island.signature = key == 0 ? 1 : key
@@ -261,6 +265,7 @@ struct Island: Equatable {
     }
 
     private static func make(chapters: [(book: String, chapter: Int, date: Date)],
+                             started: [(book: String, date: Date)],
                              quizzes: [(book: String, date: Date)],
                              verses: [(book: String, date: Date)],
                              features: Set<Feature>,
@@ -275,6 +280,12 @@ struct Island: Equatable {
         let verseDate = Dictionary(verses.map { ($0.book, $0.date) }, uniquingKeysWith: min)
         let forestReads = reads.forestChapters
         var keys = reads.booksInOrder
+        let startedOrder = started.sorted { left, right in
+            let leftIndex = BibleCatalog.books.firstIndex { book in book.id == left.book } ?? .max
+            let rightIndex = BibleCatalog.books.firstIndex { book in book.id == right.book } ?? .max
+            return (left.date, leftIndex) < (right.date, rightIndex)
+        }.map(\.book)
+        for book in startedOrder where BibleCatalog.book(id: book) != nil && !keys.contains(book) { keys.append(book) }
         // The forest is founded (and placed) when its first tree chapter is read.
         if let first = forestReads.first {
             let index = keys.firstIndex(of: first.bookID).map { $0 + 1 } ?? keys.count
@@ -327,6 +338,9 @@ struct Island: Equatable {
                                         source: .verse(book: key)))
             }
         }
+        for key in keys where key != IslandPlacement.forestKey {
+            placer.populate(key)
+        }
         if let forestPlot {
             items += forestItems(forestReads, plot: forestPlot)
         }
@@ -368,6 +382,7 @@ struct Island: Equatable {
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
+        island.populated = placer.populated
         island.routeNetwork = routeNetwork
         return island
     }

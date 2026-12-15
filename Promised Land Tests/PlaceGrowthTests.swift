@@ -311,4 +311,11 @@ struct PlacementTests {
         let hit = IslandHitTester.hit(point: layout.point(b.gx, b.gy), layout: layout, items: i.items)
         #expect(hit.map { i.items[$0].source.bookID } == "psalms")
     }
+
+    @Test("A started book gets a Place and a populate tile before its first checked chapter")
+    func startedBookPopulates() {
+        let island = Island.build(chapters: [], started: [("ruth", start)], quizzes: [], verses: [])
+        #expect(island.plots.contains { $0.bookID == "ruth" })
+        #expect(island.populated.contains { $0.bookID == "ruth" && $0.size == 5 })
+    }
 }

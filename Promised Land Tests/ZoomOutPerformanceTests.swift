@@ -99,6 +99,11 @@ struct ZoomOutPerformanceTests {
         defer { cache.rendersInBackground = oldBackground; cache.removeAll() }
         cache.removeAll()
         cache.rendersInBackground = false
+        let canvas = CGRect(origin: .zero, size: PanStep.canvasSize(Self.size))
+        while !cache.prewarm(island: Self.island, size: Self.size, insets: Self.insets, zoom: 5,
+                             pan: PanStep.drawPan(.zero), bake: false, viewport: canvas) {
+            cache.drainNow()
+        }
         let frame = frame(zoom: 5, pan: .zero)
         #expect(frame?.layers.contains { layer in
             if case .picture = layer { return true }
