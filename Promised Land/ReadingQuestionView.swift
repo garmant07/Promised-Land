@@ -125,10 +125,6 @@ struct ReadingQuestionView: View {
         }
         .task {
             session.prepare {
-                #if DEBUG
-                // Lets the real no-questions flow be checked while all bundled chapters have questions.
-                if ProcessInfo.processInfo.arguments.contains("-readerReflection") { return [] }
-                #endif
                 return QuestionData.quizQuestions(bookID: book.id, chapter: chapter, service: bible, translation: translation.current)
             }
         }

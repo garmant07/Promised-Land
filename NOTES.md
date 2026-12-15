@@ -2243,45 +2243,88 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   3); iPad landscape and iPad on-device. No schema, reading history, gate, signing, keys or scheme changes; nothing for
   REVIEW.md.
 
+## Stage 35 checkpoint C — release clean-up (14 Dec 2026)
+
+- Branch `stage-35-polish`. Rome approved and committed checkpoint B before this work. No commit,
+  merge or push in this pass. The welcome pill over the first body lines is accepted; no pill change.
+- Installed the requested existing Release app from `/tmp/pl35-release-dd` on Rome's iPhone 16 Pro.
+  Then installed the existing optimised `-DDEBUG` build for zoom + pan. No seed/reset flags, reader
+  scrolling, reading completion or data deletion was used on the phone.
+- **Island memory:** existing 37-node island, `-autoZoom -autoPan -perfLog`. The first console run
+  ended at 484 samples when the chat turn was interrupted. A detached run collected **633 active
+  samples over 785 s**, including an inactive interval with no new samples. Activating the app
+  resumed the same PID (1835), preserving its warmed cache. Sampling was extended rather than
+  counting that interval as island use. This is ten active minutes, not ten uninterrupted minutes.
+  Ten-second readings: `/tmp/pl35-C-memory-10s.csv`; repeated readings are marked
+  `fresh_app_sample=False`. Full log: `/tmp/pl35-C-island-final.log`.
+- **Plateau:** active-minute means 557, 586, 550, 571, 574, 571, 615 (reactivation), 578, 574,
+  577 MiB; final 33-s mean 576 MiB. Final footprint 584 MiB; sampled peak **684 MiB**, including
+  reactivation and the short Instruments capture. Steady state is roughly **580–600 MiB**, with
+  no sustained climb. This is total physical footprint, **not** measured image-cache occupancy;
+  it is above the cache's 512 MiB budget. `NSCache.totalCostLimit` is advisory, not a hard app limit.
+  No full-Bible memory claim: this measured the current 37-node island, not a seeded 66-Place island.
+- Missing console samples prompted a 15-s Time Profiler capture
+  (`/tmp/pl35-C-console-stall.trace`): 36 ms CPU samples, no Hangs rows; lifecycle was unknown
+  because Instruments did not launch the app. The interaction tools could not inspect this physical
+  phone. Reactivation restored sampling without changing PID. This supports inactivity, not a
+  diagnosed renderer hang. Earlier multi-second frame gaps remain unclassified; no fresh 120 Hz claim.
+- **3–4 GB phone estimate, not a measurement:** a similar 600 MiB footprint is about 20% / 15%
+  of physical RAM, respectively. Screen size, GPU backing and OS pressure can change that; no
+  iPhone SE/11 or full-island safety claim. A follow-up proposal is a 192 MiB / 256 MiB reusable
+  image budget (roughly physical RAM / 16, capped at 512 MiB), bounded fallback pictures and
+  memory-warning purging of nonvisible pictures and abandoned partial renders. Preserve the
+  current frame's held pictures until a safe replacement exists (notes 110/112). Reducing only
+  `images.totalCostLimit` cannot bound `lastPlacePictures`, `held`, partial renders or GPU backing.
+  No cache/rendering change was made: the measured scene plateaus, and Rome requested a proposal first.
+- Removed Stage 30 / Stage 34 review files and app branches; the full-Bible preview folder,
+  Settings button, Home presentation and dedicated tests; the reflection, forced-offline and
+  first-journey replay fixtures; `PageReaderView` with page-turn/planning/spread tests; the unused
+  legacy `LibraryView` and its preview. The continuous reader and live Library hub are retained.
+- Ordinary growth, LOD, edit-mode and Library tests shared the preview's deterministic reads.
+  These reads now live only in `Promised Land Tests/BibleProgressFixture.swift`, along with the
+  existing complete-island assertion. Preview isolation tests and the preview-only Collect All
+  test were removed with the feature. No model/schema/migration or reading-gate changes.
+- Fixed the four actor-isolation warnings: catalog filtering and stored reader-setting access
+  are main-actor operations; the default local search service is resolved inside the model's
+  main-actor initializer. No unsafe concurrency annotations or build-setting changes.
+- Shared scheme audit: Run **Debug**, Archive **Release**, no launch arguments. It already
+  matched checkpoint C, so **no scheme edit** was needed.
+- Validation: Build Project passed after cleanup. All **28 search/window-layout cases passed**
+  for the isolation changes. The first full-suite build exposed a missing subset method while
+  moving the fixture; corrected before the final run. Final full suite: **561 cases, 560 passed,
+  1 failed**, the known `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed / 518 fallbacks).
+  No skipped or unrun cases. Result:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/889948FC-FF3A-447C-B18C-83E1A4FA3CBF/RunAllTests/Test-Promised Land-2026.12.14_17-46-00--0800.xcresult`.
+- **Release archive succeeded** at `/tmp/pl35-C-release.xcarchive`. No orientation, missing-icon,
+  privacy-string or actor-isolation warnings. One tooling warning: App Intents metadata extraction
+  skipped because there is no AppIntents.framework dependency. No App Intents changes requested.
+  Archive log: `/tmp/pl35-C-archive.log`.
+- Installed the final clean Release app from the archive on the same phone after profiling.
+  Release launch succeeded without DEBUG flags; the installed archive process remained running
+  on the subsequent process check. This is a launch smoke check, not visual Release-flow verification.
+- Developer UI checked before/after on iPhone 17 / iOS 27.2 Debug: Preview full Bible and Replay
+  first-time journey are absent, FPS/API and other retained tools remain, Settings Done returns
+  to Profile. Evidence: `/tmp/stage35-C/developer-before.png`, `developer-after.png` and their
+  hierarchy files. No new UI issue seen in this narrow check; the interaction session was closed.
+- Owner follow-up: on the installed Release build, open Library → a chapter → Back, then pan and
+  pinch the island and open/close Settings. No new animation, layout or reading-timer behaviour
+  was introduced. iPhone SE/11 and full-Bible on-device memory remain unmeasured.
+- No signing, keys, stored models, saved reading history, reading timing or reviewable content
+  changes. Nothing new for REVIEW.md. Permanent DEBUG tools are listed below.
+
+## Permanent DEBUG tools
+
+- `-seedAll`, `-seedHighlights` and `-resetProgress` remain development tools. Seeding and reset
+  write progress only when explicitly requested; they are not used on the owner's phone for profiling.
+- `-perfLog`, the FPS overlay, `-autoPan`, `-autoZoom`, `-autoZoomOut` and `-autoTurn` remain
+  performance tools. Footprint and sampled peak are samples, not every allocation between samples.
+- `-autoScrollReader` and `-autoScrollReaderPasses N` remain reader performance tools (Rome,
+  14 Dec 2026). They scroll the open chapter out and back; both stay inside `#if DEBUG`.
+- The API usage badge and its Developer toggle remain DEBUG only.
+
 ## Remove before release
 
-- **Stage 35:** the DEBUG-only `-autoScrollReader` / `-autoScrollReaderPasses` in `ContinuousReaderView.swift` (or keep as a
-  permanent DEBUG perf tool; Rome to decide).
-
-- **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases
-  and `-stage34Theme` handling in `Debug/Stage30Preview.swift`. They use only the existing in-memory
-  review store. The Stage 30 harness now supplies window geometry like the app root. The DEBUG-only
-  `-perfLog` physical-footprint reading in `FPSMeter.swift` samples the app task once per logged second;
-  its `sampledPeak` is a sampled maximum, not a claim about every allocation between samples.
-
-- **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
-  `Bible/APIBibleService.swift` before release. It blocks only Bible HTTP requests; it never changes
-  the network interface, reading history or stored progress.
-
-- **Stage 30 review harness:** remove `Promised Land/Debug/Stage30Preview.swift` and its DEBUG-only
-  branches in `MyApp.swift` (`-stage30Screens`, `-stage30Case`, `-stage30Clean`). It opens its own
-  in-memory ModelContainer before the real store/debug seed path; it never writes reading history
-  to the real store.
-
-
-- `-readerReflection` in `ReadingQuestionView.swift`: DEBUG-only fixture to exercise the normal
-  no-questions reflection flow while all bundled chapters have imported questions.
-
-- `Promised Land/PageReaderView.swift` and its page-turner tests, after no remaining screen or
-  debug path uses the old paged reader.
-
-- **`Promised Land/Debug/FullBiblePreview/`** (the whole folder) — the temporary full-Bible preview.
-- In `SettingsExtras.swift`, the "Preview full Bible" button and its `fullScreenCover` (inside
-  `#if DEBUG`), and in `HomeView.swift` the `-fullBiblePreview` launch option and
-  `debugBiblePreview` state (also DEBUG only).
-- `Promised Land Tests/FullBiblePreviewTests.swift`.
-- The DEBUG-only `Replay first-time journey` Settings button and `-replayFirstJourney` launch
-  argument reset only the first-time journey step to `welcome`; they do not touch reading history,
-  island layout, or SwiftData. Remove them before release with the other temporary developer tools.
-Everything above is compiled only in DEBUG builds, so Release is unaffected even if it stays.
-
-- **Scheme launch arguments:** in the shared `Promised Land.xcscheme` (Run → Arguments), untick or
-  delete `-seedAll` and `-openPlace genesis`, and set the Run build configuration back to
-  Release (see note 145).
-- DEBUG only: the `-seedHighlights` launch argument in `DebugSeed.swift` (Genesis 1:1–4 highlighted,
-  a note on verse 3), and `-resetProgress` now also clears verse highlights.
+None from the current list. Stage 35 checkpoint C removed the temporary review harnesses,
+full-Bible preview, reflection/offline/replay fixtures, old paged reader and their dedicated tests.
+The shared scheme already has Run = Debug, Archive = Release, and no enabled launch arguments.
+The permanent DEBUG tools above remain compiled out of Release.

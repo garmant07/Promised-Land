@@ -232,7 +232,7 @@ struct PlacementTests {
     @Test("All the roads are one connected network, and every walk to the Library steps tile by tile")
     func roadsConnect() {
         for island in [island(["genesis", "john", "ruth", "jonah", "acts", "psalms", "romans"]),
-                       Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne],
+                       Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [], features: [.library, .throne],
                                     richnessOverride: 5)] {
             // Road tiles form a single piece (4-way neighbours).
             let tiles = Set(island.roads.flatMap { $0 })

@@ -1,110 +1,6 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Library
-
-struct LibraryView: View {
-    @ProgressQuery private var progress: GameProgress
-    /// Opens straight into this chapter (with its book underneath), if given.
-    var startAt: ChapterRef? = nil
-    /// Shown as a close button when reading is presented from the home page.
-    var onClose: (() -> Void)? = nil
-    var onFocusPlace: (String) -> Void = { _ in }
-    /// Shows "Continue reading" at the top (in the Read sheet).
-    var showsSuggestion = false
-    @State private var path = NavigationPath()
-
-    var body: some View {
-        NavigationStack(path: $path) {
-          ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 8) {
-                        Text("Read")
-                            .font(.serifTitle(.largeTitle))
-                            .foregroundStyle(Color.bodyText)
-                        Spacer()
-                        StreakPill(days: progress.streak)
-                        if let onClose {
-                            Button(action: onClose) {
-                                Image(systemName: "xmark")
-                                    .font(.headline)
-                                    .foregroundStyle(Color.primaryBrown)
-                                    .frame(width: 44, height: 44)
-                                    .background(Color.card, in: Circle())
-                            }
-                            .accessibilityLabel("Close reading")
-                        }
-                    }
-                    .padding(.top, 8)
-                    .id("top")
-                    if showsSuggestion, let suggestion = ReadingSuggestion.make(from: progress) {
-                        NavigationLink(value: suggestion.ref) { ReadingSuggestionCard(suggestion: suggestion) }
-                            .buttonStyle(.plain)
-                            .padding(.bottom, 4)
-                    }
-                    NavigationLink(value: CatalogLink()) {
-                        HStack(spacing: 10) {
-                            Image(systemName: "building.columns.fill")
-                                .foregroundStyle(Color.terracotta)
-                                .frame(width: 36, height: 36)
-                                .background(Color.sand, in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("What can I build?").font(.headline).foregroundStyle(Color.bodyText)
-                                Text("Every book's building, artifacts and characters")
-                                    .font(.footnote).foregroundStyle(Color.secondaryText)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(Color.secondaryText)
-                        }
-                        .padding(12)
-                        .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    Text("All 66 books, in any order. Each one builds a landmark in your world.")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
-                        .padding(.bottom, 4)
-                    ForEach(WorldData.regions) { region in
-                        Text(region.name)
-                            .font(.serifTitle(.title3))
-                            .foregroundStyle(Color.bodyText)
-                            .padding(.top, 12)
-                        ForEach(WorldData.landmarks.filter { $0.regionID == region.id }) { landmark in
-                            if let book = landmark.book {
-                                NavigationLink(value: book) {
-                                    BookRow(book: book, landmark: landmark, progress: progress)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-            }
-            .themedScreen()
-            .debugAutoScroll(proxy, to: WorldData.landmarks.last(where: { $0.book != nil })?.id)
-          }
-            .debugOpenTiming("Read")
-            .debugOpenBook($path)
-            .navigationTitle("Read")
-            .hiddenNavigationBar()
-            .readingDestinations(onCatalogRead: { book in path.append(book) },
-                                  onCatalogFocus: onFocusPlace)
-        }
-        .environment(\.focusReadPlace, FocusReadPlaceAction(action: onFocusPlace))
-        .environment(\.closeReading, onClose.map(CloseReadingAction.init))
-        // Opened straight into a chapter from the island: the reader's back goes to the island.
-        .environment(\.readerExit, startAt == nil ? nil : onClose.map(CloseReadingAction.init))
-        .onAppear {
-            guard path.isEmpty, let startAt, let book = BibleCatalog.book(id: startAt.bookID) else { return }
-            path.append(book)
-            path.append(startAt)
-        }
-    }
-}
-
 extension View {
     /// Navigation destinations shared by every stack. Each screen gets a close button
     /// that leaves reading entirely, wherever you are.
@@ -816,11 +712,6 @@ struct AnyButtonStyle: ButtonStyle {
     private let make: (Configuration) -> AnyView
     init<S: ButtonStyle>(_ style: S) { make = { AnyView(style.makeBody(configuration: $0)) } }
     func makeBody(configuration: Configuration) -> some View { make(configuration) }
-}
-
-#Preview("Library") {
-    LibraryView()
-        .modelContainer(PreviewData.container)
 }
 
 #Preview("Reader") {

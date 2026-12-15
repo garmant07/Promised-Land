@@ -65,7 +65,7 @@ struct EditModeTests {
 /// Moving Places in edit mode: no gaps, snug placement, and overlaps that always flag the one you moved.
 @MainActor
 struct EditGapTests {
-    static let reads = FullBiblePreviewData.reads(firstBooks: 40)
+    static let reads = BibleProgressFixture.reads(firstBooks: 40)
     static let base = Island.build(chapters: reads, quizzes: [], verses: [], features: [.library])
 
     func moved(_ key: String, by d: (Int, Int)? = nil, to spot: (Int, Int)? = nil) -> Island {
@@ -149,7 +149,7 @@ struct EditGapTests {
 struct BayBorderTests {
     @Test("A waterside Place's land runs down both sides of its bay, to the end of the water")
     func bayFlanks() {
-        for island in [EditGapTests.base, Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [],
+        for island in [EditGapTests.base, Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [],
                                                         features: [.library, .throne], richnessOverride: 5)] {
             let land = Set(island.tiles)
             let withBays = island.plots.filter { $0.bay != nil }

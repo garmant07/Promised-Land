@@ -91,7 +91,6 @@ struct HomeView: View {
     @State private var debugReflection: ChapterRef?
     @State private var debugGallery = false
     @State private var debugCreator = false
-    @State private var debugBiblePreview = false
     @State private var debugDelayed = false
     #endif
 
@@ -161,7 +160,7 @@ struct HomeView: View {
     /// A full-screen view covers the island, so its animation can hold still.
     private var islandCovered: Bool {
         #if DEBUG
-        if debugBiblePreview || debugGallery { return true }
+        if debugGallery { return true }
         #endif
         if interior != nil || IslandCovers.shared.covered > 0 { return true }
         // Reading is full screen; a sheet at full height covers the island too.
@@ -501,7 +500,6 @@ struct HomeView: View {
         #if DEBUG
         .fullScreenCover(isPresented: $debugGallery) { AvatarGallery() }
         .sheet(isPresented: $debugCreator) { AvatarCustomizeView() }
-        .fullScreenCover(isPresented: $debugBiblePreview) { FullBiblePreviewView { debugBiblePreview = false } }
         .sheet(item: $debugReflection) { ref in
             if let book = BibleCatalog.book(id: ref.bookID) { ReflectionCard(book: book, chapter: ref.chapter) }
         }
@@ -978,7 +976,6 @@ struct HomeView: View {
         if args.contains("-avatarGallery") { debugGallery = true }
         if let i = args.firstIndex(of: "-openJourneyMap"), i + 1 < args.count { activeSheet = .journey(args[i + 1]) }
         if args.contains("-openCreator") { debugCreator = true }
-        if args.contains("-fullBiblePreview") { debugBiblePreview = true }
         if let i = args.firstIndex(of: "-celebrate"), i + 1 < args.count { activeSheet = .character(args[i + 1]) }
         if let i = args.firstIndex(of: "-openChapter"), i + 1 < args.count {
             let parts = args[i + 1].split(separator: ":")

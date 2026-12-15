@@ -46,8 +46,8 @@ nonisolated struct ReaderMetrics: Equatable {
     var finishMaxWidth: CGFloat { isWide ? 620 : .infinity }
 
     /// Which stored size applies: one for iPhone and narrow windows, and one per iPad orientation.
-    var sizeKey: String { ReaderSettings.sizeKey(wide: isWide, landscape: isLandscape) }
-    var defaultTextSize: Double { ReaderSettings.defaultSize(wide: isWide, landscape: isLandscape) }
+    @MainActor var sizeKey: String { ReaderSettings.sizeKey(wide: isWide, landscape: isLandscape) }
+    @MainActor var defaultTextSize: Double { ReaderSettings.defaultSize(wide: isWide, landscape: isLandscape) }
 }
 
 extension ReaderSettings {

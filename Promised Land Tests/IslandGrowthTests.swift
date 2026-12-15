@@ -150,31 +150,6 @@ struct ReadingCheckTests {
     }
 }
 
-struct PagePlannerTests {
-    let verses = (1...30).map { Verse(number: $0, text: String(repeating: "word ", count: 20 + $0 % 7)) }
-
-    @Test("Every verse appears once, in order")
-    func allVerses() {
-        let pages = PagePlanner.pages(verses, width: 300, height: 500, fontSize: 18, footerHeight: 200, titleHeight: 60)
-        #expect(pages.flatMap { $0 }.map(\.number) == Array(1...30))
-        #expect(pages.count > 1)
-    }
-
-    @Test("A wider page (an iPad spread page) needs fewer pages")
-    func widerFewer() {
-        let narrow = PagePlanner.pages(verses, width: 300, height: 600, fontSize: 18, footerHeight: 200, titleHeight: 60)
-        let wide = PagePlanner.pages(verses, width: 600, height: 600, fontSize: 18, footerHeight: 200, titleHeight: 60)
-        #expect(wide.count < narrow.count)
-    }
-
-    @Test("The last page has room for Mark as read")
-    func footerRoom() {
-        let short = [Verse(number: 1, text: "In the beginning God created the heavens and the earth.")]
-        #expect(PagePlanner.pages(short, width: 300, height: 600, fontSize: 18, footerHeight: 200, titleHeight: 60).count == 1)
-        #expect(PagePlanner.pages(short, width: 300, height: 200, fontSize: 18, footerHeight: 200, titleHeight: 60).count == 2)
-    }
-}
-
 @MainActor
 struct GroupsTests {
     @Test("The mock service offers one read-only sample group, labelled Preview")
@@ -202,23 +177,6 @@ struct GroupsTests {
         #expect(psalms?.members.first?.chapters == 60) // most first
     }
 }
-
-struct SpreadTests {
-    @Test("Two pages side by side only when the space is wide and landscape")
-    func spread() {
-        #expect(PageReaderLayout.isSpread(CGSize(width: 1180, height: 800)))
-        #expect(!PageReaderLayout.isSpread(CGSize(width: 820, height: 1100)))
-        #expect(!PageReaderLayout.isSpread(CGSize(width: 600, height: 390)))
-    }
-
-    @Test("A spread always ends on a full pair of pages")
-    func evenSpread() {
-        let short = [Verse(number: 1, text: "In the beginning God created the heavens and the earth.")]
-        #expect(PagePlanner.pages(short, width: 400, height: 700, fontSize: 18, footerHeight: 190, titleHeight: 56, evenCount: true).count == 2)
-        #expect(PagePlanner.pages(short, width: 400, height: 700, fontSize: 18, footerHeight: 190, titleHeight: 56).count == 1)
-    }
-}
-
 
 @MainActor
 struct LibraryHubTests {
