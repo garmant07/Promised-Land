@@ -155,6 +155,9 @@ struct HomeView: View {
     /// Same for crowns (announced since the master build).
     @AppStorage("unlocks.crownsReady") private var crownsReady = false
 
+    /// True while the island itself is on screen, so the status bar follows its sky rather than the theme.
+    private var showingIslandSky: Bool { activeSheet == nil && interior == nil && !islandCovered }
+
     /// A full-screen view covers the island, so its animation can hold still.
     private var islandCovered: Bool {
         #if DEBUG
@@ -445,6 +448,9 @@ struct HomeView: View {
                 .transition(.identity)
             }
         }
+        // The status bar follows the island's sky while the island is what you see; sheets and covers use the theme.
+        .onChange(of: showingIslandSky, initial: true) { _, showing in IslandSkyState.shared.showingIsland = showing }
+        .onDisappear { IslandSkyState.shared.showingIsland = false }
         .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
@@ -1100,6 +1106,8 @@ struct MainBar: View {
                             .font(.system(size: 19, weight: .semibold))
                         Text(item.1)
                             .font(.caption2.weight(.semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(selected ? Color.onPrimary : Color.primaryBrown)
                     .frame(maxWidth: .infinity, minHeight: 54)
@@ -1112,6 +1120,8 @@ struct MainBar: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+        // Like the system tab bar, the bar stops growing at a large size so a label never breaks mid-word.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(6)
         .background(Color.cream.opacity(0.96), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .shadow(color: Color.primaryBrown.opacity(0.14), radius: 14, y: 4)

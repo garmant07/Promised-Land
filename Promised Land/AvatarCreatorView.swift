@@ -12,6 +12,7 @@ struct AvatarCreatorView: View {
     var doneTitle = "Done"
 
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var profiles: [AvatarProfile]
     @State private var config = AvatarConfig()
     @State private var name = ""
@@ -111,7 +112,8 @@ struct AvatarCreatorView: View {
 
     private var preview: some View {
         TimelineView(.animation) { t in
-            let bob = sin(t.date.timeIntervalSinceReferenceDate * 2) * 2.5
+            // Reduce Motion: the character stands still.
+            let bob = reduceMotion ? 0 : sin(t.date.timeIntervalSinceReferenceDate * 2) * 2.5
             ZStack {
                 SandPlot().frame(width: 230, height: 120).offset(y: 92)
                 AvatarView(config: config)

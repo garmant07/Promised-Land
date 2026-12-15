@@ -278,3 +278,67 @@ struct ReaderPolishThemeTests {
         }
     }
 }
+
+@MainActor
+struct ReaderWelcomePillTests {
+    @Test("The pill sits under the top bar unless the heading is there, then just below the title")
+    func placement() {
+        let top: CGFloat = 126
+        // No heading on screen (verse far down) or heading scrolled above the pill: normal place.
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: nil) == top)
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: CGRect(x: 0, y: -200, width: 400, height: 220)) == top)
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: .null) == top)
+        // Heading below the pill's slot: nothing to cover.
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: CGRect(x: 0, y: 200, width: 400, height: 120)) == top)
+        // Heading under the pill's slot (early saved verse): below the title, with a small gap.
+        let covered = CGRect(x: 0, y: 100, width: 400, height: 150)
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: covered) == covered.maxY + ReaderWelcomePlacement.gap)
+        // Only partly under the slot still counts.
+        let partly = CGRect(x: 0, y: 20, width: 400, height: 130)
+        #expect(ReaderWelcomePlacement.top(defaultTop: top, heading: partly) == partly.maxY + ReaderWelcomePlacement.gap)
+    }
+
+    @Test("The pill goes on the first scroll or after about 4 seconds, whichever comes first")
+    func timing() {
+        #expect(ReaderWelcomeTiming.lifetime == .seconds(4))
+        #expect(ReaderWelcomeTiming.isShowing(elapsed: .zero, hasScrolled: false))
+        #expect(ReaderWelcomeTiming.isShowing(elapsed: .seconds(3.9), hasScrolled: false))
+        #expect(!ReaderWelcomeTiming.isShowing(elapsed: .seconds(4), hasScrolled: false))
+        #expect(!ReaderWelcomeTiming.isShowing(elapsed: .seconds(1), hasScrolled: true))
+        #expect(!ReaderWelcomeTiming.isShowing(elapsed: .seconds(9), hasScrolled: true))
+    }
+
+    @Test("The heading holder ignores bad and unchanged frames and forgets a heading that scrolled away")
+    func headingHolder() {
+        let holder = ReaderHeadingFrame()
+        holder.update(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10))
+        holder.update(CGRect(x: 0, y: 5, width: 10, height: 0))
+        #expect(holder.frame == nil)
+        holder.update(CGRect(x: 0, y: 100, width: 300, height: 120))
+        #expect(holder.frame?.maxY == 220)
+        holder.update(CGRect(x: 0, y: 100.2, width: 300, height: 120))
+        #expect(holder.frame?.minY == 100)
+        holder.clear()
+        #expect(holder.frame == nil)
+    }
+}
+
+@MainActor
+struct IslandStatusBarTests {
+    @Test("The island's light sky gets dark icons in every theme; other screens keep the theme rule", arguments: ReaderTheme.allCases)
+    func islandSky(theme: ReaderTheme) {
+        #expect(IslandSkyStatusBar.scheme(showingIsland: true, theme: theme) == .light)
+        #expect(IslandSkyStatusBar.scheme(showingIsland: false, theme: theme) == theme.colorScheme)
+    }
+
+    @Test("A dark sky (dusk or night) would get light icons")
+    func darkSky() {
+        #expect(IslandSkyStatusBar.scheme(showingIsland: true, theme: .cream, skyHex: "1B2238") == .dark)
+        #expect(IslandSkyStatusBar.scheme(showingIsland: true, theme: .cream, skyHex: "F6EEDF") == .light)
+    }
+
+    @Test("The sky colour is the sea colour the island draws")
+    func skyMatchesSea() {
+        #expect(UIColor(Color(hex: "#" + IslandSkyStatusBar.skyHex)) == UIColor(Earthy.sea))
+    }
+}

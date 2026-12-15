@@ -45,11 +45,13 @@ struct JourneyLink: Hashable, Identifiable { let id: String }
 struct JourneyCardRow: View {
     let journey: CharacterJourney
     let progress: JourneyProgress
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: 14) {
             CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
                 .frame(width: 56, height: 80)
+                .layoutPriority(1)
                 .saturation(progress.isComplete ? 1 : 0)
                 .opacity(progress.isComplete ? 1 : 0.45)
                 .overlay(alignment: .bottomTrailing) {
@@ -70,7 +72,9 @@ struct JourneyCardRow: View {
                      : "\(progress.read) of \(progress.required) chapters · Next: \(progress.nextStop?.title ?? "")")
                     .font(.caption)
                     .foregroundStyle(Color.secondaryText)
-                    .lineLimit(1)
+                    // One line normally; at the largest text sizes the line wraps instead of being cut off.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.secondaryText.opacity(0.6))
         }

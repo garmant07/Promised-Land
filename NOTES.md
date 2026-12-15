@@ -2192,17 +2192,61 @@ runs (and the 4g build has the preload problem above), so both are measured agai
 - Full suite: **565 cases, 564 passed, 1 failed** — the known `QuestionCitationTests.entireCorpus`.
 - Optimised build for a real iPhone: `xcodebuild -configuration Release -destination generic/platform=iOS` (normal
   bundle ID, existing signing, throwaway derived data `/tmp/pl35-release-dd`) → **BUILD SUCCEEDED**. Not installed.
-- **Not done:** Rome's iPhone 16 Pro and iPad are paired but `unavailable` to Xcode (last connected 11:20 this morning),
-  so there are **no device numbers**: no hitches in John 3 / Psalm 119 / island, no 120 Hz confirmation, no 10-minute
-  memory. Install later with `xcrun devicectl device install app --device <id> "/tmp/pl35-release-dd/Build/Products/Release-iphoneos/Promised Land.app"`.
-  Also not done: the full screen × theme × device matrix (only the screens above plus iPhone SE and iPad mini John 3),
-  largest Dynamic Type / Bold Text sweep, VoiceOver audit, Reduce Motion / Reduce Transparency.
-- **Needs Rome:** (a) the home island on Night shows a white status bar over a pale daytime sea (seen on iPhone 17);
-  the spec says light icons on Clay/Night everywhere, but the island's colour follows time of day. (b) the pill overlap above.
-- No schema, reading history, gate, signing, keys, scheme, or reviewable-content changes. Nothing new for REVIEW.md or
-  Remove before release.
+- Correction: an earlier draft of this entry said the island's colour follows time of day. It does not: the island has no
+  time-of-day or dusk model; the sea is the fixed `Earthy.sea` (#BFD9DE). The darker sea seen behind sheets was the dim.
+
+### Checkpoint B, continued (14 Dec 2026, after Rome's decisions)
+
+- **Home island status bar** follows the island's sky: `IslandSkyStatusBar` (ReaderTheme.swift) picks dark icons when the
+  sky is light, light icons when it is dark. The sky is the fixed sea colour, so today the island always gets dark icons;
+  if a dusk/night sky is added later it only needs to supply its hex. `HomeView` sets `IslandSkyState.shared` while the
+  island is the visible screen (no sheet, no interior, not covered); `ReaderAppearanceScheme` reads it at the root (a
+  nested `preferredColorScheme` can't beat the root one). Elsewhere the theme rule is unchanged. Verified on the iPhone 17
+  simulator in Night: dark icons on the island, light again when a sheet opens. Tests: `IslandStatusBarTests`.
+- **Welcome pill** never covers the chapter title or translation chip: `ReaderWelcomePlacement.top` puts it just below the
+  heading when the heading would overlap the default spot. It fades on the first scroll or after 4 s
+  (`ReaderWelcomeTiming`), whichever is first. The heading is never hidden, and saved-verse centring works (re-verified
+  John 3 verse 6). Tests: `ReaderWelcomePillTests`. The heading frame is held in an `@Observable` (`ReaderHeadingFrame`)
+  so the reader body doesn't re-render.
+- **Dynamic Type (largest accessibility size) fixes:** home bottom-bar labels (one line, scale to 0.8, type size capped at
+  XXXL); Profile Edit avatar/Share row stacks and the stat grid goes to one column; Journeys rows allow the progress line to
+  wrap and keep the figure; Library streak-pill flame no longer overflows. Verified in the simulator.
+- **Colour:** `themedScreen()` also sets `.environment(\.colorScheme, .light)`, so default-coloured text and controls (e.g.
+  Settings toggle labels, white on cream in Night) stay dark. Checked in Night: Profile, Settings, Friends, Journeys,
+  Library (Clay + Night), home. Avatar creator preview bob respects Reduce Motion.
+- **New DEBUG tooling:** `-autoScrollReader` and `-autoScrollReaderPasses N` (ContinuousReaderView, `#if DEBUG`) scroll the
+  open chapter to 3/5 of the way and back so `-perfLog` can measure reader scrolling. Added to "Remove before release".
+- **Device numbers — iPhone 16 Pro, optimised build** (Release-level `-O` with `-DDEBUG` so the launch flags work; the
+  Release build itself has no such flags, so these numbers are close but not the shipped binary). Simulator is not the device;
+  iPhone 11/SE not measured.
+  - John 3 auto-scroll: 60–80 fps (avg 77), worst frame 24 ms; 16 hitches in 80 s, max 16.7 ms.
+  - Psalm 119 auto-scroll: ~59 fps (54–60), worst 41 ms, 3 s above 33 ms; 11 hitches, max 33 ms.
+  - Frames over 100 ms: only at launch (77–341 ms) and the first open of a chapter from the island (John 3 130 ms, Psalm
+    119 181 ms, one frame each, then 60 fps). The ~380 ms around open is first-use type metadata, layout and GPU submit with
+    no single hot spot.
+  - Island: `-autoPan` 60 fps, worst 17.7 ms, memory steady 237–267 MiB. `-autoZoom` 60 fps, worst 18.4 ms, but memory rose
+    ~292 → 586 MiB in 45 s; the 10-minute island run did **not** complete (see below), so whether it plateaus is unknown.
+  - Reader memory over ~9 minutes: 150–220 MiB, no growth (first minute mean 184.5, last 170.2); launch peak 310 MiB.
+  - **120 Hz not confirmed:** programmatic scroll hit 80 fps, idle 60. Finger scrolling can't be driven from here.
+  - Three multi-second display-link stalls appeared in one console log during the reader run. They did not reproduce under
+    `xctrace`; they coincide with host activity and are probably the console pipe, which is unproven.
+- **Phone problems found:** the 10-minute island run failed twice: first with a CoreData `disk I/O error` (SQLite 4618) and
+  later because the phone was locked. Installing the final Release build failed with `No space left on device` (POSIX 28).
+  The phone is out of storage; that likely explains the I/O error. Nothing was deleted. The phone still has the earlier
+  optimised `-DDEBUG` build. Reader-position preferences changed by the auto-scroll runs were restored from backup.
+- **Reduce Motion:** code audit shows it is handled widely; the avatar-creator preview bob was the one gap (fixed).
+  **Reduce Transparency:** the app uses no system materials or blur; audit only, not run. **VoiceOver:** accessibility
+  hierarchy of ~20 screens showed no unlabelled buttons; reader and hold-to-finish expose labels, hints and actions.
+  VoiceOver itself was not run. **Bold Text:** could not be enabled on the simulator; unverified.
+- Full suite: **573 cases, 572 passed, 1 failed** — the known `QuestionCitationTests.entireCorpus`.
+- Not done: screen × theme × device matrix is partial (iPhone 17, SE, iPad Pro 13 portrait Library in Night, iPad mini John
+  3); iPad landscape and iPad on-device. No schema, reading history, gate, signing, keys or scheme changes; nothing for
+  REVIEW.md.
 
 ## Remove before release
+
+- **Stage 35:** the DEBUG-only `-autoScrollReader` / `-autoScrollReaderPasses` in `ContinuousReaderView.swift` (or keep as a
+  permanent DEBUG perf tool; Rome to decide).
 
 - **Stage 34 review:** remove `Debug/Stage34CardReview.swift`, the additional Stage 30 review cases
   and `-stage34Theme` handling in `Debug/Stage30Preview.swift`. They use only the existing in-memory

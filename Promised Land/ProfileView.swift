@@ -21,6 +21,7 @@ struct ProfileView: View {
     @State private var openJourney: JourneyLink?
     @State private var sharing: ShareImage?
     @State private var showingBasket = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NavigationStack {
@@ -96,7 +97,10 @@ struct ProfileView: View {
             Text(avatar.name.isEmpty ? "Your character" : avatar.name)
                 .font(.serifTitle(.title2))
                 .foregroundStyle(Color.bodyText)
-            HStack(spacing: 10) {
+            // At the largest text sizes the two buttons stack so neither word breaks.
+            let buttons = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            buttons {
                 Button("Edit avatar") { editingCharacter = true }
                     .buttonStyle(SoftButtonStyle())
                 Button { share() } label: { Label("Share", systemImage: "square.and.arrow.up") }
@@ -110,7 +114,10 @@ struct ProfileView: View {
         let distinct = Set(reads.map { "\($0.bookID)#\($0.chapterNumber)" }).count
         let rereads = max(0, DailyReadRule.counted(reads).count - distinct)
         let journeysDone = progress.unlockedJourneys.count
-        return LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+        // One column at the largest text sizes, so a tile's words never break.
+        let columns = dynamicTypeSize.isAccessibilitySize
+            ? [GridItem(.flexible())] : [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+        return LazyVGrid(columns: columns, spacing: 12) {
             tile("\(progress.streak)", "day streak")
             tile("\(progress.chaptersReadThisYear)", "chapters this year")
             tile("\(rereads)", rereads == 1 ? "reread" : "rereads")

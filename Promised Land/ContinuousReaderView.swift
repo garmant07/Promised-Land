@@ -221,6 +221,9 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var highlightedVerse: Int?
     @State private var jumping = false
     @State private var welcomeVerse: Int?
+    /// Where the chapter heading is, read only by the Welcome back pill. A holder class (not @State) so
+    /// measuring it never re-renders the reader, which would disturb the saved-verse jump.
+    @State private var headingFrame = ReaderHeadingFrame()
     /// Verse actions: the verse held, the colours showing on this chapter's verses (base hex), and
     /// the screens the menu opens. None of this touches reading counts or the gate.
     @State private var verseMenu: VerseActionTarget?
@@ -380,6 +383,9 @@ struct ContinuousReaderView<Footer: View>: View {
                     } else {
                         open(in: blocks, proxy: proxy)
                     }
+                    #if DEBUG
+                    debugAutoScroll(proxy: proxy, targetRow: rows.count * 3 / 5)
+                    #endif
                 }
                 .onChange(of: reviewJump) { _, request in
                     if let request {
@@ -395,7 +401,8 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onChange(of: layoutKey) { _, _ in restorePosition(in: blocks, proxy: proxy) }
                 .overlay(alignment: .top) {
                     if let welcomeVerse {
-                        WelcomeBackPill(verse: welcomeVerse, theme: theme) {
+                        WelcomePillPlacement(heading: headingFrame, defaultTop: metrics.isWide ? 72 : 64) {
+                          WelcomeBackPill(verse: welcomeVerse, theme: theme) {
                             dismissWelcome()
                             visibleVerse = 1
                             settledVerse = 1
@@ -406,8 +413,8 @@ struct ContinuousReaderView<Footer: View>: View {
                                 try? await Task.sleep(for: .milliseconds(300))
                                 jumping = false
                             }
+                          }
                         }
-                        .padding(.top, metrics.isWide ? 72 : 64)
                         .transition(.opacity)
                     }
                 }
@@ -600,10 +607,32 @@ struct ContinuousReaderView<Footer: View>: View {
         welcomeVerse = verse
         jump(to: verse, in: blocks, proxy: proxy, clearsHighlight: false)
         Task {
-            try? await Task.sleep(for: .seconds(4))
+            try? await Task.sleep(for: ReaderWelcomeTiming.lifetime)
             dismissWelcome()
         }
     }
+
+    #if DEBUG
+    /// DEBUG: "-autoScrollReader" scrolls the chapter down to about 60% and back, three times by default, a few
+    /// seconds after it opens, to measure scrolling with `-perfLog`. It stops short of the end of the
+    /// chapter. A programmatic scroll, so it has no finger-down or deceleration phases.
+    private func debugAutoScroll(proxy: ScrollViewProxy, targetRow: Int) {
+        guard ProcessInfo.processInfo.arguments.contains("-autoScrollReader"), targetRow > 0 else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(5))
+            // "-autoScrollReaderPasses 30" repeats it (each pass is about 18 seconds), e.g. for a memory run.
+            let passes = OpenTiming.argument("-autoScrollReaderPasses").flatMap(Int.init) ?? 3
+            for pass in 1...max(1, passes) {
+                print("SCROLL start pass \(pass)")
+                withAnimation(.linear(duration: 8)) { proxy.scrollTo(targetRow, anchor: .center) }
+                try? await Task.sleep(for: .seconds(9))
+                withAnimation(.linear(duration: 8)) { proxy.scrollTo("reader-top", anchor: .top) }
+                try? await Task.sleep(for: .seconds(9))
+                print("SCROLL end pass \(pass)")
+            }
+        }
+    }
+    #endif
 
     /// Centre the verse line, retaining earlier text above it, and mark it briefly.
     private func jump(to verse: Int?, in blocks: [PassageBlock], proxy: ScrollViewProxy,
@@ -787,6 +816,8 @@ struct ContinuousReaderView<Footer: View>: View {
                 Text(title).font(ReaderFonts.bible(textSize - 2, choice: fontChoice, italic: true)).foregroundStyle(theme.secondary).multilineTextAlignment(.center)
             }
         }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(readerCoordinateSpace)) } action: { headingFrame.update($0) }
+        .onDisappear { headingFrame.clear() }
         .padding(.bottom, 20)
     }
 
@@ -920,6 +951,65 @@ private struct StatusBarFade: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+}
+
+/// How long the Welcome back pill stays, and where it sits so it never covers the translation chip or
+/// the chapter title. The pill fades on the reader's first scroll or after `lifetime`, whichever is first.
+nonisolated enum ReaderWelcomeTiming {
+    static let lifetime: Duration = .seconds(4)
+
+    static func isShowing(elapsed: Duration, hasScrolled: Bool) -> Bool {
+        !hasScrolled && elapsed < lifetime
+    }
+}
+
+nonisolated enum ReaderWelcomePlacement {
+    static let gap: CGFloat = 8
+    static let pillHeight: CGFloat = 44
+
+    /// The pill's top edge, in the reader's coordinates. Normally `defaultTop` (under the top bar); if the
+    /// chapter heading (chip and title) is on screen there, just below the title instead.
+    static func top(defaultTop: CGFloat, heading: CGRect?) -> CGFloat {
+        guard let heading, !heading.isNull,
+              heading.minY.isFinite, heading.maxY.isFinite, heading.height > 0 else { return defaultTop }
+        let covers = heading.maxY > defaultTop && heading.minY < defaultTop + pillHeight
+        return covers ? heading.maxY + gap : defaultTop
+    }
+}
+
+/// The chapter heading's frame, kept out of the reader's own state so only the pill redraws when it moves.
+@Observable
+final class ReaderHeadingFrame {
+    private(set) var frame: CGRect?
+
+    func update(_ new: CGRect) {
+        guard new.minY.isFinite, new.maxY.isFinite, new.height > 0 else { return }
+        if let frame, abs(frame.minY - new.minY) < 0.5, abs(frame.maxY - new.maxY) < 0.5 { return }
+        frame = new
+    }
+
+    /// The heading scrolled away (lazy rows are removed), so it can no longer be covered.
+    func clear() { if frame != nil { frame = nil } }
+}
+
+/// Places the pill from the heading's position. Reads the heading frame here, not in the reader's body.
+private struct WelcomePillPlacement<Content: View>: View {
+    let heading: ReaderHeadingFrame
+    let defaultTop: CGFloat
+    @ViewBuilder let content: Content
+    /// Top of this overlay in the reader's coordinates (it may sit inside a safe area).
+    @State private var overlayTop: CGFloat = 0
+
+    var body: some View {
+        let wanted = ReaderWelcomePlacement.top(defaultTop: overlayTop + defaultTop, heading: heading.frame)
+        VStack(spacing: 0) {
+            Color.clear.frame(height: 0)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(readerCoordinateSpace)).minY } action: { top in
+                    if top.isFinite, abs(top - overlayTop) > 0.5 { overlayTop = top }
+                }
+            content.padding(.top, max(defaultTop, wanted - overlayTop))
+        }
     }
 }
 
