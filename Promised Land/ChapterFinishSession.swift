@@ -8,6 +8,9 @@ final class ChapterFinishSession {
     private(set) var index = 0
     var answer = MultipleChoiceAnswerState()
     var reflection = ""
+    // Transient UI state belongs to the reading session, not to a sheet that may adapt on resize.
+    var reflectionNotebook: JournalNotebook?
+    var questionScrollPosition = ScrollPosition()
     private(set) var didCount = false
 
     var question: ChapterQuestion? {

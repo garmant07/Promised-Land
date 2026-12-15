@@ -45,11 +45,13 @@ struct JourneyLink: Hashable, Identifiable { let id: String }
 struct JourneyCardRow: View {
     let journey: CharacterJourney
     let progress: JourneyProgress
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         HStack(spacing: 14) {
             CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
                 .frame(width: 56, height: 80)
+                .layoutPriority(1)
                 .saturation(progress.isComplete ? 1 : 0)
                 .opacity(progress.isComplete ? 1 : 0.45)
                 .overlay(alignment: .bottomTrailing) {
@@ -70,7 +72,9 @@ struct JourneyCardRow: View {
                      : "\(progress.read) of \(progress.required) chapters · Next: \(progress.nextStop?.title ?? "")")
                     .font(.caption)
                     .foregroundStyle(Color.secondaryText)
-                    .lineLimit(1)
+                    // One line normally; at the largest text sizes the line wraps instead of being cut off.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.secondaryText.opacity(0.6))
         }
@@ -111,6 +115,7 @@ struct JourneyMapView: View {
     @ProgressQuery private var progress: GameProgress
     @CurrentAvatar private var avatar: Avatar
     @State private var openStop: JourneyStopData?
+    @State private var readingChapter: ChapterRef?
 
     private let rowHeight: CGFloat = 118
 
@@ -121,7 +126,7 @@ struct JourneyMapView: View {
                 header(p)
                 path(p)
                 if let next = p.nextChapter {
-                    NavigationLink(value: next) {
+                    Button { readingChapter = next } label: {
                         Label("Continue: \(BibleCatalog.book(id: next.bookID)?.name ?? next.bookID) \(next.chapter)", systemImage: "book")
                     }
                     .buttonStyle(PrimaryButtonStyle())
@@ -139,6 +144,7 @@ struct JourneyMapView: View {
         .navigationTitle(journey.name)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $openStop) { stop in StopCardView(stop: stop, journey: journey) }
+        .fullScreenReading(item: $readingChapter)
     }
 
     private func header(_ p: JourneyProgress) -> some View {
@@ -249,6 +255,7 @@ struct StopCardView: View {
     let journey: CharacterJourney
     @ProgressQuery private var progress: GameProgress
     @Environment(\.dismiss) private var dismiss
+    @State private var readingChapter: ChapterRef?
 
     /// Unreviewed text is shown only in DEBUG (with a Draft badge).
     private var showsText: Bool { stop.reviewed || ContentGate.showsDrafts }
@@ -268,7 +275,7 @@ struct StopCardView: View {
                         Text("Chapters").font(.headline).foregroundStyle(Color.bodyText)
                         ForEach(chapters, id: \.self) { ref in
                             let n = progress.readCount(ref.bookID, chapter: ref.chapter)
-                            NavigationLink(value: ref) {
+                            Button { readingChapter = ref } label: {
                                 HStack {
                                     Image(systemName: n > 0 ? "checkmark.circle.fill" : "circle")
                                         .foregroundStyle(n > 0 ? Color.olive : Color.lavender)
@@ -279,6 +286,7 @@ struct StopCardView: View {
                                         .foregroundStyle(n == 0 ? Color.primaryBrown : Color.secondaryText)
                                 }
                                 .frame(minHeight: 44)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
@@ -315,6 +323,7 @@ struct StopCardView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Color.primaryBrown) }
             }
         }
+        .fullScreenReading(item: $readingChapter)
     }
 
     private var chapters: [ChapterRef] {

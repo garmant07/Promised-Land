@@ -16,7 +16,36 @@ final class IslandRenderCache {
     private let images = NSCache<NSString, ImageBox>()
     private var placeKeys: (signature: Int, keys: [String: Int]) = (0, [:])
     /// The last complete picture for each Place, retained while a new zoom bucket is pending.
-    private var lastPlacePictures: [String: CGImage] = [:]
+    /// Bounded: the least recently used are dropped past `fallbackByteLimit` (what's on screen is
+    /// touched every frame, so it is never the one dropped).
+    private var lastPlacePictures: [String: (image: CGImage, tick: Int)] = [:]
+    private var lastPlaceBytes = 0
+    private var lastPlaceTick = 0
+    /// Fallback pictures are a stand-in only: a fraction of the main budget.
+    private var fallbackByteLimit: Int { Self.deviceImageBudget / 5 }
+
+    private static func bytes(_ image: CGImage) -> Int { image.bytesPerRow * image.height }
+
+    private func rememberPlace(_ key: String, _ image: CGImage) {
+        lastPlaceTick += 1
+        if let old = lastPlacePictures[key] { lastPlaceBytes -= Self.bytes(old.image) }
+        lastPlacePictures[key] = (image, lastPlaceTick)
+        lastPlaceBytes += Self.bytes(image)
+        guard lastPlaceBytes > fallbackByteLimit else { return }
+        // Oldest first, until it fits (never the one just stored).
+        for (k, v) in lastPlacePictures.sorted(by: { $0.value.tick < $1.value.tick }) where k != key {
+            lastPlacePictures[k] = nil
+            lastPlaceBytes -= Self.bytes(v.image)
+            if lastPlaceBytes <= fallbackByteLimit { break }
+        }
+    }
+
+    private func fallbackPlace(_ key: String) -> CGImage? {
+        guard let entry = lastPlacePictures[key] else { return nil }
+        lastPlaceTick += 1
+        lastPlacePictures[key] = (entry.image, lastPlaceTick)
+        return entry.image
+    }
 
     private func placePictureKey(island: Island, plot: Island.Plot, content: Int, scale: CGFloat,
                                  stage: Int?) -> NSString {
@@ -45,8 +74,59 @@ final class IslandRenderCache {
     private(set) var renders = 0
     #endif
 
-    /// The cache also empties itself under memory pressure.
-    private init() { images.totalCostLimit = 512 * 1024 * 1024 }
+    /// How much picture memory the cache may use, from the device's RAM: 256 MiB on 6 GB and up,
+    /// 192 MiB on 4–6 GB, 128 MiB on 3–4 GB and below.
+    static func imageBudget(forPhysicalMemory bytes: UInt64) -> Int {
+        let gib = Double(bytes) / 1_073_741_824
+        let mib = gib >= 5.5 ? 256 : gib >= 3.5 ? 192 : 128
+        return mib * 1024 * 1024
+    }
+
+    static let deviceImageBudget = imageBudget(forPhysicalMemory: ProcessInfo.processInfo.physicalMemory)
+
+    /// The cache also empties itself under memory pressure, and `purge` does on a memory warning
+    /// and when the app goes to the background.
+    private init() {
+        images.totalCostLimit = Self.deviceImageBudget
+        Task { @MainActor [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didReceiveMemoryWarningNotification) {
+                self?.purge(keepingOnScreen: true)
+            }
+        }
+        Task { @MainActor [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) {
+                self?.purge(keepingOnScreen: false)
+            }
+        }
+        #if DEBUG
+        // "-memoryWarningEvery 120" posts the system's memory-warning notification that often (seconds),
+        // as Xcode's Simulate Memory Warning does, so a device run can check recovery.
+        if let every = OpenTiming.argument("-memoryWarningEvery").flatMap(Double.init), every > 0 {
+            Task { @MainActor in
+                while true {
+                    try? await Task.sleep(for: .seconds(every))
+                    print("MEMWARN posted")
+                    NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
+                }
+            }
+        }
+        #endif
+    }
+
+    /// Frees what can be made again. On a memory warning the pictures on screen are kept (so the next
+    /// frame looks the same); in the background nothing is kept (the next frame after coming back
+    /// makes what it needs). Nothing is lost for good: pictures are always redrawn from the island.
+    func purge(keepingOnScreen: Bool) {
+        images.removeAllObjects()
+        lastPlacePictures = [:]
+        lastPlaceBytes = 0
+        partial = [:]
+        pending = []
+        groundExtents = [:]
+        if !keepingOnScreen { held = [:] }
+        // Draw again: the island picks up the cache as it is now.
+        IslandRenderProgress.shared.generation += 1
+    }
 
     final class ImageBox {
         let image: CGImage
@@ -137,14 +217,31 @@ final class IslandRenderCache {
         let baked: Bool
         let groundKey: String
         let bounds: CGRect
+        /// Where the bucket's coordinates land on screen: `screen = local × k + t`. The bucket may be
+        /// laid out for another window size than the live one (see `resolveGroundSize`).
+        let t: CGPoint
     }
 
-    private func bucket(_ zb: CGFloat, island: Island, size: CGSize, insets: EdgeInsets, zoom: CGFloat,
+    /// The live camera, from which a bucket's pictures are mapped onto the screen.
+    private struct Camera {
+        let centre: CGPoint
+        /// The live layout at zoom 1: its origin and scale (the whole-island fit).
+        let origin1: CGPoint
+        let scale1: CGFloat
+        let zoom: CGFloat
+        let pan: CGSize
+        func origin() -> CGPoint {
+            CGPoint(x: centre.x + (origin1.x - centre.x) * zoom + pan.width,
+                    y: centre.y + (origin1.y - centre.y) * zoom + pan.height)
+        }
+    }
+
+    private func bucket(_ zb: CGFloat, island: Island, size: CGSize, insets: EdgeInsets, zoom: CGFloat, camera: Camera,
                         bake: Bool, overrides: [Int: CGFloat], hidden: Set<Int>, bakedOverride: Bool? = nil) -> Bucket {
         let lb = IslandLayout(island: island, size: size, insets: insets, zoom: zb)
         // Far out (and not mid-reveal), everything that stands still is baked into the ground
         // chunks too: a handful of images instead of a picture per Place and hundreds of items.
-        let baked = bakedOverride ?? (bake && lb.u < IslandLOD.middleShow && overrides.isEmpty && hidden.isEmpty)
+        let baked = bakedOverride ?? (bake && lb.lodU < IslandLOD.middleShow && overrides.isEmpty && hidden.isEmpty)
         // Plain ground depends only on the land: a building growing never re-bakes it. Far out,
         // the still things are baked in too, so those chunks follow the whole island.
         let landKey = baked ? "b\(island.signature)" : "l\(groundSignature(island))"
@@ -157,7 +254,11 @@ final class IslandRenderCache {
             groundExtents[groundKey] = bounds
         }
         // The bucket layout may be clamped to the island's zoom limit: scale from the zoom it really has.
-        return Bucket(lb: lb, k: zoom / lb.zoom, baked: baked, groundKey: groundKey, bounds: bounds)
+        // Screen scale ÷ this layout's scale; equals zoom ÷ lb.zoom when the layout is for the live size.
+        let k = camera.scale1 * zoom / lb.scale
+        let live = camera.origin()
+        return Bucket(lb: lb, k: k, baked: baked, groundKey: groundKey, bounds: bounds,
+                      t: CGPoint(x: live.x - k * lb.origin.x, y: live.y - k * lb.origin.y))
     }
 
     private static let chunk: CGFloat = 512
@@ -226,7 +327,7 @@ final class IslandRenderCache {
             #if DEBUG
             if !wasCached { PerfProbe.scenePictureBuild(key: key) }
             #endif
-            lastPlacePictures[String(key)] = image
+            rememberPlace(String(key), image)
         }
         return true
     }
@@ -239,6 +340,66 @@ final class IslandRenderCache {
         return near.contains(overviewZoom) || zb == overviewZoom ? near : near + [overviewZoom]
     }
 
+    // MARK: Window resizing
+
+    /// The window size the live island's ground pictures are laid out for. While a window is being
+    /// resized this stays at the last settled size, so a drag across many sizes reuses the pictures
+    /// already made (scaled into place: the camera itself always follows the live size at once)
+    /// instead of rendering a new set for each size. Once the size has held still for `resizeSettle`
+    /// it moves to the new size: only what is on screen is made then, and the old size's pictures
+    /// stand in meanwhile.
+    private var groundSize: CGSize?
+    private var seenSize: CGSize = .zero
+    private var sizeChangedAt: CFTimeInterval = 0
+    private var settleScheduled = false
+    /// The island the ground size belongs to, and when the live island last asked: a different island,
+    /// or a view that has been away for a while, starts at its own size straight away.
+    private var groundIsland = 0
+    private var lastLiveFrame: CFTimeInterval = 0
+    /// The size before the last settle, whose pictures can stand in for the new size's.
+    private var previousGroundSize: CGSize?
+    /// Bumped at each settle; background jobs from before it are dropped (nothing wants them now).
+    private var epoch = 0
+    static let resizeSettle: CFTimeInterval = 0.25
+
+    private static func sameSize(_ a: CGSize, _ b: CGSize) -> Bool {
+        abs(a.width - b.width) < 0.5 && abs(a.height - b.height) < 0.5
+    }
+
+    private func resolveGroundSize(_ size: CGSize, island: Int) -> CGSize {
+        guard size.width.isFinite, size.height.isFinite else { return groundSize ?? size }
+        let now = CACurrentMediaTime()
+        defer { lastLiveFrame = now }
+        guard let current = groundSize, island == groundIsland, now - lastLiveFrame < 0.5 else {
+            groundSize = size; seenSize = size; groundIsland = island; previousGroundSize = nil
+            return size
+        }
+        if !Self.sameSize(size, seenSize) { seenSize = size; sizeChangedAt = now }
+        if Self.sameSize(size, current) { return current }
+        if now - sizeChangedAt < Self.resizeSettle {
+            scheduleSettle()
+            return current
+        }
+        previousGroundSize = current
+        groundSize = size
+        epoch += 1
+        // Jobs queued for the old size (and half-made pictures of them) are obsolete.
+        pending.removeAll { $0.epoch != epoch }
+        partial = partial.filter { entry in pending.contains { $0.key == entry.key } }
+        return size
+    }
+
+    /// The island may stop drawing once a resize ends; this asks for one more frame after it settles.
+    private func scheduleSettle() {
+        guard !settleScheduled else { return }
+        settleScheduled = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(Self.resizeSettle + 0.05))
+            self.settleScheduled = false
+            IslandRenderProgress.shared.generation += 1
+        }
+    }
+
     /// The zoom the whole-island overview is drawn at.
     static let overviewZoom: CGFloat = 1
 
@@ -247,7 +408,11 @@ final class IslandRenderCache {
                       groundOnly: Bool = false) -> Frame? {
         guard island.signature != 0, size.width > 0 else { return nil }
         let zb = Self.bucket(for: zoom)
-        let liveU = IslandLayout(island: island, size: size, insets: insets, zoom: zoom).u
+        let liveLayout = IslandLayout(island: island, size: size, insets: insets, zoom: zoom)
+        let liveU = liveLayout.lodU
+        // The window size the ground pictures are laid out for: the live size, except while it is
+        // being resized (then the last settled size's pictures are reused, scaled into place).
+        let gs = deferMissing ? resolveGroundSize(size, island: island.signature) : size
         let eligibleForBake = bake && overrides.isEmpty && hidden.isEmpty
         let baked: Bool
         if !eligibleForBake {
@@ -260,18 +425,19 @@ final class IslandRenderCache {
             baked = liveU < IslandLOD.middleShow
         }
         bakedMode = baked
-        let b = bucket(zb, island: island, size: size, insets: insets, zoom: zoom, bake: bake, overrides: overrides, hidden: hidden, bakedOverride: baked)
-        let lb = b.lb
         let centre = CGPoint(x: insets.leading + (size.width - insets.leading - insets.trailing) / 2,
                              y: insets.top + (size.height - insets.top - insets.bottom) / 2)
-        func screen(_ r: CGRect, _ k: CGFloat) -> CGRect {
-            CGRect(x: centre.x + (r.minX - centre.x) * k + pan.width, y: centre.y + (r.minY - centre.y) * k + pan.height,
-                   width: r.width * k, height: r.height * k)
+        let fit1 = IslandLayout(island: island, size: size, insets: insets, zoom: 1)
+        let camera = Camera(centre: centre, origin1: fit1.origin, scale1: fit1.scale, zoom: zoom, pan: pan)
+        let b = bucket(zb, island: island, size: gs, insets: insets, zoom: zoom, camera: camera, bake: bake, overrides: overrides, hidden: hidden, bakedOverride: baked)
+        let lb = b.lb
+        /// A bucket's rect on screen.
+        func screen(_ r: CGRect, _ bk: Bucket) -> CGRect {
+            CGRect(x: r.minX * bk.k + bk.t.x, y: r.minY * bk.k + bk.t.y, width: r.width * bk.k, height: r.height * bk.k)
         }
         /// A screen rect back in a bucket's own coordinates.
-        func local(_ r: CGRect, _ k: CGFloat) -> CGRect {
-            CGRect(x: centre.x + (r.minX - pan.width - centre.x) / k, y: centre.y + (r.minY - pan.height - centre.y) / k,
-                   width: r.width / k, height: r.height / k)
+        func local(_ r: CGRect, _ bk: Bucket) -> CGRect {
+            CGRect(x: (r.minX - bk.t.x) / bk.k, y: (r.minY - bk.t.y) / bk.k, width: r.width / bk.k, height: r.height / bk.k)
         }
         let view = (viewport ?? CGRect(origin: .zero, size: size)).insetBy(dx: -20, dy: -20)
         var frame = Frame()
@@ -291,7 +457,7 @@ final class IslandRenderCache {
         for cy in y0...y1 {
             for cx in x0...x1 {
                 let rect = CGRect(x: CGFloat(cx) * chunk, y: CGFloat(cy) * chunk, width: chunk, height: chunk)
-                let dest = screen(rect, b.k)
+                let dest = screen(rect, b)
                 guard dest.intersects(view) else { continue }
                 let key = "\(b.groundKey)|\(cx),\(cy)" as NSString
                 if let image = picture(key, using: &used) {
@@ -322,16 +488,23 @@ final class IslandRenderCache {
             // separately, sharp), so never ground with buildings baked in, which would leave a blurry
             // copy behind each sharp one. Far out, ground with buildings first; failing that, the
             // ground alone, with its buildings drawn on it below.
-            let candidates: [Bucket] = (b.baked ? [true, false] : [false]).flatMap { baked in
+            let candidates: [Bucket] = (b.baked ? [true, false] : [false]).flatMap { baked -> [Bucket] in
                 // The ground-alone version of this very zoom counts too (far out, e.g. the overview's own zoom).
-                ((b.baked && !baked ? [zb] : []) + Self.neighbours(of: zb)).map { zb2 in
-                    bucket(zb2, island: island, size: size, insets: insets, zoom: zoom, bake: baked ? bake : false,
+                let own = ((b.baked && !baked ? [zb] : []) + Self.neighbours(of: zb)).map { zb2 in
+                    bucket(zb2, island: island, size: gs, insets: insets, zoom: zoom, camera: camera, bake: baked ? bake : false,
                            overrides: overrides, hidden: hidden)
                 }.filter { $0.baked == baked }
+                // Just after a resize settles: the same zoom's pictures for the size before are the best
+                // stand-in while this size's are made (first if they are close in scale, else last).
+                guard let before = previousGroundSize, !Self.sameSize(before, gs) else { return own }
+                let old = bucket(zb, island: island, size: before, insets: insets, zoom: zoom, camera: camera, bake: baked ? bake : false,
+                                 overrides: overrides, hidden: hidden)
+                guard old.baked == baked else { return own }
+                return abs(log(old.k / b.k)) < 0.35 ? [old] + own : own + [old]
             }
             for b2 in candidates where !open.isEmpty {
                 open = open.filter { m in
-                    let r = local(m.dest, b2.k)
+                    let r = local(m.dest, b2)
                     let cx0 = Int(floor(r.minX / chunk)), cx1 = Int(floor((r.maxX - 0.001) / chunk))
                     let cy0 = Int(floor(r.minY / chunk)), cy1 = Int(floor((r.maxY - 0.001) / chunk))
                     var found: [(image: CGImage, rect: CGRect, clip: CGRect?)] = []
@@ -342,7 +515,7 @@ final class IslandRenderCache {
                             guard rect.intersects(b2.bounds) else { continue }
                             guard let image = picture("\(b2.groundKey)|\(cx),\(cy)" as NSString, using: &used) else { return true }
                             // Only inside the gap it fills: the chunks around it are this zoom's own.
-                            found.append((image, screen(rect, b2.k), m.dest))
+                            found.append((image, screen(rect, b2), m.dest))
                         }
                     }
                     if b2.baked { frame.bakedGround.append(contentsOf: found.map { $0.rect.intersection(m.dest) }) }
@@ -397,7 +570,7 @@ final class IslandRenderCache {
             } else {
                 rect = placeRect(plot, layout: lb)
             }
-            let dest = screen(rect, b.k)
+            let dest = screen(rect, b)
             let depth = lb.point(plot.centre.x, plot.centre.y).y
             if indices.contains(where: { overrides[$0] != nil }) {
                 // Mid-reveal: drawn item by item, at the growth the reveal says.
@@ -421,7 +594,7 @@ final class IslandRenderCache {
                 }
             }
             if let image = picture(key, using: &used) {
-                lastPlacePictures[String(key)] = image
+                rememberPlace(String(key), image)
                 #if DEBUG
                 if SceneSystem.isSceneBook(plot.bookID) {
                     PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: String(key), drawn: "cached picture")
@@ -430,7 +603,7 @@ final class IslandRenderCache {
                 layers.append((depth, .picture(image, dest)))
                 continue
             }
-            if let image = lastPlacePictures[String(key)], !SceneSystem.isSceneBook(plot.bookID) {
+            if !SceneSystem.isSceneBook(plot.bookID), let image = fallbackPlace(String(key)) {
                 layers.append((depth, .picture(image, dest)))
                 if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
                 continue
@@ -451,7 +624,7 @@ final class IslandRenderCache {
                 // Not rendered at this zoom yet: the same Place's picture from the nearest zoom that has it.
                 if others == nil {
                     others = Self.neighbours(of: zb).map {
-                        bucket($0, island: island, size: size, insets: insets, zoom: zoom, bake: bake, overrides: overrides, hidden: hidden)
+                        bucket($0, island: island, size: gs, insets: insets, zoom: zoom, camera: camera, bake: bake, overrides: overrides, hidden: hidden)
                     }
                 }
                 if let (image, b2) = others!.lazy.compactMap({ b2 -> (CGImage, Bucket)? in
@@ -462,7 +635,7 @@ final class IslandRenderCache {
                         PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: "p\(content)|\(Int(b2.lb.scale * 100))", drawn: "cached picture")
                     }
                     #endif
-                    layers.append((depth, .picture(image, screen(placeRect(plot, layout: b2.lb), b2.k))))
+                    layers.append((depth, .picture(image, screen(placeRect(plot, layout: b2.lb), b2))))
                     if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
                     continue
                 }
@@ -491,7 +664,7 @@ final class IslandRenderCache {
             var item = island.items[i]
             if item.source.bookID.map(SceneSystem.isSceneBook) == true, overrides[i] != nil { continue }
             if b.baked {
-                let at = screen(CGRect(origin: lb.point(item.gx, item.gy), size: .zero), b.k)
+                let at = screen(CGRect(origin: lb.point(item.gx, item.gy), size: .zero), b)
                 guard wanted(at.insetBy(dx: -30, dy: -60)) else { continue }
             }
             if let g = overrides[i] { guard g > 0 else { continue }; item.growth = g }
@@ -525,7 +698,12 @@ final class IslandRenderCache {
 
     /// For tests: what the system does under memory pressure (the cache is emptied; what's on
     /// screen is held).
-    func simulateMemoryWarning() { images.removeAllObjects() }
+    func simulateMemoryWarning() { purge(keepingOnScreen: true) }
+
+    /// For tests: how many bytes of fallback pictures are retained.
+    var fallbackBytesForTesting: Int { lastPlaceBytes }
+    var fallbackLimitForTesting: Int { fallbackByteLimit }
+    var partialCountForTesting: Int { partial.count }
 
     // MARK: Rendering in the background
 
@@ -536,6 +714,8 @@ final class IslandRenderCache {
         let scale: CGFloat
         /// Rendered one per frame, each over the last.
         let steps: [(inout GraphicsContext) -> Void]
+        /// The window-size epoch it was queued in (see `resolveGroundSize`).
+        var epoch = 0
     }
 
     /// A picture being made in slices: what's done so far, and how many slices that is.
@@ -562,7 +742,13 @@ final class IslandRenderCache {
         // What this frame needs comes first; anything still waiting from before (warming ahead, a
         // chunk half made) stays behind it.
         let wanted = Set(queued.map { $0.key })
-        pending = queued + pending.filter { !wanted.contains($0.key) }.prefix(48)
+        let current = queued.map { job -> Pending in var j = job; j.epoch = epoch; return j }
+        pending = current + pending.filter { !wanted.contains($0.key) && $0.epoch == epoch }.prefix(48)
+        // A half-made picture nobody is waiting for any more is dropped (each is a whole chunk's size).
+        if !partial.isEmpty {
+            let waiting = Set(pending.map { $0.key })
+            partial = partial.filter { waiting.contains($0.key) }
+        }
         drain()
     }
 
@@ -592,6 +778,8 @@ final class IslandRenderCache {
     /// Adds a picture to make in the background (if it isn't waiting already).
     private func enqueue(_ job: Pending) {
         guard rendersInBackground, !pending.contains(where: { $0.key == job.key }) else { return }
+        var job = job
+        job.epoch = epoch
         pending.append(job)
         drain()
     }
@@ -745,7 +933,11 @@ final class IslandRenderCache {
         images.removeAllObjects()
         held = [:]
         lastPlacePictures = [:]
+        lastPlaceBytes = 0
         bakedMode = nil
+        groundSize = nil
+        previousGroundSize = nil
+        lastLiveFrame = 0
         pending = []
         partial = [:]
     }

@@ -1627,36 +1627,738 @@ runs (and the 4g build has the preload problem above), so both are measured agai
   They check the starting path only; the tap and swipe themselves were not driven in the
   Simulator. Full suite: 521 of 522 pass; the known citation-corpus test is the one failure.
 
+## Round: iPad, checkpoint 1 — foundation and reader (stage 34, 11 Dec 2026)
+
+- Branch `stage-34-ipad`. Not committed. Checkpoint 1 of 3 (cards and big screens, then everything
+  else, keyboard and release, still to do).
+- **iPad is on.** `project.pbxproj` changes, nothing else: `TARGETED_DEVICE_FAMILY = "1,2"` (app target,
+  Debug and Release; the tests target already had it), and
+  `INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad` with all four orientations (app target, Debug
+  and Release). iPhone stays portrait. No `UIRequiresFullScreen`, Mac Catalyst still off, no signing,
+  entitlement or key change.
+- **One width rule** (`WindowLayout.swift`): a window 700 pt wide or more is "wide" (iPad layout);
+  anything narrower uses the iPhone layout exactly, even on an iPad. `ContentView` measures the window
+  once (ignoring bad or tiny changes) and sets `\.windowSize` on the outermost view, so sheets,
+  covers and popovers see it too. Previews and tests, with no size set, count as iPhone.
+- **Reader numbers** (`ReaderMetrics`): side margin 28 → 40 (iPad portrait) / 56 (landscape); the top
+  bar uses the same edges on iPad (iPhone 16); top-bar buttons 44 → 50; counter 66 → 54 tall, at most
+  560 pt wide, centred; finish panel at most 620 pt, centred; welcome pill 8 pt lower.
+- **Text size per orientation.** iPhone and narrow windows keep `reader.textSize` (default 19). Wide
+  windows use `reader.textSize.ipadPortrait` (default 22) and `reader.textSize.ipadLandscape`
+  (default 26). Aa changes the one for the orientation you are in. Nothing existing is renamed or moved.
+- **Real passage margins.** The two `scrollWidth - 56` hit-test widths (press-and-hold, note marks)
+  are now `scrollWidth - 2 × side margin`, so touches still land on the right word at 40 and 56 pt.
+- **Position kept on resize.** Rotating, resizing or (on iPad) changing text size puts the verse you
+  were on back at the top, once straight away and once after the lazy rows settle; a swipe in
+  between wins. The remembered verse is only updated while the layout is the one it was measured in
+  (the lines re-flow before the change is seen, so the first version remembered the wrong verse).
+  While it settles the saved reading place is not written.
+- **Popovers (wide windows only; iPhone keeps the inline panel and sheets):** Aa (`ReaderAaPopover`:
+  size slider, theme, Serif/Sans, Translation, Text layout), the translation picker (from Aa it swaps
+  inside the same popover; from the ASV chip it is its own popover), the chapter picker under the
+  chapter title (8 tiles per row), and the verse menu pointing at the held verse (colours, ···, Copy,
+  Share, Note). ··· turns the same popover into the highlight colour sheet; Done returns. `HighlightColoursSheet`
+  and `TranslationPickerView` gained an optional `onDone` for this. The verse popover is anchored with
+  a clear marker at the verse rect; it did not appear when the marker had hit-testing turned off.
+- **Differences from the mockups (please check):** (1) The Aa popover also has Serif/Sans, which the
+  board does not show, so the font choice is not lost on iPad. (2) "Text layout" opens the existing
+  text layout sheet (a normal sheet) rather than a popover. (3) The finish panel is the existing
+  end-of-chapter card in the page, capped at 620 pt and centred; at the end of the chapter the counter
+  hides on iPad so it never overlaps. It is not a separate pinned panel. (4) "All books" in the chapter
+  popover opens Go to as the existing sheet for now; it becomes the centred card in checkpoint 2.
+  The search field in the popover hands a word search to the reader, which opens the existing search cover.
+- **Not yet done (checkpoints 2 and 3):** centred cards, the island, Library, book pages and every other
+  screen at readable width, keyboard and hover, release archive. The first-time tips and other sheets
+  still look like iPhone sheets on iPad.
+- Tests: `WindowLayoutTests` (widths 375 / 507 / 694 / 700 / 744 / 1024 / 1366, bad widths, narrow
+  windows keep iPhone numbers, per-orientation keys and defaults). Full suite: 536 of 537 pass; the
+  known citation-corpus test is the failure.
+
+## Round: iPad handoff — Library clarification (stage 34, 11 Dec 2026)
+
+- Branch: `stage-34-ipad`; checkpoint 1 was committed before this handoff. The working tree was clean.
+- Checkpoint 2 is paused for an owner decision: §5b requires Library growth art, stage name,
+  note count and the next-stage progress line in Volumes; §11 says to preserve iPhone content,
+  but the iPad Library boards show only volume counts and small spines in the slim 84 pt landscape
+  row. Asked whether to retain the growth information accessibly or use the reduced board content.
+  No layout was chosen and no app code was changed.
+- Checkpoint 1 verification was requested again. Xcode reported a successful build, but its
+  full-suite test action had not returned results after roughly eight minutes; that is not a
+  confirmed test pass. The earlier 536/537 result above is from checkpoint 1, not this handoff.
+- Simulator: iPad Pro 13-inch (M5), iOS 27.2, Aa opened as an anchored popover and changing to
+  Clay updated the reader and popover immediately. Observed differences from the Aa board: no
+  FONT heading, a filled Serif/Sans segmented control instead of outlined tiles, and an extra
+  Serif value on the Text layout row. Done on colours, chapter All books/search, mini and iPhone
+  regressions remain unverified. No full-Bible FPS or memory measurement was made.
+
+## Round: iPad, checkpoint 2 — cards, books, Library and camera (stage 34, 11–12 Dec 2026)
+
+- **Status: incomplete; implementation stopped at a mockup mismatch.** After resizing, the native
+  verse presenter now points at the held verse and opens Share correctly, but its menu is a square
+  panel without the required rounded corners/arrow. Making the hosting view transparent did not
+  resolve it. This is a regression from the checkpoint 1 popover chrome and must be fixed before
+  checkpoint 2 is approved. See `VersePopoverPresenter.swift`; no substitute design was approved.
+- Branch: `stage-34-ipad`. Rome resolved the Library question above: the 84 pt landscape
+  Volumes card keeps its stage art, name, volumes, notes, next-stage progress and chapter total;
+  only the small chapter-spine row is omitted. Portrait keeps the full card. No commit was made.
+- Aa now has FONT and two outlined Serif/Sans choices with an accent outline on the selection;
+  Text layout has no value beside it. The chapter and colour popovers are capped at the boards'
+  470 pt height, so Done stays visible on mini in landscape. Extra custom highlight colours
+  scroll while the menu's ··· button stays visible.
+- Centred sheets use explicit presentation sizing: Go to 580 × 700, results 620 × 740,
+  share 620 × 720 with a 420 pt square preview, note 680, tips 560. Search replaces the book
+  list inside Go to's card and retains that result view across width changes. The iPad Share
+  button presents a UIKit activity popover anchored to the button; iPhone keeps ShareLink.
+- Questions use the full-window scene with a right-hand 620 pt card in landscape, centred in
+  portrait; written reflection uses 680 pt. Chapter, reread and book celebrations are 520 pt
+  cards over the saved island; a character joins in a 560 pt card with confetti outside it.
+  Question-container changes wait for dismissal before opening the replacement, without treating
+  a resize as Back/Skip. The finish session retains the answer, reflection, notebook and scroll state.
+  These are transient view/session fields, not SwiftData model or schema changes.
+- Wide book pages put the illustration in the left 40% in landscape, with field, crown, characters
+  and reading buttons on the right before the overview. Portrait keeps the top illustration and
+  puts Written by / Written to side by side. In the tall landscape illustration, fallback foliage
+  uses the trunk as a common anchor so the tree stays connected. The original short header's
+  positions are unchanged. Library spines are 60 pt, names 19 pt and counts 13 pt.
+- A wide island resize cancels the current drag, pinch or glide, reconciles the camera around
+  the same grid point, and clamps to the new limits. An untouched overview refits the whole island.
+  Wide double-tap resets; narrow-to-narrow resizing and iPhone double-tap behaviour keep the
+  existing path. Two camera tests cover focus, limits, overview and invalid geometry.
+- Builds observed successful, including after the final landscape-art adjustment. Full suite:
+  **539 results: 538 passed, 1 failed, 0 skipped, 0 unrun**. The only failure is the known
+  `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed versus 9,416; 518 fallbacks versus 96).
+  Final result bundle: `Test-Promised Land-2026.12.12_12-59-24--0800.xcresult` in the Xcode action artifacts.
+  An intermediate full run had 537 passes and two failures: the citation test and
+  `QuestionDataTests.fillInWordBank`, which samples random selections ten times. The latter passed
+  its targeted rerun and the final full run. Its production/test source was not changed here.
+  Existing Swift 6 isolation warnings remain in `BibleSearch.swift` and checkpoint 1's
+  `WindowLayout.swift`; this project still uses Swift 5 mode. They were not changed here.
+- Simulator checks already observed: mini Aa in all three themes and both orientations;
+  translation swaps inside Aa and Done returns; 8-column chapter popup; All books and chapter
+  word search open/close their cards; colour Done returns to the verse menu in place; Share
+  opens its activity popover with the styles fully visible; note card fits with a hardware
+  keyboard; Library 84 pt growth row and 60 pt spines; book portrait and landscape structure.
+  Final themed matrix and resize/regression results are recorded below when verification completes.
+- Performance evidence is in `/tmp/stage34-verification/`: isolated full-Bible Stage 30 `Island`
+  review case, one Canvas, Debug iOS 27.2. An initial Home + full-Bible-preview run had two
+  automated canvases and was discarded. There is no island-turn control in current code;
+  rotation measurements mean portrait/landscape device rotation. Physical footprint is sampled
+  with `task_vm_info` once per logged second; `sampledPeak` is the maximum sampled since launch.
+  Simulator timings do not establish an improvement or a real-device frame-rate target.
+
+| Pro 13-inch, Debug 27.2 | Before mean fps | After mean fps | Slowest second before / after | Worst gap ms before / after | Sampled peak MiB before / after |
+|---|---:|---:|---:|---:|---:|
+| Full-Bible pan | 20.13 | 19.40 | 20 / 14 | 66.7 / 283.4 | 171.3 / 171.0 |
+| Full-Bible zoom | 22.80 | 23.67 | 15 / 15 | 100.0 / 116.7 | 148.3 / 176.6 |
+| Device rotation | 53.33 | 55.47 | 2 / 22 | 709.7 / 662.0 | 169.6 / 168.6 |
+| Window resize | 41.00 | 36.13 | 1 / 7 | 1858.8 / 1042.7 | 169.6 / 168.6 |
+
+  Each row uses 15 unique logged seconds, excluding startup; rotation/resize include short settled
+  pauses. Pan/zoom used landscape 1376 × 1032. Resize used full → 516 × 581 → full. The after-pan
+  run overlapped an interrupted mini session: retain it as an observed run, not a controlled
+  performance comparison. Raw logs and current-footprint readings are in the artifact folder.
+  Mini performance and real iPhone 11 / SE performance have not been measured.
+- Final iPhone 17 regression: 44 pt controls, 28 pt sides, six-column chapter sheet and lifted
+  verse menu match the baseline; chapter word search still opens full screen below 700 pt.
+  Pro Go to retained its query, results and scroll through 516 pt and back; wide double-tap
+  returned from Find me to a centred whole-island overview after settling.
+- Pro's resized verse anchor position and menu-to-Share handoff passed, but the popover chrome
+  failed as described above. A selected question answer survived narrowing to 516 pt and widening
+  again, with Check still enabled. Reflection draft/notebook cross-width migration remains unverified.
+  Colour Done and Note handoff were not retested after replacing the final native presenter.
+  Pro book/Library/first-read screenshots still need a final refresh, and the complete capture matrix
+  has not had a final visual review; the gallery includes intermediate versions.
+- Remaining mockup differences / verification limits: checkpoint 1's finish panel is still
+  the in-page end card rather than a separately pinned replacement, and Text layout still opens
+  its existing sheet (checkpoint 3). Short landscape windows constrain card heights and scroll
+  longer content. Review fixtures use actual seeded progress/questions rather than the boards'
+  example numbers and short prompts; existing code/asset illustrations are retained. Some early
+  DEBUG captures include the API-usage badge; later captures disable that overlay.
+- Mini's main three-theme, two-orientation matrix, search and translation checks completed.
+  Latest book and Library refinements were refreshed in all six combinations. Five final reflection
+  captures and the new first-read fixture were not refreshed on mini after a shell-based screenshot
+  step returned `CreateProcess Rejected("rejected by user")`, without a more specific reason.
+  Mini's latest native-verse-anchor handoff, mini performance and the software keyboard remain
+  unverified. Completed captures remain in `/tmp/stage34-verification/mini/`.
+- No deployment target, language mode, signing, schemes, key handling, stored models, reading gate
+  or reading-history rules changed. The reading timer remains disabled. No new reviewable content.
+  `AGENTS.md` now records the already-enabled iPhone/iPad platform configuration. Checkpoint 3's
+  remaining readable-width screens, keyboard/hover work and Release archive/validation remain separate.
+
+## Round: iPad checkpoint 2 follow-up — optimized simulator comparison (12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit. Rome kept the inline finish panel and existing Text layout
+  sheet; Text layout becomes a centred card in checkpoint 3. The renderer is unchanged pending
+  Rome's assessment of these numbers and the proposed fix below.
+- **Optimized Debug, not a shipped Release build.** Built the same simulator binary with Debug
+  and command-line overrides `SWIFT_OPTIMIZATION_LEVEL=-O`, `SWIFT_COMPILATION_MODE=wholemodule`,
+  `GCC_OPTIMIZATION_LEVEL=s`, `ENABLE_TESTABILITY=NO`. Build succeeded; compiler invocation confirms
+  `-O -whole-module-optimization`. No project, scheme, compile flag, signing or deployment change.
+  The first sandboxed attempt failed to load Apple's Swift macro plugin; the successful build ran
+  outside the sandbox, in `/tmp/stage34-opt-debug-native`.
+- iOS 27.2 on both simulators, iPad first, then iPhone; other running Promised Land simulator
+  processes stopped. Same Stage 30 `Island` in-memory full-Bible fixture (66 Places, one island
+  Canvas, 488 reported nodes), same `-autoPan`, `-autoZoom` and `-perfLog` harness. Pan/zoom use
+  PERF records 6–20 (15 unique seconds after five startup records). iPad window 1340 × 1032 landscape;
+  iPhone 402 × 874 portrait. Fixed pan amplitude means different visible workload on each viewport.
+
+| Optimized Debug simulator | iPad Pro 13-inch mean fps | iPhone 17 mean fps | Slowest second iPad / iPhone | Worst gap ms iPad / iPhone | Sampled peak MiB iPad / iPhone |
+|---|---:|---:|---:|---:|---:|
+| Pan | 38.07 | 52.73 | 31 / 37 | 66.7 / 84.7 | 218.0 / 103.0 |
+| Zoom | 31.20 | 47.13 | 18 / 31 | 83.4 / 50.2 | 213.2 / 139.6 |
+| Device orientation attempts | 57.07 | 59.93* | 42 / 59* | 249.5 / 33.3* | 210.8 / 103.0 |
+| Window resize | 49.47 | N/A | 23 / N/A | 545.2 / N/A | 252.9 / N/A |
+
+- *iPhone stays portrait by design: its orientation attempts are a control, not a comparable
+  layout rotation. No supported iPhone window-resize control was available. There is no island-turn
+  control; rotation here means device orientation, as in the previous checkpoint measurements.
+  Four orientation commands with two-second pauses: iPad records 23–37; iPhone records 17–31.
+- Resize: portrait 1032 × 1376 → 375 × 486 (origin 329, 388) → full, twice, records 93–107.
+  Four live-transition gaps: **526.7, 545.2, 343.1, 457.8 ms**. The ~200 ms target is not met.
+  Simulator window-control setup and a 23.3 s suspended/background gap were excluded; raw logs
+  preserve them. Landscape accessibility window-control coordinates were stale, so the measured
+  resize used the working portrait grabber. This differs from the earlier 516 × 581 landscape case.
+  FPS includes settled pauses; worst gap measures display-link delivery, not a precisely isolated
+  renderer function. Memory is sampled task physical footprint, with a peak sampled since launch.
+- Evidence and raw logs: `/tmp/stage34-optimized-results/comparison.md`, `*-final.log`, screenshots,
+  `ipad-pan.trace`, `ipad-pan-profile.md`. A separate 10 s iPad pan Time Profiler capture used
+  1376 × 1032 after restoring the window maximized it; it is excluded from the benchmark table.
+  Instruments warned that one table had no known input source; the Time Profiler tree was readable.
+  Sampled process weight 2.07 s, main thread 1.42 s; 137 ms appears under Simulator Metal command
+  submission/XPC serialization. These timings do not establish physical-device performance.
+- **Why iPad is heavier:** its overview reports `baked=no` and pan averages 77 draws versus 3 on
+  iPhone; zoom averages 158.7 versus 5.9. `IslandRenderCache.swift:147,258` uses the fixed art-size
+  threshold from `IslandLOD`, while fitted art grows with viewport size. Unbaked pictures render
+  at up to 2× (`:64,658`), versus 1× baked ground. Larger separate Places and backing images are
+  therefore plausible contributors, supported by the draw/footprint differences; their individual
+  costs have not been isolated. Figure caps remain 15/30; no evidence justifies raising them.
+- **Resize cause and proposed fix, not implemented:** `IslandRenderCache.swift:151` includes exact
+  width and height in every ground key, so intermediate sizes miss cached ground even at the same
+  scale. `:565` retains up to 48 older queued jobs. Reuse stable world-space/scale-bucket ground
+  pictures while resizing, keep camera anchoring immediate, refresh only visible chunks after
+  geometry settles, and drop obsolete resize jobs. Separately assess overview-relative baking/LOD
+  at tablet sizes. Do not promise <200 ms until implemented and re-measured. Simulator Metal work
+  also appears in the profile; real iPhone 11/SE and physical iPad have not been measured.
+
+## Round: iPad checkpoint 2 — verse popover and island renderer fix (12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit. Rome approved keeping the previous agent's unfinished verse-popover
+  edits and the renderer fix proposed in the round above. The reading timer stays disabled (118).
+- **Verse menu is a native popover again** (`VersePopoverPresenter`): rounded corners, an arrow at the
+  held point, the card colour, same width and content as before. It sits **above** the verse, or below
+  when there is no room. "Room" means room for the tallest page, because ··· grows this same popover
+  into the colour sheet in place (so it never has to jump sides): above if there are 470 pt above the
+  verse, else below if there are 470 pt below, else whichever side has more. The colour page is capped
+  to the room on that side (never under 260 pt) and scrolls. ··· → colour sheet, Done → menu, and Note
+  (opens the note card once the popover has left) were checked on the Pro. The two `VERSEANCHOR`
+  debug prints from the last round are gone; the anchor is the reader's full bounds with the verse rect
+  inside it, so it stays right after a resize.
+- **Level of detail scales with the window.** `IslandLayout.lodFactor` is 1 below 700 pt (so every
+  iPhone, and any narrow iPad window, is exactly as before) and, in wider windows, how much bigger the
+  island's fit is than on a 402 × 780 pt iPhone area. `lodU = u / lodFactor` now drives the bake limit
+  (`IslandRenderCache`, three places) and the figure tiers (`IslandView`). An iPad overview now bakes
+  and shows no figures, like an iPhone. Figure caps stay 15 / 30. `IslandLOD` numbers are unchanged.
+- **Resize reuses pictures.** While a window is being resized the live island keeps laying its ground
+  out for the last settled size (`resolveGroundSize`): ground chunks and Place pictures made for that
+  size are drawn scaled into place (a bucket now maps to the screen with its own scale and offset,
+  `Bucket.k` and `Bucket.t`, instead of assuming the live size), and the camera still follows the live
+  size at once. After the size has held still 0.25 s the ground moves to the new size; only chunks on
+  screen are made, with the old size's same-zoom pictures standing in meanwhile. Background jobs from
+  before that point are dropped (`epoch`). A different island, or an island that has not drawn for
+  0.5 s, starts at its own size straight away; `removeAll()` resets it. Only the live island
+  (`deferMissing: true`) does this; prewarming and tests use the real size as before.
+- **Measured (optimised Debug, simulator, not shipped Release, same harness as the round above;
+  iOS 27.2).** Pan and zoom: `-autoPan` / `-autoZoom`, records 6–20. iPad Pro 13″ landscape, window
+  1376 × 1032, measured again this session with the old code (HEAD) for a fair comparison. iPhone 17
+  portrait 402 × 874, old numbers from the round above.
+
+| | iPad before | iPad after | iPhone 17 before | iPhone 17 after |
+|---|---:|---:|---:|---:|
+| Pan mean fps | 42.7 | 50.5 | 52.7 | 56.4 |
+| Pan worst gap ms | 233 | 50 | 84.7 | 49.5 |
+| Pan draws / peak MiB | 77 / 209 | 8 / 257 | 3 / 103 | 2.9 / 95 |
+| Zoom mean fps | 33.3 | 37.5 | 47.1 | 47.5 |
+| Zoom worst gap ms | 82 | 301* | 50.2 | 50.1 |
+| Zoom draws / peak MiB | 158 / 249 | 25 / 235 | 5.9 / 140 | 5.5 / 108 |
+
+  *One cold first-zoom second (record 6); every later second was 50 ms or less (66.7 once), about 40 fps.
+  The earlier run in portrait (1032 × 1376) gave pan 55 fps / 50 ms / 74 MiB and zoom 35 fps / 183 ms /
+  114 MiB. iPhone draw counts match the old ones (3 and 5.9), so the iPhone path is unchanged.
+  Rotation (four portrait/landscape changes, iPad): worst gap 145 ms (was 249.5), mean 58 fps.
+  iPhone stays portrait, so there is no iPhone rotation or window-resize number.
+- **Resize (iPad Pro, portrait 1032 × 1376 ↔ about 375 × 486, drag the window corner, four changes,
+  worst gap per change).** Old code, same chain: 560, 807, 607, 383 ms (mean 590; renderer cost per
+  frame up to 27.7 ms). New code, three runs: 203, 215, 187, 168 (mean 193); 371, 436, 396, 322; 279,
+  388, 224, 350. Renderer cost per frame is now 1.7 ms or less in every run, so what is left is not the
+  renderer (window resize, SwiftUI layout of the whole screen, simulator Metal). **The ~200 ms target
+  was met in one run of three; it is not reliably met.** The machine was busy (load about 6–7) for the
+  later runs, and runs vary a lot. Resize peak memory 184 → 118–120 MiB. Real iPad not measured.
+- **Costs and limits.** iPad overview baking uses more memory in landscape (pan peak 209 → 257 MiB; the
+  baked chunks are 1×). iPad zoom is still behind iPhone (37.5 versus 47.5 fps) with a main-thread plan
+  cost of 0.3–3.5 ms per frame, so the rest is simulator drawing of the larger area; not diagnosed
+  further. Real iPhone 11 / SE and a physical iPad have not been measured.
+- **Tests.** New `IslandResizeLODTests` (narrow windows keep the iPhone limits at 375 / 402 / 430 / 507
+  / 699; iPad overviews bake in both orientations; same relative zoom gives the same detail; a resize
+  queues no new pictures). Full suite on iPhone 17 (27.2): **543 results, 542 passed, 1 failed**, the
+  known `QuestionCitationTests.entireCorpus` (8,994 parsed versus 9,416; 518 fallbacks versus 96).
+  The first full run also failed `ZoomOutPerformanceTests.zoomOutRendersNothing`: the new ground-size
+  state leaked between tests (an earlier test at another size). Fixed in the code (different island,
+  or not drawn for 0.5 s, resets it), not by editing that test.
+- **Open items from the last round.** Colour sheet (··· and Done) and Note handoff: verified on the Pro.
+  Reflection card: captured (it is the written-reflection step of the finish flow, reached with
+  `-stage30Case Questions -readerReflection`; `-openReflection` is the older journal sheet and is not
+  this card). Its card is centred (about 580 pt wide on the Pro in portrait, wider in landscape), with some empty
+  space under Save. Typing into it across a width change, and the mini software keyboard, are not
+  verified.
+- **Screenshots.** All three themes, portrait and landscape, on iPad Pro 13″ and iPad mini: Book field,
+  Library, Go to, Share, Note, Tips, Questions, written reflection, Chapter read, Chapter grows a level,
+  Read again today, Book finished, Character joins. 78 per device in
+  `/tmp/stage34-verification/final-v3/{pro,mini}/` (`<theme>-<orientation>-<case>.png`); logs in
+  `final-v3/perf/`. Popovers (Aa, translations, chapters, verse menu, colours, system share) were not
+  re-captured in all themes; only the verse menu and colour sheet were looked at again (Clay, Pro).
+  The old matrices in `/tmp/stage34-verification/pro-final` and `mini` are the earlier versions.
+- **Differences from the mockups (please check).** (1) Verse menu: the colours are the existing
+  swatches (Wheat, Sage, Sky, Rose, Lavender) rather than the board's saturated circles; Copy / Share /
+  Note icons differ in size so labels sit at slightly different heights. (2) Verse menu on a verse in
+  the top third opens below, not above (no room for the colour sheet above). (3) The arrow is the
+  system's small arrow. (4) Reflection card has unused space under Save. (5) The earlier differences
+  (inline finish panel, existing Text layout sheet, Serif/Sans in Aa) still stand.
+- No deployment target, Swift mode, signing, scheme, entitlement, key, stored-model or reading-gate
+  change. No new reviewable content. Nothing new for "Remove before release" (the measuring used
+  command-line overrides and launch arguments that already existed).
+
+## Round: iPad checkpoint 3 — every screen, keyboard, release check (stage 34, 12 Dec 2026)
+
+- Branch `stage-34-ipad`; no commit.
+- **Small fixes.** Copy / Share / Note in the verse menu now use a fixed 24 × 24 icon frame, so the three
+  labels share one baseline. The written-reflection card (iPad) is as tall as its content (measured with
+  `onGeometryChange`, ignoring bad or tiny values), so there is no empty space under Save; when the keyboard
+  shrinks the window it scrolls as before. Typing was checked on iPad mini (A20 Pro, iOS 27.2): text typed,
+  the device rotated landscape → portrait, text and caret stayed, typing carried on. **The on-screen
+  software keyboard did not appear** in the simulator (it used the hardware-keyboard route and the small
+  shortcut bar), so the mini's full software keyboard is still not verified.
+- **Readable widths.** New `readableWidth(_:)` (`WindowLayout.swift`): a max width, centred; windows under
+  700 pt are narrower than every cap, so the iPhone layout is unchanged. Applied to onboarding (560),
+  the "Characters just got an update" screen (560), the character creator (640), the Throne Room (560)
+  and a visited island's title bar (640). Place pages, visited insides already had a 720 cap. **Sheets in
+  wide windows are now centred cards**, not half-height sheets: Read / Journeys / Friends / Profile /
+  Basket / Insight cards use 700 × up to 900 pt, large only (`HomeView`). Nested sheets (settings, stats,
+  crowns, basket, quiz, memorise, journals and their editors, share preview, deep dive, build catalog) keep
+  the system's centred sheet on iPad. Text layout, the translation list and verse notes are centred cards
+  via `readerCard`. Below 700 pt every one of these is exactly the iPhone sheet.
+- **Keyboard** (`KeyboardShortcuts.swift`): invisible real shortcut buttons, so each one appears in the iPad
+  ⌘-hold overlay with a plain name. Reader: Space / Shift-Space page, ↑ ↓ scroll (through the reader's
+  `UIScrollView`, so no scroll state is added to the view), ← → previous / next chapter (on into the next
+  book), ⌘F opens Go to / search, ⌘[ and Esc go back. Questions: 1–4 pick, Return checks then goes on.
+  Search results: ↑ ↓ move (marked with an outline), Return opens. Notes and reflection: ⌘Return saves.
+  Shortcuts switch off while a card is open above the reader.
+- **Hold to finish**: holding Space or Return works like a finger (same fill, same 1.5 s). One finish only
+  (`KeyHoldTracker` + the existing `HoldToFinishState`); released key, lost focus or leaving the foreground
+  cancels with no finish. The button takes keyboard focus once it can finish. Trackpad click-and-hold already
+  works through the same long-press gesture. Hover effects (`.hoverEffect(.highlight)` / `pointerHover`) on
+  the shared button styles, chapter tiles, answer rows, search rows, Library spines and cards, book field tiles.
+- **Real bug found by the release check.** The iPad orientation build setting was written as
+  `INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad`, which Xcode ignores, so the shipped Info.plist
+  said portrait only (archive warning "All interface orientations must be supported unless the app requires
+  full screen" — the earlier validation failure). Renamed to `INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad`
+  (both configurations). The archive's Info.plist now has `UISupportedInterfaceOrientations~ipad` with all four.
+- **Release archive and validation.** Release archive for generic iOS succeeded with the orientation warning
+  gone. `xcodebuild -exportArchive` (method app-store-connect, destination export, automatic signing, nothing
+  uploaded) succeeded: "Exported Promised Land to: /tmp/s34c3/archive/export", "** EXPORT SUCCEEDED **" (build 6,
+  cloud-managed Apple Distribution certificate, get-task-allow false). **App Store validation itself did not run:**
+  `xcrun altool --validate-app` stopped with "Either JWT (--api-issuer and --api-key) or username and app password
+  (--username, --app-password and --provider-public-id) authentication is required. (30)". Organizer's Validate
+  App needs a person.
+- **Tests.** New `KeyboardShortcutTests` (no clashing keys, plain names, spec keys, scroll clamping,
+  chapter stepping across books, search ↑ ↓ limits, key hold finishes once / cancels / shares one finish with a
+  touch hold). Width rule tests already existed (`WindowLayoutTests`: 375 … 1366). Full suite on iPhone 17 (27.2):
+  455 Swift Testing tests, **1 failed — the known `QuestionCitationTests.entireCorpus`**.
+- **Not verified.** Real key presses (no hardware keyboard could be driven; the handlers are unit-tested and
+  the shortcuts build, but ⌘-hold overlay, Space/Return hold and ↑ ↓ in search were not seen on screen);
+  trackpad hover; Split View ⅓ / ½ / ⅔, Slide Over and Stage Manager (no Simulator app or window-control
+  access in this session — only full-screen portrait/landscape was run, plus the earlier resize by corner in
+  checkpoint 2). Real iPad, iPhone 11 / SE not measured.
+- Nothing new for REVIEW.md. Nothing new for "Remove before release".
+
+## Stage 34 reader scroll persistence and ProMotion (13 Dec 2026, uncommitted)
+
+- Branch `stage-34-ipad`, based on `fd715d6`. Visible verse updates now stay in a plain,
+  reader-owned `ReaderPositionSaver`. UserDefaults writes happen when scrolling becomes idle,
+  when the scene leaves active (including backgrounding mid-scroll), when the reader disappears,
+  before chapter navigation, on a loaded chapter change, and before the finish action. Duplicate
+  writes are skipped. The existing verse > 1 / not-jumping eligibility and welcome-back rules remain.
+  These callbacks cover ordinary app closing/backgrounding; abrupt process termination without a
+  lifecycle callback cannot guarantee saving an in-memory mid-scroll position.
+- `ReaderChapterCache` builds word suffix totals once for the loaded chapter; the counter does an
+  indexed lookup. Blocks, rows and the drop-cap index are cached too and refreshed for changed text,
+  paragraph/verse layout or headings. These caches never touch reading history or SwiftData.
+- Root `Info.plist` enables `CADisableMinimumFrameDurationOnPhone`. Timing audit: hold-to-finish
+  uses a 1.5-second gesture/task/animation; camera interpolation uses elapsed monotonic time;
+  life clocks/fades, reveals, clouds and produce flights use elapsed time. PerfProbe's FrameCounter
+  counts callbacks divided by actual elapsed seconds, with measured gaps. No fixed 60 fps animation
+  increment or timer was found. Existing 30/12 Hz LOD throttles remain deliberate. LoadingGate's
+  12 consecutive smooth-frame readiness check is a frame-count criterion, with independent
+  0.9/8-second minimum/maximum; it does not convert frames to elapsed animation time.
+- Verification: Xcode Build Project succeeded. Full suite on iPhone 17 / iOS 27.2 Simulator:
+  **560 cases, 559 passed, one known `QuestionCitationTests.entireCorpus` failure** (8994 parsed
+  versus 9416 expected; 518 fallbacks versus 96 expected). All seven new boundary persistence,
+  resume-rule and cached word-count cases passed. These are unit tests of the saver used by the
+  callbacks; no physical-device lifecycle flow was exercised. `git diff --check` passed.
+- **Device findings still pending.** Rome's paired iPhone is an iPhone 16 Pro / iOS 27.0.1.
+  Sandboxed CoreDevice timed out; outside the sandbox it listed the device, then app inspection
+  failed once with connection reset by peer. The retry succeeded and listed only the two existing
+  Promised Land bundle IDs, with no identifiable separate perf app. No app was installed, replaced
+  or uninstalled. The prior iPhone measurement harness was not found among the available project
+  or temporary harness files; its path/command was requested. No same-harness fd715d6/fix John 3
+  or Psalm 119 measurements, hitch ms/s, worst gaps, fps, 120 Hz confirmation or Time Profiler
+  parent-body confirmation is claimed. Keep these as outstanding acceptance checks, including
+  uninstalling the disposable perf app after the eventual measurement. Release runtime unverified.
+- No REVIEW items, schema changes, new debug tooling or Remove-before-release items. No commit.
+
+## Stage 34 physical iPhone profiling follow-up (13 Dec 2026)
+
+- Rome authorised replacing the old harness comparison with manual scrolling of the current code.
+  Command-line `xcodebuild -configuration Release` for the connected iPhone succeeded, with `-O`
+  observed in the Swift compiler command. Scheme files were not changed. Products and matching
+  dSYM (UUID `45A8896D-A5E1-38C5-87FA-374E929FA13B`) are in
+  `/tmp/pl34-device-scroll/Build/Products/Release-iphoneos/`.
+- Installed successfully over the existing `com.Rome.PromisedLand` app, signed with the existing
+  team and development entitlements; no uninstall, reset, seed or data migration. The app was
+  launched normally. Built Info.plist confirms iOS 26 minimum and the ProMotion opt-in enabled.
+  This command-line product reports bundle version 5 (previously installed version was 6).
+- After USB reconnect, Instruments saw the iPhone online. Direct attachment by name and PID
+  still failed; device-wide recording succeeded with Animation Hitches + Time Profiler + Core
+  Animation FPS + SwiftUI, filtered to `Promised Land (7919)` for app findings. This adds profiling
+  overhead; it is one manual run, not a baseline comparison. The command requested 20 seconds;
+  some instruments retained events past that while stopping, so the primary hitch count below
+  explicitly uses trace timestamps **0–20 s**. John 3 scroll-start/stop were signalled in chat;
+  there is no signpost identifying every finger-down/deceleration interval.
+- **John 3: 19 app-attributed hitch events in 0–20 s**, counting each app row once, excluding the
+  duplicate SpringBoard/n/a rows for the same swap. Total reported hitch duration 1,133.49 ms;
+  largest 666.78 ms at 18.385640 s. This count includes phase boundaries; it is not a pure
+  finger-down-only count. For transparency, 5–14 s contains 3 hitches (25.00, 16.67, 29.17 ms).
+- **120 fps not confirmed.** Core Animation FPS reported 57–60 during the sustained activity
+  around 6–13 s, with lower values in other intervals, maximum 60 for the whole counter log.
+  Display VSync rows within 5–20 s include 314 gaps near 16.7 ms, 39 near 8.3 ms and 21 near
+  12.5 ms, plus longer gaps. Thus 120 Hz intervals occur, but the recording does not establish
+  sustained 120 fps app presentation. FPS is device-wide; VSync gaps are display intervals, not
+  a measurement of unique app frames.
+- Symbolicated CPU call tree for **3–20 s** contains reader work but **no HomeView or
+  LibraryHubView symbols**. SwiftUI events give the stronger qualification: HomeView updates
+  at 18.124576 s, LibraryHubView at 18.075301 and 18.157424 s. The first updates' recorded root
+  causes include ScrollPhaseProvider / OnScrollPhaseContextChangeModifier; the second Library
+  update includes sheet/environment changes. Neither parent has a recorded body update before
+  18 s in this trace. This supports removing repeated parent work during the earlier scrolling,
+  but does not establish that the parents never run throughout the captured interaction. Idle
+  saves intentionally publish UserDefaults changes. No claim that every parent update is proven
+  to be an idle save, or that absence from sampled stacks proves absence of execution.
+- Artifacts: `/tmp/pl34-john3-device.trace`, matching-symbol version
+  `/tmp/pl34-john3-symbolicated.trace`; extracted `/tmp/pl34-john3-cpu-symbolicated.md`,
+  `-hitches.md`, `-fps.md`, `-vsyncs.md`, `-home-updates.txt`, `-library-updates.txt` (same prefix).
+- **Psalm 119 recorded after Rome's ready signal**, with the same instruments and manual
+  scroll-start/stop instructions. Device trace `/tmp/pl34-psalm119-device.trace`; symbolicated
+  trace `/tmp/pl34-psalm119-symbolicated.trace`. Same dSYM UUID and running app PID as John 3.
+- **Psalm 119: 7 app-attributed hitch events starting in 0–20 s**. Listed durations are 12.50,
+  8.33, 8.33 ms, about 1.79 s, 16.67 ms, 12.50 ms, and about 1.60 s. The long events start
+  at 15.014374 and 19.948539 s. Sum of the displayed full event durations is about 3.45 s;
+  the final event crosses 20 s, so this is not hitch time clipped to the analysis window.
+  Hitches are counted by event start, with duplicate SpringBoard/n/a rows excluded. The first
+  part of the trace is idle/start latency; these are captured-window counts, not a precisely
+  marked finger-down-only benchmark. No baseline or repeatability claim.
+- Psalm 119's symbolicated **3–20 s Time Profiler** call tree includes reader work and has
+  **zero HomeView / LibraryHubView symbols**, with zero unresolved app frames. SwiftUI confirms
+  no recorded parent body updates within **0–20 s**. Its only HomeView update is at 30.070600 s;
+  LibraryHubView updates at 30.031229 and 30.087304 s, after the primary window. Root causes again
+  include scroll-phase changes (and sheet/environment changes for the second Library update).
+  Together with John 3 this supports removing repeated parent work while the reader scrolls,
+  while retaining parent updates at boundaries. The John 3 events at ~18 s prevent claiming
+  zero parent updates throughout both entire captured windows.
+- **120 fps remains unconfirmed for Psalm 119 too.** Core Animation FPS readings include 60 at
+  ~11–14 and 19 s, 41 and 35 at ~16–17 s, and zeros/one elsewhere; maximum 60. Display VSync
+  gaps in 5–20 s include 240 near 8.3 ms, 105 near 12.5 ms, 9 near 16.7 ms, 56 near 100 ms,
+  and other longer gaps. Thus the panel does use 120 Hz intervals, but device-wide FPS and
+  display cadence do not prove 120 unique app frames per second. The long stalls remain
+  unassigned to a cause; these recordings used multiple instruments with overhead. No further
+  app fixes were authorised or made as part of this measurement request.
+- Extracted Psalm files: `/tmp/pl34-psalm119-cpu-symbolicated.md`, `-hitches.md`, `-fps.md`,
+  `-vsyncs.md`, `-swiftui.txt`, `-home-updates.txt`, `-library-updates.txt`, `-metrics.json`
+  (same prefix). John metrics also saved as `/tmp/pl34-john3-metrics.json`.
+- Both requested chapter captures are now recorded and inspected. The desired sustained-120-fps
+  confirmation was not established; parent body absence is limited as described above. The normal
+  app remains installed. No scheme changes, new app code, resets, uninstall or commit in this
+  profiling follow-up. `git diff --check` passed. Tests were not rerun for this notes-only follow-up;
+  the earlier full-suite result remains 559 passed / one known citation-test failure.
+
+## Stage 35 checkpoint A — reader fixes (14 Dec 2026)
+
+- Branch `stage-35-polish`; started with a clean tree. Checkpoint A only; no commit.
+- Marker strokes now take their baseline from a body glyph rather than the raised verse number,
+  and join individual glyph bounds instead of accepting a full TextKit fragment rectangle. This
+  keeps the first line aligned with subsequent lines and ends each rounded stroke at the words.
+  Padding stays 2 pt vertically / 3 pt horizontally; theme colours, drop-cap tile and text layout stay.
+- Saved positions and explicit verse jumps use the verse's internal line target at the vertical
+  centre. The row is reached first so lazy paragraphs can lay out, then the exact line settles.
+  The counter starts at the requested/saved verse and ignores intermediate layout callbacks until
+  the reader scrolls. A swipe still wins over a delayed jump. From the start resets to verse 1;
+  keyboard scrolling resumes the ordinary counter updates. Resize restoration remains separate.
+- Bible text scales the Aa base size with the system body metric, capped at 2× (19 becomes up to
+  38 pt; the 30 pt Aa maximum becomes up to 60 pt). iPad keeps its orientation-specific base sizes.
+  The same effective size drives TextKit, highlights, hit locations and layout restoration; Aa
+  still displays/changes the unscaled base. Bible-text Dynamic Type source audit: PASS. This is
+  not an accessibility-label claim for the whole app (checkpoint B).
+- Journey Continue, stop-card chapters and Insight Card Read now present a full-screen Library
+  stack with the chapter over it, including when reached through the profile's journey sheet.
+  Reader Back pops to the Library; its island/back and focus actions forward to the enclosing
+  reading/island presentation. This removes the non-reading sheet's island strip above the reader.
+- `ReaderResumeStore` uses `UserDefaults(suiteName: "PromisedLand.ReaderPosition")`. On first use,
+  only `reader.resume.*` keys are copied from standard defaults; existing suite values win and
+  the completion marker lives in the new suite. Legacy keys are retained, never overwritten.
+  Scrolling still stays in `ReaderPositionSaver` memory until a lifecycle boundary; saving at that
+  boundary writes only the new suite. Source audit found no other standard-defaults writes in the
+  scroll/idle callbacks or the reached-end callback. First tips, highlight tips and settings still
+  save on their explicit actions; API usage saves on requests, not scrolling. Parent invalidation
+  has not been re-profiled here. The existing DEBUG erase-everything action also clears the new
+  suite when the owner explicitly uses that action; no erase/reset action was run on real data.
+- Quote-label audit: no `WEB` label remains in Swift source. Built-in chapter labels use their
+  translation abbreviation; question evidence, wrong-answer quotes and book Look for use the
+  actual quoted chapter's translation (ASV fallback is labelled ASV). No quote code change needed.
+- Initial full suite: **561 cases, 559 passed, 2 failed**. Known `QuestionCitationTests.entireCorpus`
+  mismatch (8,994 parsed / 518 fallbacks); `QuestionDataTests.fillInWordBank` also failed to find
+  its randomly sampled fill-in question, the same flake documented in Stage 34. Neither source
+  was changed. The new migration test passed (copy once, preserve newer positions, leave standard
+  defaults unchanged, don't resurrect a cleared position). Build Project succeeded before this run
+  and again after the final navigation/keyboard follow-up.
+- Largest-type verification found Psalm 119's three-digit verse numbers wrapping in the fixed
+  26 pt gutter. `PassageStyle.numberColumn` now measures room for three digits, shared by drawing
+  and touch measurement. At system accessibility XXXL + Aa 30, verse 100 stays on one line;
+  the counter and controls remain readable. The new gutter regression test passes.
+- Full suite on iPhone 17 / iOS 27.2: **562 cases, 561 passed, one failed**, the known
+  citation-corpus expectation above. The random fill-in test passed. A further full run after the
+  final stop-card hit-area fix gave the same counts (no skips or unrun cases). Latest result bundle:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/C6A5B5B3-D71F-4874-8830-6685768FFDD8/RunAllTests/Test-Promised Land-2026.12.14_10-58-48--0800.xcresult`.
+- Simulator evidence (`/tmp/stage35-A/`): BEFORE John 3:6 at the top with counter 1;
+  AFTER the verse centred with verses 3–5 above and counter 6. Small 20/60 pt scrolls retained 6.
+  Chapter-picker reference John 3:16 centred; From the start returned to the opening and counter 1.
+  Journey stop → Ruth 1 is full screen, Back → Library → island worked. Exodus 1:8 first-line
+  height/end bounds checked in Cream, Clay and Night. Ruth 1's drop-cap/mid-line markers and
+  Psalm 23:4's wrapped poetry markers also passed in all three themes (Aa 19, system Large).
+  Explicit John 3:2 stayed top-clamped with the chapter header and verse 1 above, counter 2.
+  Screenshots establish the captured states, not frame-by-frame flash exclusion. Normal and maximum
+  type runs used per-launch overrides; no persistent system text-size change. Both device sessions
+  were closed. No physical device, Release runtime, performance or 10-minute memory check here;
+  these remain checkpoint B. Owner device follow-up: reopen a part-read John 3, try John 3:16,
+  maximum system text + Aa 30 / Psalm 119:100, and journey/profile/Insight Read → Back → Library.
+- iPad mini / iOS 27.2: journey-map Continue, Insight Read, and Profile → journey → stop → chapter
+  all open the full-window reader with no island strip, Back → Library. The profile's stop row
+  exposed an empty centre hit area: the label worked, but the row's centre did not. Added a rectangular
+  content shape to the whole 44 pt row; the latest build opened the reader on the first centre tap.
+  Only FirstTips was dismissed on this simulator; no avatar edit, reading reset or completion.
+- Tooling interruption: trying two simulator sessions in parallel replaced Xcode's shared run target,
+  closed the iPhone stdout and produced a Crashed state / target-mismatch error. This is not evidence
+  of a source crash. Sessions were closed and verification resumed with one active target at a time.
+- **NOTICED BUT NOT FIXED:** the existing DEBUG API usage badge becomes oversized at the largest
+  system text size and can cover the top controls. Hidden via its existing preference for the
+  largest-reader check; no Release badge exists. Leave its UI polish for checkpoint B.
+  The existing temporary welcome/jump tint also does not consistently use the theme-specific
+  Wheat tokens from §8 (`PassageStyle.highlight` / `highlightInk`); this pass preserves its existing
+  colours while fixing stroke geometry. Include it in checkpoint B's theme audit. On the iPad
+  early saved-verse capture, the welcome pill also partly covers the chapter heading; include that
+  placement in checkpoint B's overlap pass (`ipad-profile-journey-reader.png`).
+- No SwiftData/schema, reading history, gate, timing, signing, keys, scheme or reviewable content
+  changes. Nothing new for REVIEW.md or Remove before release. Checkpoints B and C remain pending.
+
+## Stage 35 checkpoint B — full pass and performance (partial, 14 Dec 2026)
+
+- Branch `stage-35-polish`; no commit. Checkpoint B is **partly done** (see "Not done"). Screenshots in `/tmp/stage35-B/`.
+- A5 confirmed on iPhone 17 simulator (Night): journey map Continue opens the full-screen reader with no island strip,
+  Back → Library (also verified on iPad mini in checkpoint A). No new test: the app has no UI-test target and
+  presentation can't be unit-tested; this is simulator evidence only.
+- The three items noticed in checkpoint A: (1) the DEBUG API badge is now a fixed 10 pt, one line, shrinks to fit, opaque
+  cream with theme-safe ink, so it no longer grows with system text (DEBUG only; no Release badge). (2) The temporary
+  welcome/jump verse now uses the §8 Wheat for the theme with dark ink (`PassageStyle.highlight` / `highlightInk`);
+  covered by `ReaderPolishThemeTests`. (3) The iPad welcome pill over the heading: **not changed** (see below).
+- **Removed part of the earlier WIP:** the previous agent's heading-hiding for the welcome pill (`onGeometryChange` +
+  `ReaderWelcomeLayout` + its test) was removed because it broke the saved-verse jump. With it, opening John 3 with a
+  saved verse 6 stayed at the top while the counter said "Verse 6" and no pill appeared (iPhone 17 and iPhone SE
+  simulators); without it, verse 6 is centred with Wheat marking and the pill. Cause is most likely the state write
+  during the first layout. The original code is kept at `/tmp/stage35-wip-before-heading-removal.patch`. The pill
+  floating over text is how the mockup draws it (`iPadResume`), so the overlap with "Chapter 1"/ASV on a very early
+  saved verse is left for Rome (an option: dismiss the pill as soon as the reader scrolls).
+- Fix: on Clay and Night the app uses the dark colour scheme, which made system text on always-cream screens white on
+  cream (journey map title "Ruth" was nearly invisible, back button faint). `themedScreen()` now sets
+  `toolbarColorScheme(.light, for: .navigationBar)`. Verified on the journey map (Night). Other cream screens that use
+  `themedScreen()` get the same fix but were not each re-checked; body text using default colours is not audited.
+- Profile journey sheet gets a Done button (previous WIP, kept).
+- Full suite: **565 cases, 564 passed, 1 failed** — the known `QuestionCitationTests.entireCorpus`.
+- Optimised build for a real iPhone: `xcodebuild -configuration Release -destination generic/platform=iOS` (normal
+  bundle ID, existing signing, throwaway derived data `/tmp/pl35-release-dd`) → **BUILD SUCCEEDED**. Not installed.
+- Correction: an earlier draft of this entry said the island's colour follows time of day. It does not: the island has no
+  time-of-day or dusk model; the sea is the fixed `Earthy.sea` (#BFD9DE). The darker sea seen behind sheets was the dim.
+
+### Checkpoint B, continued (14 Dec 2026, after Rome's decisions)
+
+- **Home island status bar** follows the island's sky: `IslandSkyStatusBar` (ReaderTheme.swift) picks dark icons when the
+  sky is light, light icons when it is dark. The sky is the fixed sea colour, so today the island always gets dark icons;
+  if a dusk/night sky is added later it only needs to supply its hex. `HomeView` sets `IslandSkyState.shared` while the
+  island is the visible screen (no sheet, no interior, not covered); `ReaderAppearanceScheme` reads it at the root (a
+  nested `preferredColorScheme` can't beat the root one). Elsewhere the theme rule is unchanged. Verified on the iPhone 17
+  simulator in Night: dark icons on the island, light again when a sheet opens. Tests: `IslandStatusBarTests`.
+- **Welcome pill** never covers the chapter title or translation chip: `ReaderWelcomePlacement.top` puts it just below the
+  heading when the heading would overlap the default spot. It fades on the first scroll or after 4 s
+  (`ReaderWelcomeTiming`), whichever is first. The heading is never hidden, and saved-verse centring works (re-verified
+  John 3 verse 6). Tests: `ReaderWelcomePillTests`. The heading frame is held in an `@Observable` (`ReaderHeadingFrame`)
+  so the reader body doesn't re-render.
+- **Dynamic Type (largest accessibility size) fixes:** home bottom-bar labels (one line, scale to 0.8, type size capped at
+  XXXL); Profile Edit avatar/Share row stacks and the stat grid goes to one column; Journeys rows allow the progress line to
+  wrap and keep the figure; Library streak-pill flame no longer overflows. Verified in the simulator.
+- **Colour:** `themedScreen()` also sets `.environment(\.colorScheme, .light)`, so default-coloured text and controls (e.g.
+  Settings toggle labels, white on cream in Night) stay dark. Checked in Night: Profile, Settings, Friends, Journeys,
+  Library (Clay + Night), home. Avatar creator preview bob respects Reduce Motion.
+- **New DEBUG tooling:** `-autoScrollReader` and `-autoScrollReaderPasses N` (ContinuousReaderView, `#if DEBUG`) scroll the
+  open chapter to 3/5 of the way and back so `-perfLog` can measure reader scrolling. Added to "Remove before release".
+- **Device numbers — iPhone 16 Pro, optimised build** (Release-level `-O` with `-DDEBUG` so the launch flags work; the
+  Release build itself has no such flags, so these numbers are close but not the shipped binary). Simulator is not the device;
+  iPhone 11/SE not measured.
+  - John 3 auto-scroll: 60–80 fps (avg 77), worst frame 24 ms; 16 hitches in 80 s, max 16.7 ms.
+  - Psalm 119 auto-scroll: ~59 fps (54–60), worst 41 ms, 3 s above 33 ms; 11 hitches, max 33 ms.
+  - Frames over 100 ms: only at launch (77–341 ms) and the first open of a chapter from the island (John 3 130 ms, Psalm
+    119 181 ms, one frame each, then 60 fps). The ~380 ms around open is first-use type metadata, layout and GPU submit with
+    no single hot spot.
+  - Island: `-autoPan` 60 fps, worst 17.7 ms, memory steady 237–267 MiB. `-autoZoom` 60 fps, worst 18.4 ms, but memory rose
+    ~292 → 586 MiB in 45 s; the 10-minute island run did **not** complete (see below), so whether it plateaus is unknown.
+  - Reader memory over ~9 minutes: 150–220 MiB, no growth (first minute mean 184.5, last 170.2); launch peak 310 MiB.
+  - **120 Hz not confirmed:** programmatic scroll hit 80 fps, idle 60. Finger scrolling can't be driven from here.
+  - Three multi-second display-link stalls appeared in one console log during the reader run. They did not reproduce under
+    `xctrace`; they coincide with host activity and are probably the console pipe, which is unproven.
+- **Phone problems found:** the 10-minute island run failed twice: first with a CoreData `disk I/O error` (SQLite 4618) and
+  later because the phone was locked. Installing the final Release build failed with `No space left on device` (POSIX 28).
+  The phone is out of storage; that likely explains the I/O error. Nothing was deleted. The phone still has the earlier
+  optimised `-DDEBUG` build. Reader-position preferences changed by the auto-scroll runs were restored from backup.
+- **Reduce Motion:** code audit shows it is handled widely; the avatar-creator preview bob was the one gap (fixed).
+  **Reduce Transparency:** the app uses no system materials or blur; audit only, not run. **VoiceOver:** accessibility
+  hierarchy of ~20 screens showed no unlabelled buttons; reader and hold-to-finish expose labels, hints and actions.
+  VoiceOver itself was not run. **Bold Text:** could not be enabled on the simulator; unverified.
+- Full suite: **573 cases, 572 passed, 1 failed** — the known `QuestionCitationTests.entireCorpus`.
+- Not done: screen × theme × device matrix is partial (iPhone 17, SE, iPad Pro 13 portrait Library in Night, iPad mini John
+  3); iPad landscape and iPad on-device. No schema, reading history, gate, signing, keys or scheme changes; nothing for
+  REVIEW.md.
+
+## Stage 35 checkpoint C — release clean-up (14 Dec 2026)
+
+- Branch `stage-35-polish`. Rome approved and committed checkpoint B before this work. No commit,
+  merge or push in this pass. The welcome pill over the first body lines is accepted; no pill change.
+- Installed the requested existing Release app from `/tmp/pl35-release-dd` on Rome's iPhone 16 Pro.
+  Then installed the existing optimised `-DDEBUG` build for zoom + pan. No seed/reset flags, reader
+  scrolling, reading completion or data deletion was used on the phone.
+- **Island memory:** existing 37-node island, `-autoZoom -autoPan -perfLog`. The first console run
+  ended at 484 samples when the chat turn was interrupted. A detached run collected **633 active
+  samples over 785 s**, including an inactive interval with no new samples. Activating the app
+  resumed the same PID (1835), preserving its warmed cache. Sampling was extended rather than
+  counting that interval as island use. This is ten active minutes, not ten uninterrupted minutes.
+  Ten-second readings: `/tmp/pl35-C-memory-10s.csv`; repeated readings are marked
+  `fresh_app_sample=False`. Full log: `/tmp/pl35-C-island-final.log`.
+- **Plateau:** active-minute means 557, 586, 550, 571, 574, 571, 615 (reactivation), 578, 574,
+  577 MiB; final 33-s mean 576 MiB. Final footprint 584 MiB; sampled peak **684 MiB**, including
+  reactivation and the short Instruments capture. Steady state is roughly **580–600 MiB**, with
+  no sustained climb. This is total physical footprint, **not** measured image-cache occupancy;
+  it is above the cache's 512 MiB budget. `NSCache.totalCostLimit` is advisory, not a hard app limit.
+  No full-Bible memory claim: this measured the current 37-node island, not a seeded 66-Place island.
+- Missing console samples prompted a 15-s Time Profiler capture
+  (`/tmp/pl35-C-console-stall.trace`): 36 ms CPU samples, no Hangs rows; lifecycle was unknown
+  because Instruments did not launch the app. The interaction tools could not inspect this physical
+  phone. Reactivation restored sampling without changing PID. This supports inactivity, not a
+  diagnosed renderer hang. Earlier multi-second frame gaps remain unclassified; no fresh 120 Hz claim.
+- **3–4 GB phone estimate, not a measurement:** a similar 600 MiB footprint is about 20% / 15%
+  of physical RAM, respectively. Screen size, GPU backing and OS pressure can change that; no
+  iPhone SE/11 or full-island safety claim. A follow-up proposal is a 192 MiB / 256 MiB reusable
+  image budget (roughly physical RAM / 16, capped at 512 MiB), bounded fallback pictures and
+  memory-warning purging of nonvisible pictures and abandoned partial renders. Preserve the
+  current frame's held pictures until a safe replacement exists (notes 110/112). Reducing only
+  `images.totalCostLimit` cannot bound `lastPlacePictures`, `held`, partial renders or GPU backing.
+  No cache/rendering change was made: the measured scene plateaus, and Rome requested a proposal first.
+- Removed Stage 30 / Stage 34 review files and app branches; the full-Bible preview folder,
+  Settings button, Home presentation and dedicated tests; the reflection, forced-offline and
+  first-journey replay fixtures; `PageReaderView` with page-turn/planning/spread tests; the unused
+  legacy `LibraryView` and its preview. The continuous reader and live Library hub are retained.
+- Ordinary growth, LOD, edit-mode and Library tests shared the preview's deterministic reads.
+  These reads now live only in `Promised Land Tests/BibleProgressFixture.swift`, along with the
+  existing complete-island assertion. Preview isolation tests and the preview-only Collect All
+  test were removed with the feature. No model/schema/migration or reading-gate changes.
+- Fixed the four actor-isolation warnings: catalog filtering and stored reader-setting access
+  are main-actor operations; the default local search service is resolved inside the model's
+  main-actor initializer. No unsafe concurrency annotations or build-setting changes.
+- Shared scheme audit: Run **Debug**, Archive **Release**, no launch arguments. It already
+  matched checkpoint C, so **no scheme edit** was needed.
+- Validation: Build Project passed after cleanup. All **28 search/window-layout cases passed**
+  for the isolation changes. The first full-suite build exposed a missing subset method while
+  moving the fixture; corrected before the final run. Final full suite: **561 cases, 560 passed,
+  1 failed**, the known `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed / 518 fallbacks).
+  No skipped or unrun cases. Result:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/889948FC-FF3A-447C-B18C-83E1A4FA3CBF/RunAllTests/Test-Promised Land-2026.12.14_17-46-00--0800.xcresult`.
+- **Release archive succeeded** at `/tmp/pl35-C-release.xcarchive`. No orientation, missing-icon,
+  privacy-string or actor-isolation warnings. One tooling warning: App Intents metadata extraction
+  skipped because there is no AppIntents.framework dependency. No App Intents changes requested.
+  Archive log: `/tmp/pl35-C-archive.log`.
+- Installed the final clean Release app from the archive on the same phone after profiling.
+  Release launch succeeded without DEBUG flags; the installed archive process remained running
+  on the subsequent process check. This is a launch smoke check, not visual Release-flow verification.
+- Developer UI checked before/after on iPhone 17 / iOS 27.2 Debug: Preview full Bible and Replay
+  first-time journey are absent, FPS/API and other retained tools remain, Settings Done returns
+  to Profile. Evidence: `/tmp/stage35-C/developer-before.png`, `developer-after.png` and their
+  hierarchy files. No new UI issue seen in this narrow check; the interaction session was closed.
+- Owner follow-up: on the installed Release build, open Library → a chapter → Back, then pan and
+  pinch the island and open/close Settings. No new animation, layout or reading-timer behaviour
+  was introduced. iPhone SE/11 and full-Bible on-device memory remain unmeasured.
+- No signing, keys, stored models, saved reading history, reading timing or reviewable content
+  changes. Nothing new for REVIEW.md. Permanent DEBUG tools are listed below.
+
+## Stage 35 image cache follow-up (14 Dec 2026, uncommitted)
+
+- **Budget:** the island picture cache was 512 MiB on every device. It now follows RAM
+  (`IslandRenderCache.imageBudget(forPhysicalMemory:)`): 256 MiB at 6 GB and up, 192 MiB at 4–6 GB,
+  128 MiB below that. The iPhone 16 Pro (8 GB) gets 256 MiB.
+- **Fallbacks bounded:** `lastPlacePictures` (the stand-in for a Place while a new zoom is made) was
+  unbounded. It is now least-recently-used, capped at a fifth of the budget; what is on screen is
+  touched every frame so it is never dropped. Half-made chunks (`partial`) are dropped as soon as no
+  queued job wants them.
+- **Purge:** `purge(keepingOnScreen:)` empties the cache, fallbacks, half-made pictures and the queue.
+  A memory warning keeps the pictures on screen (so the next frame looks the same); going to the
+  background keeps nothing (coming back makes what the first frame needs, in that frame).
+  Nothing is lost for good: pictures are always redrawn from the island. No saved data is touched.
+- **Tests:** `purgeRecovers` and `budgetsAreBounded` in `PanGlitchTests.swift`; the existing
+  `survivesMemoryWarning` now goes through the real purge. Full suite: 562 of 563 pass. The one
+  failure, `QuestionCitationTests/entireCorpus` (parsed 8994 vs 9416, fallback 518 vs 96), is in the
+  question corpus, not the renderer. I did not re-run it on a clean tree to confirm it is pre-existing.
+- **iPhone 16 Pro, Rome's own island (not the full Bible), Debug, 10 min** with `-autoPan -autoZoom`
+  and a simulated memory warning every 120 s: 60 fps average (616 s logged; 2 seconds under 55, min 47);
+  slowest second 227 ms (the first seconds after launch), p99 33 ms. Footprint plateaus around
+  515–535 MiB on average per two-minute window with peaks of 639, 658, 647, 677, 714 and 722 MiB: the
+  peak still creeps up slightly over the run. Each warning drops the footprint by about 200 MiB, it is
+  back within about 4 s, and fps stays 58–60 (worst frame up to 44 ms) while it does. No crash or error
+  in the log. I did not look at the screen, so "no visual glitches" is not confirmed by eye.
+  There is **no before-number** on this device for the old 512 MiB cache.
+- **Full Bible not measured on the iPhone.** `-fullBiblePreview` was removed in checkpoint C, and
+  `-seedAll` writes reads into the real store, so it was not run on Rome's phone. A full-Bible
+  simulator run (Stage35 SE, `-seedAll 1`) was started; at 211 s it averaged about 50 fps with the
+  footprint flat at 96–121 MiB. It had not reached 10 minutes when this was written. Simulator numbers
+  are not device numbers.
+- Added `-memoryWarningEvery N` (DEBUG only): posts the system memory-warning notification every N
+  seconds, as Xcode's Simulate Memory Warning does. It is a permanent DEBUG tool, not for removal.
+
+## Permanent DEBUG tools
+
+- `-memoryWarningEvery N` posts a simulated memory warning every N seconds (see the cache follow-up above).
+- `-seedAll`, `-seedHighlights` and `-resetProgress` remain development tools. Seeding and reset
+  write progress only when explicitly requested; they are not used on the owner's phone for profiling.
+- `-perfLog`, the FPS overlay, `-autoPan`, `-autoZoom`, `-autoZoomOut` and `-autoTurn` remain
+  performance tools. Footprint and sampled peak are samples, not every allocation between samples.
+- `-autoScrollReader` and `-autoScrollReaderPasses N` remain reader performance tools (Rome,
+  14 Dec 2026). They scroll the open chapter out and back; both stay inside `#if DEBUG`.
+- The API usage badge and its Developer toggle remain DEBUG only.
+
 ## Remove before release
 
-- **Stage 31 offline check:** remove the `-bibleOffline` DEBUG-only branch in
-  `Bible/APIBibleService.swift` before release. It blocks only Bible HTTP requests; it never changes
-  the network interface, reading history or stored progress.
-
-- **Stage 30 review harness:** remove `Promised Land/Debug/Stage30Preview.swift` and its DEBUG-only
-  branches in `MyApp.swift` (`-stage30Screens`, `-stage30Case`, `-stage30Clean`). It opens its own
-  in-memory ModelContainer before the real store/debug seed path; it never writes reading history
-  to the real store.
-
-
-- `-readerReflection` in `ReadingQuestionView.swift`: DEBUG-only fixture to exercise the normal
-  no-questions reflection flow while all bundled chapters have imported questions.
-
-- `Promised Land/PageReaderView.swift` and its page-turner tests, after no remaining screen or
-  debug path uses the old paged reader.
-
-- **`Promised Land/Debug/FullBiblePreview/`** (the whole folder) — the temporary full-Bible preview.
-- In `SettingsExtras.swift`, the "Preview full Bible" button and its `fullScreenCover` (inside
-  `#if DEBUG`), and in `HomeView.swift` the `-fullBiblePreview` launch option and
-  `debugBiblePreview` state (also DEBUG only).
-- `Promised Land Tests/FullBiblePreviewTests.swift`.
-- The DEBUG-only `Replay first-time journey` Settings button and `-replayFirstJourney` launch
-  argument reset only the first-time journey step to `welcome`; they do not touch reading history,
-  island layout, or SwiftData. Remove them before release with the other temporary developer tools.
-Everything above is compiled only in DEBUG builds, so Release is unaffected even if it stays.
-
-- **Scheme launch arguments:** in the shared `Promised Land.xcscheme` (Run → Arguments), untick or
-  delete `-seedAll` and `-openPlace genesis`, and set the Run build configuration back to
-  Release (see note 145).
-- DEBUG only: the `-seedHighlights` launch argument in `DebugSeed.swift` (Genesis 1:1–4 highlighted,
-  a note on verse 3), and `-resetProgress` now also clears verse highlights.
+None from the current list. Stage 35 checkpoint C removed the temporary review harnesses,
+full-Bible preview, reflection/offline/replay fixtures, old paged reader and their dedicated tests.
+The shared scheme already has Run = Debug, Archive = Release, and no enabled launch arguments.
+The permanent DEBUG tools above remain compiled out of Release.

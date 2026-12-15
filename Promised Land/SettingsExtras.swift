@@ -57,7 +57,6 @@ struct DebugToolsSection: View {
     @AppStorage("debug.apiOverlay") private var showsAPIUsage = true
     @AppStorage(SceneSystem.previewBookKey) private var previewSceneBook = ""
     @AppStorage(SceneSystem.previewStageKey) private var previewSceneStage = -1
-    @State private var previewingBible = false
     @Environment(\.bibleService) private var bible
 
     var body: some View {
@@ -78,8 +77,6 @@ struct DebugToolsSection: View {
                 Button("Clear cached Bible text") { api.cache.removeAll(); message = "Cached chapters cleared." }
                     .buttonStyle(SoftButtonStyle())
             }
-            // TEMPORARY: remove with Debug/FullBiblePreview before release (NOTES.md).
-            Button("Preview full Bible") { previewingBible = true }.buttonStyle(SoftButtonStyle())
             Picker("Preview scene", selection: $previewSceneBook) {
                 Text("Off").tag("")
                 ForEach(SceneSystem.bookIDs, id: \.self) { bookID in
@@ -100,8 +97,6 @@ struct DebugToolsSection: View {
             Button("Rebuild world") { rebuildWorld() }.buttonStyle(SoftButtonStyle())
             Button("Add 10 random reads") { addRandomReads() }.buttonStyle(SoftButtonStyle())
             Button("Complete a journey") { completeJourney() }.buttonStyle(SoftButtonStyle())
-            Button("Replay first-time journey") { FirstJourneyStore.replay(); message = "First-time journey replayed." }
-                .buttonStyle(SoftButtonStyle())
             Button("Reset all data", role: .destructive) { confirmingWipe = true }.buttonStyle(SoftButtonStyle())
             if let message { Text(message).font(.footnote).foregroundStyle(Color.secondaryText) }
         }
@@ -109,7 +104,6 @@ struct DebugToolsSection: View {
         .onAppear { updateScenePreview() }
         .onChange(of: previewSceneBook) { _, _ in updateScenePreview() }
         .onChange(of: previewSceneStage) { _, _ in updateScenePreview() }
-        .fullScreenCover(isPresented: $previewingBible) { FullBiblePreviewView { previewingBible = false } }
         .confirmationDialog("Reset all data?", isPresented: $confirmingWipe, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) { wipe() }
         } message: {
@@ -164,6 +158,7 @@ struct DebugToolsSection: View {
         try? context.delete(model: PlacedItem.self)
         try? context.save()
         if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
+        UserDefaults.standard.removePersistentDomain(forName: "PromisedLand.ReaderPosition")
         message = "Everything was erased."
     }
 }

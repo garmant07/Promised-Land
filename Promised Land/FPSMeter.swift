@@ -1,5 +1,8 @@
 import SwiftUI
 import QuartzCore
+#if DEBUG
+import Darwin
+#endif
 
 /// Times named pieces of the island's main-thread work (DEBUG only; a plain call in Release).
 /// Read by the FPS overlay and by the `-perfLog` console log.
@@ -14,6 +17,22 @@ enum PerfProbe {
     private static var firstSceneDraw: CFTimeInterval?
     private static var scenePictureBuilds = 0
     private static var lastSceneTransition: String?
+    private static var peakFootprint: UInt64 = 0
+
+    /// Physical footprint from the app's own task, sampled once per logged second.
+    static func memoryReport() -> String {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+            }
+        }
+        guard result == KERN_SUCCESS else { return "memory=unavailable" }
+        peakFootprint = max(peakFootprint, info.phys_footprint)
+        return String(format: "footprint=%.1fMiB sampledPeak=%.1fMiB", Double(info.phys_footprint) / 1_048_576,
+                      Double(peakFootprint) / 1_048_576)
+    }
 
     static func setEnabled(_ value: Bool) {
         enabled = value || logging
@@ -162,7 +181,7 @@ final class FrameCounter {
                 String(format: "%@ %.2fms×%d", key, v.time / Double(frames) * 1000, v.calls)
             }
             print(String(format: "PERF fps=%d worst=%.1fms nodes=%d draws=%d ms/frame=%.2f | ", fps, worst * 1000, nodes, draws, ms)
-                  + parts.joined(separator: " | "))
+                  + parts.joined(separator: " | ") + " | " + PerfProbe.memoryReport())
         }
         // Only the logger empties the totals, so the overlay reads the same numbers it does.
         if logs || !PerfProbe.logging { PerfProbe.totals = [:] }

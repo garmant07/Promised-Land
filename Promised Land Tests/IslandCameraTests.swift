@@ -12,6 +12,33 @@ struct IslandCameraTests {
     static let island = LODTests.island
     static let life = LODTests.life
 
+    @Test("Resizing a wide island keeps the viewed Place centred, including narrow multitasking windows")
+    func resizingKeepsFocus() throws {
+        let focus = try #require(Self.island.allPlots.first).centre
+        let oldSize = CGSize(width: 1024, height: 1366)
+        let oldPan = IslandCamera.pan(toCentre: focus, island: Self.island, size: oldSize, insets: Self.insets, zoom: 3)
+        for size in [CGSize(width: 1366, height: 1024), CGSize(width: 744, height: 1133), CGSize(width: 507, height: 1024)] {
+            let next = try #require(IslandCamera.resized(island: Self.island, from: oldSize, to: size,
+                                                       oldInsets: Self.insets, insets: Self.insets, zoom: 3, pan: oldPan))
+            let point = IslandLayout(island: Self.island, size: size, insets: Self.insets, zoom: next.zoom)
+                .panned(next.pan).point(focus.x, focus.y)
+            let centre = IslandCamera.freeCentre(size: size, insets: Self.insets)
+            #expect(abs(point.x - centre.x) < 0.01 && abs(point.y - centre.y) < 0.01)
+            #expect(next.zoom >= IslandLayout.minZoom)
+            #expect(next.zoom <= IslandLayout.maxZoom(island: Self.island, size: size, insets: Self.insets))
+        }
+    }
+
+    @Test("Overview refits after resize and invalid geometry cannot replace the camera")
+    func resizingOverviewAndInvalidSizes() throws {
+        let size = CGSize(width: 1366, height: 1024)
+        let next = try #require(IslandCamera.resized(island: Self.island, from: Self.size, to: size,
+                                                   oldInsets: Self.insets, insets: Self.insets, zoom: 1, pan: .zero))
+        #expect(next.zoom == 1 && next.pan == .zero)
+        #expect(IslandCamera.resized(island: Self.island, from: .zero, to: size,
+                                    oldInsets: Self.insets, insets: Self.insets, zoom: 3, pan: .zero) == nil)
+    }
+
     /// The tall buildings that have a footprint (Place pieces, the Library).
     static var buildings: [Island.Item] {
         island.items.filter { $0.kind.isTall && $0.footprint.width >= 1 }

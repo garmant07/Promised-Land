@@ -79,13 +79,6 @@ enum FirstJourneyStore {
         set(FirstJourneyTransition.readerClosedBeforeCounting(step), defaults: defaults)
     }
 
-    #if DEBUG
-    static func replay(defaults: UserDefaults = .standard) {
-        defaults.set(version, forKey: versionKey)
-        set(.welcome, defaults: defaults)
-    }
-    #endif
-
     private static func set(_ step: FirstJourneyStep, defaults: UserDefaults) {
         defaults.set(version, forKey: versionKey)
         defaults.set(step.rawValue, forKey: stepKey)

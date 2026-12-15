@@ -186,6 +186,7 @@ struct VisitedIslandView: View {
         .foregroundStyle(Color.primaryBrown)
         .padding(.horizontal, 12)
         .padding(.top, 4)
+        .readableWidth(640)
     }
 }
 

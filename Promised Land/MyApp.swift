@@ -7,9 +7,6 @@ import UIKit
     private let container: ModelContainer = {
         do {
             DailyReadRule.start()
-            #if DEBUG
-            if Stage30Preview.enabled { return try Stage30Preview.container() }
-            #endif
             let container = try AppSchema.container()
             #if DEBUG
             DebugSeed.apply(to: container.mainContext)
@@ -50,13 +47,7 @@ import UIKit
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                #if DEBUG
-                if Stage30Preview.enabled { Stage30PreviewView() } else { ContentView() }
-                #else
-                ContentView()
-                #endif
-            }
+            ContentView()
                 // The status bar follows the stored theme: dark icons on Cream, light on Clay and Night.
                 .modifier(ReaderAppearanceScheme())
                 #if DEBUG

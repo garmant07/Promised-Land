@@ -16,7 +16,7 @@ struct LibraryTests {
 
     /// Chapters read until the Library reaches a stage (books in canon order, a chapter a minute).
     func reads(toReach stage: LibraryStage) -> [(book: String, chapter: Int, date: Date)] {
-        Array(FullBiblePreviewData.reads.prefix(stage.threshold))
+        Array(BibleProgressFixture.reads.prefix(stage.threshold))
     }
 
     func library(_ island: Island) -> Island.Item? { island.index(of: .library).map { island.items[$0] } }
@@ -39,11 +39,11 @@ struct LibraryTests {
             #expect(library(island).map(LibraryArt.stage) == stage)
         }
         // Journal entries count too: 40 chapters and 5 notes is 50 points (wings).
-        let island = Island.build(chapters: Array(FullBiblePreviewData.reads.prefix(40)), quizzes: [], verses: [],
+        let island = Island.build(chapters: Array(BibleProgressFixture.reads.prefix(40)), quizzes: [], verses: [],
                                   features: [.library], journalNotes: 5)
         #expect(island.libraryGrowth.stage == .wings)
         // Unchecked reads don't count yet.
-        let waiting = Island.build(chapters: Array(FullBiblePreviewData.reads.prefix(12)), quizzes: [], verses: [], features: [.library],
+        let waiting = Island.build(chapters: Array(BibleProgressFixture.reads.prefix(12)), quizzes: [], verses: [], features: [.library],
                                    unchecked: [("genesis", 12)])
         #expect(waiting.libraryGrowth.stage == .hut)
     }
@@ -60,7 +60,7 @@ struct LibraryTests {
             #expect(island.library?.size == stage.size)
         }
         // The grand library is the biggest thing on the island.
-        let full = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne])
+        let full = Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [], features: [.library, .throne])
         #expect((full.library?.size ?? 0) > (full.plots.map(\.size).max() ?? 0))
     }
 

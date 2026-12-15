@@ -1,110 +1,6 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Library
-
-struct LibraryView: View {
-    @ProgressQuery private var progress: GameProgress
-    /// Opens straight into this chapter (with its book underneath), if given.
-    var startAt: ChapterRef? = nil
-    /// Shown as a close button when reading is presented from the home page.
-    var onClose: (() -> Void)? = nil
-    var onFocusPlace: (String) -> Void = { _ in }
-    /// Shows "Continue reading" at the top (in the Read sheet).
-    var showsSuggestion = false
-    @State private var path = NavigationPath()
-
-    var body: some View {
-        NavigationStack(path: $path) {
-          ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 8) {
-                        Text("Read")
-                            .font(.serifTitle(.largeTitle))
-                            .foregroundStyle(Color.bodyText)
-                        Spacer()
-                        StreakPill(days: progress.streak)
-                        if let onClose {
-                            Button(action: onClose) {
-                                Image(systemName: "xmark")
-                                    .font(.headline)
-                                    .foregroundStyle(Color.primaryBrown)
-                                    .frame(width: 44, height: 44)
-                                    .background(Color.card, in: Circle())
-                            }
-                            .accessibilityLabel("Close reading")
-                        }
-                    }
-                    .padding(.top, 8)
-                    .id("top")
-                    if showsSuggestion, let suggestion = ReadingSuggestion.make(from: progress) {
-                        NavigationLink(value: suggestion.ref) { ReadingSuggestionCard(suggestion: suggestion) }
-                            .buttonStyle(.plain)
-                            .padding(.bottom, 4)
-                    }
-                    NavigationLink(value: CatalogLink()) {
-                        HStack(spacing: 10) {
-                            Image(systemName: "building.columns.fill")
-                                .foregroundStyle(Color.terracotta)
-                                .frame(width: 36, height: 36)
-                                .background(Color.sand, in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("What can I build?").font(.headline).foregroundStyle(Color.bodyText)
-                                Text("Every book's building, artifacts and characters")
-                                    .font(.footnote).foregroundStyle(Color.secondaryText)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundStyle(Color.secondaryText)
-                        }
-                        .padding(12)
-                        .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    Text("All 66 books, in any order. Each one builds a landmark in your world.")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
-                        .padding(.bottom, 4)
-                    ForEach(WorldData.regions) { region in
-                        Text(region.name)
-                            .font(.serifTitle(.title3))
-                            .foregroundStyle(Color.bodyText)
-                            .padding(.top, 12)
-                        ForEach(WorldData.landmarks.filter { $0.regionID == region.id }) { landmark in
-                            if let book = landmark.book {
-                                NavigationLink(value: book) {
-                                    BookRow(book: book, landmark: landmark, progress: progress)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-            }
-            .themedScreen()
-            .debugAutoScroll(proxy, to: WorldData.landmarks.last(where: { $0.book != nil })?.id)
-          }
-            .debugOpenTiming("Read")
-            .debugOpenBook($path)
-            .navigationTitle("Read")
-            .hiddenNavigationBar()
-            .readingDestinations(onCatalogRead: { book in path.append(book) },
-                                  onCatalogFocus: onFocusPlace)
-        }
-        .environment(\.focusReadPlace, FocusReadPlaceAction(action: onFocusPlace))
-        .environment(\.closeReading, onClose.map(CloseReadingAction.init))
-        // Opened straight into a chapter from the island: the reader's back goes to the island.
-        .environment(\.readerExit, startAt == nil ? nil : onClose.map(CloseReadingAction.init))
-        .onAppear {
-            guard path.isEmpty, let startAt, let book = BibleCatalog.book(id: startAt.bookID) else { return }
-            path.append(book)
-            path.append(startAt)
-        }
-    }
-}
-
 extension View {
     /// Navigation destinations shared by every stack. Each screen gets a close button
     /// that leaves reading entirely, wherever you are.
@@ -129,8 +25,32 @@ extension View {
             }
     }
 
+    /// Reading opened inside another sheet still gets the full-screen Library stack.
+    func fullScreenReading(item: Binding<ChapterRef?>) -> some View {
+        modifier(FullScreenReading(item: item))
+    }
+
     /// Adds a ✕ that closes reading straight back to the home page (when reading was opened from there).
     func closeReadingButton() -> some View { modifier(CloseReadingButton()) }
+}
+
+private struct FullScreenReading: ViewModifier {
+    @Binding var item: ChapterRef?
+    @Environment(\.closeReading) private var closeReading
+    @Environment(\.focusReadPlace) private var focusReadPlace
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(item: $item) { ref in
+            LibraryHubView(onClose: {
+                item = nil
+                closeReading?()
+            }, onFocusPlace: { bookID in
+                item = nil
+                focusReadPlace?(bookID)
+                closeReading?()
+            }, startAt: ref)
+        }
+    }
 }
 
 /// Closes the whole reading area. Always compares equal, so passing it down
@@ -309,6 +229,8 @@ private struct ChapterReaderContent: View {
         firstJourneyStepRaw == FirstJourneyStep.reading.rawValue && book.id == "psalms" && chapter == 1
     }
 
+    @Environment(\.windowSize) private var windowSize
+    private var windowMetrics: ReaderMetrics { ReaderMetrics(windowSize: windowSize) }
     @State private var readerCovered = false
     @State private var finishSession = ChapterFinishSession()
     @State private var readResult: ChapterReadResult?
@@ -368,11 +290,12 @@ private struct ChapterReaderContent: View {
                                      navigate: navigate,
                                      initialVerse: reviewRoute != nil ? reviewRoute?.verse : initialVerse,
                                      reviewJump: reviewJump,
+                                     keysEnabled: !asking && ownBible == nil && deepDive == nil,
                                      onDeepDive: { verse in
                                          if let dive = DeepDiveData.entry(bookID: displayedBook.id, chapter: text.chapter, verse: verse.number) {
                                              deepDive = (dive, verse.text + " (" + text.translation + ")")
                                          }
-                                     }, onReachedEnd: { if !reviewingOtherChapter { session.markReachedEnd() } }) {
+                                     }, onReachedEnd: { if !reviewingOtherChapter { session.markReachedEnd() } }) { savePosition in
                     if reviewRoute != nil {
                         Button("Back to question", action: returnToQuestion)
                             .buttonStyle(FinishActionStyle(theme: readerTheme))
@@ -383,8 +306,10 @@ private struct ChapterReaderContent: View {
                                 .tracking(1.6)
                                 .foregroundStyle(readerTheme.secondary)
                             textNotice(text)
-                            actions(compact: true)
-                                .padding(.horizontal, -12)
+                            actions(compact: true, savePosition: savePosition)
+                                .padding(.horizontal, windowMetrics.isWide ? 0 : -12)
+                                .frame(maxWidth: windowMetrics.finishMaxWidth)
+                                .frame(maxWidth: .infinity)
                                 .padding(.top, 24)
                         }
                     }
@@ -513,10 +438,10 @@ private struct ChapterReaderContent: View {
                     .padding(.horizontal, 28).padding(.bottom, 12)
             }
         }
-        .sheet(isPresented: $asking, onDismiss: finishSheetDismissed) {
+        .readerFinishPresentation(isPresented: $asking, onDismiss: finishSheetDismissed) {
             finishSheet(ownBibleFlow: false)
         }
-        .sheet(item: $ownBible, onDismiss: finishSheetDismissed) { _ in
+        .readerFinishPresentation(isPresented: Binding(get: { ownBible != nil }, set: { if !$0 { ownBible = nil } }), onDismiss: finishSheetDismissed) {
             finishSheet(ownBibleFlow: true)
         }
         .sheet(isPresented: Binding(get: { deepDive != nil }, set: { if !$0 { deepDive = nil } })) {
@@ -566,7 +491,7 @@ private struct ChapterReaderContent: View {
 
     /// The end card stays inside the existing footer, leaving passage layout and focus rules alone.
     @ViewBuilder
-    private func actions(compact: Bool) -> some View {
+    private func actions(compact: Bool, savePosition: @escaping () -> Void = {}) -> some View {
         let hasText = loader.text != nil
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: Set(bookReads.filter(\.checked).map(\.chapterNumber)), chapter: chapter)
         VStack(spacing: 12) {
@@ -580,6 +505,7 @@ private struct ChapterReaderContent: View {
             }
             if !counted && hasText {
                 SessionFinishButton(session: session, readBefore: isRead, theme: readerTheme) {
+                    savePosition()
                     if finishSession.questions != nil { asking = true } else { startChapterReadMoment() }
                 }
             }
@@ -786,11 +712,6 @@ struct AnyButtonStyle: ButtonStyle {
     private let make: (Configuration) -> AnyView
     init<S: ButtonStyle>(_ style: S) { make = { AnyView(style.makeBody(configuration: $0)) } }
     func makeBody(configuration: Configuration) -> some View { make(configuration) }
-}
-
-#Preview("Library") {
-    LibraryView()
-        .modelContainer(PreviewData.container)
 }
 
 #Preview("Reader") {

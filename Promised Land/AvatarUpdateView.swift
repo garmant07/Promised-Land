@@ -74,6 +74,7 @@ struct AvatarUpdateView: View {
             Spacer()
         }
         .padding(24)
+        .readableWidth(560)
         .themedScreen()
     }
 }

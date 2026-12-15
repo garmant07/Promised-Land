@@ -69,8 +69,34 @@ enum ReaderTheme: String, CaseIterable, Identifiable {
 struct ReaderAppearanceScheme: ViewModifier {
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     func body(content: Content) -> some View {
-        content.preferredColorScheme((ReaderTheme(rawValue: themeRaw) ?? .cream).colorScheme)
+        content.preferredColorScheme(IslandSkyStatusBar.scheme(
+            showingIsland: IslandSkyState.shared.showingIsland, theme: ReaderTheme(rawValue: themeRaw) ?? .cream))
     }
+}
+
+/// The home island's status bar follows its sky, not the theme: dark icons over a light sky, light icons
+/// over a dark one. Today the sky is always the light sea colour. Every other screen keeps the theme rule.
+enum IslandSkyStatusBar {
+    /// The sky behind the status bar on the island (same value as `Earthy.sea`).
+    static let skyHex = "BFD9DE"
+
+    /// Dark icons when they read better than light ones on this background (the contrast crossover).
+    static func prefersDarkIcons(backgroundHex: String) -> Bool {
+        HighlightPalette.luminance(backgroundHex) > 0.179
+    }
+
+    static func scheme(showingIsland: Bool, theme: ReaderTheme, skyHex: String = skyHex) -> ColorScheme {
+        guard showingIsland else { return theme.colorScheme }
+        return prefersDarkIcons(backgroundHex: skyHex) ? .light : .dark
+    }
+}
+
+/// Set by the home screen while the island itself is what's on screen, read by the app's colour scheme
+/// (a nested `preferredColorScheme` can't beat the root one, so the root asks this instead).
+@Observable
+final class IslandSkyState {
+    static let shared = IslandSkyState()
+    var showingIsland = false
 }
 
 enum ReaderFontChoice: String, CaseIterable { case serif, sans }

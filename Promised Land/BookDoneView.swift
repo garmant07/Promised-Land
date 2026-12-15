@@ -44,6 +44,7 @@ struct BookDoneView: View {
         .scrollIndicators(.hidden).foregroundStyle(theme.finishInk).background(theme.finishPage.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .interactiveDismissDisabled().presentationDragIndicator(.hidden).presentationBackground(theme.finishPage)
+        .readerCelebration(theme: theme)
     }
 }
 

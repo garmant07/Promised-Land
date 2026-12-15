@@ -346,7 +346,9 @@ Growing uses `#1A1008` (white failed contrast; changed in stage 30).
 Same app, same themes and tokens, same content and order as iPhone. iPad only changes size and placement.
 
 **Which layout:** decided by the **window width**, never the device. Under about 700 pt (one-third or half Split
-View, Slide Over, small Stage Manager windows) use the **iPhone layout** exactly (`iPadSplitThird`, `iPadSplit*`).
+View, Slide Over, small Stage Manager windows) use the **existing iPhone layout exactly** (`iPadSplitThird`,
+`iPadSplit*`): 44 pt buttons, 19 pt default text, 28 pt sides, iPhone sheets. None of the iPad sizes (50 pt
+buttons, 22/26 pt text, popovers, centred cards) apply there (corrected 11 Dec).
 Wider uses the iPad layout. Rotating or resizing switches smoothly and never loses the reading position.
 Every orientation and multitasking size must work (App Store requirement for iPad).
 
@@ -358,7 +360,9 @@ max 560 pt wide, centred. End of chapter (`iPadFinish`): the finish panel replac
 620 pt. Welcome back (`iPadResume`): pill centred under the top bar.
 
 **Popovers for small controls** (pointing at what opened them; tap outside to close):
-- Aa (`iPadAaPopover`): text size, theme, translation, text layout. The translation picker opens the same way.
+- Aa (`iPadAaPopover`): text size, theme, **Serif/Sans**, translation, text layout. Translation swaps in inside
+  the same popover; Text layout opens as a centred card (checkpoint 3). The translation chip opens the same
+  translation popover.
 - Chapter picker (`iPadChapters`): under the chapter title, 8 tiles per row; All books opens Go to.
 - Verse menu (`iPadVerseMenu`): press and hold a verse → popover pointing at the verse (above it, or below when
   there's no room) with colours, ⋯, Copy, Share, Note. ⋯ turns the same popover into the colour sheet
@@ -379,7 +383,9 @@ illustration across the top, then the iPhone column made wider, Written by / Wri
 
 **Library** (`iPadLibrary*`): same order as iPhone. Portrait: Continue reading above Volumes + tabs, full width.
 Landscape: Continue reading and Volumes shrink to one slim 84 pt row with the tabs and Go to under it, so about
-three shelves show. Spines 60 pt wide, names 19 pt, counts 13 pt (§5b). Header icons and the pinned Go to and
+three shelves show. The slim Volumes card keeps all of §5b's growth content in one line: stage art (52 pt),
+"Reading room · 15 volumes · 2 notes", the progress bar, "Library with wings in 31 more" and "15 of 1,189";
+only the small row of chapter spines is left out (Rome, 11 Dec). Tap → the Library on the island, as before. Spines 60 pt wide, names 19 pt, counts 13 pt (§5b). Header icons and the pinned Go to and
 theme buttons as iPhone.
 
 **Island** (`iPadIsland*`): keeps its shape (never stretched), sized to fill the screen; pinch to zoom in on a
@@ -397,3 +403,16 @@ stay at a readable width (max about 700 pt) and centred, or open as a centred ca
 - Hold to finish works with a trackpad click-and-hold and by holding Space or Return.
 - Buttons, chips, tiles and spines show the standard pointer hover effect.
 - Apple Pencil handwriting works in the search and note fields (system default; nothing to build).
+
+
+## 12. Polish rules added 14 Dec (Stage 35)
+
+- **Welcome back** (`PolishResume`): the saved verse opens **in the middle of the screen**, with the verses before
+  it visible above, not pinned to the top. Very first verses of a chapter can't centre; they sit as high as the
+  chapter allows. Same for any jump to a verse (search result, note mark, Go to John 3:16).
+- **Marker strokes, first line:** every line of a highlight, including the first line of a paragraph, has the same
+  height and vertical position around its text (`HlPolish`): 2 pt above and below the words, rounded corners,
+  never stretching up into the paragraph spacing or out to the right margin past the words.
+- **Journeys open the full reader:** reading a chapter from a journey (journey map, stop card, Insight Card) opens
+  the same full-screen reader as everywhere else, on iPhone and iPad — never a smaller sheet or pop-up version.
+  Back follows the §3 rule (to the Library).

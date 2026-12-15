@@ -17,6 +17,7 @@ struct VerseShareCard: View {
     let reference: String
     let translation: String
     let style: VerseCardStyle
+    var size: CGFloat = 350
 
     var body: some View {
         VStack(spacing: 0) {
@@ -40,7 +41,7 @@ struct VerseShareCard: View {
         }
         .foregroundStyle(Color(hex: style.inkHex))
         .padding(.horizontal, 24).padding(.top, 26).padding(.bottom, 20)
-        .frame(width: 350)
+        .frame(width: size, height: size == 350 ? nil : size)
         .background(Color(hex: style.backgroundHex), in: RoundedRectangle(cornerRadius: 32, style: .continuous))
     }
 
@@ -56,9 +57,11 @@ struct VerseShareCard: View {
 struct VerseShareSheet: View {
     let target: VerseActionTarget
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isWideWindow) private var isWide
     @State private var style = VerseCardStyle.cream
     @State private var image: UIImage?
     @State private var savedNote: String?
+    @State private var showsActivity = false
 
     private let ink = Color(hex: "FBEFE2")
 
@@ -71,14 +74,14 @@ struct VerseShareSheet: View {
                 }
                 .accessibilityLabel("Close")
                 Spacer()
-                Text("Share a verse").font(ReaderFonts.ui(16, weight: .semibold))
+                Text("Share a verse").font(ReaderFonts.ui(isWide ? 18 : 16, weight: .semibold))
                 Spacer()
                 Color.clear.frame(width: 44, height: 44)
             }
             ScrollView {
                 VStack(spacing: 18) {
                     VerseShareCard(text: VerseQuote.clean(target.text), reference: target.reference,
-                                   translation: target.translation, style: style)
+                                   translation: target.translation, style: style, size: isWide ? 420 : 350)
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel(target.copyText)
                     HStack(spacing: 10) {
@@ -95,7 +98,7 @@ struct VerseShareSheet: View {
                     }
                     if let savedNote { Text(savedNote).font(ReaderFonts.ui(14)).foregroundStyle(ink.opacity(0.8)) }
                 }
-                .padding(.top, 22)
+                .padding(.top, isWide ? 12 : 22)
             }
             HStack(spacing: 10) {
                 Button(action: save) {
@@ -104,8 +107,13 @@ struct VerseShareSheet: View {
                         .overlay { Capsule().stroke(Color(hex: "7A4F3B"), lineWidth: 1) }
                 }
                 if let image {
+                    if isWide {
+                        Button { showsActivity = true } label: { shareLabel }
+                            .background { VerseActivityPresenter(image: image, isPresented: $showsActivity) }
+                    } else {
                     ShareLink(item: Image(uiImage: image), preview: SharePreview(target.reference, image: Image(uiImage: image))) {
                         shareLabel
+                    }
                     }
                 } else {
                     shareLabel.opacity(0.5)
@@ -118,6 +126,7 @@ struct VerseShareSheet: View {
         .preferredColorScheme(.dark)
         .presentationDragIndicator(.visible)
         .task(id: style) { image = card.render() }
+        .readerCard(width: 620, height: 720)
     }
 
     private var card: VerseShareCard {

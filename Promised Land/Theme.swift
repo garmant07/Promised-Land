@@ -62,6 +62,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .primaryButtonAppearance(background: background, foreground: foreground)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .hoverEffect(.highlight)
     }
 }
 
@@ -101,6 +102,7 @@ struct SoftButtonStyle: ButtonStyle {
             .background(Color.sand, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .hoverEffect(.highlight)
     }
 }
 
@@ -133,7 +135,12 @@ extension View {
         self
             .background(Color.cream.ignoresSafeArea())
             .toolbarBackground(Color.cream, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)        #else
+            .toolbarBackground(.visible, for: .navigationBar)
+            // These screens are always cream, so their bar text and any default-coloured text or controls
+            // (toggle labels, list rows) stay dark even when Clay or Night makes the app's colour scheme dark.
+            .toolbarColorScheme(.light, for: .navigationBar)
+            .environment(\.colorScheme, .light)
+        #else
         self.background(Color.cream.ignoresSafeArea())
         #endif
     }

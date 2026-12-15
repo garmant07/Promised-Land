@@ -149,3 +149,93 @@ struct Stage28Tests {
         #expect(ReaderTheme.night.colorScheme == .dark)
     }
 }
+
+
+@MainActor
+struct ReaderScrollPersistenceTests {
+    @Test("Scrolling stays local until idle, background, disappearance, chapter change or finish",
+          arguments: [ReaderPositionSaver.Boundary.idle, .background, .disappear, .chapterChange, .finish])
+    func savesLatestPosition(boundary: ReaderPositionSaver.Boundary) throws {
+        let name = "ReaderScrollPersistenceTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let saver = ReaderPositionSaver()
+        ReaderResumeStore.save(verse: 4, bookID: "john", chapter: 3, defaults: defaults)
+        saver.update(verse: 8, bookID: "john", chapter: 3, jumping: false)
+        saver.update(verse: 16, bookID: "john", chapter: 3, jumping: false)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: defaults) == 4)
+        saver.save(on: boundary, defaults: defaults)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: defaults) == 16)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 4, defaults: defaults) == nil)
+        // A new chapter never overwrites the previous chapter's anchor.
+        saver.update(verse: 7, bookID: "john", chapter: 4, jumping: false)
+        saver.save(on: .idle, defaults: defaults)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: defaults) == 16)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 4, defaults: defaults) == 7)
+    }
+
+    @Test("Jumps and verse one preserve the existing resume rule")
+    func preservesResume() throws {
+        let name = "ReaderScrollPersistenceTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        ReaderResumeStore.save(verse: 9, bookID: "john", chapter: 3, defaults: defaults)
+        let saver = ReaderPositionSaver()
+        saver.update(verse: 16, bookID: "john", chapter: 3, jumping: true)
+        saver.update(verse: 1, bookID: "john", chapter: 3, jumping: false)
+        saver.save(on: .background, defaults: defaults)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: defaults) == 9)
+    }
+
+    @Test("Cached word suffixes match the old calculation for every verse and refresh with text")
+    func wordSuffixes() {
+        let cache = ReaderChapterCache()
+        for chapter in [3, 119] {
+            let verses = (1...chapter).map { Verse(number: $0, text: "word \(String(repeating: "more ", count: $0 % 4))") }
+            let text = ChapterText(bookID: "fixture", chapter: chapter, translation: "ASV", verses: verses,
+                                   copyright: "", fetched: .now)
+            for layout in ReaderTextLayout.allCases {
+                for headings in [true, false] {
+                    cache.prepare(text: text, layout: layout, showHeadings: headings)
+                    let expectedBlocks = PassageLayout.blocks(for: text, layout: layout, showHeadings: headings)
+                    #expect(cache.blocks == expectedBlocks)
+                    #expect(cache.rows.map(\.id) == PassageLayout.rows(for: expectedBlocks).map(\.id))
+                    for verse in 1...chapter {
+                        #expect(cache.wordsLeft(at: verse) == ReadingGate.words(verses.filter { $0.number >= verse }))
+                    }
+                    #expect(cache.wordsLeft(at: chapter + 1) == 0)
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+struct ReaderPositionMigrationTests {
+    @Test("Position migration copies only resume keys once and preserves newer suite positions")
+    func migration() throws {
+        let legacyName = "ReaderPositionLegacy.\(UUID().uuidString)"
+        let positionName = "ReaderPositionSuite.\(UUID().uuidString)"
+        let legacy = try #require(UserDefaults(suiteName: legacyName))
+        let positions = try #require(UserDefaults(suiteName: positionName))
+        defer {
+            legacy.removePersistentDomain(forName: legacyName)
+            positions.removePersistentDomain(forName: positionName)
+        }
+        legacy.set(6, forKey: "reader.resume.john.3")
+        legacy.set(14, forKey: "reader.resume.genesis.1")
+        legacy.set("Night", forKey: "reader.theme")
+        positions.set(16, forKey: "reader.resume.john.3")
+        let original = legacy.dictionaryRepresentation()
+        ReaderResumeStore.migrate(from: legacy, to: positions)
+        #expect(ReaderResumeStore.verse(bookID: "john", chapter: 3, defaults: positions) == 16)
+        #expect(ReaderResumeStore.verse(bookID: "genesis", chapter: 1, defaults: positions) == 14)
+        #expect(positions.object(forKey: "reader.theme") == nil)
+        #expect(NSDictionary(dictionary: original).isEqual(to: legacy.dictionaryRepresentation()))
+        ReaderResumeStore.clear(bookID: "genesis", chapter: 1, defaults: positions)
+        ReaderResumeStore.migrate(from: legacy, to: positions)
+        #expect(ReaderResumeStore.verse(bookID: "genesis", chapter: 1, defaults: positions) == nil)
+        ReaderResumeStore.save(verse: 9, bookID: "john", chapter: 3, defaults: positions)
+        #expect(legacy.integer(forKey: "reader.resume.john.3") == 6)
+    }
+}

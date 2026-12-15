@@ -53,6 +53,7 @@ enum ActiveSheet: Identifiable, Equatable {
 /// The main screen: your island, always full screen, with a small status in the corner and a
 /// floating bar for Read, Journeys, Friends and Profile. Features unlock as buildings on the island.
 struct HomeView: View {
+    @Environment(\.isWideWindow) private var isWideWindow
     @CurrentAvatar private var avatar: Avatar
     @ProgressQuery private var progress: GameProgress
     @Query private var chapterReads: [ChapterRead]
@@ -90,7 +91,6 @@ struct HomeView: View {
     @State private var debugReflection: ChapterRef?
     @State private var debugGallery = false
     @State private var debugCreator = false
-    @State private var debugBiblePreview = false
     @State private var debugDelayed = false
     #endif
 
@@ -154,10 +154,13 @@ struct HomeView: View {
     /// Same for crowns (announced since the master build).
     @AppStorage("unlocks.crownsReady") private var crownsReady = false
 
+    /// True while the island itself is on screen, so the status bar follows its sky rather than the theme.
+    private var showingIslandSky: Bool { activeSheet == nil && interior == nil && !islandCovered }
+
     /// A full-screen view covers the island, so its animation can hold still.
     private var islandCovered: Bool {
         #if DEBUG
-        if debugBiblePreview || debugGallery { return true }
+        if debugGallery { return true }
         #endif
         if interior != nil || IslandCovers.shared.covered > 0 { return true }
         // Reading is full screen; a sheet at full height covers the island too.
@@ -175,11 +178,16 @@ struct HomeView: View {
     /// `activeSheet` seen as a sheet (everything but reading) or as the full-screen reading cover.
     /// Only one of the two ever holds a value.
     private func activeSheetBinding(reading: Bool) -> Binding<ActiveSheet?> {
-        Binding(get: { activeSheet.flatMap { $0.isReading == reading ? $0 : nil } },
+        Binding(get: { activeSheet.flatMap { usesFullScreen($0) == reading ? $0 : nil } },
                 set: { newValue in
                     if let newValue { activeSheet = newValue }
-                    else if activeSheet?.isReading == reading { activeSheet = nil }
+                    else if let activeSheet, usesFullScreen(activeSheet) == reading { self.activeSheet = nil }
                 })
+    }
+
+    private func usesFullScreen(_ sheet: ActiveSheet) -> Bool {
+        if case .character = sheet, isWideWindow { return true }
+        return sheet.isReading
     }
 
     /// Characters whose journeys are complete.
@@ -439,12 +447,20 @@ struct HomeView: View {
                 .transition(.identity)
             }
         }
+        // The status bar follows the island's sky while the island is what you see; sheets and covers use the theme.
+        .onChange(of: showingIslandSky, initial: true) { _, showing in IslandSkyState.shared.showingIsland = showing }
+        .onDisappear { IslandSkyState.shared.showingIsland = false }
         .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
                 .environment(\.readerExit, CloseReadingAction(action: { activeSheet = .read }))
-                .presentationDetents(sheet.detents, selection: detentBinding(sheet))
+                .environment(\.closeReading, CloseReadingAction(action: { activeSheet = nil }))
+                .environment(\.focusReadPlace, FocusReadPlaceAction(action: { placeFocus.request($0) }))
+                .presentationDetents(isWideWindow ? [.large] : sheet.detents,
+                                     selection: isWideWindow ? .constant(.large) : detentBinding(sheet))
                 .presentationDragIndicator(.visible)
+                // Wide windows: a centred card at a readable width, not a half-height sheet.
+                .readerCard(width: 700, height: 900)
         }
         // Reading covers the whole screen; the island stays mounted underneath.
         .fullScreenCover(item: activeSheetBinding(reading: true), onDismiss: handleSheetDismissed) { sheet in
@@ -484,7 +500,6 @@ struct HomeView: View {
         #if DEBUG
         .fullScreenCover(isPresented: $debugGallery) { AvatarGallery() }
         .sheet(isPresented: $debugCreator) { AvatarCustomizeView() }
-        .fullScreenCover(isPresented: $debugBiblePreview) { FullBiblePreviewView { debugBiblePreview = false } }
         .sheet(item: $debugReflection) { ref in
             if let book = BibleCatalog.book(id: ref.bookID) { ReflectionCard(book: book, chapter: ref.chapter) }
         }
@@ -961,7 +976,6 @@ struct HomeView: View {
         if args.contains("-avatarGallery") { debugGallery = true }
         if let i = args.firstIndex(of: "-openJourneyMap"), i + 1 < args.count { activeSheet = .journey(args[i + 1]) }
         if args.contains("-openCreator") { debugCreator = true }
-        if args.contains("-fullBiblePreview") { debugBiblePreview = true }
         if let i = args.firstIndex(of: "-celebrate"), i + 1 < args.count { activeSheet = .character(args[i + 1]) }
         if let i = args.firstIndex(of: "-openChapter"), i + 1 < args.count {
             let parts = args[i + 1].split(separator: ":")
@@ -1051,6 +1065,7 @@ private struct EditChipStyle: ButtonStyle {
             .padding(.horizontal, 14)
             .frame(minHeight: 44)
             .background(Color.card.opacity(configuration.isPressed ? 0.7 : 1), in: Capsule())
+            .hoverEffect(.highlight)
     }
 }
 
@@ -1088,6 +1103,8 @@ struct MainBar: View {
                             .font(.system(size: 19, weight: .semibold))
                         Text(item.1)
                             .font(.caption2.weight(.semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(selected ? Color.onPrimary : Color.primaryBrown)
                     .frame(maxWidth: .infinity, minHeight: 54)
@@ -1100,6 +1117,8 @@ struct MainBar: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+        // Like the system tab bar, the bar stops growing at a large size so a label never breaks mid-word.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(6)
         .background(Color.cream.opacity(0.96), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .shadow(color: Color.primaryBrown.opacity(0.14), radius: 14, y: 4)

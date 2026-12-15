@@ -8,7 +8,7 @@ import SwiftUI
 @MainActor
 struct LODTests {
     static let size = CGSize(width: 390, height: 844)
-    static let island = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library, .throne],
+    static let island = Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [], features: [.library, .throne],
                                      richnessOverride: 5)
     static let life = IslandLife.make(island: island)
 

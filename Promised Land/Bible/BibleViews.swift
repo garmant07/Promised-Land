@@ -16,6 +16,7 @@ struct TranslationMenu: View {
     var readerTheme: ReaderTheme? = nil
 
     @State private var showingPicker = false
+    @Environment(\.windowSize) private var windowSize
 
     var body: some View {
         Button { showingPicker = true } label: {
@@ -26,7 +27,15 @@ struct TranslationMenu: View {
         }
         .tint(readerTheme?.secondary ?? Color.primaryBrown)
         .accessibilityLabel("Translation, \(choice.current?.name ?? "ASV")")
-        .sheet(isPresented: $showingPicker) { TranslationPickerView(theme: readerTheme ?? .cream) }
+        // iPad (wide windows): a popover pointing at the chip. iPhone and narrow windows: the sheet.
+        .sheet(isPresented: Binding(get: { showingPicker && !WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
+            TranslationPickerView(theme: readerTheme ?? .cream)
+        }
+        .popover(isPresented: Binding(get: { showingPicker && WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
+            TranslationPickerView(theme: readerTheme ?? .cream)
+                .frame(width: 400, height: 640)
+                .presentationCompactAdaptation(.popover)
+        }
     }
 }
 
@@ -112,11 +121,13 @@ struct APIUsageBadge: View {
     var body: some View {
         let calls = usage.calls()
         Text("API.Bible \(calls) / \(APIUsage.monthlyLimit.formatted()) this month · ESV search \(ESVSearchUsage.shared.calls) / 5,000 today")
-            .font(.caption2.monospacedDigit().weight(.bold))
-            .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.olive : Color.terracotta)
+            .font(.system(size: 10, weight: .bold, design: .monospaced))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.primaryBrown : Color(hex: ReaderTheme.cream.accentHex))
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(Color.cream.opacity(0.92), in: Capsule())
+            .background(Color.cream, in: Capsule())
             .accessibilityHidden(true)
     }
 }

@@ -56,5 +56,41 @@ struct HeldPictureTests {
         }
         #expect(cache.renders == before)
     }
+
+    @Test("A memory warning and a trip to the background empty the cache; the island redraws fully afterwards")
+    func purgeRecovers() {
+        let cache = IslandRenderCache.shared
+        defer { cache.removeAll(); cache.interacting = false }
+        func frame() -> IslandRenderCache.Frame? {
+            cache.frame(island: Self.island, size: Self.size, insets: EdgeInsets(), zoom: 3, pan: .zero,
+                        overrides: [:], hidden: [], deferMissing: true)
+        }
+        let before = frame()
+        #expect(before?.ground.isEmpty == false)
+        cache.purge(keepingOnScreen: false)       // background: nothing kept
+        #expect(cache.fallbackBytesForTesting == 0 && cache.pendingCount == 0)
+        let after = frame()                       // nothing cached at any zoom: made now, never left out
+        #expect(after?.ground.count == before?.ground.count)
+        #expect(after?.ground.allSatisfy { $0.clip == nil } == true)
+        #expect(after?.layers.count == before?.layers.count)
+    }
+
+    @Test("The picture budget follows the device's memory, and fallbacks stay inside their limit")
+    func budgetsAreBounded() {
+        let gib: UInt64 = 1_073_741_824
+        let mib = 1024 * 1024
+        #expect(IslandRenderCache.imageBudget(forPhysicalMemory: 3 * gib) == 128 * mib)
+        #expect(IslandRenderCache.imageBudget(forPhysicalMemory: 4 * gib) == 192 * mib)
+        #expect(IslandRenderCache.imageBudget(forPhysicalMemory: 6 * gib) == 256 * mib)
+        #expect(IslandRenderCache.imageBudget(forPhysicalMemory: 16 * gib) == 256 * mib)
+        let cache = IslandRenderCache.shared
+        defer { cache.removeAll(); cache.interacting = false }
+        for zoom in [1.0, 2, 4, 8, 16, 32, 64] {
+            _ = cache.frame(island: Self.island, size: Self.size, insets: EdgeInsets(), zoom: zoom, pan: .zero,
+                            overrides: [:], hidden: [])
+        }
+        #expect(cache.fallbackBytesForTesting <= cache.fallbackLimitForTesting)
+        #expect(cache.partialCountForTesting <= 8)
+    }
 }
 }

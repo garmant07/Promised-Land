@@ -127,22 +127,5 @@ struct CollectAllTests {
         #expect(CollectFlightPlan.length(few) < 1.0)
     }
 
-    @Test("Collecting in Preview full Bible never writes to the real store")
-    func previewIsolated() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("real-\(UUID().uuidString).store")
-        let real = try AppSchema.container(url: url)
-        seed(real.mainContext)
-        let realBaskets = try baskets(real.mainContext)
 
-        let preview = try FullBiblePreviewData.makeContainer()
-        let island = Island.build(chapters: FullBiblePreviewData.reads, quizzes: [], verses: [], features: [.library])
-        let totals = FullBiblePreviewData.collectAll(FullBiblePreviewData.baskets(island), into: preview)
-        #expect(totals.values.reduce(0, +) == 66 * 2)
-        #expect(try preview.mainContext.fetch(FetchDescriptor<ProduceCollection>()).count == 66)
-
-        #expect(try real.mainContext.fetch(FetchDescriptor<ProduceCollection>()).isEmpty)
-        #expect(try baskets(real.mainContext) == realBaskets)
-        let reopened = try AppSchema.container(url: url)
-        #expect(try reopened.mainContext.fetch(FetchDescriptor<ProduceCollection>()).isEmpty)
-    }
 }

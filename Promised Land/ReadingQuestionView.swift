@@ -36,6 +36,7 @@ struct ReadingQuestionView: View {
     var onLookAgain: (ReaderRoute?) -> Void
 
     @Environment(\.bibleService) private var bible
+    @Environment(\.isWideWindow) private var isWide
     @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var loadedEvidence: QuestionVerseEvidence?
     private var translation = TranslationChoice()
@@ -50,6 +51,25 @@ struct ReadingQuestionView: View {
 
     var body: some View {
         GeometryReader { geometry in
+            if isWide {
+                WideQuestionScene(theme: theme, landscape: session.question != nil && geometry.size.width > geometry.size.height,
+                                  questionNumber: session.index, questionCount: session.questions?.count ?? 0,
+                                  showsSkip: ReadingQuestionFlow.showsSkip(strictMode: strictMode),
+                                  onClose: { onLookAgain(nil) }, onSkip: skip,
+                                  cardWidth: session.question == nil ? 680 : 620,
+                                  scrollPosition: $session.questionScrollPosition,
+                                  isReflection: session.questions?.isEmpty == true) {
+                    if let question = session.question {
+                        questionCard(question)
+                    } else if session.questions != nil {
+                        WrittenReflectionCard(book: book, chapter: chapter, theme: theme, session: session) { saved in
+                            onCounted(saved ? "Reflection saved" : "Reflection counted")
+                        }
+                    } else {
+                        ProgressView().frame(maxWidth: .infinity, minHeight: 200)
+                    }
+                }
+            } else {
             ScrollView {
                 VStack(spacing: 0) {
                     FinishQuestionHeader(theme: theme, questionNumber: session.index,
@@ -78,7 +98,9 @@ struct ReadingQuestionView: View {
                 .frame(minHeight: geometry.size.height, alignment: .top)
             }
             .scrollIndicators(.hidden)
+            .scrollPosition($session.questionScrollPosition)
             .background(theme.finishPage.ignoresSafeArea())
+            }
         }
         .safeAreaInset(edge: .top, spacing: 8) {
             if isFirstJourneyPsalm1 && quizGuideVisible {
@@ -103,10 +125,6 @@ struct ReadingQuestionView: View {
         }
         .task {
             session.prepare {
-                #if DEBUG
-                // Lets the real no-questions flow be checked while all bundled chapters have questions.
-                if ProcessInfo.processInfo.arguments.contains("-readerReflection") { return [] }
-                #endif
                 return QuestionData.quizQuestions(bookID: book.id, chapter: chapter, service: bible, translation: translation.current)
             }
         }

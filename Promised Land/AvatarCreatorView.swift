@@ -12,6 +12,7 @@ struct AvatarCreatorView: View {
     var doneTitle = "Done"
 
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var profiles: [AvatarProfile]
     @State private var config = AvatarConfig()
     @State private var name = ""
@@ -59,7 +60,7 @@ struct AvatarCreatorView: View {
 
         if onDone != nil || onBack != nil {
             NavigationStack {
-                ScrollView { content.padding(16) }
+                ScrollView { content.padding(16).readableWidth(640) }
                     .themedScreen()
                     .navigationTitle("Your character")
                     .navigationBarTitleDisplayMode(.inline)
@@ -111,7 +112,8 @@ struct AvatarCreatorView: View {
 
     private var preview: some View {
         TimelineView(.animation) { t in
-            let bob = sin(t.date.timeIntervalSinceReferenceDate * 2) * 2.5
+            // Reduce Motion: the character stands still.
+            let bob = reduceMotion ? 0 : sin(t.date.timeIntervalSinceReferenceDate * 2) * 2.5
             ZStack {
                 SandPlot().frame(width: 230, height: 120).offset(y: 92)
                 AvatarView(config: config)
@@ -197,6 +199,7 @@ private struct CreatorChipStyle: ButtonStyle {
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(Color.sand.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .hoverEffect(.highlight)
     }
 }
 

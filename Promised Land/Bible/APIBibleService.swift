@@ -16,9 +16,6 @@ protocol HTTPTransport {
 struct URLSessionTransport: HTTPTransport {
     private let session = URLSession(configuration: .ephemeral)
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-bibleOffline") { throw URLError(.notConnectedToInternet) }
-        #endif
         return try await session.data(for: request)
     }
 }

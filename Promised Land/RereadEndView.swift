@@ -60,6 +60,7 @@ struct RereadEndView: View {
         .foregroundStyle(theme.finishInk)
         .preferredColorScheme(.dark)
         .interactiveDismissDisabled().presentationDragIndicator(.hidden).presentationBackground(theme.finishPage)
+        .readerCelebration(theme: theme)
     }
 }
 

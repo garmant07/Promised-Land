@@ -4,6 +4,19 @@ import SwiftUI
 ///
 /// Screen points and the isometric grid are linked by `X = gx − gy`, `Y = (gx + gy) / 2`.
 enum IslandCamera {
+    /// Keep the same grid point in the middle when a wide window changes shape. At overview,
+    /// refit the whole island; close views keep their relative zoom within the new limits.
+    static func resized(island: Island, from oldSize: CGSize, to size: CGSize,
+                        oldInsets: EdgeInsets, insets: EdgeInsets, zoom: CGFloat, pan: CGSize) -> (zoom: CGFloat, pan: CGSize)? {
+        guard [oldSize.width, oldSize.height, size.width, size.height].allSatisfy({ $0.isFinite && $0 > 0 }),
+              zoom.isFinite, pan.width.isFinite, pan.height.isFinite else { return nil }
+        let nextZoom = min(IslandLayout.maxZoom(island: island, size: size, insets: insets), max(IslandLayout.minZoom, zoom))
+        if zoom <= IslandLayout.minZoom && pan == .zero { return (nextZoom, .zero) }
+        let oldLayout = IslandLayout(island: island, size: oldSize, insets: oldInsets, zoom: zoom).panned(pan)
+        let focus = oldLayout.grid(freeCentre(size: oldSize, insets: oldInsets))
+        return (nextZoom, self.pan(toCentre: focus, island: island, size: size, insets: insets, zoom: nextZoom))
+    }
+
     /// The centre of the area the island is drawn in (the screen less the status pill and the bar),
     /// `fraction` of the way down it (0.5 = the middle).
     static func freeCentre(size: CGSize, insets: EdgeInsets, fraction: CGFloat = 0.5) -> CGPoint {

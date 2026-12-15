@@ -103,6 +103,7 @@ struct PlatformScene: View {
     @State private var preloaded = false
     /// The view's size (for camera moves started outside the geometry reader).
     @State private var viewSize: CGSize = .zero
+    @State private var cameraInsets = EdgeInsets()
     /// The last tap on empty ground, for double-tap to zoom.
     @State private var lastGroundTap: (time: Date, at: CGPoint)?
     /// While revealing: the growth each changing item shows (0 = hidden), and the beat playing.
@@ -199,7 +200,7 @@ struct PlatformScene: View {
                         let viewport = screen.insetBy(dx: -Self.lifeMargin, dy: -Self.lifeMargin)
                         let lifeTime = reduceMotion ? 0 : t
                         // Level of detail changes only once a zoom settles, never on every step of a pinch.
-                        let tier = director.begin(now: lifeTime, u: zooming ? settledU : layout.u)
+                        let tier = director.begin(now: lifeTime, u: zooming ? settledU / layout.lodFactor : layout.lodU)
                         let shown: [LifeDirector.Shown] = editing == nil ? PerfProbe.measure("tick.plan") {
                             let figures: () -> [LifeDirector.Figure] = {
                                 life.figures(layout: layout, viewport: viewport) + characterFigures(layout: layout, charH: charH)
@@ -409,21 +410,26 @@ struct PlatformScene: View {
             .contentShape(Rectangle())
             .onAppear {
                 viewSize = geo.size
+                cameraInsets = insets
                 globalOrigin = geo.frame(in: .global).origin
                 // A saved zoom from a bigger island can't go past this one's limit.
                 let limit = maxZoom(geo.size)
                 if zoom > limit { zoom = limit; zoomStart = limit; pan = clamp(pan, size: geo.size); panStart = pan }
             }
-            .onChange(of: geo.size) { _, size in
+            .onChange(of: geo.size) { oldSize, size in
+                reconcileCamera(from: oldSize, to: size)
                 viewSize = size
                 globalOrigin = geo.frame(in: .global).origin
             }
+            .onChange(of: insets) { _, _ in reconcileCamera(from: viewSize, to: geo.size) }
             .onChange(of: geo.frame(in: .global).origin) { _, origin in globalOrigin = origin }
             .onChange(of: collectFlight?.id) { _, _ in
                 if let collectFlight { startFlight(collectFlight, layout: layout, size: geo.size) }
             }
             .gesture(interactive ? dragGesture(layout: base, size: geo.size) : nil)
             .simultaneousGesture(interactive && !gesturesLocked ? zoomGesture(size: geo.size) : nil)
+            .highPriorityGesture(interactive && !gesturesLocked && WindowLayout.isWide(width: geo.size.width)
+                                 ? TapGesture(count: 2).onEnded { resetWideCamera() } : nil)
             #if DEBUG
             .overlay(alignment: .topTrailing) {
                 if showsFPS { FPSMeter().padding(.top, insets.top - 8).padding(.trailing, 12).allowsHitTesting(false) }
@@ -743,6 +749,37 @@ struct PlatformScene: View {
 
     // MARK: Gestures
 
+    private func reconcileCamera(from oldSize: CGSize, to size: CGSize) {
+        defer { cameraInsets = insets }
+        // Narrow-to-narrow changes keep the existing iPhone camera behaviour.
+        guard WindowLayout.isWide(width: oldSize.width) || WindowLayout.isWide(width: size.width),
+              let next = IslandCamera.resized(island: island, from: oldSize, to: size,
+                                              oldInsets: cameraInsets, insets: insets, zoom: zoom, pan: pan) else { return }
+        cancelCameraGestures()
+        zoom = next.zoom
+        zoomStart = next.zoom
+        pan = clampPan(next.pan, zoom: next.zoom, size: size)
+        panStart = pan
+    }
+
+    private func cancelCameraGestures() {
+        cameraGlide += 1
+        cameraLocked = false
+        gliding = false
+        isPanning = false
+        touchDown = false
+        pinchAnchor = nil
+        pinchFrom = nil
+        pinched = false
+        dragPan = DragPan()
+        lastGroundTap = nil
+    }
+
+    private func resetWideCamera() {
+        cancelCameraGestures()
+        animateCamera(zoom: IslandLayout.minZoom, pan: .zero, duration: 0.35)
+    }
+
     /// One drag gesture tells taps from pans: under 10pt of movement is a tap.
     private func dragGesture(layout: IslandLayout, size: CGSize) -> some Gesture {
         DragGesture(minimumDistance: 0)
@@ -834,6 +871,8 @@ struct PlatformScene: View {
 
     /// Double-tap empty ground to zoom in there (or back out when already close in).
     private func groundTapped(at point: CGPoint, size: CGSize) {
+        // Wide windows use the canvas-wide double-tap reset above. iPhone keeps tap-to-zoom.
+        guard !WindowLayout.isWide(width: size.width) else { return }
         defer { lastGroundTap = (.now, point) }
         guard let last = lastGroundTap, Date.now.timeIntervalSince(last.time) < 0.35,
               hypot(point.x - last.at.x, point.y - last.at.y) < 30 else { return }

@@ -50,9 +50,6 @@ enum DebugSeed {
         if args.contains("-skipOnboarding") {
             UserDefaults.standard.set(true, forKey: StorageKeys.hasOnboarded)
         }
-        if args.contains("-replayFirstJourney") {
-            FirstJourneyStore.replay()
-        }
         // "-seedHighlights" marks Genesis 1:1-4 in four colours and adds a note on verse 3 (for checking the reader).
         if args.contains("-seedHighlights") {
             let marked = HighlightStore.records(in: context, bookID: "genesis", chapter: 1)
