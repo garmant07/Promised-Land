@@ -53,18 +53,12 @@ struct HoldToFinishButton: View {
     @State private var holdState = HoldToFinishState()
     @State private var fillProgress = 0.0
     @State private var fillOpacity = 1.0
-    @State private var hapticEvent = HapticEvent.none
+    @State private var holdTicks: Task<Void, Never>?
     // Keyboard: holding Space or Return works like holding a finger or a trackpad click.
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var focused: Bool
     @State private var keyHold = KeyHoldTracker()
     @State private var keyTimer: Task<Void, Never>?
-
-    private enum HapticEvent: Equatable {
-        case none
-        case started
-        case completed
-    }
 
     private var isEnabled: Bool {
         !ReadingGate.readingTimerEnabled || canFinish
@@ -113,28 +107,20 @@ struct HoldToFinishButton: View {
             handleKey(press.phase)
         }
         .onChange(of: focused) { _, isFocused in if !isFocused { cancelKeyHold() } }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { cancelKeyHold() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { cancelKeyHold(); updatePressing(false) }
+        }
         .onChange(of: isEnabled, initial: true) { _, enabled in
             // Once the button can finish, the keyboard is on it; until then Space still scrolls.
             if enabled { focused = true } else { cancelKeyHold() }
         }
-        .onDisappear { cancelKeyHold() }
+        .onDisappear { cancelKeyHold(); updatePressing(false) }
         .hoverEffect(.highlight)
         .accessibilityLabel("Hold to finish")
         .accessibilityHint("Press and hold to finish the chapter")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
             completeImmediately()
-        }
-        .sensoryFeedback(trigger: hapticEvent) { _, newValue in
-            switch newValue {
-            case .started:
-                .impact(weight: .light)
-            case .completed:
-                .impact(weight: .heavy)
-            case .none:
-                nil
-            }
         }
     }
 
@@ -173,7 +159,16 @@ struct HoldToFinishButton: View {
                 canFinish: canFinish
             ) else { return }
 
-            hapticEvent = .started
+            holdTicks?.cancel()
+            Haptics.play(.holdTick(progress: 0))
+            holdTicks = Task { @MainActor in
+                // Eight ticks across the hold (every 1/8 of the ring), rising in strength, so the fill is easy to feel.
+                for step in 1...7 {
+                    try? await Task.sleep(for: .seconds(Self.holdDuration / 8))
+                    guard !Task.isCancelled, holdState.isHolding else { return }
+                    Haptics.play(.holdTick(progress: Double(step) / 8))
+                }
+            }
             if reduceMotion {
                 fillProgress = 1
                 fillOpacity = 0
@@ -188,7 +183,8 @@ struct HoldToFinishButton: View {
             }
         } else if holdState.isHolding {
             holdState.releaseEarly()
-            hapticEvent = .none
+            holdTicks?.cancel()
+            holdTicks = nil
             if reduceMotion {
                 fillProgress = 0
                 fillOpacity = 1
@@ -203,7 +199,9 @@ struct HoldToFinishButton: View {
 
     private func complete() {
         guard holdState.complete() else { return }
-        hapticEvent = .completed
+        holdTicks?.cancel()
+        holdTicks = nil
+        Haptics.play(.holdComplete)
         action()
     }
 

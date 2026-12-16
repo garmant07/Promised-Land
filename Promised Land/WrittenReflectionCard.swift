@@ -83,6 +83,7 @@ struct WrittenReflectionCard: View {
                                   bookID: book.id, chapter: chapter, prompt: prompt)
         }) else { saving = false; return }
         // The existing rule: note-save failure never prevents the chapter counting.
+        if saved { Haptics.play(.answerRight) }
         onSaved(saved)
         if !saved { JournalSaveNotice.shared.isPresented = true }
     }

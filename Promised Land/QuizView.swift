@@ -66,6 +66,7 @@ struct QuizView: View {
             ForEach(q.options.indices, id: \.self) { i in
                 Button {
                     guard selected == nil else { return }
+                    Haptics.play(i == q.answerIndex ? .answerRight : .answerMissed)
                     withAnimation(.easeOut(duration: 0.2)) {
                         selected = i
                         if i == q.answerIndex { correct += 1 }

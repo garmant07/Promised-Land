@@ -107,7 +107,10 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $editingCharacter) { AvatarEditingFlowView { editingCharacter = false } }
             .confirmationDialog("Reset all progress?", isPresented: $confirmingReset, titleVisibility: .visible) {
-                Button("Reset everything", role: .destructive) { resetProgress() }
+                Button("Reset everything", role: .destructive) {
+                    Haptics.play(.deleteConfirmed)
+                    resetProgress()
+                }
             } message: {
                 Text("Chapters read, quizzes and memorised verses will be cleared. This can't be undone.")
             }

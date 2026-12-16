@@ -118,7 +118,7 @@ struct LibraryHubView: View {
                 .accessibilityLabel(LibraryHeaderDestination.journals.accessibilityLabel)
                 Button {
                     themeRaw = theme.next.rawValue
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    Haptics.play(.confirm)
                 } label: {
                     LibraryHeaderIcon(systemName: "circle.lefthalf.filled", color: theme.text, theme: theme)
                 }
