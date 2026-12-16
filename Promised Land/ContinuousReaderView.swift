@@ -230,6 +230,13 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var showsColours = false
     @State private var shareTarget: VerseActionTarget?
     @State private var noteTarget: VerseActionTarget?
+    /// Verses picked by tapping, and the "Copied …" toast.
+    @State private var selection = VerseSelection()
+    @State private var copiedMessage: String?
+    @State private var toastGeneration = 0
+    /// Share and Note started from the action bar clear the selection when they finish.
+    @State private var shareClearsSelection = false
+    @State private var noteClearsSelection = false
     @State private var notesRoute: VerseNotesRoute?
     /// Whether this opening of the menu shows the first-use tip (decided when it opens).
     @State private var menuShowsTip = false
@@ -298,7 +305,8 @@ struct ContinuousReaderView<Footer: View>: View {
                         ForEach(rows) { row in
                             PassageBlockView(block: row.block, style: style, dropCap: row.id == dropCapIndex,
                                              highlightedVerse: highlightedVerse, inheritedVerse: row.inheritedVerse,
-                                             marks: rowMarks(row), noteVerses: row.noteVerses(in: notes), rowID: row.id)
+                                             marks: rowMarks(row), noteVerses: row.noteVerses(in: notes), rowID: row.id,
+                                             selected: rowSelected(row))
                                 .equatable()
                                 .padding(.top, PassageLayout.topPadding(blocks, index: row.id))
                                 .contentShape(Rectangle())
@@ -313,13 +321,24 @@ struct ContinuousReaderView<Footer: View>: View {
                                         openNotes(verse: verse, notes: notes)
                                         return
                                     }
-                                    guard let number = row.block.firstVerse,
-                                          let verse = text.verses.first(where: { $0.number == number }) else { return }
-                                    onDeepDive(verse)
-                                
+                                    // Text selects the verse under the finger; empty space shows or hides the bars.
+                                    let width = max(1, scrollWidth - metrics.sideMargin * 2)
+                                    let point = CGPoint(x: location.x, y: location.y - PassageLayout.topPadding(blocks, index: row.id))
+                                    if let verse = ReaderVerseLocation.tappedVerse(row: row, style: style, dropCap: row.id == dropCapIndex,
+                                                                                   width: width, point: point, noteVerses: noteVerses) {
+                                        toggleSelection(verse)
+                                    } else {
+                                        toggleControls()
+                                    }
                                 }
                                 .accessibilityElement(children: .combine)
+                                .accessibilityValue(rowSelected(row).isEmpty ? "" : "Selected")
+                                .accessibilityAddTraits(rowSelected(row).isEmpty ? [] : .isSelected)
                                 .accessibilityActions {
+                                    ForEach(row.shownVerses, id: \.self) { number in
+                                        let on = selection.contains(number)
+                                        Button(on ? "Deselect verse \(number)" : "Select verse \(number)") { toggleSelection(number) }
+                                    }
                                     ForEach(row.noteVerses(in: notes), id: \.self) { number in
                                         Button(row.noteVerses(in: notes).count > 1 ? "Your note, verse \(number)" : "Your note") {
                                             openNotes(verse: number, notes: notes)
@@ -374,7 +393,11 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onScrollTargetVisibilityChange(idType: Int.self, threshold: 0.01) { visibleRows in
                     updateVisibleVerse(visibleRows: visibleRows, rows: rows)
                 }
-                .simultaneousGesture(TapGesture().onEnded { setControlsVisible(true, respectingInterval: false) })
+                // Taps on the margin or outside any text show or hide the bars (a tap on text is the row's).
+                .onTapGesture {
+                    guard !press.isHoldTouch else { return }
+                    toggleControls()
+                }
                 .onAppear {
                     if let request = reviewJump {
                         if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
@@ -384,6 +407,10 @@ struct ContinuousReaderView<Footer: View>: View {
                     }
                     #if DEBUG
                     debugAutoScroll(proxy: proxy, targetRow: rows.count * 3 / 5)
+                    // DEBUG: "-selectVerses 3,5" starts the reader with those verses selected (for screenshots).
+                    if let list = OpenTiming.argument("-selectVerses") {
+                        list.split(separator: ",").compactMap { Int($0) }.forEach { if !selection.contains($0) { selection.toggle($0) } }
+                    }
                     #endif
                 }
                 .onChange(of: reviewJump) { _, request in
@@ -420,6 +447,7 @@ struct ContinuousReaderView<Footer: View>: View {
             }
             StatusBarFade(color: theme.page, extra: controlsVisible ? 52 : 0)
             if controlsVisible { controls.transition(.opacity) }
+            selectionOverlay
             if let target = verseMenu, !metrics.isWide { verseActionOverlay(target) }
             if metrics.isWide { versePopoverAnchor }
         }
@@ -464,8 +492,14 @@ struct ContinuousReaderView<Footer: View>: View {
         }
         .sheet(isPresented: $showsMore) { ReaderFormattingView().readerCard(width: 560, height: 700) }
         .sheet(isPresented: Binding(get: { showsColours && !metrics.isWide }, set: { showsColours = $0 })) { HighlightColoursSheet(theme: theme) }
-        .sheet(item: $shareTarget) { VerseShareSheet(target: $0) }
-        .sheet(item: $noteTarget) { VerseNoteSheet(target: $0, book: book, chapter: text.chapter, theme: theme) }
+        .sheet(item: $shareTarget, onDismiss: {
+            if shareClearsSelection { shareClearsSelection = false; clearSelection() }
+        }) { VerseShareSheet(target: $0) }
+        .sheet(item: $noteTarget, onDismiss: { noteClearsSelection = false }) { target in
+            VerseNoteSheet(target: target, book: book, chapter: text.chapter, theme: theme) {
+                if noteClearsSelection { clearSelection() }
+            }
+        }
         .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme).readerCard(width: 580, height: 700) }
         .onChange(of: showsQuick, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsMore, initial: true) { _, _ in updateCovered() }
@@ -476,14 +510,116 @@ struct ContinuousReaderView<Footer: View>: View {
         .onChange(of: shareTarget) { _, _ in updateCovered() }
         .onChange(of: noteTarget) { _, _ in updateCovered() }
         .onChange(of: notesRoute?.id) { _, _ in updateCovered() }
+        // A new chapter, book or translation starts with nothing selected; so does closing the reader.
+        .onChange(of: "\(book.id).\(text.chapter).\(text.translation)") { _, _ in clearSelection() }
         .onDisappear {
             positionSaver.save(on: .disappear)
             isCovered = false
+            clearSelection()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { positionSaver.save(on: .background) }
         }
         .onChange(of: text) { _, _ in positionSaver.save(on: .chapterChange) }
+    }
+
+    // MARK: Tap to select
+
+    /// The selected verses inside one row (a continued verse counts in every row it appears in).
+    private func rowSelected(_ row: PassageRow) -> Set<Int> {
+        guard !selection.isEmpty else { return [] }
+        return Set(row.shownVerses.filter { selection.contains($0) })
+    }
+
+    private func toggleSelection(_ verse: Int) {
+        guard text.verses.contains(where: { $0.number == verse }) else { return }
+        selection.toggle(verse)
+        Haptics.play(.selection)
+        copiedMessage = nil
+        dismissVerseMenu()
+    }
+
+    private func clearSelection() {
+        guard !selection.isEmpty else { return }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { selection.clear() }
+    }
+
+    private func toggleControls() { setControlsVisible(!controlsVisible, respectingInterval: false) }
+
+    private func showCopiedToast(_ message: String) {
+        toastGeneration += 1
+        let generation = toastGeneration
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { copiedMessage = message }
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            guard generation == toastGeneration else { return }
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { copiedMessage = nil }
+        }
+    }
+
+    /// The action bar (in the progress pill's place) and the "Copied" toast above it.
+    @ViewBuilder
+    private var selectionOverlay: some View {
+        if !selection.isEmpty {
+            let reference = selection.reference(bookID: book.id, bookName: book.name, chapter: text.chapter)
+            let shown = selection.verses.compactMap { marks[$0] }
+            let shared = shown.count == selection.count && Set(shown).count == 1 ? shown.first : nil
+            ZStack(alignment: .bottom) {
+                LinearGradient(colors: [theme.page.opacity(0), theme.page], startPoint: .top, endPoint: .init(x: 0.5, y: 0.45))
+                    .frame(height: 300).frame(maxHeight: .infinity, alignment: .bottom)
+                    .ignoresSafeArea().allowsHitTesting(false)
+                VerseActionBar(theme: theme, reference: reference, countText: selection.countText,
+                               swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
+                               sharedColour: shared,
+                               onDone: clearSelection,
+                               onColour: applyColour,
+                               onManage: { showsColours = true },
+                               onCopy: copySelection,
+                               onShare: shareSelection,
+                               onNote: noteSelection)
+                    .frame(maxWidth: metrics.isWide ? 560 : .infinity)
+                    .padding(.horizontal, 16).padding(.bottom, 8)
+            }
+            .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+        }
+        if let copiedMessage {
+            VerseCopiedToast(theme: theme, message: copiedMessage)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 8 + metrics.counterHeight + 14)
+                .allowsHitTesting(false)
+                .transition(.opacity)
+        }
+    }
+
+    /// Colour: removes it from every selected verse if they all have it, otherwise gives it to all of them.
+    private func applyColour(_ base: String) {
+        guard !selection.isEmpty else { return }
+        if let updated = try? HighlightStore.apply(in: modelContext, bookID: book.id, chapter: text.chapter,
+                                                   verses: selection.verses, colorHex: base,
+                                                   translation: text.translation, everyTranslation: everyTranslation) {
+            marks = updated
+            Haptics.play(.confirm)
+            clearSelection()
+        }
+    }
+
+    private func copySelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        UIPasteboard.general.string = target.copyText
+        showCopiedToast("Copied \(target.reference)")
+        clearSelection()
+    }
+
+    private func shareSelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        shareClearsSelection = true
+        shareTarget = target
+    }
+
+    private func noteSelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        noteClearsSelection = true
+        noteTarget = target
     }
 
     // MARK: Verse actions and highlights
@@ -563,9 +699,11 @@ struct ContinuousReaderView<Footer: View>: View {
     private func completeVerseTask() {
         if let target = pendingVerseShare {
             pendingVerseShare = nil
+            shareClearsSelection = false
             shareTarget = target
         } else if let target = pendingVerseNote {
             pendingVerseNote = nil
+            noteClearsSelection = false
             noteTarget = target
         }
     }
@@ -588,8 +726,8 @@ struct ContinuousReaderView<Footer: View>: View {
                 UIPasteboard.general.string = target.copyText
                 dismissVerseMenu()
             },
-            onShare: { dismissVerseMenu(); shareTarget = target },
-            onNote: { dismissVerseMenu(); noteTarget = target },
+            onShare: { dismissVerseMenu(); shareClearsSelection = false; shareTarget = target },
+            onNote: { dismissVerseMenu(); noteClearsSelection = false; noteTarget = target },
             onDismiss: dismissVerseMenu)
     }
 
@@ -714,7 +852,7 @@ struct ContinuousReaderView<Footer: View>: View {
          (Shortcuts.nextChapter, { stepChapter(1) }),
          (Shortcuts.search, { showsAllBooks = true }),
          (Shortcuts.back, goBack),
-         (Shortcuts.escapeBack, goBack)]
+         (Shortcuts.escapeBack, { if selection.isEmpty { goBack() } else { clearSelection() } })]
     }
 
     private func navigateSavingPosition(_ route: ReaderRoute) {
@@ -894,7 +1032,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 }
                 Spacer()
                 // iPad: at the end of the chapter the finish panel takes the counter's place.
-                if !(metrics.isWide && endAreaVisible) {
+                if !(metrics.isWide && endAreaVisible) && selection.isEmpty {
                 ReaderProgressPill(theme: theme, verse: visibleVerse, total: text.verses.count,
                                    readCount: readCount(text.chapter), wordsLeft: chapterCache.wordsLeft(at: visibleVerse),
                                    height: metrics.counterHeight)
@@ -1232,6 +1370,8 @@ private struct PassageBlockView: View, Equatable {
     var noteVerses: [Int] = []
     /// The row this block is, so a hold on its text can say where it happened.
     var rowID = -1
+    /// Verses in this block that are selected (tapped).
+    var selected: Set<Int> = []
 
     private var theme: ReaderTheme { style.theme }
     private var size: Double { style.size }
@@ -1268,13 +1408,14 @@ private struct PassageBlockView: View, Equatable {
                                          hiding: dropCap ? block.firstVerse : nil, startingVerse: inheritedVerse)
         if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
             DropCapitalParagraph(letter: drop.letter, pieces: drop.rest, style: style, highlightedVerse: highlightedVerse,
-                                 marks: marks, noteVerses: noteVerses, firstVerse: block.firstVerse, rowID: rowID)
+                                 marks: marks, noteVerses: noteVerses, firstVerse: block.firstVerse, rowID: rowID,
+                                 selected: selected)
                 .readerBleed()
                 .accessibilityElement()
                 .accessibilityLabel(drop.letter + drop.rest.map(\.string).joined())
         } else {
             HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: nil,
-                        hangingIndent: 0, marks: marks, noteVerses: noteVerses, rowID: rowID)
+                        hangingIndent: 0, marks: marks, noteVerses: noteVerses, rowID: rowID, selected: selected)
                 .readerBleed()
                 .accessibilityElement()
                 .accessibilityLabel(pieces.map(\.string).joined())
@@ -1293,13 +1434,14 @@ private struct PassageBlockView: View, Equatable {
         let numberTop = style.bodyFont.ascender - numberFont.ascender - style.numberRaise * 0.5
         let column = style.numberColumn
         // A highlighted verse's stroke runs back over its number, which sits in the gutter.
-        let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse)
-        let numberInk = marks[verse ?? 0] != nil ? Color(hex: HighlightPalette.ink) : theme.accent
+        let isSelected = verse.map { selected.contains($0) } ?? false
+        let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse || isSelected)
+        let numberInk = marks[verse ?? 0] != nil && !isSelected ? Color(hex: HighlightPalette.ink) : theme.accent
         return ZStack(alignment: .topLeading) {
             // Wrapped parts of a poetry line hang further in, so they don't read as new lines.
             HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: verse ?? inheritedVerse,
                         hangingIndent: block.kind == "verse" ? 0 : 22, marks: marks, noteVerses: noteVerses,
-                        leadingReach: numberInside ? column + indent : 0, rowID: rowID)
+                        leadingReach: numberInside ? column + indent : 0, rowID: rowID, selected: selected)
                 .readerBleed(reach: numberInside ? column + indent : 0)
                 .accessibilityElement()
                 .accessibilityLabel(pieces.map(\.string).joined())
@@ -1375,7 +1517,8 @@ enum PassageText {
 
     static func attributed(_ pieces: [PassagePiece], style: PassageStyle, highlightedVerse: Int?,
                            verseForAll: Int? = nil, hangingIndent: CGFloat = 0,
-                           marks: [Int: String] = [:], noteVerses: [Int] = []) -> NSAttributedString {
+                           marks: [Int: String] = [:], noteVerses: [Int] = [],
+                           selected: Set<Int> = []) -> NSAttributedString {
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = style.lineSpacing
         paragraph.headIndent = hangingIndent
@@ -1396,7 +1539,16 @@ enum PassageText {
                 attributes[.kern] = numberGap
             }
             let verse = piece.verse ?? verseForAll
-            if piece.kind != .space, let fill = fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: verse) {
+            if piece.kind != .space, let verse, selected.contains(verse) {
+                // Selected: a soft accent tint and an accent underline, in place of any highlight, so it
+                // never reads as one. The words keep the theme's text colour.
+                attributes[strokeKey] = style.theme.selectTint
+                attributes[strokeVerseKey] = verse
+                if case .text = piece.kind {
+                    attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
+                    attributes[.underlineColor] = UIColor(style.theme.accent)
+                }
+            } else if piece.kind != .space, let fill = fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: verse) {
                 attributes[strokeKey] = fill
                 attributes[strokeVerseKey] = verse ?? 0
                 // Highlighted words and their verse number are always dark ink.
@@ -1431,15 +1583,20 @@ private struct DropCapitalParagraph: UIViewRepresentable {
     /// The chapter's first verse, whose highlight the tile follows.
     var firstVerse: Int?
     var rowID = -1
+    var selected: Set<Int> = []
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
     func updateUIView(_ view: DropCapTextView, context: Context) {
         view.listen(row: rowID, press: context.environment.readerPress)
-        let tile = PassageText.fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: firstVerse)
+        // A selected first verse puts the selection tint behind the big letter, never a highlight colour.
+        let isSelected = firstVerse.map { selected.contains($0) } ?? false
+        let tile = isSelected ? style.theme.selectTint
+            : PassageText.fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: firstVerse)
         view.configure(letter: letter,
-                       text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse, marks: marks, noteVerses: noteVerses),
-                       letterColor: tile == nil ? UIColor(style.theme.dropCap) : UIColor(Color(hex: HighlightPalette.ink)),
+                       text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse, marks: marks,
+                                                    noteVerses: noteVerses, selected: selected),
+                       letterColor: tile == nil || isSelected ? UIColor(style.theme.dropCap) : UIColor(Color(hex: HighlightPalette.ink)),
                        bodyFont: style.bodyFont, tile: tile)
     }
 
@@ -1461,6 +1618,7 @@ struct HangingLine: UIViewRepresentable {
     /// How far the first line's stroke reaches left to take in a verse number sitting beside the text.
     var leadingReach: CGFloat = 0
     var rowID = -1
+    var selected: Set<Int> = []
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
@@ -1468,7 +1626,7 @@ struct HangingLine: UIViewRepresentable {
         view.listen(row: rowID, press: context.environment.readerPress)
         view.configure(letter: nil, text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse,
                                                                   verseForAll: verse, hangingIndent: hangingIndent,
-                                                                  marks: marks, noteVerses: noteVerses),
+                                                                  marks: marks, noteVerses: noteVerses, selected: selected),
                        letterColor: .clear, bodyFont: style.bodyFont, leadingReach: leadingReach)
     }
 
@@ -2573,6 +2731,16 @@ extension ReaderVerseLocation {
         rect.origin.x += textOrigin.x
         rect.origin.y += textOrigin.y
         return ReaderVerseHit(verse: hitVerse, rect: rect)
+    }
+
+    /// The verse a tap on the text landed on, or nil when the tap is in empty space: between paragraphs,
+    /// below the text, or in a row with no Bible text (a heading). `point` is in the block's coordinates.
+    static func tappedVerse(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, point: CGPoint,
+                            noteVerses: [Int] = []) -> Int? {
+        guard let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return nil }
+        let height = measured.view.height(forWidth: measured.textWidth)
+        guard point.x >= 0, point.x <= width, point.y >= 0, point.y <= height + measured.origin.y else { return nil }
+        return hit(row: row, style: style, dropCap: dropCap, width: width, point: point, noteVerses: noteVerses)?.verse
     }
 
     /// `hit` for a press reported in the text's own coordinates (UIKit). Also returns the same point in

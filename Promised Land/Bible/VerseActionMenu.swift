@@ -9,6 +9,8 @@ struct VerseActionTarget: Identifiable, Equatable {
     let translation: String
     /// Where the verse sits in the reader's coordinate space. `nil` (VoiceOver) centres the menu.
     let rect: CGRect?
+    /// The last verse when several are selected (`verse` is the first). `nil` for a single verse.
+    var lastVerse: Int? = nil
 
     var copyText: String { VerseQuote.copyText(verseText: text, reference: reference, translation: translation) }
 }

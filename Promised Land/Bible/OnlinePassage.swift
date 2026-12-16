@@ -45,14 +45,7 @@ nonisolated enum APIChapterContent: Decodable {
             return nodes.compactMap { node in
                 guard node.name == "para" else { return nil }
                 let style = node.attrs?["style"] ?? "p"
-                let kind: String
-                switch style {
-                case "cl", "cp": return nil // chapter labels belong to the reader header
-                case "q": kind = "q1"
-                case "s1", "s2", "s3": kind = "s"
-                case "ms1", "ms2": kind = "ms"
-                default: kind = style
-                }
+                guard let kind = OnlinePassage.kind(forStyle: style) else { return nil }
                 return PassageBlock(kind: kind, runs: OnlinePassage.runs(node))
             }
         }
@@ -60,6 +53,27 @@ nonisolated enum APIChapterContent: Decodable {
 }
 
 nonisolated enum OnlinePassage {
+    /// The reader's block kind for a USFM paragraph style, or nil for chapter labels that belong to the
+    /// header. Translations use different styles for the same thing (NLT's Genesis 1 is `li1` and `pm`),
+    /// so every body style is folded into the kinds the reader and `verses` know.
+    static func kind(forStyle style: String) -> String? {
+        switch style {
+        case "cl", "cp": return nil
+        case "q", "q1", "qm", "qm1": return "q1"
+        case "q2", "qm2", "qr": return "q2"
+        case "q3", "q4", "qm3", "qm4": return "q3"
+        case "s1", "s2", "s3": return "s"
+        case "ms1", "ms2": return "ms"
+        case "pi1", "pi2", "pi3", "mi": return "pi"
+        case "li", "li1", "li2", "li3", "li4", "lim", "lim1", "lim2", "lim3",
+             "pm", "pmo", "pmc", "pmr", "pc", "po", "pr", "cls": return "p"
+        default: return style
+        }
+    }
+
+    /// Kinds that are headings or spacing, never Scripture words. Everything else counts as text.
+    private static let nonText: Set<String> = ["s", "ms", "mr", "sr", "r", "sp", "d", "qa", "qc", "h", "colophon", "b"]
+
     static func runs(_ node: ScriptureNode, jesus: Bool = false, italic: Bool = false) -> [PassageRun] {
         let style = node.attrs?["style"]
         if node.name == "note" || ["f", "x"].contains(style ?? "") { return [] }
@@ -78,7 +92,7 @@ nonisolated enum OnlinePassage {
         var order: [Int] = []
         var texts: [Int: String] = [:]
         var current: Int?
-        for block in blocks where ["p", "m", "pi", "nb", "q1", "q2", "q3", "qs"].contains(block.kind) {
+        for block in blocks where !nonText.contains(block.kind) {
             if let current, !(texts[current] ?? "").hasSuffix(" ") { texts[current, default: ""] += " " }
             for run in block.runs {
                 if let number = run.verse {

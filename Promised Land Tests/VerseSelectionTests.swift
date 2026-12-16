@@ -1,0 +1,162 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import Promised_Land
+
+@MainActor
+@Suite(.serialized)
+struct VerseSelectionTests {
+    let genesis = BibleCatalog.books[0]
+    let verses = [
+        Verse(number: 1, text: "In the beginning God created the heavens and the earth."),
+        Verse(number: 2, text: "And the earth was waste and void."),
+        Verse(number: 3, text: "And God said, Let there be light: and there was light."),
+        Verse(number: 4, text: "And God saw the light, that it was good."),
+        Verse(number: 5, text: "And God called the light Day."),
+        Verse(number: 6, text: "And God said, Let there be a firmament."),
+        Verse(number: 7, text: "And God made the firmament."),
+        Verse(number: 8, text: "And God called the firmament Heaven."),
+    ]
+
+    func chapter() -> ChapterText {
+        ChapterText(bookID: "genesis", chapter: 1, translation: "ASV", verses: verses, copyright: "Test", fetched: .now)
+    }
+
+    func selection(_ numbers: [Int]) -> VerseSelection {
+        var selection = VerseSelection()
+        for number in numbers { selection.toggle(number) }
+        return selection
+    }
+
+    func container() throws -> ModelContainer {
+        try ModelContainer(for: Schema(AppSchema.models), configurations:
+            ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+    }
+
+    // MARK: Selection and reference
+
+    @Test("Toggle keeps verses in order and deselects")
+    func toggleKeepsOrder() {
+        var selection = selection([5, 3, 8])
+        #expect(selection.verses == [3, 5, 8])
+        #expect(selection.toggle(5) == false)
+        #expect(selection.verses == [3, 8])
+        selection.clear()
+        #expect(selection.isEmpty)
+    }
+
+    @Test("Reference: one verse, a range, gaps and a mix")
+    func references() {
+        func reference(_ numbers: [Int]) -> String { selection(numbers).reference(bookID: "genesis", bookName: "Genesis", chapter: 1) }
+        #expect(reference([3]) == "Genesis 1:3")
+        #expect(reference([3, 4, 5]) == "Genesis 1:3–5")
+        #expect(reference([3, 5]) == "Genesis 1:3, 5")
+        #expect(reference([8, 3, 4, 5]) == "Genesis 1:3–5, 8")
+        #expect(selection([3, 4, 5, 8]).runs == [3...5, 8...8])
+        #expect(selection([23]).reference(bookID: "psalms", bookName: "Psalms", chapter: 23) == "Psalm 23:23")
+    }
+
+    // MARK: Copy
+
+    @Test("Copy: one verse keeps today's format")
+    func copyOne() throws {
+        let target = try #require(selection([3]).target(book: genesis, text: chapter()))
+        #expect(target.copyText == "And God said, Let there be light: and there was light. — Genesis 1:3 ASV")
+        #expect(target.copyText == VerseQuote.copyText(verseText: verses[2].text, reference: "Genesis 1:3", translation: "ASV"))
+    }
+
+    @Test("Copy: a range joins neighbours with a space")
+    func copyRange() throws {
+        let target = try #require(selection([4, 3, 5]).target(book: genesis, text: chapter()))
+        #expect(target.copyText == "\(verses[2].text) \(verses[3].text) \(verses[4].text) — Genesis 1:3–5 ASV")
+    }
+
+    @Test("Copy: gaps are marked with an ellipsis")
+    func copyGaps() throws {
+        let target = try #require(selection([3, 4, 8]).target(book: genesis, text: chapter()))
+        #expect(target.copyText == "\(verses[2].text) \(verses[3].text) … \(verses[7].text) — Genesis 1:3–4, 8 ASV")
+        #expect(target.verse == 3 && target.lastVerse == 8)
+    }
+
+    @Test("An empty selection has nothing to act on")
+    func emptyTarget() {
+        #expect(VerseSelection().target(book: genesis, text: chapter()) == nil)
+    }
+
+    // MARK: Note
+
+    @Test("A note from one verse is saved as today")
+    func noteOneVerse() throws {
+        let store = try container()
+        let context = store.mainContext
+        defer { withExtendedLifetime(store) {} }
+        let target = try #require(selection([3]).target(book: genesis, text: chapter()))
+        let entry = try VerseNote.save(in: context, target: target, bookID: "genesis", chapter: 1,
+                                       note: "Light first.", notebook: nil)
+        #expect(entry.verseStart == 3 && entry.verseEnd == 3)
+        #expect(entry.text.hasPrefix("“\(verses[2].text)”\n— Genesis 1:3 ASV\n\nLight first."))
+        #expect(entry.bookID == "genesis" && entry.chapter == 1)
+    }
+
+    @Test("A note from several verses quotes them all on one page")
+    func noteSeveralVerses() throws {
+        let store = try container()
+        let context = store.mainContext
+        defer { withExtendedLifetime(store) {} }
+        let target = try #require(selection([3, 5, 4, 8]).target(book: genesis, text: chapter()))
+        let entry = try VerseNote.save(in: context, target: target, bookID: "genesis", chapter: 1,
+                                       note: "Days one and two.", notebook: nil)
+        #expect(entry.text.contains("— Genesis 1:3–5, 8 ASV"))
+        #expect(entry.text.contains(verses[2].text) && entry.text.contains(verses[7].text))
+        #expect(entry.verseStart == 3 && entry.verseEnd == 8)
+        #expect(try context.fetchCount(FetchDescriptor<JournalEntry>()) == 1)
+    }
+
+    @Test("Cancelling a note saves nothing")
+    func noteCancelled() throws {
+        let store = try container()
+        let context = store.mainContext
+        defer { withExtendedLifetime(store) {} }
+        // Cancel never calls save; an empty note is refused too.
+        let target = try #require(selection([3, 4]).target(book: genesis, text: chapter()))
+        #expect(throws: (any Error).self) {
+            try VerseNote.save(in: context, target: target, bookID: "genesis", chapter: 1, note: "   ", notebook: nil)
+        }
+        #expect(try context.fetchCount(FetchDescriptor<JournalEntry>()) == 0)
+    }
+
+    // MARK: Colour
+
+    @Test("A colour goes on every verse of a mixed selection, then comes off when all have it")
+    func colourMixedThenRemoved() throws {
+        let store = try container()
+        let context = store.mainContext
+        defer { withExtendedLifetime(store) {} }
+        let wheat = HighlightPalette.presets[0].base, sage = HighlightPalette.presets[1].base
+        // Verse 3 already has Wheat; verse 5 has Sage; verse 4 has nothing.
+        try HighlightStore.toggle(in: context, bookID: "genesis", chapter: 1, verse: 3, colorHex: wheat,
+                                  translation: "ASV", everyTranslation: true)
+        try HighlightStore.toggle(in: context, bookID: "genesis", chapter: 1, verse: 5, colorHex: sage,
+                                  translation: "ASV", everyTranslation: true)
+        var showing = try HighlightStore.apply(in: context, bookID: "genesis", chapter: 1, verses: [3, 4, 5],
+                                               colorHex: wheat, translation: "ASV", everyTranslation: true)
+        #expect(showing == [3: wheat, 4: wheat, 5: wheat])
+
+        showing = try HighlightStore.apply(in: context, bookID: "genesis", chapter: 1, verses: [3, 4, 5],
+                                           colorHex: wheat, translation: "ASV", everyTranslation: true)
+        #expect(showing.isEmpty)
+    }
+
+    @Test("Removing a colour leaves verses outside the selection alone")
+    func colourRemovalIsScoped() throws {
+        let store = try container()
+        let context = store.mainContext
+        defer { withExtendedLifetime(store) {} }
+        let wheat = HighlightPalette.presets[0].base
+        _ = try HighlightStore.apply(in: context, bookID: "genesis", chapter: 1, verses: [3, 4, 8], colorHex: wheat,
+                                     translation: "ASV", everyTranslation: true)
+        let showing = try HighlightStore.apply(in: context, bookID: "genesis", chapter: 1, verses: [3, 4], colorHex: wheat,
+                                               translation: "ASV", everyTranslation: true)
+        #expect(showing == [8: wheat])
+    }
+}

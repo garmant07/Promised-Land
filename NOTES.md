@@ -2695,3 +2695,45 @@ iPad Pro 13-inch (M5), iOS 27.2, Debug, plus the iPhone 17 and SE earlier.
 
 
 - **Hold-to-finish ticks strengthened (Rome, 16 Dec):** 8 ticks (every 1/8 of the ring) instead of 4, medium weight, intensity 0.55 → 1.0. The light version was barely noticeable on device.
+
+## Stage 39 — Checkpoint A (16 Dec 2026, uncommitted)
+
+Tap to select verses, the action bar, and what it does. Branch `stage-39-tap-select`.
+
+- **Selection** (`Bible/VerseSelection.swift`): sorted verse numbers for the open chapter, with `toggle`, `clear`,
+  `runs` and the reference ("Genesis 1:3", "1:3–5", "1:3, 5", "1:3–5, 8"; "Psalm" for the Psalms). It clears on
+  Done, on a new chapter, book or translation, when the reader closes, and on Escape (Escape clears first, then
+  goes back). Scrolling and hiding the bars keep it. It is `@State` in the reader, so no data is touched.
+- **Tap rule.** A tap on text selects or deselects the verse under the finger (`ReaderVerseLocation.tappedVerse`,
+  built on `measure`/`hit`, so mid-row verses, poetry lines and continuing lines work). A note mark still opens the
+  notes. A tap anywhere else (margin, between paragraphs, headings, below the text) toggles the bars and never
+  selects. The scroll view's tap is now an ordinary `.onTapGesture` (it was a simultaneous one that always showed
+  the bars), so a row's own tap wins. A tap after a hold is ignored (`press.isHoldTouch`). `onDeepDive` is no longer
+  called from a tap; the parameter stays until Checkpoint B uses it for the menu row.
+- **Selected look.** Accent tint (Cream 14%, Clay 20%, Night 18% of the accent) drawn with the existing marker-stroke
+  code, plus an accent underline on the words. A selected verse draws no highlight colour (it replaces it, as in the
+  mockup), including the drop capital tile and the poetry number gutter. `Haptics.play(.selection)` on every toggle.
+- **Action bar** (`Bible/VerseActionBar.swift`): replaces the progress pill, in the same place. It is drawn outside
+  `controls`, so it stays when focus mode hides the top bar (decision: otherwise a live selection would be
+  unreachable; flag for Rome). Reference and count, Done, the colour swatches (scrolls sideways) + ⋯, then Copy,
+  Share, Note. Text uses fixed UI sizes; the reference shrinks and truncates first, buttons never. On iPad it is
+  560 pt wide, centred.
+- **Colour** (`HighlightStore.apply`): if every selected verse already shows the colour it is removed from all,
+  otherwise all get it. Then `.confirm` and the selection clears.
+- **Copy**: verses in order, neighbours joined by a space, gaps " … ", then " — <reference> <translation>"; toast
+  "Copied <reference>" above the pill's place for 2 s; selection clears.
+- **Share**: today's sheet with the combined text and reference; the selection clears when the sheet closes. Long
+  text is handled by shrinking the card's font (22 → 17 pt over 260 characters → 14 pt over 520), and the card
+  grows taller; no truncation.
+- **Note**: `VerseNoteSheet` quotes all selected verses (Copy format) and saves one journal page for the book and
+  chapter. `verseStart` is the first selected verse and `verseEnd` the last (the existing fields; the note mark
+  sits after the last one). The selection clears after Save, not Cancel (`onSaved`). No schema change.
+- **VoiceOver**: each verse gets "Select verse N" / "Deselect verse N" actions next to today's note and "Verse
+  actions" actions; a row with selected verses reports "Selected".
+- The press and hold menu is unchanged in this checkpoint (still the custom overlay on one verse).
+- **DEBUG only:** launch argument `-selectVerses 3,5` starts the reader with those verses selected (for
+  screenshots). Inside `#if DEBUG`; nothing for "Remove before release".
+- **Tests:** `VerseSelectionTests` (11): references, copy (one, range, gaps), notes (one verse, several, cancel/empty),
+  colour on a mixed selection and its removal. Test lesson: keep the `ModelContainer` alive for the whole test
+  (`withExtendedLifetime`); a context outliving its container crashes the test runner and takes other suites down.
+- Full suite: 636 of 637 pass; the one failure is the known `QuestionCitationTests.entireCorpus`.

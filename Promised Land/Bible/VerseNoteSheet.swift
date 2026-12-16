@@ -19,7 +19,7 @@ enum VerseNote {
         guard !trimmed.isEmpty else { throw JournalStore.SaveError.emptyText }
         let destination = try notebook ?? JournalStore.preferredNotebook(in: context, bookID: bookID)
         return try JournalStore.save(in: context, notebook: destination, text: entryText(target: target, note: trimmed),
-                                     bookID: bookID, chapter: chapter, verseStart: target.verse, verseEnd: target.verse)
+                                     bookID: bookID, chapter: chapter, verseStart: target.verse, verseEnd: target.lastVerse ?? target.verse)
     }
 }
 
@@ -36,6 +36,8 @@ struct VerseNoteSheet: View {
     let book: Book
     let chapter: Int
     let theme: ReaderTheme
+    /// Called after a note is saved (not after Cancel).
+    var onSaved: () -> Void = {}
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -125,6 +127,7 @@ struct VerseNoteSheet: View {
         do {
             try VerseNote.save(in: context, target: target, bookID: book.id, chapter: chapter, note: note, notebook: selectedNotebook)
             Haptics.play(.confirm)
+            onSaved()
             dismiss()
         } catch {
             failed = true
