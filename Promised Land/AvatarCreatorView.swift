@@ -5,6 +5,7 @@ import SwiftData
 /// of rendered thumbnails, with colour swatches beneath), Randomise, Undo, and "Start from a
 /// character" (presets unlocked by completing that character's journey). Changes save as you go.
 struct AvatarCreatorView: View {
+    @Environment(\.appTheme) private var theme
     /// Called by Done. Nil when embedded (onboarding), where there's no Done button.
     var onDone: (() -> Void)?
     var onBack: (() -> Void)?
@@ -37,7 +38,7 @@ struct AvatarCreatorView: View {
                     .textInputAutocapitalization(.words)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 48)
-                    .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .onChange(of: name) { _, new in profile?.name = new }
             }
             actions
@@ -68,12 +69,12 @@ struct AvatarCreatorView: View {
                         if let onBack {
                             ToolbarItem(placement: .cancellationAction) {
                                 Button("Back", action: onBack)
-                                    .tint(Color.primaryBrown)
+                                    .tint(theme.accent)
                             }
                         }
                         if let onDone {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(doneTitle) { try? context.save(); onDone() }.tint(Color.primaryBrown)
+                            Button(doneTitle) { try? context.save(); onDone() }.tint(theme.accent)
                         }
                         }
                     }
@@ -150,10 +151,10 @@ struct AvatarCreatorView: View {
                 ForEach(config.sex.map(AvatarCreatorRules.tabs(for:)) ?? []) { t in
                     Button(t.title) { tab = t }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(tab == t ? Color.onPrimary : Color.primaryBrown)
+                        .foregroundStyle(tab == t ? theme.onText : theme.accent)
                         .padding(.horizontal, 14)
                         .frame(minHeight: 44)
-                        .background(tab == t ? Color.primaryBrown : Color.card, in: Capsule())
+                        .background(tab == t ? theme.text : theme.card, in: Capsule())
                         .accessibilityAddTraits(tab == t ? .isSelected : [])
                 }
             }
@@ -162,22 +163,23 @@ struct AvatarCreatorView: View {
 }
 
 private struct CreatorSexHeader: View {
+    @Environment(\.appTheme) private var theme
     let current: AvatarSex
     var onChoose: (AvatarSex) -> Void
 
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "chevron.left")
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .opacity(0)
                 .frame(width: 44, height: 44)
             HStack(spacing: 0) {
                 ForEach([AvatarSex.male, .female], id: \.self) { sex in
                     Button(sex.rawValue.capitalized) { if sex != current { onChoose(sex) } }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(sex == current ? Color.onPrimary : Color.primaryBrown)
+                        .foregroundStyle(sex == current ? theme.onText : theme.accent)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(sex == current ? Color.primaryBrown : Color.card)
+                        .background(sex == current ? theme.text : theme.card)
                         .contentShape(Rectangle())
                 }
             }
@@ -188,6 +190,7 @@ private struct CreatorSexHeader: View {
 
 /// Small rounded buttons for the creator's actions.
 private struct CreatorChipStyle: ButtonStyle {
+    @Environment(\.appTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -195,10 +198,10 @@ private struct CreatorChipStyle: ButtonStyle {
             .labelStyle(.titleAndIcon)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .foregroundStyle(Color.primaryBrown.opacity(isEnabled ? 1 : 0.4))
+            .foregroundStyle(theme.accent.opacity(isEnabled ? 1 : 0.4))
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.sand.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(theme.chip.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .hoverEffect(.highlight)
     }
 }

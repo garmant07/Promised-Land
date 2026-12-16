@@ -20,19 +20,20 @@ enum Streak {
 }
 
 struct StreakPill: View {
+    @Environment(\.appTheme) private var theme
     let days: Int
 
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: "flame.fill")
-                .foregroundStyle(days > 0 ? Color.terracotta : Color.secondaryText.opacity(0.5))
+                .foregroundStyle(days > 0 ? theme.accent : theme.secondary)
             Text("\(days)")
                 .font(.subheadline.weight(.semibold).monospacedDigit())
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
         }
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(Color.card, in: Capsule())
+        .background(theme.card, in: Capsule())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Reading streak: \(days) \(days == 1 ? "day" : "days")")
     }
@@ -41,7 +42,7 @@ struct StreakPill: View {
 #Preview {
     HStack { StreakPill(days: 0); StreakPill(days: 7) }
         .padding()
-        .background(Color.cream)
+        .background(ReaderTheme.cream.page)
 }
 
 extension Streak {

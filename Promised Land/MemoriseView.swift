@@ -3,6 +3,7 @@ import SwiftData
 
 /// Three gentle steps: read the verse, read it with gaps, then rebuild it word by word.
 struct MemoriseView: View {
+    @Environment(\.appTheme) private var theme
     let landmark: Landmark
     let learning: BookLearning
 
@@ -57,12 +58,12 @@ struct MemoriseView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { dismiss() }
                         .frame(minHeight: 44)
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
                 if let closeReading {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Leave reading", systemImage: "xmark") { closeReading() }
-                            .tint(Color.primaryBrown)
+                            .tint(theme.accent)
                     }
                 }
             }
@@ -76,14 +77,14 @@ struct MemoriseView: View {
                                        .rebuild: "3 · Rebuild the verse", .done: "Memorised"]
         return Text(titles[stage] ?? "")
             .font(.serifTitle(.title3))
-            .foregroundStyle(Color.bodyText)
+            .foregroundStyle(theme.text)
     }
 
     private var readStage: some View {
         VStack(alignment: .leading, spacing: 16) {
             verseCard(verse.text)
             Text("Read it aloud two or three times. When you feel ready, move on.")
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             Button("I'm ready") { withAnimation { stage = .gaps } }
                 .buttonStyle(PrimaryButtonStyle())
         }
@@ -99,10 +100,10 @@ struct MemoriseView: View {
                     } label: {
                         Text(words[i])
                             .font(.system(.title3, design: .serif))
-                            .foregroundStyle(hidden ? Color.clear : Color.bodyText)
+                            .foregroundStyle(hidden ? Color.clear : theme.text)
                             .padding(.horizontal, 6)
                             .frame(minHeight: 44)
-                            .background(hidden ? Color.sand : Color.clear,
+                            .background(hidden ? theme.chip : Color.clear,
                                         in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
@@ -112,7 +113,7 @@ struct MemoriseView: View {
             }
             .cardStyle()
             Text("Say the whole verse, filling in the gaps. Tap a gap if you need a peek.")
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             Button("Rebuild it") { startRebuild() }
                 .buttonStyle(PrimaryButtonStyle())
             Button("Read it again") { withAnimation { revealed = []; stage = .read } }
@@ -125,23 +126,23 @@ struct MemoriseView: View {
             // The verse so far.
             Text(placed.isEmpty ? "Tap the words in order…" : placed.joined(separator: " "))
                 .font(.system(.title3, design: .serif))
-                .foregroundStyle(placed.isEmpty ? Color.secondaryText : Color.bodyText)
+                .foregroundStyle(placed.isEmpty ? theme.secondary : theme.text)
                 .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
                 .cardStyle()
 
             Text("\(placed.count) of \(words.count) words")
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
 
             FlowLayout(spacing: 8) {
                 ForEach(pool) { chip in
                     Button { tap(chip) } label: {
                         Text(chip.word)
                             .font(.body.weight(.medium))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 44)
-                            .background(wrongChip == chip.id ? Color.terracotta.opacity(0.5) : Color.sand,
+                            .background(wrongChip == chip.id ? Color.terracotta.opacity(0.5) : theme.chip,
                                         in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                             .offset(x: wrongChip == chip.id ? 4 : 0)
                     }
@@ -159,7 +160,7 @@ struct MemoriseView: View {
             LandmarkArtView(landmark: landmark, stage: .foundations, level: .flourishing, size: 180)
             Text("\(landmark.name) is flourishing!")
                 .font(.serifTitle(.title))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
             verseCard(verse.text)
             Button("Back to my world") { dismiss() }
@@ -172,11 +173,11 @@ struct MemoriseView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(text)
                 .font(.system(.title3, design: .serif))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .lineSpacing(4)
             Text("\(verse.reference) · \(quote?.translation ?? "ASV")")
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .cardStyle()
     }

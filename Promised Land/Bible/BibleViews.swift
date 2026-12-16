@@ -12,6 +12,7 @@ struct TranslationChoice: DynamicProperty {
 
 /// Built-in and API.Bible translations in the reader's toolbar.
 struct TranslationMenu: View {
+    @Environment(\.appTheme) private var theme
     private var choice = TranslationChoice()
     var readerTheme: ReaderTheme? = nil
 
@@ -23,16 +24,16 @@ struct TranslationMenu: View {
             Text(choice.current?.abbreviation ?? "ASV")
                 .font(readerTheme == nil ? .footnote.weight(.bold) : ReaderFonts.ui(15, weight: .semibold))
                 .padding(.horizontal, 10).frame(minWidth: 44, minHeight: 32)
-                .background(readerTheme?.chip ?? Color.sand, in: Capsule())
+                .background(readerTheme?.chip ?? theme.chip, in: Capsule())
         }
-        .tint(readerTheme?.secondary ?? Color.primaryBrown)
+        .tint(readerTheme?.secondary ?? theme.accent)
         .accessibilityLabel("Translation, \(choice.current?.name ?? "ASV")")
         // iPad (wide windows): a popover pointing at the chip. iPhone and narrow windows: the sheet.
         .sheet(isPresented: Binding(get: { showingPicker && !WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
-            TranslationPickerView(theme: readerTheme ?? .cream)
+            TranslationPickerView(theme: readerTheme ?? theme)
         }
         .popover(isPresented: Binding(get: { showingPicker && WindowLayout.isWide(width: windowSize.width) }, set: { showingPicker = $0 })) {
-            TranslationPickerView(theme: readerTheme ?? .cream)
+            TranslationPickerView(theme: readerTheme ?? theme)
                 .frame(width: 400, height: 640)
                 .presentationCompactAdaptation(.popover)
         }
@@ -81,12 +82,13 @@ struct ChapterUnavailableView<Actions: View>: View {
 
 /// Settings → Bible text: the translation, and what isn't on the API plan.
 struct BibleTextSettingsSection: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.bibleService) private var service
     private var choice = TranslationChoice()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Bible text").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Bible text").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Picker("Translation", selection: Binding(get: { choice.current ?? .asv }, set: { choice.select($0) })) {
                     ForEach(choice.available) { t in Text(t.abbreviation).tag(t) }
             }
@@ -94,17 +96,17 @@ struct BibleTextSettingsSection: View {
             if let current = choice.current {
                 Text(current.isBuiltIn ? "\(current.name) · Built in · works offline" : current.name)
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             if !service.unavailableTranslations.isEmpty {
                 Text("\(service.unavailableTranslations.map(\.abbreviation).formatted(.list(type: .and))) · Coming soon.")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             if service.isLive {
                 Text("Online chapters load only when you open them. Recent chapters work offline; older saved copies may need the internet.")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
         }
         .cardStyle()
@@ -115,6 +117,7 @@ struct BibleTextSettingsSection: View {
 #if DEBUG
 /// DEBUG: API.Bible calls this month against the plan's monthly limit (Settings → Developer).
 struct APIUsageBadge: View {
+    @Environment(\.appTheme) private var theme
     var usage = APIUsage.shared
 
     var body: some View {
@@ -123,10 +126,10 @@ struct APIUsageBadge: View {
             .font(.system(size: 10, weight: .bold, design: .monospaced))
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .foregroundStyle(calls < APIUsage.monthlyLimit * 8 / 10 ? Color.primaryBrown : Color(hex: ReaderTheme.cream.accentHex))
+            .foregroundStyle(theme.accent)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(Color.cream, in: Capsule())
+            .background(theme.page, in: Capsule())
             .accessibilityHidden(true)
     }
 }

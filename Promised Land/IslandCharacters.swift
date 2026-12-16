@@ -59,6 +59,7 @@ struct CharacterFigure: View {
 
 /// What a character says when tapped, with a link to their journey.
 struct SpeechBubble: View {
+    @Environment(\.appTheme) private var theme
     let name: String
     let line: String
     /// The content behind the line (for the Draft badge).
@@ -68,26 +69,26 @@ struct SpeechBubble: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Text(name).font(.subheadline.weight(.bold)).foregroundStyle(Color.bodyText)
+                Text(name).font(.subheadline.weight(.bold)).foregroundStyle(theme.text)
                 if let content { DraftBadge(item: content) }
             }
             Text(line)
                 .font(.footnote)
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .fixedSize(horizontal: false, vertical: true)
             Button("View journey", action: onView)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.primaryBrown)
+                .foregroundStyle(theme.accent)
                 .frame(minHeight: 44)
         }
         .padding(.horizontal, 12)
         .padding(.top, 10)
         .frame(width: 220, alignment: .leading)
-        .background(Color.cream, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(theme.page, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(alignment: .bottom) {
-            Triangle().fill(Color.cream).frame(width: 16, height: 9).offset(y: 8)
+            Triangle().fill(theme.page).frame(width: 16, height: 9).offset(y: 8)
         }
-        .shadow(color: Color.primaryBrown.opacity(0.15), radius: 8, y: 3)
+        .shadow(color: theme.accent.opacity(0.15), radius: 8, y: 3)
     }
 
     private struct Triangle: Shape {
@@ -216,6 +217,7 @@ private struct Confetti: View {
 }
 
 struct CharacterLookPreview: View {
+    @Environment(\.appTheme) private var theme
     let journey: CharacterJourney
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -232,7 +234,7 @@ struct CharacterLookPreview: View {
                 }.buttonStyle(PrimaryButtonStyle())
                 Button("Keep my look") { dismiss() }.frame(minHeight: 44)
             }.padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .foregroundStyle(Color.bodyText).background(Color.cream.ignoresSafeArea())
+                .foregroundStyle(theme.text).background(theme.page.ignoresSafeArea())
         }
         .preferredColorScheme(.light)
     }

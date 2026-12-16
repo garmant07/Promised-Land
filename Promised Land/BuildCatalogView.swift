@@ -3,6 +3,7 @@ import SwiftData
 
 /// "What can I build?": the 66 Places in Bible order.
 struct BuildCatalogView: View {
+    @Environment(\.appTheme) private var theme
     @ProgressQuery private var progress: GameProgress
     var onRead: (Book) -> Void = { _ in }
     var onFocusPlace: (String) -> Void = { _ in }
@@ -46,13 +47,13 @@ struct BuildCatalogView: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             Text("Tap a place to see what it is")
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .frame(maxWidth: 720, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
         }
         .closeReadingButton()
         .sheet(item: $selectedCard, onDismiss: {
@@ -72,6 +73,7 @@ struct BuildCatalogView: View {
 
 /// The legacy reading-list row remains available to the Library's existing book list.
 struct BuildPreviewRow: View {
+    @Environment(\.appTheme) private var theme
     let book: Book
     let read: Int
 
@@ -84,39 +86,41 @@ struct BuildPreviewRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(PlaceData.spec(for: book.id).name)
                     .font(.headline)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Text("\(book.name) · \(read) of \(book.chapterCount) chapters")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 Text(BuildPreview.artifactLine(book.id))
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 if let who = BuildPreview.characterLine(book.id) {
                     Label(who, systemImage: "person.2.fill")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.terracotta)
+                        .foregroundStyle(theme.text)
                 }
             }
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
 struct PlaceSectionHeader: View {
+    @Environment(\.appTheme) private var theme
     let title: String
 
     var body: some View {
         Text(title)
             .font(.serifTitle(.title3))
-            .foregroundStyle(Color.bodyText)
+            .foregroundStyle(theme.text)
             .gridCellColumns(2)
             .padding(.top, 8)
     }
 }
 
 struct PlaceTile: View {
+    @Environment(\.appTheme) private var theme
     let book: Book
     let card: PlaceCard?
     let read: Int
@@ -136,7 +140,7 @@ struct PlaceTile: View {
 
                 Text(card?.name ?? PlaceData.spec(for: book.id).name)
                     .font(.headline)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .lineLimit(1)
                     .truncationMode(.tail)
 
@@ -154,7 +158,7 @@ struct PlaceTile: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -163,6 +167,7 @@ struct PlaceTile: View {
 }
 
 struct PlaceTileStatus: View {
+    @Environment(\.appTheme) private var theme
     let book: Book
     let state: PlaceTileState
 
@@ -178,7 +183,7 @@ struct PlaceTileStatus: View {
             }
         }
         .font(.caption)
-        .foregroundStyle(Color.secondaryText)
+        .foregroundStyle(theme.secondary)
         .lineLimit(1)
         .truncationMode(.tail)
     }

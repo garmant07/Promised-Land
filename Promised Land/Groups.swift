@@ -66,6 +66,7 @@ struct MockGroupsService: GroupsService {
 
 /// A row for a group, in Friends.
 struct GroupRow: View {
+    @Environment(\.appTheme) private var theme
     let group: GroupSummary
 
     var body: some View {
@@ -75,30 +76,31 @@ struct GroupRow: View {
                     AvatarFigure(avatar: m.avatar)
                         .frame(width: 22, height: 40)
                         .frame(width: 30, height: 46)
-                        .background(Color.sand, in: Circle())
+                        .background(theme.chip, in: Circle())
                 }
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
-                    Text(group.name).font(.headline).foregroundStyle(Color.bodyText)
+                    Text(group.name).font(.headline).foregroundStyle(theme.text)
                     if group.isPreview { PreviewTag() }
                 }
                 Text("\(group.members.count) members · one shared island")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.secondaryText.opacity(0.6))
+                .foregroundStyle(theme.secondary.opacity(0.6))
         }
         .padding(12)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
 /// Who read what in a group (in "About this island", over the group's full-screen island).
 struct GroupIslandDetails: View {
+    @Environment(\.appTheme) private var theme
     let group: GroupSummary
 
     var body: some View {
@@ -107,29 +109,29 @@ struct GroupIslandDetails: View {
                 Label("Preview: a sample group, not real people. Every member's reading builds one shared island; your own island stays yours.",
                       systemImage: "sparkles")
                     .font(.footnote)
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
                     .padding(12)
-                    .background(Color.sand, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(theme.chip, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             Text("Who read what")
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             ForEach(group.contributions, id: \.book) { entry in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(BibleCatalog.book(id: entry.book)?.name ?? entry.book)
                         .font(.headline)
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Text(entry.members.map { "\($0.name) \($0.chapters) ch" }.joined(separator: " · "))
                         .font(.footnote)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
-                .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             Text("Journal entries and reflections stay private unless someone chooses to share one.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: 720)
         .frame(maxWidth: .infinity)
@@ -138,10 +140,11 @@ struct GroupIslandDetails: View {
 
 /// A small "Preview" label for sample data.
 struct PreviewTag: View {
+    @Environment(\.appTheme) private var theme
     var body: some View {
         Text("Preview")
             .font(.caption2.weight(.bold))
-            .foregroundStyle(Color.onPrimary)
+            .foregroundStyle(ReaderTheme.cream.text)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)
             .background(Color.terracotta, in: Capsule())

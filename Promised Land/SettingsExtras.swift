@@ -4,25 +4,26 @@ import SwiftData
 /// Settings: who's reading, and the "reading unlocks apps" idea (a stored preference only;
 /// no app limits are applied and FamilyControls isn't used).
 struct SettingsPreferencesSection: View {
+    @Environment(\.appTheme) private var theme
     @AppStorage(StorageKeys.ageGroup) private var ageGroup = ""
     @AppStorage(StorageKeys.readingUnlocksApps) private var readingUnlocksApps = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("You").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("You").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Picker("Age group", selection: $ageGroup) {
                 Text("Not set").tag("")
                 ForEach(AgeGroup.allCases) { Text($0.rawValue).tag($0.rawValue) }
             }
             .pickerStyle(.menu)
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
             .frame(minHeight: 44)
             Toggle("Reading unlocks apps", isOn: $readingUnlocksApps)
                 .tint(Color.olive)
                 .frame(minHeight: 44)
             Text("Coming later: read a chapter to unlock chosen apps. For now this is only a preference; nothing is limited.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .cardStyle()
     }
@@ -30,17 +31,18 @@ struct SettingsPreferencesSection: View {
 
 /// Whether each chapter must be answered before it counts.
 struct ReadingStrictnessSection: View {
+    @Environment(\.appTheme) private var theme
     @AppStorage(StorageKeys.readingStrictMode) private var strictMode = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Reading").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Reading").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Toggle("Strict mode", isOn: $strictMode)
                 .tint(Color.olive)
                 .frame(minHeight: 44)
             Text("When on, you have to answer the questions after each chapter. Skip is hidden.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .cardStyle()
     }
@@ -49,6 +51,7 @@ struct ReadingStrictnessSection: View {
 #if DEBUG
 /// DEBUG-only tools for testing the island and journeys.
 struct DebugToolsSection: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.modelContext) private var context
     @ProgressQuery private var progress: GameProgress
     @State private var confirmingWipe = false
@@ -61,7 +64,7 @@ struct DebugToolsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Developer").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Developer").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Toggle("FPS overlay on the island", isOn: $showsFPS).tint(Color.olive).frame(minHeight: 44)
                 .onChange(of: showsFPS) { _, enabled in PerfProbe.setEnabled(enabled) }
             Toggle("API.Bible usage in the reader", isOn: $showsAPIUsage).tint(Color.olive).frame(minHeight: 44)
@@ -73,7 +76,7 @@ struct DebugToolsSection: View {
             .buttonStyle(SoftButtonStyle())
             if let api = (bible as? APIBibleService) ?? (bible as? RoutedBibleService)?.api {
                 Text(api.isLive ? "Key set · \(api.cache.count) chapters cached" : "No API key: built-in ASV available offline")
-                    .font(.footnote).foregroundStyle(Color.secondaryText)
+                    .font(.footnote).foregroundStyle(theme.secondary)
                 Button("Clear cached Bible text") { api.cache.removeAll(); message = "Cached chapters cleared." }
                     .buttonStyle(SoftButtonStyle())
             }
@@ -87,7 +90,7 @@ struct DebugToolsSection: View {
             if let book = BibleCatalog.book(id: previewSceneBook), SceneSystem.isSceneBook(book.id) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Stage \(previewSceneStage < 0 ? 0 : previewSceneStage) of \(book.chapterCount)")
-                        .font(.footnote).foregroundStyle(Color.secondaryText)
+                        .font(.footnote).foregroundStyle(theme.secondary)
                     Slider(value: Binding(get: {
                         Double(max(0, min(previewSceneStage, book.chapterCount)))
                     }, set: { previewSceneStage = Int($0.rounded()) }),
@@ -98,7 +101,7 @@ struct DebugToolsSection: View {
             Button("Add 10 random reads") { addRandomReads() }.buttonStyle(SoftButtonStyle())
             Button("Complete a journey") { completeJourney() }.buttonStyle(SoftButtonStyle())
             Button("Reset all data", role: .destructive) { confirmingWipe = true }.buttonStyle(SoftButtonStyle())
-            if let message { Text(message).font(.footnote).foregroundStyle(Color.secondaryText) }
+            if let message { Text(message).font(.footnote).foregroundStyle(theme.secondary) }
         }
         .cardStyle()
         .onAppear { updateScenePreview() }

@@ -6,6 +6,7 @@ struct AvatarSexSwitchRequest: Identifiable {
 }
 
 struct AvatarSwitchSheet: View {
+    @Environment(\.appTheme) private var theme
     let current: AvatarConfig
     let target: AvatarSex
     var onSwitch: () -> Void
@@ -21,17 +22,17 @@ struct AvatarSwitchSheet: View {
                 AvatarView(config: current)
                     .frame(width: 88, height: 140)
                 Image(systemName: "arrow.right")
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 AvatarView(config: current.switched(to: target))
                     .frame(width: 88, height: 140)
             }
 
             Text("Switch to \(targetName)?")
                 .font(.serifTitle(.title2))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             Text("Your character goes back to the \(target.rawValue) starting look. Your skin tone stays the same.")
                 .font(.body)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
 
             Button("Switch to \(targetName)") { onSwitch(); dismiss() }

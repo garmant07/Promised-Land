@@ -87,13 +87,14 @@ private struct TranslationPickerRow: View {
 }
 
 struct BibleTranslationNoticesView: View {
+    @Environment(\.appTheme) private var theme
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Bible translations").font(.headline)
             ForEach(TranslationCatalog.online) { translation in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(translation.name).font(.subheadline.bold())
-                    Text(translation.chapterNotice).font(.footnote).foregroundStyle(Color.secondaryText)
+                    Text(translation.chapterNotice).font(.footnote).foregroundStyle(theme.secondary)
                     if translation == .esv { Link("ESV · esv.org", destination: URL(string: "https://www.esv.org")!) }
                 }
             }

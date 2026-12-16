@@ -2450,3 +2450,28 @@ None from the current list. Stage 35 checkpoint C removed the temporary review h
 full-Bible preview, reflection/offline/replay fixtures, old paged reader and their dedicated tests.
 The shared scheme already has Run = Debug, Archive = Release, and no enabled launch arguments.
 The permanent DEBUG tools above remain compiled out of Release.
+
+## Stage 37 — Checkpoint B (15 Dec 2026, uncommitted)
+
+- Branch `stage-37-app-themes`; Checkpoint A approved and committed by Rome. B was started by one agent and
+  finished by another; the work is uncommitted. `Design/Journeys/THEME_INVENTORY.md` lists the screens
+  (line numbers are the Checkpoint A baseline) and ends with the B result and the fixed-look list.
+- **What B did.** Settings, onboarding and avatar creator, Library, journals, journeys, place cards and
+  interiors, quizzes and reflections, friends and groups, shared button/card styles (`Theme.swift`
+  now falls back to `appTheme`: filled buttons use `theme.text` / `theme.onText`), and the other
+  sheets moved to the resolved theme using the brief's mapping. `ThemedScreen` sets page, tint,
+  toolbar and colour scheme for sheets. The inventory missed `ReadingViews.swift` (book rows, close
+  button, own-Bible page) and a few fallbacks (`HoldToFinishButton`, `ReadingQuestionView`,
+  `QuizView`); these were found with the final search and converted.
+- **Left on purpose** (listed at the end of the inventory for Rome): the share *images*
+  (`ShareCardView`, verse share card styles), the Collect All button/toast on the island, island
+  drawing, the full-screen dark celebrations (`BookDoneView`, `RereadEndView`), per-theme brown hex
+  pages in `ReaderTheme`, book-spine ink in the Library, the first-journey scrim.
+- **Checks.** Build passed. Full suite: 569 tests, 568 passed, 1 failed, the known
+  `QuestionCitationTests.entireCorpus`. Simulator (iPhone 17, iOS 27.2, Debug) with `-reader.theme`
+  launch arguments: Clay and Night Profile and Night Settings, Cream Library, all themed correctly.
+  Only that sample was looked at. The full screen-by-screen pass, SE, iPad, large text and
+  Reduce Transparency belong to Checkpoint C.
+- **Checkpoint C scope addition (Rome):** fix avatar creator labels that clip or wrap at the largest
+  text size. Verify on SE-size iPhone and iPad alongside the theme, contrast and Dynamic Type pass.
+

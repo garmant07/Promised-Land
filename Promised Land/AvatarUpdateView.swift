@@ -42,6 +42,7 @@ struct AvatarEditingFlowView: View {
 }
 
 struct AvatarUpdateView: View {
+    @Environment(\.appTheme) private var theme
     let config: AvatarConfig
     var onPick: (AvatarSex) -> Void
 
@@ -49,17 +50,17 @@ struct AvatarUpdateView: View {
         VStack(spacing: 18) {
             Text("New")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(Color.primaryBrown)
+                .foregroundStyle(theme.accent)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(Color.sand, in: Capsule())
+                .background(theme.chip, in: Capsule())
             Text("Characters just got an update")
                 .font(.serifTitle(.largeTitle))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
             Text("Is your character male or female? We'll keep your skin tone, colours and everything else that fits. Next you can check your look and tweak anything.")
                 .font(.body)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 12) {
@@ -69,7 +70,7 @@ struct AvatarUpdateView: View {
 
             Text("Your island, journals and reading progress aren't affected.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
             Spacer()
         }
@@ -80,6 +81,7 @@ struct AvatarUpdateView: View {
 }
 
 private struct AvatarUpdateCard: View {
+    @Environment(\.appTheme) private var theme
     let sex: AvatarSex
     let config: AvatarConfig
     var action: () -> Void
@@ -92,10 +94,10 @@ private struct AvatarUpdateCard: View {
                     .frame(height: 190)
                 Text(sex.rawValue.capitalized)
                     .font(.headline)
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
             }
             .padding(12)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)

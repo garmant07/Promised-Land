@@ -76,6 +76,7 @@ enum DeepDiveData {
 
 /// The deep dive for one verse.
 struct DeepDiveSheet: View {
+    @Environment(\.appTheme) private var theme
     let dive: DeepDive
     let verseText: String
     @Environment(\.dismiss) private var dismiss
@@ -87,12 +88,12 @@ struct DeepDiveSheet: View {
                     HStack(spacing: 8) {
                         Text(dive.reference)
                             .font(.serifTitle(.title2))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                         DraftBadge(item: dive)
                     }
                     Text("\u{201C}\(verseText)\u{201D}")
                         .font(.system(.body, design: .serif).italic())
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                     if verseText.hasSuffix("(ESV)") {
                         Link("ESV · esv.org", destination: URL(string: "https://www.esv.org")!)
                     }
@@ -107,7 +108,7 @@ struct DeepDiveSheet: View {
                     }
                     Text("Source: \(dive.source)")
                         .font(.caption)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
                 .padding(16)
             }
@@ -116,7 +117,7 @@ struct DeepDiveSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
         }
@@ -124,8 +125,8 @@ struct DeepDiveSheet: View {
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
-            content().foregroundStyle(Color.bodyText)
+            Text(title).font(.serifTitle(.title3)).foregroundStyle(theme.text)
+            content().foregroundStyle(theme.text)
         }
         .cardStyle()
     }
@@ -135,10 +136,10 @@ struct DeepDiveSheet: View {
             ForEach(items, id: \.self) { item in
                 Text(item)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
-                    .background(Color.sand, in: Capsule())
+                    .background(theme.chip, in: Capsule())
             }
         }
     }

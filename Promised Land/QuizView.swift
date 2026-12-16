@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct QuizView: View {
+    @Environment(\.appTheme) private var theme
     let landmark: Landmark
     let learning: BookLearning
 
@@ -38,12 +39,12 @@ struct QuizView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { dismiss() }
                         .frame(minHeight: 44)
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
                 if let closeReading {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Leave reading", systemImage: "xmark") { closeReading() }
-                            .tint(Color.primaryBrown)
+                            .tint(theme.accent)
                     }
                 }
             }
@@ -54,12 +55,12 @@ struct QuizView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Question \(index + 1) of \(questions.count)")
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             ProgressView(value: Double(index), total: Double(questions.count))
                 .tint(Color.olive)
             Text(q.prompt)
                 .font(.serifTitle(.title2))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(q.options.indices, id: \.self) { i in
@@ -79,7 +80,7 @@ struct QuizView: View {
                         }
                     }
                     .font(.body.weight(.medium))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .padding(.horizontal, 16)
                     .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
                     .background(background(for: i, in: q),
@@ -115,10 +116,10 @@ struct QuizView: View {
     }
 
     private func background(for i: Int, in q: QuizQuestion) -> Color {
-        guard let selected else { return .card }
+        guard let selected else { return theme.card }
         if i == q.answerIndex { return Color.olive.opacity(0.45) }
         if i == selected { return Color.terracotta.opacity(0.45) }
-        return .card
+        return theme.card
     }
 
     private var passed: Bool { correct >= learning.passMark }
@@ -133,17 +134,17 @@ struct QuizView: View {
             LandmarkArtView(landmark: landmark, stage: .foundations, level: passed ? .growing : .base, size: 180)
             Text(passed ? "\(landmark.name) is growing!" : "Nearly there")
                 .font(.serifTitle(.title))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
             Text("You answered \(correct) of \(questions.count) correctly.")
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             if passed {
                 Button("Back to my world") { dismiss() }
                     .buttonStyle(PrimaryButtonStyle())
             } else {
                 Text("You need \(learning.passMark) correct to pass. Have another look at \(bookName) and try again.")
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 Button("Try again") {
                     withAnimation {
                         index = 0; selected = nil; correct = 0; finished = false

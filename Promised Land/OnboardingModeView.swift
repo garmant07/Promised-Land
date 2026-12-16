@@ -9,6 +9,7 @@ enum OnboardingModeChoice {
 }
 
 struct OnboardingModeView: View {
+    @Environment(\.appTheme) private var theme
     @Binding var isStrict: Bool
     var onNext: () -> Void
 
@@ -18,12 +19,12 @@ struct OnboardingModeView: View {
 
             Text("How do you want to read?")
                 .font(.serifTitle(.largeTitle))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
 
             Text("You can change this anytime in Settings.")
                 .font(.body)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
 
             VStack(spacing: 12) {
@@ -55,23 +56,23 @@ struct OnboardingModeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(title)
                         .font(.headline)
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Text(detail)
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 4)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(selected ? Color.olive : Color.secondaryText)
+                    .foregroundStyle(selected ? theme.text : theme.secondary)
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(selected ? Color.olive : Color.primaryBrown.opacity(0.12), lineWidth: selected ? 2 : 1)
+                    .stroke(selected ? Color.olive : theme.accent.opacity(0.12), lineWidth: selected ? 2 : 1)
             }
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }

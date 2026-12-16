@@ -49,10 +49,10 @@ extension Font {
 // MARK: - Buttons
 
 struct PrimaryButtonStyle: ButtonStyle {
-    let background: Color
-    let foreground: Color
+    let background: Color?
+    let foreground: Color?
 
-    init(background: Color = .primaryBrown, foreground: Color = .onPrimary) {
+    init(background: Color? = nil, foreground: Color? = nil) {
         self.background = background
         self.foreground = foreground
     }
@@ -67,39 +67,41 @@ struct PrimaryButtonStyle: ButtonStyle {
 }
 
 struct PrimaryButtonAppearance: ViewModifier {
-    let background: Color
-    let foreground: Color
+    @Environment(\.appTheme) private var theme
+    let background: Color?
+    let foreground: Color?
 
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
         content
             .font(.headline)
-            .foregroundStyle(foreground)
+            .foregroundStyle(foreground ?? theme.onText)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 16)
-            .background(background.opacity(isEnabled ? 1 : 0.4),
+            .background((background ?? theme.text).opacity(isEnabled ? 1 : 0.4),
                         in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
 extension View {
     func primaryButtonAppearance(
-        background: Color = .primaryBrown,
-        foreground: Color = .onPrimary
+        background: Color? = nil,
+        foreground: Color? = nil
     ) -> some View {
         modifier(PrimaryButtonAppearance(background: background, foreground: foreground))
     }
 }
 
 struct SoftButtonStyle: ButtonStyle {
+    @Environment(\.appTheme) private var theme
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(Color.primaryBrown)
+            .foregroundStyle(theme.accent)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 16)
-            .background(Color.sand, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(theme.chip, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
             .hoverEffect(.highlight)
@@ -109,11 +111,12 @@ struct SoftButtonStyle: ButtonStyle {
 // MARK: - Card
 
 struct CardBackground: ViewModifier {
+    @Environment(\.appTheme) private var theme
     func body(content: Content) -> some View {
         content
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .background(theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }
 
@@ -129,19 +132,25 @@ extension View {
         #endif
     }
 
-    /// Cream page background and matching navigation bar.
+    /// Page, system controls and navigation share the resolved app theme.
     func themedScreen() -> some View {
-        #if os(iOS)
-        self
-            .background(Color.cream.ignoresSafeArea())
-            .toolbarBackground(Color.cream, for: .navigationBar)
+        modifier(ThemedScreen())
+    }
+}
+
+private struct ThemedScreen: ViewModifier {
+    @Environment(\.appTheme) private var theme
+
+    func body(content: Content) -> some View {
+        content
+            .foregroundStyle(theme.text)
+            .tint(theme.accent)
+            .scrollContentBackground(.hidden)
+            .background(theme.page.ignoresSafeArea())
+            .toolbarBackground(theme.page, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            // These screens are always cream, so their bar text and any default-coloured text or controls
-            // (toggle labels, list rows) stay dark even when Clay or Night makes the app's colour scheme dark.
-            .toolbarColorScheme(.light, for: .navigationBar)
-            .environment(\.colorScheme, .light)
-        #else
-        self.background(Color.cream.ignoresSafeArea())
-        #endif
+            .toolbarColorScheme(theme.colorScheme, for: .navigationBar)
+            .environment(\.colorScheme, theme.colorScheme)
+            .preferredColorScheme(theme.colorScheme)
     }
 }

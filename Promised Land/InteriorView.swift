@@ -5,6 +5,7 @@ import SwiftData
 /// entries, and the characters who belong there. Opened by tapping a building on the island
 /// (your character walks to the door first).
 struct InteriorView: View {
+    @Environment(\.appTheme) private var theme
     let bookID: String
     var onClose: () -> Void
 
@@ -61,11 +62,11 @@ struct InteriorView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { share() } label: { Label("Share", systemImage: "square.and.arrow.up") }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { onClose() } label: { Label("Back to the island", systemImage: "chevron.backward") }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
             }
             .navigationDestination(for: JournalOpen.self) { open in
@@ -88,7 +89,7 @@ struct InteriorView: View {
                             }
                         }
                         .toolbar {
-                            ToolbarItem(placement: .confirmationAction) { Button("Done") { learningScreen = nil }.tint(Color.primaryBrown) }
+                            ToolbarItem(placement: .confirmationAction) { Button("Done") { learningScreen = nil }.tint(theme.accent) }
                         }
                     }
                 }
@@ -111,16 +112,16 @@ struct InteriorView: View {
                 Text(region.uppercased())
                     .font(.caption.weight(.bold))
                     .tracking(1.2)
-                    .foregroundStyle(Color.terracotta)
+                    .foregroundStyle(theme.text)
             }
             Text(landmark?.name ?? book?.name ?? bookID)
                 .font(.serifTitle(.largeTitle))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
             if let book {
                 Text(statusText(book))
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .multilineTextAlignment(.center)
             }
         }
@@ -141,7 +142,7 @@ struct InteriorView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("The chapters that built it")
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             if let book {
                 let counts = counts // once, not per chapter
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 8)], spacing: 8) {
@@ -153,9 +154,9 @@ struct InteriorView: View {
                                 Text(n == 0 ? "Read" : n == 1 ? "read" : "×\(n)")
                                     .font(.caption2.weight(.semibold))
                             }
-                            .foregroundStyle(n > 0 ? Color.primaryBrown : Color.secondaryText)
+                            .foregroundStyle(n > 0 ? theme.accent : theme.secondary)
                             .frame(maxWidth: .infinity, minHeight: 52)
-                            .background(n > 0 ? Color.wheat.opacity(0.45) : Color.card,
+                            .background(n > 0 ? theme.chip : theme.card,
                                         in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -164,7 +165,7 @@ struct InteriorView: View {
                 }
                 Text("Every chapter adds something to this Place; rereads make it richer. Tap a chapter to read it.")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
         }
         .cardStyle()
@@ -176,7 +177,7 @@ struct InteriorView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Quiz and verse")
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             if let learning = LearningData.forBook(bookID) {
                 let latest = quizzes.max { $0.date < $1.date }
                 statusRow(icon: "flag.fill",
@@ -191,7 +192,7 @@ struct InteriorView: View {
             } else {
                 Text("No quiz or verse for this book yet.")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
         }
         .cardStyle()
@@ -200,17 +201,17 @@ struct InteriorView: View {
     private func statusRow(icon: String, title: String, detail: String?, action: String, perform: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .foregroundStyle(Color.terracotta)
+                .foregroundStyle(theme.text)
                 .frame(width: 32, height: 32)
-                .background(Color.sand, in: Circle())
+                .background(theme.chip, in: Circle())
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.bodyText)
-                if let detail { Text(detail).font(.footnote).foregroundStyle(Color.secondaryText) }
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(theme.text)
+                if let detail { Text(detail).font(.footnote).foregroundStyle(theme.secondary) }
             }
             Spacer(minLength: 8)
             Button(action, action: perform)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.primaryBrown)
+                .foregroundStyle(theme.accent)
                 .frame(minHeight: 44)
         }
     }

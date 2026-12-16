@@ -603,7 +603,7 @@ struct HomeView: View {
                     JourneyMapView(journey: journey)
                         .readingDestinations()
                         .toolbar {
-                            ToolbarItem(placement: .confirmationAction) { Button("Done") { activeSheet = nil }.tint(Color.primaryBrown) }
+                            ToolbarItem(placement: .confirmationAction) { Button("Done") { activeSheet = nil }.tint(theme.accent) }
                         }
                 }
                 .environment(\.closeReading, CloseReadingAction(action: { activeSheet = nil }))
@@ -820,10 +820,10 @@ struct HomeView: View {
             Text(editSelected == nil ? "Drag a Place or an extra to move it."
                  : blocked ? "That spot overlaps something, or isn't on land." : "Green means it fits. Tap Done when finished.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .padding(12)
-        .background(Color.cream.opacity(0.96), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(theme.page.opacity(0.96), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .padding(.horizontal, 12)
         .padding(.top, 6)
     }
@@ -1015,7 +1015,7 @@ struct HomeView: View {
     private var extrasTray: some View {
         let left = extrasLeft
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Extras").font(.caption.weight(.bold)).foregroundStyle(Color.secondaryText).textCase(.uppercase)
+            Text("Extras").font(.caption.weight(.bold)).foregroundStyle(theme.secondary).textCase(.uppercase)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(ExtraKind.allCases, id: \.self) { kind in
@@ -1025,9 +1025,9 @@ struct HomeView: View {
                                 Image(systemName: kind.symbol).font(.title3)
                                 Text("\(kind.name) ×\(n)").font(.caption2.weight(.semibold))
                             }
-                            .foregroundStyle(Color.primaryBrown.opacity(n > 0 ? 1 : 0.4))
+                            .foregroundStyle(theme.accent.opacity(n > 0 ? 1 : 0.4))
                             .frame(width: 76, height: 56)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
                         .buttonStyle(.plain)
                         .disabled(n == 0)
@@ -1037,11 +1037,11 @@ struct HomeView: View {
             }
             if left.values.allSatisfy({ $0 <= 0 }) {
                 Text("Keep a reading streak to earn paths, fences, benches, trees and lamps.")
-                    .font(.caption).foregroundStyle(Color.secondaryText)
+                    .font(.caption).foregroundStyle(theme.secondary)
             }
         }
         .padding(12)
-        .background(Color.cream.opacity(0.96), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(theme.page.opacity(0.96), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .padding(.horizontal, 12)
         .padding(.bottom, 10)
     }
@@ -1056,16 +1056,17 @@ struct InteriorRef: Identifiable, Equatable {
 
 /// Compact buttons for the edit-mode bar.
 private struct EditChipStyle: ButtonStyle {
+    @Environment(\.appTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .fixedSize()
-            .foregroundStyle(Color.primaryBrown.opacity(isEnabled ? 1 : 0.4))
+            .foregroundStyle(theme.accent.opacity(isEnabled ? 1 : 0.4))
             .padding(.horizontal, 14)
             .frame(minHeight: 44)
-            .background(Color.card.opacity(configuration.isPressed ? 0.7 : 1), in: Capsule())
+            .background(theme.card.opacity(configuration.isPressed ? 0.7 : 1), in: Capsule())
             .hoverEffect(.highlight)
     }
 }
@@ -1174,6 +1175,7 @@ struct ReadingSuggestion {
 }
 
 struct ReadingSuggestionCard: View {
+    @Environment(\.appTheme) private var theme
     let suggestion: ReadingSuggestion
     @Environment(\.bibleService) private var bible
 
@@ -1182,13 +1184,13 @@ struct ReadingSuggestionCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(suggestion.kind == .continuing ? "Continue reading" : "A place to begin")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.terracotta)
+                    .foregroundStyle(theme.text)
                 Text("\(suggestion.book.name) \(suggestion.chapter)")
                     .font(.serifTitle(.title3))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Text(suggestion.preview(using: bible))
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                 HStack(spacing: 8) {
@@ -1196,17 +1198,17 @@ struct ReadingSuggestionCard: View {
                         .tint(Color.olive)
                     Text("\(suggestion.read)/\(suggestion.book.chapterCount)")
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
                 .padding(.top, 2)
             }
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.secondaryText.opacity(0.6))
+                .foregroundStyle(theme.secondary.opacity(0.6))
         }
         .padding(16)
         .frame(maxWidth: 360)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens this chapter")
@@ -1220,6 +1222,7 @@ struct ReadingSuggestionCard: View {
 
 /// The caption under the "see it built" moment: what the chapter built, and how far the Place is.
 struct RevealCaption: View {
+    @Environment(\.appTheme) private var theme
     let step: RevealStep
 
     var body: some View {
@@ -1227,29 +1230,29 @@ struct RevealCaption: View {
             if step.kind == .found || step.kind == .complete || step.kind == .library {
                 Text(step.kind == .found ? "A new Place is founded" : step.kind == .library ? "The Library grows" : "Complete!")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.terracotta)
+                    .foregroundStyle(theme.text)
                     .textCase(.uppercase)
             }
             Text(step.caption)
                 .font(.serifTitle(.headline))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) {
                 ProgressView(value: step.progress).tint(Color.olive)
                 Text(step.progressLabel)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .lineLimit(1)
                     .layoutPriority(1)
             }
             Text("Tap anywhere to skip")
                 .font(.caption2)
-                .foregroundStyle(Color.secondaryText.opacity(0.7))
+                .foregroundStyle(theme.secondary.opacity(0.7))
         }
         .padding(16)
         .frame(maxWidth: 420, alignment: .leading)
-        .background(Color.cream.opacity(0.97), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: Color.primaryBrown.opacity(0.16), radius: 12, y: 4)
+        .background(theme.page.opacity(0.97), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: theme.accent.opacity(0.16), radius: 12, y: 4)
         .accessibilityElement(children: .combine)
     }
 }

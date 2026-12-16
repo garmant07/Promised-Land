@@ -35,13 +35,14 @@ enum ContentGate {
 
 /// Small badge shown next to unreviewed content in Debug builds.
 struct DraftBadge: View {
+    @Environment(\.appTheme) private var theme
     let item: any ReviewableContent
 
     var body: some View {
         if !item.reviewed {
             Text("Draft")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.onPrimary)
+                .foregroundStyle(ReaderTheme.cream.text)
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
                 .background(Color.terracotta, in: Capsule())

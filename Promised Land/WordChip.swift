@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WordChip: View {
+    @Environment(\.appTheme) private var theme
     let word: String
     var isVisible = true
     var action: () -> Void = {}
@@ -8,14 +9,14 @@ struct WordChip: View {
     var body: some View {
         Text(word)
             .font(.body.weight(.semibold))
-            .foregroundStyle(Color.bodyText)
+            .foregroundStyle(theme.text)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .frame(minHeight: 44)
-            .background(Color.card, in: Capsule())
+            .background(theme.card, in: Capsule())
             .overlay {
                 Capsule()
-                    .stroke(Color.bodyText.opacity(0.22), lineWidth: 1)
+                    .stroke(theme.line, lineWidth: 1)
             }
             .contentShape(Capsule())
             .onTapGesture(perform: action)
@@ -33,5 +34,5 @@ struct WordChip: View {
         WordChip(word: "named")
     }
     .padding()
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

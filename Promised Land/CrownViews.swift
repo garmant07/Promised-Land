@@ -3,6 +3,7 @@ import SwiftData
 
 /// Your crowns: one for each full reread of a book.
 struct CrownsView: View {
+    @Environment(\.appTheme) private var theme
     @ProgressQuery private var progress: GameProgress
     @Environment(\.dismiss) private var dismiss
 
@@ -15,13 +16,13 @@ struct CrownsView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("\(progress.totalCrownsAvailable) \(progress.totalCrownsAvailable == 1 ? "crown" : "crowns")")
                             .font(.system(size: 40, weight: .semibold, design: .serif))
-                            .foregroundStyle(Color.primaryBrown)
+                            .foregroundStyle(theme.accent)
                         Text("Each time you read a whole book again, you earn a crown for it.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         if progress.cycle > 0 {
                             Text("You've cast your crowns \(progress.cycle) \(progress.cycle == 1 ? "time" : "times"). This is cycle \(progress.cycle + 1).")
                                 .font(.subheadline)
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
                     }
                     .cardStyle()
@@ -29,7 +30,7 @@ struct CrownsView: View {
                     let earned = BibleCatalog.books.filter { progress.crownsAvailable($0.id) > 0 }
                     if earned.isEmpty {
                         Text("No crowns yet. Finish reading a book, then read it all again.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                             .cardStyle()
                     } else {
                         LazyVGrid(columns: columns, spacing: 12) {
@@ -41,15 +42,15 @@ struct CrownsView: View {
                                         .shadow(color: Color.wheat.opacity(0.6), radius: 6)
                                     Text(book.name)
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(Color.bodyText)
+                                        .foregroundStyle(theme.text)
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.7)
                                     Text("× \(progress.crownsAvailable(book.id))")
                                         .font(.caption.monospacedDigit())
-                                        .foregroundStyle(Color.secondaryText)
+                                        .foregroundStyle(theme.secondary)
                                 }
                                 .frame(maxWidth: .infinity, minHeight: 104)
-                                .background(Color.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                                 .accessibilityElement(children: .combine)
                             }
                         }
@@ -62,7 +63,7 @@ struct CrownsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
         }
@@ -71,6 +72,7 @@ struct CrownsView: View {
 
 /// The throne room at the New Jerusalem: cast your crowns, and a new cycle begins.
 struct ThroneRoomView: View {
+    @Environment(\.appTheme) private var theme
     @ProgressQuery private var progress: GameProgress
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -107,12 +109,12 @@ struct ThroneRoomView: View {
                         VStack(spacing: 8) {
                             Text("\u{201C}\(CrownData.castingVerse.text)\u{201D}")
                                 .font(.system(.body, design: .serif).italic())
-                                .foregroundStyle(Color.bodyText)
+                                .foregroundStyle(theme.text)
                                 .multilineTextAlignment(.center)
                             HStack(spacing: 6) {
                                 Text(CrownData.castingVerse.reference)
                                     .font(.subheadline)
-                                    .foregroundStyle(Color.secondaryText)
+                                    .foregroundStyle(theme.secondary)
                                 DraftBadge(item: CrownData.castingVerse)
                             }
                         }
@@ -121,13 +123,13 @@ struct ThroneRoomView: View {
                     if done {
                         Text("Your crowns are laid down. A new cycle begins, and everything you've built remains.")
                             .font(.headline)
-                            .foregroundStyle(Color.olive)
+                            .foregroundStyle(theme.text)
                             .multilineTextAlignment(.center)
                         Button("Done") { dismiss() }.buttonStyle(PrimaryButtonStyle())
                     } else if canCast {
                         Text("You've read the whole Bible. You have \(available) \(available == 1 ? "crown" : "crowns") to lay before the throne.")
                             .multilineTextAlignment(.center)
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         Button("Cast your crowns") { cast() }
                             .buttonStyle(PrimaryButtonStyle())
                             .disabled(casting)
@@ -136,7 +138,7 @@ struct ThroneRoomView: View {
                              ? "Read a book through again to earn a crown to lay here."
                              : "Read the whole Bible again to return here and cast the crowns you've earned. You have \(available) so far.")
                             .multilineTextAlignment(.center)
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
                 }
                 .padding(20)
@@ -147,7 +149,7 @@ struct ThroneRoomView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Close") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Close") { dismiss() }.tint(theme.accent)
                 }
             }
         }

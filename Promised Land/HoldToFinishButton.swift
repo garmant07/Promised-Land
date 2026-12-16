@@ -46,6 +46,7 @@ struct HoldToFinishButton: View {
 
     let canFinish: Bool
     var readerTheme: ReaderTheme? = nil
+    @Environment(\.appTheme) private var appTheme
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -73,8 +74,8 @@ struct HoldToFinishButton: View {
         Text("Hold to finish")
             .font(ReaderFonts.ui(17, weight: .black))
             .frame(maxWidth: .infinity, minHeight: 60)
-            .foregroundStyle(readerTheme?.text ?? .bodyText)
-            .background(readerTheme?.page ?? .cream, in: Capsule())
+            .foregroundStyle((readerTheme ?? appTheme).text)
+            .background((readerTheme ?? appTheme).page, in: Capsule())
         .overlay {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
@@ -220,6 +221,7 @@ struct HoldToFinishButton: View {
 
 /// The brown chapter-complete moment shown over the reader before the question sheet opens.
 struct ChapterReadCover: View {
+    @Environment(\.appTheme) private var theme
     let bookName: String
     let chapter: Int
     let center: CGPoint
@@ -237,7 +239,7 @@ struct ChapterReadCover: View {
             ZStack {
                 if startsWithFlood && !reduceMotion {
                     Circle()
-                        .fill(Color.primaryBrown)
+                        .fill(theme.accent)
                         .frame(
                             width: max(1, hypot(proxy.size.width, proxy.size.height)) * 2,
                             height: max(1, hypot(proxy.size.width, proxy.size.height)) * 2
@@ -245,7 +247,7 @@ struct ChapterReadCover: View {
                         .scaleEffect(circleScale)
                         .position(center)
                 } else {
-                    Color.primaryBrown
+                    theme.accent
                 }
 
                 VStack(spacing: 12) {
@@ -255,7 +257,7 @@ struct ChapterReadCover: View {
                         .font(.serifTitle(.title2))
                         .multilineTextAlignment(.center)
                 }
-                .foregroundStyle(Color.cream)
+                .foregroundStyle(theme.page)
                 .opacity(isFull ? 1 : 0)
                 .padding(24)
             }
