@@ -9,6 +9,7 @@ enum JournalPopupGraphicKind {
 }
 
 struct JournalPopupHeader: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     let hint: String
     let graphic: JournalPopupGraphicKind
@@ -17,16 +18,16 @@ struct JournalPopupHeader: View {
         HStack(alignment: .center, spacing: 12) {
             JournalPopupGraphic(kind: graphic)
                 .frame(width: 44, height: 44)
-                .background(Color.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(theme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.serifTitle(.title2))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .lineLimit(1)
                 Text(hint)
                     .font(.caption)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .lineLimit(1)
             }
 
@@ -70,6 +71,7 @@ struct JournalPopupGraphic: View {
 }
 
 struct JournalPopupShelfGraphic: View {
+    @Environment(\.appTheme) private var theme
     var body: some View {
         VStack(spacing: 2) {
             HStack(alignment: .bottom, spacing: 2) {
@@ -84,13 +86,14 @@ struct JournalPopupShelfGraphic: View {
                     .frame(width: 8, height: 25)
             }
             RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                .fill(Color.primaryBrown)
+                .fill(theme.accent)
                 .frame(width: 29, height: 4)
         }
     }
 }
 
 struct JournalPopupSpineGraphic: View {
+    @Environment(\.appTheme) private var theme
     let color: Color
 
     var body: some View {
@@ -99,7 +102,7 @@ struct JournalPopupSpineGraphic: View {
             .frame(width: 12, height: 29)
             .overlay(alignment: .bottom) {
                 RoundedRectangle(cornerRadius: 1, style: .continuous)
-                    .fill(Color.primaryBrown.opacity(0.75))
+                    .fill(theme.accent.opacity(0.75))
                     .frame(width: 7, height: 2)
                     .padding(.bottom, 3)
             }
@@ -107,16 +110,17 @@ struct JournalPopupSpineGraphic: View {
 }
 
 struct JournalPopupPageGraphic: View {
+    @Environment(\.appTheme) private var theme
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             RoundedRectangle(cornerRadius: 2, style: .continuous)
-                .fill(Color.cream)
+                .fill(theme.page)
                 .frame(width: 25, height: 30)
                 .overlay(alignment: .topLeading) {
                     VStack(alignment: .leading, spacing: 3) {
                         ForEach(0..<3, id: \.self) { _ in
                             RoundedRectangle(cornerRadius: 0.5, style: .continuous)
-                                .fill(Color.primaryBrown)
+                                .fill(theme.accent)
                                 .frame(width: 15, height: 1.5)
                         }
                     }
@@ -125,16 +129,17 @@ struct JournalPopupPageGraphic: View {
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .stroke(Color.primaryBrown.opacity(0.7), lineWidth: 1)
+                        .stroke(theme.line, lineWidth: 1)
                 }
         }
     }
 }
 
 struct JournalPopupBottomButton: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     let isDisabled: Bool
-    var color: Color = Color.primaryBrown
+    var color: Color? = nil
     var role: ButtonRole? = nil
     let action: () -> Void
 
@@ -142,9 +147,9 @@ struct JournalPopupBottomButton: View {
         Button(role: role, action: action) {
             Text(title)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Color.cream)
+                .foregroundStyle(theme.onText)
                 .frame(maxWidth: .infinity, minHeight: 50)
-                .background(color.opacity(isDisabled ? 0.45 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background((color ?? theme.text).opacity(isDisabled ? 0.45 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -166,5 +171,5 @@ struct JournalPopupBottomButton: View {
         }
     }
     .padding(24)
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

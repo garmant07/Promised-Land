@@ -3,10 +3,12 @@ import SwiftUI
 /// One tab of the avatar creator: rendered thumbnails for the part's options, and colour
 /// swatches beneath where the part has a colour.
 struct AvatarPartPicker: View {
+    @Environment(\.appTheme) private var theme
     let tab: AvatarCreatorView.Tab
     let sex: AvatarSex
     let config: AvatarConfig
     var onChange: (AvatarConfig) -> Void
+    @ScaledMetric(relativeTo: .caption2) private var labelWidth: CGFloat = 70
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -43,7 +45,7 @@ struct AvatarPartPicker: View {
     }
 
     private func label(_ text: String) -> some View {
-        Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(Color.secondaryText)
+        Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.secondary)
     }
 
     /// A row of the avatar drawn with each option.
@@ -63,15 +65,18 @@ struct AvatarPartPicker: View {
                                 .frame(width: 58, height: 92)
                             Text(option.rawValue.splitCamel)
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(Color.bodyText)
-                                .lineLimit(1)
+                                .foregroundStyle(theme.text)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.center)
                                 .minimumScaleFactor(0.7)
-                                .frame(width: 70)
+                                .fixedSize(horizontal: false, vertical: true)
+                                // Grows with the text size so labels are never cut off.
+                                .frame(width: labelWidth)
                         }
                         .padding(6)
-                        .background(selected ? Color.wheat.opacity(0.55) : Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(selected ? theme.chip : theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(selected ? Color.primaryBrown : .clear, lineWidth: 2))
+                            .strokeBorder(selected ? theme.accent : .clear, lineWidth: 2))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(option.rawValue.splitCamel)
@@ -98,7 +103,7 @@ struct AvatarPartPicker: View {
                                 .fill(option.color)
                                 .frame(width: 34, height: 34)
                                 .padding(5)
-                                .background(Circle().fill(selected ? Color.primaryBrown.opacity(0.85) : Color.card))
+                                .background(Circle().fill(selected ? theme.text.opacity(0.85) : theme.card))
                                 .frame(width: 44, height: 44)
                         }
                         .buttonStyle(.plain)
@@ -114,6 +119,7 @@ struct AvatarPartPicker: View {
 /// "Start from a character": the 12 character designs (and Jonah). Each is locked until that
 /// character's journey is complete.
 struct CharacterPresetPicker: View {
+    @Environment(\.appTheme) private var theme
     let sex: AvatarSex
     var onPick: (AvatarConfig) -> Void
     @ProgressQuery private var progress: GameProgress
@@ -133,16 +139,16 @@ struct CharacterPresetPicker: View {
                                     .saturation(open ? 1 : 0)
                                     .opacity(open ? 1 : 0.4)
                                     .overlay(alignment: .topTrailing) {
-                                        if !open { Image(systemName: "lock.fill").foregroundStyle(Color.secondaryText).padding(6) }
+                                        if !open { Image(systemName: "lock.fill").foregroundStyle(theme.secondary).padding(6) }
                                     }
-                                Text(PresetAccess.name(id)).font(.subheadline.weight(.semibold)).foregroundStyle(Color.bodyText)
+                                Text(PresetAccess.name(id)).font(.subheadline.weight(.semibold)).foregroundStyle(theme.text)
                                 Text(open ? "Use this look" : "Complete their journey")
                                     .font(.caption2)
-                                    .foregroundStyle(Color.secondaryText)
+                                    .foregroundStyle(theme.secondary)
                             }
                             .padding(10)
                             .frame(maxWidth: .infinity)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                         .buttonStyle(.plain)
                         .disabled(!open)
@@ -155,7 +161,7 @@ struct CharacterPresetPicker: View {
             .navigationTitle("Start from a character")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.tint(Color.primaryBrown) }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.tint(theme.accent) }
             }
         }
     }

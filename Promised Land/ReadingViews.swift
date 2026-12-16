@@ -75,6 +75,7 @@ extension EnvironmentValues {
 
 private struct CloseReadingButton: ViewModifier {
     @Environment(\.closeReading) private var closeReading
+    @Environment(\.appTheme) private var theme
 
     func body(content: Content) -> some View {
         content.toolbar {
@@ -83,7 +84,7 @@ private struct CloseReadingButton: ViewModifier {
                     Button { closeReading() } label: {
                         Image(systemName: "xmark")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.primaryBrown)
+                            .foregroundStyle(theme.accent)
                     }
                     .accessibilityLabel("Close reading")
                 }
@@ -106,6 +107,7 @@ struct BookRow: View {
     let landmark: Landmark
     let progress: GameProgress
     @Environment(\.bibleService) private var bible
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         let read = progress.chaptersRead(book.id)
@@ -116,32 +118,32 @@ struct BookRow: View {
                 HStack(spacing: 6) {
                     Text(book.name)
                         .font(.headline)
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     if !bible.isLive && book.hasSampleText {
                         Text("Sample text")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Color.primaryBrown)
+                            .foregroundStyle(theme.chipAccent)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(Color.sand, in: Capsule())
+                            .background(theme.chip, in: Capsule())
                     }
                 }
                 Text(landmark.name)
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.detail)
                 ProgressView(value: Double(read), total: Double(book.chapterCount))
                     .tint(Color.olive)
             }
             Text("\(read)/\(book.chapterCount)")
                 .font(.footnote.monospacedDigit())
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.detail)
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.secondaryText.opacity(0.6))
+                .foregroundStyle(theme.faded)
         }
         .padding(12)
         .frame(minHeight: 64)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
@@ -185,8 +187,7 @@ struct ChapterReaderView: View {
         }
     }
 
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 }
 
 private struct ChapterReaderContent: View {
@@ -257,9 +258,7 @@ private struct ChapterReaderContent: View {
         _bookReads = Query(filter: #Predicate<ChapterRead> { $0.bookID == id })
     }
 
-    @AppStorage(ReaderSettings.theme) private var readerThemeRaw = ReaderTheme.cream.rawValue
-    private var readerTheme: ReaderTheme { ReaderTheme(rawValue: readerThemeRaw) ?? .cream }
-    private var usesReaderPage: Bool { if case .ownBible = loader.state { false } else { true } }
+    @Environment(\.appTheme) private var readerTheme
 
     private var isRead: Bool { !reads.isEmpty }
     /// A read from before the reading gate, still waiting for its quick check.
@@ -337,13 +336,13 @@ private struct ChapterReaderContent: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Text("\(book.name) \(chapter)")
                             .font(.serifTitle(.largeTitle))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(readerTheme.text)
                         VStack(alignment: .leading, spacing: 10) {
                             Label("Read it in your own Bible", systemImage: "book.closed")
                                 .font(.headline)
-                                .foregroundStyle(Color.primaryBrown)
+                                .foregroundStyle(readerTheme.accent)
                             Text("This chapter's text isn't available on this device. Connect to the internet to load it, or read it in your own Bible. Then choose “I read this in my own Bible” and answer a quick question or reflection to build your island.")
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(readerTheme.detail)
                             #if DEBUG
                             if !bible.isLive {
                                 Label("DEBUG: no API.Bible key is set. Choose ASV for the complete built-in Bible, or add a key for API translations (see README).",
@@ -361,9 +360,8 @@ private struct ChapterReaderContent: View {
                 }
             }
         }
-        // The reader's page colour reaches every edge, safe areas included (the own-Bible page
-        // keeps the app's cream look).
-        .background((usesReaderPage ? readerTheme.page : Color.cream).ignoresSafeArea())
+        // The theme's page colour reaches every edge, safe areas included.
+        .background(readerTheme.page.ignoresSafeArea())
         .safeAreaInset(edge: .top, spacing: 8) {
             if ReaderFirstTips.showsJourney(tipsSeen: firstTipsSeen, isJourneyPsalm: isFirstJourneyPsalm1, guideVisible: readerGuideVisible) {
                 FirstJourneyBubble(
@@ -387,7 +385,7 @@ private struct ChapterReaderContent: View {
                 ReaderReferenceNote(note: referenceNote, theme: readerTheme)
             }
         }
-        .toolbarBackground(usesReaderPage ? readerTheme.page : Color.cream, for: .navigationBar)
+        .toolbarBackground(readerTheme.page, for: .navigationBar)
         .overlayPreferenceValue(HoldToFinishButtonBoundsKey.self) { anchor in
             GeometryReader { proxy in
                 ChapterReadCover(

@@ -8,6 +8,7 @@ enum JournalActionMenuAction {
 }
 
 struct JournalActionMenu: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     let journalColor: Color?
     let actions: [JournalActionMenuAction]
@@ -24,7 +25,7 @@ struct JournalActionMenu: View {
         VStack(spacing: 0) {
             Text(title)
                 .font(.system(.subheadline, design: .serif).weight(.semibold))
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -46,18 +47,19 @@ struct JournalActionMenu: View {
             }
         }
         .frame(width: 230)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.secondaryText.opacity(0.2), lineWidth: 1)
+                .stroke(theme.line, lineWidth: 1)
         }
-        .shadow(color: Color.primaryBrown.opacity(0.16), radius: 8, y: 3)
+        .shadow(color: theme.accent.opacity(0.16), radius: 8, y: 3)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
     }
 }
 
 struct JournalActionMenuRow: View {
+    @Environment(\.appTheme) private var theme
     let action: JournalActionMenuAction
     let journalColor: Color?
     let onTap: () -> Void
@@ -80,12 +82,12 @@ struct JournalActionMenuRow: View {
             HStack(alignment: .center, spacing: 10) {
                 JournalActionMenuGraphic(action: action, journalColor: journalColor)
                     .frame(width: 28, height: 28)
-                    .background(Color.cream, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .background(theme.page, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                     .accessibilityHidden(true)
 
                 Text(label)
                     .font(.body)
-                    .foregroundStyle(action == .deleteShelf ? Color.terracotta : Color.bodyText)
+                    .foregroundStyle(action == .deleteShelf ? Color.terracotta : theme.text)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -100,13 +102,15 @@ struct JournalActionMenuRow: View {
 }
 
 struct JournalActionMenuRowButtonStyle: ButtonStyle {
+    @Environment(\.appTheme) private var theme
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .background(configuration.isPressed ? Color.primaryBrown.opacity(0.1) : Color.clear)
+            .background(configuration.isPressed ? theme.text.opacity(0.1) : Color.clear)
     }
 }
 
 struct JournalActionMenuGraphic: View {
+    @Environment(\.appTheme) private var theme
     let action: JournalActionMenuAction
     let journalColor: Color?
 
@@ -115,7 +119,7 @@ struct JournalActionMenuGraphic: View {
         case .rename:
             Image(systemName: "pencil")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.primaryBrown)
+                .foregroundStyle(theme.accent)
         case .colour:
             HStack(spacing: 2) {
                 Circle().fill(Color.lavender)
@@ -126,24 +130,25 @@ struct JournalActionMenuGraphic: View {
         case .moveToShelf:
             HStack(spacing: 3) {
                 RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                    .fill(journalColor ?? Color.primaryBrown)
+                    .fill(journalColor ?? theme.accent)
                     .frame(width: 6, height: 15)
                 Image(systemName: "arrow.right")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
             }
         case .deleteShelf:
             Image(systemName: "trash")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.terracotta)
+                .foregroundStyle(theme.text)
         }
     }
 }
 
 struct JournalActionMenuDivider: View {
+    @Environment(\.appTheme) private var theme
     var body: some View {
         Rectangle()
-            .fill(Color.secondaryText.opacity(0.2))
+            .fill(theme.secondary.opacity(0.2))
             .frame(height: 0.5)
             .accessibilityHidden(true)
     }
@@ -261,6 +266,7 @@ private struct JournalInteractionGestureModifier<G: Gesture>: ViewModifier {
 }
 
 struct JournalActionMenuOverlay: View {
+    @Environment(\.appTheme) private var theme
     let target: JournalActionMenuTarget
     let reduceMotion: Bool
     let onDismiss: () -> Void
@@ -279,7 +285,7 @@ struct JournalActionMenuOverlay: View {
             let x = min(max(target.anchor.midX, 12 + 115), proxy.size.width - 12 - 115)
 
             ZStack {
-                Color.cream.opacity(0.45)
+                theme.page.opacity(0.45)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture(perform: onDismiss)
@@ -320,5 +326,5 @@ struct JournalActionMenuOverlay: View {
     }
     .padding(24)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

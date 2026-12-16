@@ -4,6 +4,7 @@ import SwiftData
 /// The Object Insight Card: what a tapped object is, what built it, and what you can do next.
 /// Sections only appear when they have something to show or an action to offer.
 struct ObjectInsightCard: View {
+    @Environment(\.appTheme) private var theme
     let subject: InsightSubject
 
     @Query private var reads: [ChapterRead]
@@ -62,7 +63,7 @@ struct ObjectInsightCard: View {
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
             .fullScreenReading(item: $readingChapter)
@@ -86,16 +87,16 @@ struct ObjectInsightCard: View {
             HStack(spacing: 8) {
                 Text(subject.title)
                     .font(.serifTitle(.title2))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
             }
             if !subject.region.isEmpty {
                 Label(subject.region, systemImage: "mappin.and.ellipse")
                     .font(.subheadline)
-                    .foregroundStyle(Color.terracotta)
+                    .foregroundStyle(theme.text)
             }
             Text(subject.description)
                 .font(.system(.body, design: .serif).italic())
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -104,7 +105,7 @@ struct ObjectInsightCard: View {
         section("What built it") {
             Text("Built by reading \(subject.chapterLabel)")
                 .font(.headline)
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             HStack(spacing: 10) {
                 stat("\(insight.totalReads)", insight.totalReads == 1 ? "read" : "reads")
                 stat("\(insight.readsThisYear)", "this year")
@@ -118,14 +119,14 @@ struct ObjectInsightCard: View {
                     if last != first { Text("Last read \(last.formatted(date: .abbreviated, time: .omitted))") }
                 }
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             }
             if let depth = insight.depth {
                 HStack(spacing: 8) {
                     DepthDots(depth: depth)
                     Text("Depth \(depth) of 5 · each reread adds to it")
                         .font(.footnote)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
             }
         }
@@ -136,14 +137,14 @@ struct ObjectInsightCard: View {
             if let result = insight.latestQuiz {
                 HStack {
                     Image(systemName: result.passed ? "checkmark.seal.fill" : "xmark.seal")
-                        .foregroundStyle(result.passed ? Color.olive : Color.terracotta)
+                        .foregroundStyle(theme.text)
                     Text(result.total.map { "\(result.score) of \($0) · \(result.passed ? "passed" : "not passed")" }
                          ?? "Score \(result.score) · \(result.passed ? "passed" : "not passed")")
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Spacer()
                     Text(result.date.formatted(date: .abbreviated, time: .omitted))
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
             }
             if learning != nil, !(insight.latestQuiz?.passed ?? false) {
@@ -160,11 +161,11 @@ struct ObjectInsightCard: View {
                 if let text = quote?.text ?? verse.text {
                     Text("\u{201C}\(text)\u{201D} (\(quote?.translation ?? "ASV"))")
                         .font(.system(.body, design: .serif).italic())
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                 }
                 Text("\(verse.reference) · \(verse.date.formatted(date: .abbreviated, time: .omitted))")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             } else {
                 Button("Memorise a verse") { memorising = true }
                     .buttonStyle(SoftButtonStyle())
@@ -180,16 +181,16 @@ struct ObjectInsightCard: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(entry.created.formatted(date: .abbreviated, time: .omitted))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.terracotta)
+                                .foregroundStyle(theme.text)
                             Text(entry.text.split(separator: "\n").first.map(String.init) ?? entry.text)
                                 .font(.subheadline)
-                                .foregroundStyle(Color.bodyText)
+                                .foregroundStyle(theme.text)
                                 .lineLimit(1)
                         }
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText.opacity(0.6))
+                            .foregroundStyle(theme.secondary.opacity(0.6))
                     }
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())
@@ -224,7 +225,7 @@ struct ObjectInsightCard: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             content()
         }
         .cardStyle()
@@ -232,11 +233,11 @@ struct ObjectInsightCard: View {
 
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.headline.monospacedDigit()).foregroundStyle(Color.bodyText)
-            Text(label).font(.caption).foregroundStyle(Color.secondaryText)
+            Text(value).font(.headline.monospacedDigit()).foregroundStyle(theme.text)
+            Text(label).font(.caption).foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 52)
-        .background(Color.sand.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(theme.chip.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 

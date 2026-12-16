@@ -3,6 +3,7 @@ import SwiftData
 
 /// The place sheet for a landmark: progress, plus Read / Take quiz / Memorise.
 struct PlaceDetailView: View {
+    @Environment(\.appTheme) private var theme
     let landmark: Landmark
 
     @ProgressQuery private var progress: GameProgress
@@ -23,11 +24,11 @@ struct PlaceDetailView: View {
                 VStack(spacing: 6) {
                     Text(landmark.name)
                         .font(.serifTitle(.largeTitle))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                         .multilineTextAlignment(.center)
                     Text("\(landmark.book?.name ?? "") · \(landmark.region?.name ?? "")")
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                         .multilineTextAlignment(.center)
                 }
 
@@ -40,13 +41,13 @@ struct PlaceDetailView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Living here")
                             .font(.serifTitle(.title3))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                         ForEach(landmark.characters) { character in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(character.name).font(.headline).foregroundStyle(Color.bodyText)
+                                Text(character.name).font(.headline).foregroundStyle(theme.text)
                                 Text("\u{201C}\(character.line)\u{201D}")
                                     .font(.system(.subheadline, design: .serif).italic())
-                                    .foregroundStyle(Color.secondaryText)
+                                    .foregroundStyle(theme.secondary)
                             }
                         }
                     }
@@ -76,16 +77,16 @@ struct PlaceDetailView: View {
                 Text("Built by reading \(book.name): \(reads) \(reads == 1 ? "read" : "reads") in all" +
                      (last.map { ", most recently \($0.formatted(.dateTime.month(.abbreviated).day()))." } ?? "."))
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             HStack {
                 Text(stage.title)
                     .font(.serifTitle(.title3))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Spacer()
                 Text("\(read) of \(book.chapterCount) chapters")
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             ProgressView(value: Double(read), total: Double(book.chapterCount))
                 .tint(Color.olive)
@@ -120,11 +121,11 @@ struct PlaceDetailView: View {
                 .disabled(!progress.hasPassedQuiz(book.id) || progress.hasMemorised(book.id))
                 Text(hint(book))
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             } else {
                 Label("Quiz and memory verse coming soon", systemImage: "hourglass")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .frame(minHeight: 44)
             }
         }
@@ -141,6 +142,7 @@ struct PlaceDetailView: View {
 
 /// Build stages followed by quiz / memorise levels.
 struct GrowthSteps: View {
+    @Environment(\.appTheme) private var theme
     let stage: BuildStage
     let level: GrowthLevel
 
@@ -157,12 +159,12 @@ struct GrowthSteps: View {
                 VStack(spacing: 5) {
                     Image(systemName: step.2)
                         .font(.footnote)
-                        .foregroundStyle(step.0 ? Color.onPrimary : Color.secondaryText.opacity(0.6))
+                        .foregroundStyle(step.0 ? theme.onText : theme.secondary.opacity(0.6))
                         .frame(width: 36, height: 36)
-                        .background(step.0 ? Color.olive : Color.sand, in: Circle())
+                        .background(step.0 ? theme.text : theme.chip, in: Circle())
                     Text(step.1)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(step.0 ? Color.bodyText : Color.secondaryText)
+                        .foregroundStyle(step.0 ? theme.text : theme.secondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 }
@@ -175,6 +177,7 @@ struct GrowthSteps: View {
 }
 
 struct LandmarkRow: View {
+    @Environment(\.appTheme) private var theme
     let landmark: Landmark
     let progress: GameProgress
 
@@ -186,19 +189,19 @@ struct LandmarkRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(landmark.name)
                     .font(.headline)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Text("\(landmark.book?.name ?? "") · \(stage.title)")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             Spacer(minLength: 8)
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.secondaryText.opacity(0.6))
+                .foregroundStyle(theme.secondary.opacity(0.6))
         }
         .padding(12)
         .frame(minHeight: 64)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }

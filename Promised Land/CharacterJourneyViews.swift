@@ -3,6 +3,7 @@ import SwiftData
 
 /// The Journeys sheet: every character journey as a card, shortest first.
 struct CharacterJourneysView: View {
+    @Environment(\.appTheme) private var theme
     @ProgressQuery private var progress: GameProgress
     @Environment(\.dismiss) private var dismiss
 
@@ -12,7 +13,7 @@ struct CharacterJourneysView: View {
                 LazyVStack(alignment: .leading, spacing: 12) {
                     Text("Follow one person's story through the Bible. Finish a journey to welcome them to your island.")
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                     ForEach(CharacterJourneys.all) { journey in
                         NavigationLink(value: JourneyLink(id: journey.id)) {
                             JourneyCardRow(journey: journey, progress: progress.journeyProgress(journey))
@@ -32,7 +33,7 @@ struct CharacterJourneysView: View {
             }
             .readingDestinations()
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Color.primaryBrown) }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(theme.accent) }
             }
         }
     }
@@ -43,6 +44,7 @@ struct JourneyLink: Hashable, Identifiable { let id: String }
 
 /// A journey card: portrait (locked until complete), name, rarity, progress and next stop.
 struct JourneyCardRow: View {
+    @Environment(\.appTheme) private var theme
     let journey: CharacterJourney
     let progress: JourneyProgress
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -56,42 +58,43 @@ struct JourneyCardRow: View {
                 .opacity(progress.isComplete ? 1 : 0.45)
                 .overlay(alignment: .bottomTrailing) {
                     if !progress.isComplete {
-                        Image(systemName: "lock.fill").font(.caption).foregroundStyle(Color.secondaryText)
-                            .padding(5).background(Color.cream, in: Circle())
+                        Image(systemName: "lock.fill").font(.caption).foregroundStyle(theme.secondary)
+                            .padding(5).background(theme.page, in: Circle())
                     }
                 }
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
-                    Text(journey.name).font(.headline).foregroundStyle(Color.bodyText)
+                    Text(journey.name).font(.headline).foregroundStyle(theme.text)
                     RarityBadge(rarity: journey.rarity)
                 }
-                Text(journey.subtitle).font(.footnote).foregroundStyle(Color.secondaryText)
+                Text(journey.subtitle).font(.footnote).foregroundStyle(theme.secondary)
                 ProgressView(value: progress.fraction)
                     .tint(progress.isComplete ? Earthy.gold : Color.olive)
                 Text(progress.isComplete ? "Complete: \(journey.name) walks your island"
                      : "\(progress.read) of \(progress.required) chapters · Next: \(progress.nextStop?.title ?? "")")
                     .font(.caption)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     // One line normally; at the largest text sizes the line wraps instead of being cut off.
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.secondaryText.opacity(0.6))
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(theme.secondary.opacity(0.6))
         }
         .padding(12)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
 
 struct RarityBadge: View {
+    @Environment(\.appTheme) private var theme
     let rarity: Rarity
 
     var body: some View {
         Text(rarity.title.uppercased())
             .font(.system(size: 9, weight: .bold))
             .tracking(1)
-            .foregroundStyle(color)
+            .foregroundStyle(theme.text)
             .padding(.horizontal, 6)
             .padding(.vertical, 3)
             .background(color.opacity(0.14), in: Capsule())
@@ -111,6 +114,7 @@ struct RarityBadge: View {
 /// One journey as a winding dotted path of stops: done stops filled and glowing, the next one
 /// pulsing, your avatar standing on the latest one done; "Continue" opens the next chapter.
 struct JourneyMapView: View {
+    @Environment(\.appTheme) private var theme
     let journey: CharacterJourney
     @ProgressQuery private var progress: GameProgress
     @CurrentAvatar private var avatar: Avatar
@@ -132,7 +136,7 @@ struct JourneyMapView: View {
                     .buttonStyle(PrimaryButtonStyle())
                 }
                 HStack(spacing: 6) {
-                    Text(journey.reference).font(.caption).foregroundStyle(Color.secondaryText)
+                    Text(journey.reference).font(.caption).foregroundStyle(theme.secondary)
                     DraftBadge(item: journey)
                 }
             }
@@ -154,10 +158,10 @@ struct JourneyMapView: View {
                 .saturation(p.isComplete ? 1 : 0)
                 .opacity(p.isComplete ? 1 : 0.5)
             VStack(alignment: .leading, spacing: 6) {
-                Text(journey.title).font(.serifTitle(.title2)).foregroundStyle(Color.bodyText)
+                Text(journey.title).font(.serifTitle(.title2)).foregroundStyle(theme.text)
                 HStack(spacing: 6) {
                     RarityBadge(rarity: journey.rarity)
-                    Text("\(p.read) of \(p.required) chapters").font(.footnote).foregroundStyle(Color.secondaryText)
+                    Text("\(p.read) of \(p.required) chapters").font(.footnote).foregroundStyle(theme.secondary)
                 }
                 ProgressView(value: p.fraction).tint(p.isComplete ? Earthy.gold : Color.olive)
             }
@@ -192,7 +196,7 @@ struct JourneyMapView: View {
                     .accessibilityLabel("\(stop.title), \(done ? "complete" : isNext ? "next" : "not yet")")
                     Text(stop.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(done || isNext ? Color.bodyText : Color.secondaryText)
+                        .foregroundStyle(done || isNext ? theme.text : theme.secondary)
                         .multilineTextAlignment(points[i].x < geo.size.width / 2 ? .leading : .trailing)
                         .frame(width: geo.size.width * 0.42, alignment: points[i].x < geo.size.width / 2 ? .leading : .trailing)
                         .position(x: points[i].x < geo.size.width / 2 ? points[i].x + 46 + geo.size.width * 0.21 : points[i].x - 46 - geo.size.width * 0.21,
@@ -218,6 +222,7 @@ struct JourneyMapView: View {
 
 /// A stop on the map: filled and glowing when done, gently pulsing when next.
 private struct StopMarker: View {
+    @Environment(\.appTheme) private var theme
     let index: Int
     let done: Bool
     let isNext: Bool
@@ -234,10 +239,10 @@ private struct StopMarker: View {
                     .opacity(pulse ? 0.3 : 0.9)
             }
             Circle()
-                .fill(done ? Color.terracotta : Color.cream)
+                .fill(done ? theme.text : theme.page)
                 .frame(width: 52, height: 52)
                 .overlay(Circle().stroke(done ? Color.terracotta : (isNext ? Color.terracotta : Color.lavender), lineWidth: 3))
-            Text("\(index)").font(.headline.monospacedDigit()).foregroundStyle(done ? Color.onPrimary : Color.bodyText)
+            Text("\(index)").font(.headline.monospacedDigit()).foregroundStyle(done ? theme.onText : theme.text)
         }
         .frame(width: 80, height: 80)
         .contentShape(Circle())
@@ -251,6 +256,7 @@ private struct StopMarker: View {
 /// A stop's context card: the place, its chapters (with read counts), what happened there,
 /// what it may have looked like, and a Read button.
 struct StopCardView: View {
+    @Environment(\.appTheme) private var theme
     let stop: JourneyStopData
     let journey: CharacterJourney
     @ProgressQuery private var progress: GameProgress
@@ -266,24 +272,24 @@ struct StopCardView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 4) {
                         if !stop.placeType.isEmpty && showsText {
-                            Text(stop.placeType.uppercased()).font(.caption.weight(.bold)).tracking(1).foregroundStyle(Color.terracotta)
+                            Text(stop.placeType.uppercased()).font(.caption.weight(.bold)).tracking(1).foregroundStyle(theme.text)
                         }
-                        Text(stop.title).font(.serifTitle(.title)).foregroundStyle(Color.bodyText)
-                        Text(stop.place).font(.subheadline).foregroundStyle(Color.secondaryText)
+                        Text(stop.title).font(.serifTitle(.title)).foregroundStyle(theme.text)
+                        Text(stop.place).font(.subheadline).foregroundStyle(theme.secondary)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Chapters").font(.headline).foregroundStyle(Color.bodyText)
+                        Text("Chapters").font(.headline).foregroundStyle(theme.text)
                         ForEach(chapters, id: \.self) { ref in
                             let n = progress.readCount(ref.bookID, chapter: ref.chapter)
                             Button { readingChapter = ref } label: {
                                 HStack {
                                     Image(systemName: n > 0 ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(n > 0 ? Color.olive : Color.lavender)
-                                    Text("\(BibleCatalog.book(id: ref.bookID)?.name ?? ref.bookID) \(ref.chapter)").foregroundStyle(Color.bodyText)
+                                        .foregroundStyle(n > 0 ? theme.text : theme.secondary)
+                                    Text("\(BibleCatalog.book(id: ref.bookID)?.name ?? ref.bookID) \(ref.chapter)").foregroundStyle(theme.text)
                                     Spacer()
                                     Text(n == 0 ? "Read" : n == 1 ? "Read once" : "Read \(n) times")
                                         .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(n == 0 ? Color.primaryBrown : Color.secondaryText)
+                                        .foregroundStyle(n == 0 ? theme.accent : theme.secondary)
                                 }
                                 .frame(minHeight: 44)
                                 .contentShape(Rectangle())
@@ -294,24 +300,24 @@ struct StopCardView: View {
                     .cardStyle()
                     if showsText {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(stop.happened).font(.body).foregroundStyle(Color.bodyText)
+                            Text(stop.happened).font(.body).foregroundStyle(theme.text)
                             if !stop.lookedLike.isEmpty {
-                                Text("What it may have looked like").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
-                                Text(stop.lookedLike).font(.subheadline).italic().foregroundStyle(Color.secondaryText)
+                                Text("What it may have looked like").font(.caption.weight(.semibold)).foregroundStyle(theme.secondary)
+                                Text(stop.lookedLike).font(.subheadline).italic().foregroundStyle(theme.secondary)
                             }
                             if !stop.whyItMatters.isEmpty {
-                                Text("Why it matters").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
-                                Text(stop.whyItMatters).font(.subheadline).foregroundStyle(Color.bodyText)
+                                Text("Why it matters").font(.caption.weight(.semibold)).foregroundStyle(theme.secondary)
+                                Text(stop.whyItMatters).font(.subheadline).foregroundStyle(theme.text)
                             }
                             HStack(spacing: 6) {
-                                Text(stop.reference).font(.caption).foregroundStyle(Color.secondaryText)
+                                Text(stop.reference).font(.caption).foregroundStyle(theme.secondary)
                                 DraftBadge(item: stop)
                             }
                         }
                         .cardStyle()
                     } else {
                         Text("Read these chapters to light this stop on \(journey.name)'s journey.")
-                            .font(.subheadline).foregroundStyle(Color.secondaryText)
+                            .font(.subheadline).foregroundStyle(theme.secondary)
                     }
                 }
                 .padding(16)
@@ -320,7 +326,7 @@ struct StopCardView: View {
             .navigationBarTitleDisplayMode(.inline)
             .readingDestinations()
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Color.primaryBrown) }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(theme.accent) }
             }
         }
         .fullScreenReading(item: $readingChapter)

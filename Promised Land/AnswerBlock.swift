@@ -8,6 +8,7 @@ enum AnswerBlockStatus {
 }
 
 struct AnswerBlock: View {
+    @Environment(\.appTheme) private var theme
     let letter: String
     let text: String
     let status: AnswerBlockStatus
@@ -16,11 +17,19 @@ struct AnswerBlock: View {
     private var backgroundColor: Color {
         switch status {
         case .idle, .dimmed:
-            Color.card
+            theme.card
         case .right:
-            Color.olive
+            Color(hex: theme.rightFillHex)
         case .wrong:
-            Color.terracotta
+            Color(hex: theme.wrongFillHex)
+        }
+    }
+
+    private var answerInk: Color {
+        switch status {
+        case .right: Color(hex: theme.rightInkHex)
+        case .wrong: Color(hex: theme.wrongInkHex)
+        case .idle, .dimmed: theme.text
         }
     }
 
@@ -40,12 +49,12 @@ struct AnswerBlock: View {
             HStack(spacing: 12) {
                 Text(letter)
                     .font(.headline.weight(.bold))
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(answerInk)
                     .frame(width: 24, alignment: .leading)
 
                 Text(text)
                     .font(.body)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(answerInk)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -54,7 +63,7 @@ struct AnswerBlock: View {
                 if let iconName {
                     Image(systemName: iconName)
                         .font(.headline.weight(.bold))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(answerInk)
                         .accessibilityHidden(true)
                 }
             }
@@ -64,7 +73,7 @@ struct AnswerBlock: View {
             .background(backgroundColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(Color.bodyText.opacity(0.3), lineWidth: 2)
+                    .stroke(theme.line, lineWidth: 2)
             }
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
@@ -82,5 +91,5 @@ struct AnswerBlock: View {
         AnswerBlock(letter: "C", text: "A wrong answer", status: .wrong, action: {})
     }
     .padding()
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

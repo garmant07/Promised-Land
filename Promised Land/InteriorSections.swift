@@ -4,6 +4,7 @@ import SwiftData
 /// Inside a building: your journal entries for its book (tap one to open it in the Library),
 /// and a way to add a reflection.
 struct InteriorJournalSection: View {
+    @Environment(\.appTheme) private var theme
     let book: Book
     let entries: [JournalEntry]
     var onAddReflection: () -> Void
@@ -12,11 +13,11 @@ struct InteriorJournalSection: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Your journal")
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             if entries.isEmpty {
                 Text("Nothing written about \(book.name) yet.")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             ForEach(entries.prefix(6)) { entry in
                 NavigationLink(value: JournalOpen(volume: JournalVolume(id: book.id, title: book.name, count: entries.count),
@@ -25,19 +26,19 @@ struct InteriorJournalSection: View {
                         Text([entry.chapter.map { "\(book.name) \($0)" }, entry.created.formatted(date: .abbreviated, time: .omitted)]
                             .compactMap { $0 }.joined(separator: " · "))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         if let prompt = entry.prompt {
-                            Text(prompt).font(.footnote).italic().foregroundStyle(Color.secondaryText)
+                            Text(prompt).font(.footnote).italic().foregroundStyle(theme.secondary)
                         }
                         Text(entry.text)
                             .font(.body)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .lineLimit(4)
                             .multilineTextAlignment(.leading)
                     }
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.cream, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Opens this entry in the Library")
@@ -52,6 +53,7 @@ struct InteriorJournalSection: View {
 /// Inside a building: the characters whose journeys pass through this book (greyed until
 /// their journey is complete).
 struct InteriorCharactersSection: View {
+    @Environment(\.appTheme) private var theme
     let bookID: String
     @ProgressQuery private var progress: GameProgress
 
@@ -60,11 +62,11 @@ struct InteriorCharactersSection: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Who belongs here")
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             if here.isEmpty {
                 Text("No character's journey passes through this book.")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             ForEach(here) { j in
                 let p = progress.journeyProgress(j)
@@ -75,12 +77,12 @@ struct InteriorCharactersSection: View {
                         .opacity(p.isComplete ? 1 : 0.35)
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 6) {
-                            Text(j.name).font(.headline).foregroundStyle(Color.bodyText)
+                            Text(j.name).font(.headline).foregroundStyle(theme.text)
                             RarityBadge(rarity: j.rarity)
                         }
                         Text(p.isComplete ? "Lives on your island." : "\(p.read) of \(p.required) chapters of their journey read.")
                             .font(.footnote)
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
                 }
             }

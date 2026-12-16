@@ -4,8 +4,7 @@ import UIKit
 
 struct ReaderLoadingView: View {
     let title: String
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
     var body: some View {
         VStack(spacing: 24) {
             ProgressView().controlSize(.large).tint(theme.accent)
@@ -267,7 +266,7 @@ struct ContinuousReaderView<Footer: View>: View {
     /// Changes whenever the window or (on iPad) the text size changes the line breaks.
     private var layoutKey: String { "\(Int(windowSize.width))x\(Int(windowSize.height))-\(Int(textSize * 100))" }
 
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
     private var fontChoice: ReaderFontChoice { ReaderFontChoice(rawValue: fontRaw) ?? .serif }
     private var textLayout: ReaderTextLayout { ReaderTextLayout(rawValue: layoutRaw) ?? .paragraphs }
     private var chapterName: String { book.id == "psalms" ? "Psalm \(text.chapter)" : "\(book.name) \(text.chapter)" }
@@ -1811,7 +1810,7 @@ private struct ReaderProgressPill: View {
 
 private struct ReaderQuickPanel: View {
     @Binding var themeRaw: String; @Binding var textSize: Double; @Binding var fontRaw: String; let more: () -> Void
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 8) {
@@ -1821,22 +1820,8 @@ private struct ReaderQuickPanel: View {
                 sizeButton("A+", size: 20, label: "Larger text") { textSize = min(30, textSize + 1) }
             }
             HStack(spacing: 8) {
-                ForEach(ReaderTheme.allCases) { item in
-                    Button { themeRaw = item.rawValue } label: {
-                        // Each button wears its own theme, so the choice is visible before tapping.
-                        Text(item.title).font(ReaderFonts.ui(14, weight: .bold)).foregroundStyle(item.text)
-                            .frame(maxWidth: .infinity, minHeight: 48)
-                            .background(item.page, in: RoundedRectangle(cornerRadius: 16))
-                            .overlay { if item == .cream { RoundedRectangle(cornerRadius: 16).stroke(Color(hex: "DCCBAE"), lineWidth: 1) } }
-                            .overlay {
-                                if item == theme {
-                                    RoundedRectangle(cornerRadius: 19).stroke(Color(hex: "FFF9EE"), lineWidth: 3).padding(-1.5)
-                                    RoundedRectangle(cornerRadius: 21).stroke(Color(hex: "3B2417"), lineWidth: 2).padding(-4)
-                                }
-                            }
-                    }
-                    .accessibilityLabel("\(item.title) theme")
-                    .accessibilityAddTraits(item == theme ? .isSelected : [])
+                ForEach(AppThemeChoice.allCases) { choice in
+                    AppThemeTile(choice: choice, selection: $themeRaw, compact: true)
                 }
             }
             .padding(.horizontal, 4)
@@ -1939,13 +1924,12 @@ private struct ReaderFormattingView: View {
     @State private var showingTranslation = false
     private var translation = TranslationChoice()
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @AppStorage(ReaderSettings.font) private var fontRaw = ReaderFontChoice.serif.rawValue
     @AppStorage(ReaderSettings.layout) private var layout = ReaderTextLayout.paragraphs.rawValue
     @AppStorage(ReaderSettings.verseNumbers) private var numbers = true
     @AppStorage(ReaderSettings.headings) private var headings = true
     @AppStorage(ReaderSettings.italics) private var italics = true
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         ScrollView {
@@ -2049,12 +2033,11 @@ struct ReaderNavigatorSheet: View {
     let isRead: (Int) -> Bool
     var readCount: (Int) -> Int = { _ in 0 }
     let navigate: (ReaderRoute) -> Void
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
     @State private var showsAllBooks = false
     @State private var detent = PresentationDetent.fraction(0.78)
     /// iPad: opened from "All books" in the chapter popover, so it starts on Go to.
     var startsOnAllBooks = false
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         Group {

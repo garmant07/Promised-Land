@@ -32,6 +32,7 @@ enum PreviewData {
 ///   -seed ruth:1-4 genesis:1 john:15*3 quiz:ruth memo:ruth journal:ruth.1   (*3 = read three times)
 ///   -openReading <book:chapter>          open reading at a chapter on launch
 ///   -openLibrary / -openReflection book:ch   open the journal library or a reflection card
+///   -resetProduce                        forget past Collect All / gifts, so produce waits again (use with -seed ruth:1-4*3 jonah:1-4*3)
 ///   -seedHighlights                      Genesis 1:1-4 highlighted, a note on verse 3
 ///   -seedAll <n>                         read every chapter n times (crowns, throne room)
 enum DebugSeed {
@@ -46,6 +47,13 @@ enum DebugSeed {
             UserDefaults.standard.removeObject(forKey: StorageKeys.throneRevealed)
             try? context.delete(model: JournalEntry.self)
             try? context.delete(model: VerseHighlight.self)
+        }
+        // "-resetProduce" empties the collection and gift history so the baskets fill up again from the seeded
+        // reading days. ("-resetProgress" leaves them alone, like Settings → Reset all progress.)
+        if args.contains("-resetProduce") {
+            try? context.delete(model: ProduceCollection.self)
+            try? context.delete(model: ProduceGift.self)
+            try? context.save()
         }
         if args.contains("-skipOnboarding") {
             UserDefaults.standard.set(true, forKey: StorageKeys.hasOnboarded)

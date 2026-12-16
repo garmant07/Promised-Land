@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct OnboardingView: View {
+    @Environment(\.appTheme) private var theme
     var onFinish: () -> Void
 
     @State private var page = 0
@@ -77,7 +78,7 @@ struct OnboardingView: View {
         }
         .readableWidth(560)
         .padding(.bottom, 16)
-        .background(Color.cream.ignoresSafeArea())
+        .background(theme.page.ignoresSafeArea())
         .fullScreenCover(
             isPresented: Binding(
                 get: { selectedCharacterSex != nil },

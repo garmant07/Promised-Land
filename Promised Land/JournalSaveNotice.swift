@@ -9,6 +9,7 @@ final class JournalSaveNotice {
 }
 
 private struct JournalSaveNoticeModifier: ViewModifier {
+    @Environment(\.appTheme) private var theme
     let isVisible: Bool
     @State private var notice = JournalSaveNotice.shared
 
@@ -18,9 +19,9 @@ private struct JournalSaveNoticeModifier: ViewModifier {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your chapter counted, but your note couldn't be saved.")
                         .font(.body)
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Button("OK") { notice.isPresented = false }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
                 .cardStyle()
                 .padding(16)

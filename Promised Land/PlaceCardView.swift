@@ -20,6 +20,7 @@ func placeCardShowOnIslandAction(read: Int, bookName: String) -> PlaceCardShowOn
 }
 
 struct PlaceCardView: View {
+    @Environment(\.appTheme) private var theme
     let route: PlaceCardRoute
     let onRead: () -> Void
     let onShowOnIsland: () -> Void
@@ -40,9 +41,9 @@ struct PlaceCardView: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.headline.weight(.semibold))
-                            .foregroundStyle(Color.primaryBrown)
+                            .foregroundStyle(theme.accent)
                             .frame(width: 44, height: 44)
-                            .background(Color.cream.opacity(0.9), in: Circle())
+                            .background(theme.page.opacity(0.9), in: Circle())
                             .contentShape(Circle())
                     }
                     .accessibilityLabel("Close")
@@ -51,11 +52,11 @@ struct PlaceCardView: View {
 
                 Text(route.card.name)
                     .font(.serifTitle(.largeTitle))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
 
                 Text("Built by reading \(route.book.name) · \(route.book.chapterCount) chapters")
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
 
                 PlaceCardProgress(read: route.read, total: route.book.chapterCount)
 
@@ -132,20 +133,22 @@ struct PlaceCardView: View {
 }
 
 struct PlaceCardUnavailableMessage: View {
+    @Environment(\.appTheme) private var theme
     let text: String
 
     var body: some View {
         Label(text, systemImage: "info.circle")
             .font(.caption)
-            .foregroundStyle(Color.cream)
+            .foregroundStyle(theme.onText)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .background(Color.primaryBrown, in: Capsule())
+            .background(theme.text, in: Capsule())
             .fixedSize(horizontal: false, vertical: true)
     }
 }
 
 struct PlaceCardProgress: View {
+    @Environment(\.appTheme) private var theme
     let read: Int
     let total: Int
 
@@ -156,17 +159,18 @@ struct PlaceCardProgress: View {
                     .tint(Color.olive)
                 Text("\(min(read, total)) of \(total) chapters read")
                     .font(.caption)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             } else {
                 Text("Not started yet")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
         }
     }
 }
 
 struct PlaceCardSection: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     let text: String
 
@@ -174,10 +178,10 @@ struct PlaceCardSection: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             Text(text)
                 .font(.body)
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

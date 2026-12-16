@@ -86,6 +86,7 @@ struct ShareCardView: View {
 
 /// Shows the rendered card with a share button (Instagram Stories, Messages and so on).
 struct SharePreviewSheet: View {
+    @Environment(\.appTheme) private var theme
     let image: UIImage
     @Environment(\.dismiss) private var dismiss
 
@@ -96,7 +97,7 @@ struct SharePreviewSheet: View {
                     .resizable()
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .shadow(color: Color.primaryBrown.opacity(0.15), radius: 12, y: 4)
+                    .shadow(color: theme.text.opacity(0.15), radius: 12, y: 4)
                     .padding(.horizontal, 28)
                     .accessibilityLabel("Preview of your share image")
                 ShareLink(item: Image(uiImage: image),
@@ -113,7 +114,7 @@ struct SharePreviewSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
         }

@@ -5,6 +5,7 @@ import SwiftData
 /// of rendered thumbnails, with colour swatches beneath), Randomise, Undo, and "Start from a
 /// character" (presets unlocked by completing that character's journey). Changes save as you go.
 struct AvatarCreatorView: View {
+    @Environment(\.appTheme) private var theme
     /// Called by Done. Nil when embedded (onboarding), where there's no Done button.
     var onDone: (() -> Void)?
     var onBack: (() -> Void)?
@@ -37,7 +38,7 @@ struct AvatarCreatorView: View {
                     .textInputAutocapitalization(.words)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 48)
-                    .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .onChange(of: name) { _, new in profile?.name = new }
             }
             actions
@@ -68,12 +69,12 @@ struct AvatarCreatorView: View {
                         if let onBack {
                             ToolbarItem(placement: .cancellationAction) {
                                 Button("Back", action: onBack)
-                                    .tint(Color.primaryBrown)
+                                    .tint(theme.accent)
                             }
                         }
                         if let onDone {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(doneTitle) { try? context.save(); onDone() }.tint(Color.primaryBrown)
+                            Button(doneTitle) { try? context.save(); onDone() }.tint(theme.accent)
                         }
                         }
                     }
@@ -127,21 +128,28 @@ struct AvatarCreatorView: View {
         .accessibilityLabel("Preview of your character")
     }
 
+    @ViewBuilder private var actionButtons: some View {
+        Button {
+            guard let sex = config.sex else { return }
+            change(.random(for: sex))
+        } label: { Label("Randomise", systemImage: "dice") }
+        Button { choosingCharacter = true } label: { Label("Start from a character", systemImage: "person.2") }
+        Button {
+            guard let last = history.popLast() else { return }
+            withAnimation(.spring(duration: 0.3)) { config = last }
+            profile?.apply(last)
+        } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+        .disabled(history.isEmpty)
+    }
+
     private var actions: some View {
-        HStack(spacing: 8) {
-            Button {
-                guard let sex = config.sex else { return }
-                change(.random(for: sex))
-            } label: { Label("Randomise", systemImage: "dice") }
-            Button { choosingCharacter = true } label: { Label("Start from a character", systemImage: "person.2") }
-            Button {
-                guard let last = history.popLast() else { return }
-                withAnimation(.spring(duration: 0.3)) { config = last }
-                profile?.apply(last)
-            } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
-            .disabled(history.isEmpty)
+        // One row while the three labels fit; one per line at the largest text sizes.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { actionButtons }
+                .buttonStyle(CreatorChipStyle(stacked: false))
+            VStack(spacing: 8) { actionButtons }
+                .buttonStyle(CreatorChipStyle(stacked: true))
         }
-        .buttonStyle(CreatorChipStyle())
     }
 
     private var tabs: some View {
@@ -150,10 +158,12 @@ struct AvatarCreatorView: View {
                 ForEach(config.sex.map(AvatarCreatorRules.tabs(for:)) ?? []) { t in
                     Button(t.title) { tab = t }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(tab == t ? Color.onPrimary : Color.primaryBrown)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .foregroundStyle(tab == t ? theme.onText : theme.accent)
                         .padding(.horizontal, 14)
                         .frame(minHeight: 44)
-                        .background(tab == t ? Color.primaryBrown : Color.card, in: Capsule())
+                        .background(tab == t ? theme.text : theme.card, in: Capsule())
                         .accessibilityAddTraits(tab == t ? .isSelected : [])
                 }
             }
@@ -162,43 +172,61 @@ struct AvatarCreatorView: View {
 }
 
 private struct CreatorSexHeader: View {
+    @Environment(\.appTheme) private var theme
     let current: AvatarSex
     var onChoose: (AvatarSex) -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "chevron.left")
-                .foregroundStyle(Color.secondaryText)
-                .opacity(0)
-                .frame(width: 44, height: 44)
-            HStack(spacing: 0) {
-                ForEach([AvatarSex.male, .female], id: \.self) { sex in
-                    Button(sex.rawValue.capitalized) { if sex != current { onChoose(sex) } }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(sex == current ? Color.onPrimary : Color.primaryBrown)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(sex == current ? Color.primaryBrown : Color.card)
-                        .contentShape(Rectangle())
-                }
+        // Side by side while "Female" fits on one line, stacked at the largest text sizes.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                Image(systemName: "chevron.left")
+                    .foregroundStyle(theme.secondary)
+                    .opacity(0)
+                    .frame(width: 44, height: 44)
+                sexButtons(vertical: false)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            sexButtons(vertical: true)
         }
+    }
+
+    private func sexButtons(vertical: Bool) -> some View {
+        let layout = vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            ForEach([AvatarSex.male, .female], id: \.self) { sex in
+                Button(sex.rawValue.capitalized) { if sex != current { onChoose(sex) } }
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 14)
+                    .foregroundStyle(sex == current ? theme.onText : theme.accent)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(sex == current ? theme.text : theme.card)
+                    .contentShape(Rectangle())
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
 /// Small rounded buttons for the creator's actions.
 private struct CreatorChipStyle: ButtonStyle {
+    @Environment(\.appTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
+    /// One button per line: the label may wrap. In a row it stays on one line at its full size,
+    /// so the row can tell when it doesn't fit and the buttons stack instead.
+    let stacked: Bool
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.semibold))
             .labelStyle(.titleAndIcon)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .foregroundStyle(Color.primaryBrown.opacity(isEnabled ? 1 : 0.4))
+            .lineLimit(stacked ? nil : 1)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: !stacked, vertical: stacked)
+            .foregroundStyle(theme.chipAccent.opacity(isEnabled ? 1 : 0.4))
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(Color.sand.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(theme.chip.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .hoverEffect(.highlight)
     }
 }
