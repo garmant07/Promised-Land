@@ -83,6 +83,55 @@ struct VerseSelectionTests {
         #expect(VerseSelection().target(book: genesis, text: chapter()) == nil)
     }
 
+    @Test("Hold Copy and bar Copy include poetry, continued paragraphs and middle prose verses")
+    func wholeVerseHoldCopy() throws {
+        let cases: [([PassageBlock], Int, String)] = [
+            ([PassageBlock(kind: "q1", runs: [.marker(1), .words("O Lord, don’t rebuke me in your anger")]),
+              PassageBlock(kind: "q2", runs: [.words("or discipline me in your rage.")])], 1,
+             "O Lord, don’t rebuke me in your anger or discipline me in your rage."),
+            ([PassageBlock(kind: "p", runs: [.marker(1), .words("First part.")]),
+              PassageBlock(kind: "p", runs: [.words("Second part.")])], 1, "First part. Second part."),
+            ([PassageBlock(kind: "p", runs: [.marker(1), .words("Before. "), .marker(2), .words("Middle verse. "),
+                                            .marker(3), .words("After.")])], 2, "Middle verse.")
+        ]
+        for (blocks, verse, expected) in cases {
+            let text = ChapterText(bookID: genesis.id, chapter: 1, translation: "NLT",
+                                   verses: OnlinePassage.verses(blocks), layout: blocks, copyright: "Test", fetched: .now)
+            let hold = try #require(VerseSelection().holdTarget(verse: verse, book: genesis, text: text))
+            let bar = try #require(selection([verse]).target(book: genesis, text: text))
+            #expect(hold.target.copyText == bar.copyText)
+            #expect(hold.target.text == expected)
+            #expect(hold.target.copyText == "\(expected) — Genesis 1:\(verse) NLT")
+            let style = PassageStyle(theme: .cream, size: 19, fontChoice: .serif, showNumbers: true, showItalics: true)
+            for row in PassageLayout.rows(for: blocks) where row.shownVerses.contains(verse) {
+                let point = try #require(ReaderVerseLocation.debugTapPoints(row: row, style: style, dropCap: false, width: 340)
+                    .first { $0.verse == verse }?.point)
+                let hit = try #require(ReaderVerseLocation.hit(row: row, style: style, dropCap: false, width: 340, point: point))
+                let rowHold = try #require(VerseSelection().holdTarget(verse: hit.verse, book: genesis, text: text))
+                #expect(rowHold.target.copyText == bar.copyText)
+            }
+            let preview = VerseHoldPreview.text(target: hold.target, chapter: text)
+            #expect(preview.split(whereSeparator: \.isWhitespace).joined(separator: " ") == expected)
+            if blocks.count > 1 { #expect(preview.contains("\n")) }
+        }
+    }
+
+    @Test("ASV, KJV and BSB hold and bar targets agree across Psalm 6 and Proverbs 3")
+    func bundledWholeVerses() async throws {
+        for translation in [BibleTranslation.asv, .kjv, .bsb] {
+            for (bookID, chapter) in [("psalms", 6), ("proverbs", 3)] {
+                let book = try #require(BibleCatalog.book(id: bookID))
+                let text = try await LocalBibleService.shared.chapter(bookID: bookID, chapter: chapter, translation: translation)
+                for verse in text.verses {
+                    let hold = try #require(VerseSelection().holdTarget(verse: verse.number, book: book, text: text))
+                    let bar = try #require(selection([verse.number]).target(book: book, text: text))
+                    #expect(hold.target.copyText == bar.copyText)
+                    #expect(VerseHoldPreview.text(target: hold.target, chapter: text).split(whereSeparator: \.isWhitespace).joined(separator: " ") == VerseQuote.clean(verse.text))
+                }
+            }
+        }
+    }
+
     // MARK: Note
 
     @Test("A note from one verse is saved as today")

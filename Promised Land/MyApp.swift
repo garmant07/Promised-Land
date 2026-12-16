@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UIKit
+import TipKit
 
 @main struct MyApp: App {
     /// The store opens through the migration plan (AppSchema.swift), so saved progress always carries over.
@@ -26,6 +27,11 @@ import UIKit
 
     init() {
         AppThemeChoice.initializeDefault()
+        #if DEBUG
+        // "-resetTips" shows every tip again (before TipKit starts).
+        if ProcessInfo.processInfo.arguments.contains("-resetTips") { try? Tips.resetDatastore() }
+        #endif
+        try? Tips.configure([.displayFrequency(.immediate)])
         // Migrate before ContentView and any @AppStorage-backed setting can be read.
         ReadingStrictMode.migrate()
         let navigationAppearance = UINavigationBarAppearance()

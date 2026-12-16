@@ -2737,3 +2737,92 @@ Tap to select verses, the action bar, and what it does. Branch `stage-39-tap-sel
   colour on a mixed selection and its removal. Test lesson: keep the `ModelContainer` alive for the whole test
   (`withExtendedLifetime`); a context outliving its container crashes the test runner and takes other suites down.
 - Full suite: 636 of 637 pass; the one failure is the known `QuestionCitationTests.entireCorpus`.
+
+## Stage 39 — Checkpoint B (16 Dec 2026, uncommitted)
+
+- **Checkpoint A follow-ups.** The action bar stays visible in focus mode (Rome approved). A UI test now checks
+  tap-to-select with real touches (below). Found while removing the iPad popover: the bar's ⋯ opened nothing on iPad,
+  because the colours sheet only presented on iPhone widths (on iPad it had lived inside the old popover). The
+  colours sheet now presents at every width.
+- **Press and hold is Apple's context menu.** Each row's text view (`DropCapTextView`) has a `UIContextMenuInteraction`
+  in place of the `UILongPressGestureRecognizer`. It works with scrolling, touch and a trackpad secondary click the way
+  system menus do. The lifted preview is the verse's own lines on a card in the theme's colour
+  (`UIPreviewParameters(textLineRects:)`, `ReaderVerseLocation.lineRects`). The menu follows the app's window scheme
+  from Stage 37, so it is light on Cream and dark on Clay and Night with no extra code.
+- **Items** (`Bible/VerseHoldMenu.swift`): Copy, Share…, Note, then Deep Dive in its own group. A hold on a **selected**
+  verse acts on the whole selection (and clears it afterwards, like the bar); a hold on an unselected verse acts on that
+  verse alone and leaves the selection as it was. Copy from the menu now also shows the "Copied …" toast.
+- **Not in the menu: highlight colours.** The written prompt says leave them out (the action bar does colours), but the
+  `HoldMenu` mockup does show a row of five colour circles above Copy. Left out as written; flagged for Rome. (UIKit can
+  draw such a row with a palette menu if Rome wants it.)
+- **No explicit haptic** when the menu opens (the system menu has its own). That removes the Stage 38 `confirm` there.
+- **Deep Dive row.** `VerseDeepDiveRule.entry(...)` is the one function that decides. A visible entry (DEBUG only today)
+  enables the row and opens the same Deep Dive sheet the tap used to open; otherwise the row is greyed with "Coming
+  soon" (every verse in Release). Only for a single verse; a held selection of several verses has the row greyed.
+  Tapping a verse no longer opens Deep Dive anywhere (`onDeepDive` stays only as the menu's callback).
+- **The tip** (`Bible/TapSelectTip.swift`, TipKit, configured once in `MyApp.init`): "Tap a verse to select it" with the
+  mockup's text, a sun in a round tile and a close button, dressed in the reader theme (`ReaderTipStyle`). It shows
+  once (`MaxDisplayCount(1)`), and never again after it is closed or after the first selection. It sits over the first
+  lines, as in the mockup, with no arrow. It covers text until closed. DEBUG launch argument **`-resetTips`** resets
+  TipKit's store so the tip shows again.
+- **VoiceOver.** "Select verse N" / "Deselect verse N" and the note actions are unchanged. "Verse actions" can't open a
+  system menu from code, so it opens a confirmation dialog with the same items (Copy, Share…, Note, Deep Dive). A selected
+  verse is announced as selected; the bar's buttons are labelled.
+- **Removed (nothing else used them):** `VerseActionOverlay` and the menu colours/tip colours in
+  `Bible/VerseActionMenu.swift` (the file keeps `VerseActionTarget`); `VersePopover` and `VersePopoverPage` in
+  `ReaderPopovers.swift`; `VersePopoverPresenter.swift` (deleted); the old hold tip and its `highlights.tipSeen`
+  setting; `UILongPressGestureRecognizer`, its drag tracking and `onHold`/`onHoldDragged` in the press tracker;
+  `readerOrigin`, `versePage`, `pendingVerseShare/Note`, `menuShowsTip`, `openVerseMenu`, `completeVerseTask`.
+  Kept: `HighlightColoursSheet` and a slimmer `ReaderPressTracker` (it still stops the lift of a finger after a hold from
+  counting as a tap). `VerseActionTarget.rect` is now always nil (left in place to avoid touching tests).
+- **UI tests: new target `Promised Land UITests`** (XCTest, because UI automation needs it). Same team and bundle id
+  pattern as the unit tests (`$(PL_BUNDLE_ID).uitests`, `$(PL_TEAM)`), iOS 26.0, iPhone and iPad, added to the shared
+  scheme. Run on a Simulator, not a phone: `xcodebuild test -scheme "Promised Land" -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:"Promised Land UITests"`.
+  - `testTappingVersesSelectsThemAndTheBarShowsTheReference`: real taps on Genesis 1:1, 3, 12 and 31 (scrolling between),
+    the bar's reference reads "Genesis 1:1" → "1, 3" → "1, 3, 12" → "1, 3, 12, 31", and tapping 12 again gives "1, 3, 31".
+    Checked that it fails when a verse's tap is broken.
+  - `testHoldMenuActsOnTheVerseOrOnTheSelection`: a hold opens the menu (Copy, Share…, Note, a greyed Deep Dive); on an
+    unselected verse it copies that verse and selects nothing; on a selected verse it copies the whole selection.
+  - To know where to tap, the app has a **DEBUG-only** launch argument `-exposeVerseTargets` that puts an invisible,
+    touch-transparent marker over the first words of each verse (`verse-N`). The test taps those points on screen with
+    a real touch. The bar's reference has the identifier `action-bar-reference`. Inside `#if DEBUG`; nothing to remove.
+- Full unit suite: 521 of 522 pass; the one failure is the known `QuestionCitationTests` corpus count. Both UI tests pass.
+- Not yet checked by eye: the lifted preview and the system menu in all three themes (the Simulator screenshots taken
+  show the bar and the tip), the SE width at the largest text size, Reduce Motion, a trackpad click, and the reader opened
+  from a journey. See the device steps in the report.
+
+### Checkpoint B — whole-verse hold follow-up (16 Dec 2026, uncommitted)
+
+- Rome reported NLT Psalm 6:1 copied only its first poetry line. Live NLT Psalm 6 has the verse marker in
+  `q1`, then an unnumbered `q2` paragraph (`vid = PSA 6:1`) for the second line. The current online parser
+  already joins both lines; the mock-transport regression confirms a fresh response is complete.
+- A seeded cache with first-line-only flat verse text but complete saved layout reproduced the omission:
+  the cache previously accepted it because all verse numbers were present. Cache reads now rebuild flat
+  verse text from the saved layout when it covers exactly the same verse numbers. Download dates and
+  expiry rules stay unchanged; this touches cached Bible text only, never reading history or SwiftData.
+  Rome's actual phone cache has not been inspected, so the original phone cause is not confirmed.
+- Hold targets now use `VerseSelection.holdTarget`, sharing the action bar's chapter-text builder. Row
+  text is used only to identify the pressed verse. Tests cover both poetry lines, a continued paragraph,
+  and the middle verse of a prose row; all must match the bar's full Copy text.
+- The lifted preview renders complete verse text on a separate themed card, keeping source line breaks
+  when they match the target words. It caps the text area at 220 pt with a bottom fade. Copy, Share and
+  Note retain the full target. Apple's menu now has a native colour palette above Copy, with the same
+  swatches, remove-on-repeat rule and Manage colours action as the bar.
+- Live comparison: NLT/NIV/CSB Psalm 6 have 11 unnumbered poetry continuation rows each; Proverbs 3 has
+  36/37/36. Bundled ASV and BSB have 11 in Psalm 6 and 37 in Proverbs 3. Bundled KJV uses prose blocks
+  for both. NIV's live catalogue abbreviation is `NIV11`. No translation catalogue changes in this fix.
+- UI automation now holds the second ASV Psalm 6:1 row and checks the actual pasteboard string against
+  the full verse, then compares action-bar Copy. The DEBUG `-exposeVerseTargets` markers distinguish
+  continuation rows and expose the copied pasteboard string for assertions. No Release UI is added.
+- NOTICED BUT NOT FIXED: `TranslationCatalog.apiIDs` still hard-codes API.Bible identifiers, contrary to
+  the current agent briefing. Existing Stage 31 tests explicitly require those fixed identifiers; changing
+  translation discovery is outside this fix.
+- Verification: Xcode Build Project (including test targets) passed. Final full run: 646/647 passed,
+  with no skips or missing results: all 3 UI tests passed; unit tests 643/644 passed. The sole failure
+  remains `QuestionCitationTests.entireCorpus` (8,994 parsed / 518 fallbacks, expected 9,416 / 96).
+  The fresh NLT transport case passed before the fix; its seeded stale-cache assertion failed before
+  the repair and passed after it. No real iPhone or Release run has been performed for this follow-up.
+- Simulator visual check (iPhone, Night): holding the second Psalm 6:1 poetry row shows both lines
+  in the lifted preview, with the colour palette above Copy. Copy contains the whole verse. Wheat
+  highlights both rows; reopening shows Remove Wheat, and pressing it removes the highlight.
+  Manage opens the Highlight colours sheet. Cream/Clay and the long-verse fade have not been visually exercised.

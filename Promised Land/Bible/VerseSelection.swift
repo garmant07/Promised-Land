@@ -54,6 +54,19 @@ struct VerseSelection: Equatable {
         .joined(separator: " … ")
     }
 
+    /// Holds use chapter verse text, exactly like the action bar; rows only identify the verse.
+    func holdTarget(verse: Int, book: Book, text: ChapterText) -> (target: VerseActionTarget, clearsSelection: Bool)? {
+        if contains(verse) {
+            guard let target = target(book: book, text: text) else { return nil }
+            return (target, true)
+        }
+        var single = VerseSelection()
+        single.toggle(verse)
+        guard var target = single.target(book: book, text: text) else { return nil }
+        target.lastVerse = nil
+        return (target, false)
+    }
+
     /// What Copy, Share and Note act on, for the selected verses of this chapter.
     func target(book: Book, text: ChapterText) -> VerseActionTarget? {
         guard let first = verses.first, let last = verses.last else { return nil }

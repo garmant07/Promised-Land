@@ -32,6 +32,7 @@ struct VerseActionBar: View {
                     // The reference gives way first: it shortens, the buttons never do.
                     Text(reference).font(ReaderFonts.ui(16, weight: .heavy))
                         .lineLimit(1).minimumScaleFactor(0.75).truncationMode(.tail)
+                        .accessibilityIdentifier("action-bar-reference")
                     Text(countText).font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary).lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -103,6 +104,7 @@ struct VerseActionBar: View {
             .contentShape(Rectangle())
         }
         .accessibilityLabel(title)
+        .accessibilityIdentifier("action-bar-\(title)")
     }
 }
 

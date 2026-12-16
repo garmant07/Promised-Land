@@ -263,6 +263,16 @@ final class ChapterCache {
     func load(translation: String, bookID: String, chapter: Int) -> ChapterText? {
         guard let data = try? Data(contentsOf: file(translation: translation, bookID: bookID, chapter: chapter)),
               var text = try? JSONDecoder().decode(ChapterText.self, from: data) else { return nil }
+        // Old flat verse text may stop at the first poetry line while the saved layout is complete.
+        // Rebuild only when the layout covers the same verses; retain the original download date.
+        if let layout = text.layout {
+            let verses = OnlinePassage.verses(layout)
+            if verses.map(\.number) == text.verses.map(\.number), verses.allSatisfy({ !$0.text.isEmpty }), verses != text.verses {
+                text = ChapterText(bookID: text.bookID, chapter: text.chapter, translation: text.translation,
+                                   verses: verses, title: text.title, layout: layout, copyright: text.copyright,
+                                   fetched: text.fetched, origin: .cache)
+            }
+        }
         text.origin = .cache
         return text
     }
