@@ -199,7 +199,7 @@ enum IslandHitTester {
 
 enum IslandPainter {
     /// The ground: sand on two soft layers of earth, a shallow band and foam where it meets
-    /// the sea, and a warmer courtyard for each book's plot.
+    /// the sea.
     /// - Parameter visible: only tiles near this rect (in the layout's points) are drawn, so a
     ///   ground chunk draws just its own part of a big island.
     static func drawTiles(_ c: inout GraphicsContext, island: Island, layout: IslandLayout, visible: CGRect? = nil) {
@@ -252,30 +252,6 @@ enum IslandPainter {
             c.stroke(top, with: .color(LandColourRules.color(for: t.colour)), style: round)
         }
 
-        // Each Place gets a soft, warmer patch of ground.
-        for plot in island.allPlots {
-            let inset: CGFloat = 0.3
-            let x0 = CGFloat(plot.x) + inset, y0 = CGFloat(plot.y) + inset
-            let x1 = CGFloat(plot.x + plot.size) - inset, y1 = CGFloat(plot.y + plot.size) - inset
-            let yard = Path { $0.addLines([layout.point(x0, y0), layout.point(x1, y0), layout.point(x1, y1), layout.point(x0, y1)]); $0.closeSubpath() }
-            let tint = plot.bookID == IslandPlacement.forestKey ? Color(hex: "#E3DCA6") : Earthy.groundWarm
-            let sandCells = tiles.filter {
-                $0.colour == .sand &&
-                $0.x >= plot.x && $0.x < plot.x + plot.size &&
-                $0.y >= plot.y && $0.y < plot.y + plot.size
-            }
-            for cell in sandCells {
-                let cellPath = Path { path in
-                    path.addLines(corners(cell))
-                    path.closeSubpath()
-                }
-                var clipped = c
-                clipped.clip(to: cellPath)
-                clipped.fill(yard, with: .color(tint.opacity(0.7)))
-                clipped.stroke(yard, with: .color(tint.opacity(0.7)),
-                               style: StrokeStyle(lineWidth: layout.u * 14, lineJoin: .round))
-            }
-        }
         drawRoads(&c, island: island, layout: layout)
         // A few light patches, so the sand isn't flat.
         for t in tiles where Noise.hash(t.x, t.y, seed: 41) > 0.9 {

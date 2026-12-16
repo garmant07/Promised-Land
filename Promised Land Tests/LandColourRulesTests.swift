@@ -57,9 +57,9 @@ struct LandColourRulesTests {
         #expect(result[tile(1)] == .blend)
     }
 
-    @Test("Colour rules version is 5")
+    @Test("Colour rules version is 6")
     func versionIsFive() {
-        #expect(LandColourRules.version == 5)
+        #expect(LandColourRules.version == 6)
     }
 
     @Test("One-cell gap is exactly one blend cell")
