@@ -1258,8 +1258,8 @@ struct RevealCaption: View {
 }
 
 
-/// Only the island's controls wear this glass; the world beneath them keeps its own palette.
-private struct IslandBarGlass<S: InsettableShape>: ViewModifier {
+/// Only the island's controls (bars, chip, toasts, Collect All) wear this glass; the world beneath them keeps its own palette.
+struct IslandBarGlass<S: InsettableShape>: ViewModifier {
     let shape: S
     @Environment(\.appTheme) private var theme
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency

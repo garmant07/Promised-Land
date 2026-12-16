@@ -71,6 +71,10 @@ enum ReaderTheme: String, CaseIterable, Identifiable {
     /// Hairlines: field borders and the dividers between books in Go to.
     var lineHex: String { switch self { case .cream: "E6D7BB"; case .clay: "A87563"; case .night: "4A3628" } }
 
+    /// Accent text or icons on a `chip` fill. Cream's accent is 4.46:1 on its chip, so it is a touch
+    /// darker there; Clay and Night use the normal accent.
+    var chipAccentHex: String { self == .cream ? "9E4423" : accentHex }
+    var chipAccent: Color { Color(hex: chipAccentHex) }
     var onText: Color { Color(hex: onTextHex) }
     var field: Color { Color(hex: fieldHex) }
     var line: Color { Color(hex: lineHex) }

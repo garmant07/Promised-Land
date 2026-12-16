@@ -47,10 +47,12 @@ struct AvatarUpdateView: View {
     var onPick: (AvatarSex) -> Void
 
     var body: some View {
+        // Scrolls so nothing is clipped at the largest text sizes.
+        ScrollView {
         VStack(spacing: 18) {
             Text("New")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(theme.accent)
+                .foregroundStyle(theme.chipAccent)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(theme.chip, in: Capsule())
@@ -63,19 +65,27 @@ struct AvatarUpdateView: View {
                 .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
 
-            HStack(spacing: 12) {
-                AvatarUpdateCard(sex: .male, config: config.converted(to: .male)) { onPick(.male) }
-                AvatarUpdateCard(sex: .female, config: config.converted(to: .female)) { onPick(.female) }
+            // Side by side when the labels fit, stacked at the largest text sizes.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    AvatarUpdateCard(sex: .male, config: config.converted(to: .male)) { onPick(.male) }
+                    AvatarUpdateCard(sex: .female, config: config.converted(to: .female)) { onPick(.female) }
+                }
+                VStack(spacing: 12) {
+                    AvatarUpdateCard(sex: .male, config: config.converted(to: .male)) { onPick(.male) }
+                    AvatarUpdateCard(sex: .female, config: config.converted(to: .female)) { onPick(.female) }
+                }
             }
 
             Text("Your island, journals and reading progress aren't affected.")
                 .font(.footnote)
                 .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
-            Spacer()
         }
         .padding(24)
         .readableWidth(560)
+        }
+        .scrollBounceBehavior(.basedOnSize)
         .themedScreen()
     }
 }
@@ -94,6 +104,8 @@ private struct AvatarUpdateCard: View {
                     .frame(height: 190)
                 Text(sex.rawValue.capitalized)
                     .font(.headline)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                     .foregroundStyle(theme.accent)
             }
             .padding(12)

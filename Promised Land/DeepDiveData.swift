@@ -136,7 +136,7 @@ struct DeepDiveSheet: View {
             ForEach(items, id: \.self) { item in
                 Text(item)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(theme.accent)
+                    .foregroundStyle(theme.chipAccent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(theme.chip, in: Capsule())

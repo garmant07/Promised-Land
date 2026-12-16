@@ -122,7 +122,7 @@ struct BookRow: View {
                     if !bible.isLive && book.hasSampleText {
                         Text("Sample text")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(theme.accent)
+                            .foregroundStyle(theme.chipAccent)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(theme.chip, in: Capsule())

@@ -139,6 +139,8 @@ struct CharacterUnlockView: View {
                         .font(ReaderFonts.ui(13, weight: .semibold)).tracking(1.6).foregroundStyle(theme.milestoneSecondary)
                     CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
                         .frame(width: 170, height: 220)
+                        // Room for the halo's outer ring, so it doesn't paint over the line above.
+                        .padding(.vertical, 14)
                         .background {
                             Circle().fill(theme.finishChip).frame(width: 220, height: 220)
                                 .overlay { Circle().stroke(theme.finishChip.opacity(0.5), lineWidth: 30).padding(-15) }

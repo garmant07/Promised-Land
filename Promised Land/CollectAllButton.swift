@@ -17,17 +17,16 @@ struct CollectAllButton: View {
     var action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appTheme) private var theme
     @State private var squash = false
 
     var body: some View {
         Button(action: action) {
             Image(systemName: "basket.fill")
                 .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(Color.primaryBrown)
+                .foregroundStyle(theme.text)
                 .frame(width: 54, height: 54)
-                .background(Color.cream.opacity(0.97), in: Circle())
-                .overlay(Circle().strokeBorder(Color.wheat.opacity(0.7), lineWidth: 1.5))
-                .shadow(color: Color.primaryBrown.opacity(0.16), radius: 10, y: 3)
+                .modifier(IslandBarGlass(shape: Circle()))
                 .overlay(alignment: .topTrailing) {
                     Text("\(total)")
                         .font(.caption.weight(.bold).monospacedDigit())
@@ -58,16 +57,16 @@ struct CollectAllButton: View {
 /// The summary after collecting: "+3 fish, +2 bread, +1 grapes".
 struct CollectSummaryToast: View {
     let text: String
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         Label(text, systemImage: "basket.fill")
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(Color.olive)
+            .foregroundStyle(theme.text)
             .lineLimit(2)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
-            .background(Color.cream.opacity(0.97), in: Capsule())
-            .shadow(color: Color.primaryBrown.opacity(0.12), radius: 8, y: 3)
+            .modifier(IslandBarGlass(shape: Capsule()))
             .accessibilityElement(children: .combine)
     }
 }

@@ -154,7 +154,7 @@ struct InteriorView: View {
                                 Text(n == 0 ? "Read" : n == 1 ? "read" : "×\(n)")
                                     .font(.caption2.weight(.semibold))
                             }
-                            .foregroundStyle(n > 0 ? theme.accent : theme.secondary)
+                            .foregroundStyle(n > 0 ? theme.chipAccent : theme.secondary)
                             .frame(maxWidth: .infinity, minHeight: 52)
                             .background(n > 0 ? theme.chip : theme.card,
                                         in: RoundedRectangle(cornerRadius: 12, style: .continuous))

@@ -88,7 +88,8 @@ struct QuizView: View {
                     .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 .buttonStyle(.plain)
-                .disabled(selected != nil)
+                // Not `.disabled`: that greys the answers out right when you want to read the result.
+                // The tap handler already ignores taps once an answer is chosen.
             }
 
             if selected != nil {

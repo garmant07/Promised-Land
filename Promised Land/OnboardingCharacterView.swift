@@ -26,6 +26,8 @@ struct OnboardingCharacterPickView: View {
     var onBack: () -> Void
 
     var body: some View {
+        // Scrolls so nothing is clipped at the largest text sizes.
+        ScrollView {
         VStack(spacing: 18) {
             HStack {
                 Button { onBack() } label: {
@@ -50,19 +52,27 @@ struct OnboardingCharacterPickView: View {
                 .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
 
-            HStack(spacing: 12) {
-                OnboardingCharacterCard(sex: .male) { onPick(.male) }
-                OnboardingCharacterCard(sex: .female) { onPick(.female) }
+            // Side by side when the labels fit, stacked at the largest text sizes.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    OnboardingCharacterCard(sex: .male) { onPick(.male) }
+                    OnboardingCharacterCard(sex: .female) { onPick(.female) }
+                }
+                VStack(spacing: 12) {
+                    OnboardingCharacterCard(sex: .male) { onPick(.male) }
+                    OnboardingCharacterCard(sex: .female) { onPick(.female) }
+                }
             }
 
             Text("You can switch later in Profile → Edit avatar.")
                 .font(.footnote)
                 .foregroundStyle(theme.secondary)
                 .multilineTextAlignment(.center)
-            Spacer()
         }
         .padding(.horizontal, 24)
         .padding(.top, 8)
+        }
+        .scrollBounceBehavior(.basedOnSize)
         .themedScreen()
     }
 }
@@ -80,6 +90,8 @@ private struct OnboardingCharacterCard: View {
                     .frame(height: 190)
                 Text(sex.rawValue.capitalized)
                     .font(.headline)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                     .foregroundStyle(theme.accent)
             }
             .padding(12)

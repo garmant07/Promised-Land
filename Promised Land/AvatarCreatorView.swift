@@ -128,21 +128,28 @@ struct AvatarCreatorView: View {
         .accessibilityLabel("Preview of your character")
     }
 
+    @ViewBuilder private var actionButtons: some View {
+        Button {
+            guard let sex = config.sex else { return }
+            change(.random(for: sex))
+        } label: { Label("Randomise", systemImage: "dice") }
+        Button { choosingCharacter = true } label: { Label("Start from a character", systemImage: "person.2") }
+        Button {
+            guard let last = history.popLast() else { return }
+            withAnimation(.spring(duration: 0.3)) { config = last }
+            profile?.apply(last)
+        } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+        .disabled(history.isEmpty)
+    }
+
     private var actions: some View {
-        HStack(spacing: 8) {
-            Button {
-                guard let sex = config.sex else { return }
-                change(.random(for: sex))
-            } label: { Label("Randomise", systemImage: "dice") }
-            Button { choosingCharacter = true } label: { Label("Start from a character", systemImage: "person.2") }
-            Button {
-                guard let last = history.popLast() else { return }
-                withAnimation(.spring(duration: 0.3)) { config = last }
-                profile?.apply(last)
-            } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
-            .disabled(history.isEmpty)
+        // One row while the three labels fit; one per line at the largest text sizes.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { actionButtons }
+                .buttonStyle(CreatorChipStyle(stacked: false))
+            VStack(spacing: 8) { actionButtons }
+                .buttonStyle(CreatorChipStyle(stacked: true))
         }
-        .buttonStyle(CreatorChipStyle())
     }
 
     private var tabs: some View {
@@ -151,6 +158,8 @@ struct AvatarCreatorView: View {
                 ForEach(config.sex.map(AvatarCreatorRules.tabs(for:)) ?? []) { t in
                     Button(t.title) { tab = t }
                         .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                        .fixedSize()
                         .foregroundStyle(tab == t ? theme.onText : theme.accent)
                         .padding(.horizontal, 14)
                         .frame(minHeight: 44)
@@ -168,23 +177,35 @@ private struct CreatorSexHeader: View {
     var onChoose: (AvatarSex) -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "chevron.left")
-                .foregroundStyle(theme.secondary)
-                .opacity(0)
-                .frame(width: 44, height: 44)
-            HStack(spacing: 0) {
-                ForEach([AvatarSex.male, .female], id: \.self) { sex in
-                    Button(sex.rawValue.capitalized) { if sex != current { onChoose(sex) } }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(sex == current ? theme.onText : theme.accent)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(sex == current ? theme.text : theme.card)
-                        .contentShape(Rectangle())
-                }
+        // Side by side while "Female" fits on one line, stacked at the largest text sizes.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                Image(systemName: "chevron.left")
+                    .foregroundStyle(theme.secondary)
+                    .opacity(0)
+                    .frame(width: 44, height: 44)
+                sexButtons(vertical: false)
             }
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            sexButtons(vertical: true)
         }
+    }
+
+    private func sexButtons(vertical: Bool) -> some View {
+        let layout = vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+        return layout {
+            ForEach([AvatarSex.male, .female], id: \.self) { sex in
+                Button(sex.rawValue.capitalized) { if sex != current { onChoose(sex) } }
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 14)
+                    .foregroundStyle(sex == current ? theme.onText : theme.accent)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(sex == current ? theme.text : theme.card)
+                    .contentShape(Rectangle())
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
@@ -192,13 +213,17 @@ private struct CreatorSexHeader: View {
 private struct CreatorChipStyle: ButtonStyle {
     @Environment(\.appTheme) private var theme
     @Environment(\.isEnabled) private var isEnabled
+    /// One button per line: the label may wrap. In a row it stays on one line at its full size,
+    /// so the row can tell when it doesn't fit and the buttons stack instead.
+    let stacked: Bool
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.footnote.weight(.semibold))
             .labelStyle(.titleAndIcon)
-            .lineLimit(1)
-            .minimumScaleFactor(0.8)
-            .foregroundStyle(theme.accent.opacity(isEnabled ? 1 : 0.4))
+            .lineLimit(stacked ? nil : 1)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: !stacked, vertical: stacked)
+            .foregroundStyle(theme.chipAccent.opacity(isEnabled ? 1 : 0.4))
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(theme.chip.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 12, style: .continuous))

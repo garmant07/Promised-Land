@@ -98,7 +98,7 @@ struct SoftButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(theme.accent)
+            .foregroundStyle(theme.chipAccent)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 16)
             .background(theme.chip, in: RoundedRectangle(cornerRadius: 18, style: .continuous))

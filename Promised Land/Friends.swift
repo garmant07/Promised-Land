@@ -140,7 +140,7 @@ struct FriendsView: View {
                     Label("Preview: friends coming soon. These are sample friends, not real people.",
                           systemImage: "sparkles")
                         .font(.subheadline)
-                        .foregroundStyle(theme.accent)
+                        .foregroundStyle(theme.chipAccent)
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(theme.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))

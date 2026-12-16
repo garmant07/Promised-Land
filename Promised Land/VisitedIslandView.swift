@@ -221,7 +221,7 @@ struct VisitedInsideView: View {
                                 let isRead = read.contains(chapter)
                                 Text("\(chapter)")
                                     .font(.headline.monospacedDigit())
-                                    .foregroundStyle(isRead ? theme.accent : theme.secondary)
+                                    .foregroundStyle(isRead ? theme.chipAccent : theme.secondary)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                                     .background(isRead ? theme.chip : theme.card,
                                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))

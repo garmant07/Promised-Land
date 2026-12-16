@@ -8,6 +8,7 @@ struct AvatarPartPicker: View {
     let sex: AvatarSex
     let config: AvatarConfig
     var onChange: (AvatarConfig) -> Void
+    @ScaledMetric(relativeTo: .caption2) private var labelWidth: CGFloat = 70
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -65,9 +66,12 @@ struct AvatarPartPicker: View {
                             Text(option.rawValue.splitCamel)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.text)
-                                .lineLimit(1)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.center)
                                 .minimumScaleFactor(0.7)
-                                .frame(width: 70)
+                                .fixedSize(horizontal: false, vertical: true)
+                                // Grows with the text size so labels are never cut off.
+                                .frame(width: labelWidth)
                         }
                         .padding(6)
                         .background(selected ? theme.chip : theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

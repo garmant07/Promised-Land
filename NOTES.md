@@ -2475,3 +2475,77 @@ The permanent DEBUG tools above remain compiled out of Release.
 - **Checkpoint C scope addition (Rome):** fix avatar creator labels that clip or wrap at the largest
   text size. Verify on SE-size iPhone and iPad alongside the theme, contrast and Dynamic Type pass.
 
+
+## Stage 37 — Checkpoint C (15 Dec 2026, uncommitted)
+
+- **Rome's decisions on B's fixed looks:** keep all as they were, except Collect All. The button and its
+  summary toast now wear the same tinted glass as the island bars (`IslandBarGlass` in `HomeView.swift`
+  is no longer private; Reduce Transparency gives a solid `theme.card`). Icon and toast text use
+  `theme.text`; the toast no longer uses olive text. The flying sprites and the count badge are unchanged.
+- **ChapterReadCover** (`theme.page` text on a `theme.accent` flood): kept. It passes 4.5:1 in all three themes
+  (`AppThemeContrastTests.chapterReadCover`).
+- **Contrast test** (`AppThemeContrastTests.swift`, uses `HighlightPalette.contrast`): text, secondary, detail
+  and accent on page, card and chip; text and secondary on fields; onText on text; the cover; rarity badge
+  text on its tinted chip. Three findings, fixed where they are used, not in the token values:
+  1. **Cream accent on chip was 4.46:1.** New named token `ReaderTheme.chipAccent` (`chipAccentHex`: Cream
+     `9E4423`, Clay and Night the normal accent). Used for accent text and icons on a chip in `Theme.swift`
+     (secondary button), `ReadingViews`, `AvatarUpdateView`, `DeepDiveData`, `Groups`, `AvatarCreatorView`,
+     `Friends`, `InteriorView` and `VisitedIslandView`.
+  2. **`faded` is 3.15–4.2:1 in Clay and Night.** It is only used for a chevron, disabled translation rows
+     and the reader's italic joined-text line, so the test requires 3:1 (graphics and disabled controls) and
+     says so. If `faded` is ever used for readable copy, use `secondary` or `detail`.
+  3. Crown icons (`Color.wheat`) are content colours and are not held to a contrast threshold; they have a glow.
+- **Avatar creator at the largest text size** (checked on the SE at the maximum accessibility size, Clay and
+  Night): the Male/Female switch and the Randomise / Start from a character / Undo row now switch from one row
+  to stacked when the labels don't fit (`ViewThatFits`; the row text stays on one line at full size so the
+  fit is real, the stacked chips may wrap). The part thumbnails' labels grow with the text size and may use
+  two lines instead of being cut to "Por…". The "Characters just got an update" and onboarding "Who's your
+  character?" screens scroll, and their two cards stack when "Female" doesn't fit. The onboarding screen was
+  checked only by shared layout code, not on screen (it needs a fresh install).
+- **Checks.** Build passed. Full suite: 590 tests, 589 passed, 1 failed (the known `entireCorpus`).
+  Simulator, iPhone 17 and SE (iOS 27.2, Debug), launch argument `-reader.theme`: Profile, Journeys, Friends,
+  Library, Settings and the avatar creator in Clay and Night, Cream Library. This was a sample, **not** the
+  full pass in the brief. Not done: iPad, Match iPhone toggled live (checked in A), Reduce Transparency on the
+  new Collect All glass, and the Collect All button and toast on screen (no produce is waiting in the
+  `-seedAll` fixture), alerts and menus, and the Cream screens other than the Library.
+
+## Stage 37 — Visual pass (15 Dec 2026, uncommitted)
+
+Rome approved `chipAccent` and `faded` at 3:1. The pass below was run on the iPad mini (A20 Pro) and
+iPad Pro 13-inch (M5), iOS 27.2, Debug, plus the iPhone 17 and SE earlier.
+
+- **DEBUG recipe for waiting produce.** `-resetProduce` (new, in `DebugSeed.swift`, DEBUG only) empties the
+  Collect All and gift history. Use it with `-seed ruth:1-4*3 jonah:1-4*3` to get 6 produce waiting (two
+  baskets of 3). Note `-seedAll` needs a number (`-seedAll 2`); a bare `-seedAll` does nothing, so the
+  screenshots in the earlier checkpoints that used it were on a small island. Nothing to remove before release.
+- **Launch-argument trap.** `-reader.theme clay` (any saved-setting key) overrides the stored value for that
+  run, so the Appearance tiles can't change it. To test Match iPhone, launch without the argument.
+  On the 13-inch the app's own preference file ended up holding `night` after earlier argument launches
+  (the cause is not known; `simctl spawn … defaults write` writes a different file from the app's container),
+  so Match iPhone looked stuck on Night until the key was edited in the container's plist. It was not an app bug.
+- **Checked.**
+  - Match iPhone toggled live (Simulator Light ↔ Dark, app running): iPad mini landscape island, iPad 13-inch
+    landscape with the Profile sheet open, and 13-inch portrait. It followed within a few seconds each time.
+  - Reduce Transparency (turned on in Settings on the iPad mini, then turned off again): island chip, MainBar and
+    Collect All button are solid theme cards in Night.
+  - Collect All: button and summary toast in Clay and Night (glass), solid with Reduce Transparency.
+  - Themes by size: Clay (mini portrait; 13-inch portrait and landscape); Night (mini portrait and landscape; 13-inch
+    landscape and portrait); Cream (mini landscape; 13-inch portrait and landscape). Match iPhone: both sizes.
+  - Alerts, menus, sheets: the Age group menu and the Reset all progress alert (Night); the Delete page alert (Cream);
+    Settings → Appearance (Night); Profile, Journeys (Cream), Ruth's journey map, journal shelf and page, reflection
+    card, Friends and Groups (Cream, Clay), quiz questions and answers, place card, character welcome.
+  - Cream inventory screens (iPad mini landscape): Library, Journeys, journey map, journal shelf and page, reflection card,
+    place card, quiz, Friends.
+- **Fixed in this pass.**
+  1. **Quiz answers greyed out** right after answering, because the row buttons were `.disabled` (text at
+     system-disabled opacity on the green/red tint). The tap handler already ignores later taps, so `.disabled` is gone.
+  2. **Character welcome halo overlapped the line above it** ("YOU FINISH▒D RUTH'S JOURNEY"): the outer ring is
+     15 pt past the 220 pt circle and painted over the label. The figure now has 14 pt of padding.
+- **Not covered.** iPad mini Clay landscape, 13-inch Cream with a sheet in landscape, the reader and the rest of
+  the first-time tips in all themes on iPad, multi-window or Split View (the Match iPhone code path for several
+  windows is untouched since A), the SE with Reduce Transparency, a physical device.
+- **NOTICED BUT NOT FIXED.** `ModelContext.resetAllProgress()` (Settings → Reset all progress and `-resetProgress`)
+  doesn't delete `ProduceCollection`, `ProduceGift` or `PlacedExtra`, so after a reset, Places that fill again
+  start from the old "last collected" date and wait longer to show produce. It touches stored data, so it's left
+  for Rome's call. The unthemed `ReadingViews` DEBUG-only line using `Color.terracotta` is a content colour and stays.
+

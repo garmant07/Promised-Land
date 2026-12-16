@@ -109,7 +109,7 @@ struct GroupIslandDetails: View {
                 Label("Preview: a sample group, not real people. Every member's reading builds one shared island; your own island stays yours.",
                       systemImage: "sparkles")
                     .font(.footnote)
-                    .foregroundStyle(theme.accent)
+                    .foregroundStyle(theme.chipAccent)
                     .padding(12)
                     .background(theme.chip, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
