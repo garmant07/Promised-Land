@@ -104,6 +104,7 @@ struct SpeechBubble: View {
 /// rarity: a soft sparkle for common, a burst for rare, a golden glow for legendary.
 struct CharacterUnlockView: View {
     let journey: CharacterJourney
+    var onReveal: (TimeInterval) -> Void = { _ in }
     var onView: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -181,8 +182,11 @@ struct CharacterUnlockView: View {
         .sheet(isPresented: $showsLook) { CharacterLookPreview(journey: journey) }
 
         .onAppear {
+            guard !revealed else { return }
             // Legendary characters are revealed slowly and reverently.
-            withAnimation(.easeOut(duration: reduceMotion ? 0 : journey.rarity == .legendary ? 1.6 : 0.6)) { revealed = true }
+            let duration = reduceMotion ? 0 : journey.rarity == .legendary ? 1.6 : 0.6
+            onReveal(duration)
+            withAnimation(.easeOut(duration: duration)) { revealed = true }
         }
     }
 }

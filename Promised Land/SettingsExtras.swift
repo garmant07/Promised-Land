@@ -108,7 +108,10 @@ struct DebugToolsSection: View {
         .onChange(of: previewSceneBook) { _, _ in updateScenePreview() }
         .onChange(of: previewSceneStage) { _, _ in updateScenePreview() }
         .confirmationDialog("Reset all data?", isPresented: $confirmingWipe, titleVisibility: .visible) {
-            Button("Erase everything", role: .destructive) { wipe() }
+            Button("Erase everything", role: .destructive) {
+                Haptics.play(.deleteConfirmed)
+                wipe()
+            }
         } message: {
             Text("DEBUG only: every read, quiz, verse, journal entry, placement and setting is erased.")
         }
@@ -183,6 +186,7 @@ struct AppAppearanceView: View {
     @Environment(\.appTheme) private var theme
     @Environment(\.dismiss) private var dismiss
     @AppStorage(ReaderSettings.theme) private var themeRaw = AppThemeChoice.system.rawValue
+    @AppStorage(Haptics.settingsKey) private var hapticsEnabled = true
 
     var body: some View {
         VStack(spacing: 0) {
@@ -214,6 +218,29 @@ struct AppAppearanceView: View {
                     Text("Your theme colours the whole app. On the island, only the bars change; the island stays as it is.")
                         .font(.custom("BricolageGrotesque-Regular", size: 13, relativeTo: .footnote))
                         .foregroundStyle(theme.secondary)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("FEEL")
+                            .font(.custom("BricolageGrotesque-ExtraBold", size: 12, relativeTo: .caption))
+                            .tracking(1).foregroundStyle(theme.secondary)
+                            .padding(.horizontal, 4)
+                        Toggle(isOn: $hapticsEnabled) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Haptics")
+                                    .font(.custom("BricolageGrotesque-SemiBold", size: 16, relativeTo: .body))
+                                    .foregroundStyle(theme.text)
+                                Text("Small taps when you select, save and finish")
+                                    .font(.custom("BricolageGrotesque-Regular", size: 13, relativeTo: .footnote))
+                                    .foregroundStyle(theme.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .toggleStyle(ReaderSwitchStyle())
+                        .accessibilityLabel("Haptics")
+                        .padding(.vertical, 14).padding(.horizontal, 16)
+                        .background(theme.card, in: RoundedRectangle(cornerRadius: 20))
+                        .onChange(of: hapticsEnabled) { _, _ in Haptics.settingsChanged() }
+                    }
+                    .padding(.top, 10)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 26)

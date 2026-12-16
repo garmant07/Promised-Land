@@ -204,6 +204,8 @@ private struct ChapterReaderContent: View {
     @Environment(\.focusReadPlace) private var focusReadPlace
     @Query private var reads: [ChapterRead]
     @Query private var bookReads: [ChapterRead]
+    @State private var pendingCompletionHaptic: Haptics.Celebration?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var deepDive: (dive: DeepDive, text: String)?
     @AppStorage(StorageKeys.readingStrictMode) private var strictMode = false
     @Environment(\.bibleService) private var bible
@@ -562,6 +564,7 @@ private struct ChapterReaderContent: View {
                 asking = false
                 ownBible = nil
             }
+            .onAppear { playCompletionHaptic() }
         } else if let result = readResult, result.screen == .rereadEnd || result.screen == .rereadToday {
             RereadEndView(book: book, result: result, theme: readerTheme, onNext: {
                 pendingNext = true
@@ -572,12 +575,14 @@ private struct ChapterReaderContent: View {
                 asking = false
                 ownBible = nil
             })
+            .onAppear { playCompletionHaptic() }
         } else if let result = readResult {
             ChapterReadView(book: book, result: result, theme: readerTheme, onNext: {
                 pendingNext = true
                 asking = false
                 ownBible = nil
             }, onIsland: finishedReading)
+            .onAppear { playCompletionHaptic() }
         } else {
             ReadingQuestionView(book: book, chapter: chapter, strictMode: strictMode,
                                 session: finishSession, passage: loader.text,
@@ -639,6 +644,7 @@ private struct ChapterReaderContent: View {
     /// the normal flow checks a pending old read before recording a new one.
     private func countRead(detail: String, ownBibleFlow: Bool) {
         guard !counted else { return }
+        let previousDates = (try? context.fetch(FetchDescriptor<ChapterRead>()))?.filter(\.checked).map(\.date)
         let checked = Set(bookReads.filter(\.checked).map(\.chapterNumber))
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: checked, chapter: chapter)
         let firstRead = ChapterReadResult.earnsVolume(checkedChapters: checked, chapter: chapter)
@@ -664,6 +670,17 @@ private struct ChapterReaderContent: View {
                                       detail: detail, streak: Streak.days(from: dates), previousCount: previousCount,
                                       currentCount: currentCount, crownChapters: crownChapters,
                                       completedBook: firstRead && checked.count + 1 == book.chapterCount)
+        pendingCompletionHaptic = readResult?.screen == .bookDone ? .book : .chapter
+        if let previousDates, Haptics.keepsStreak(previousDates: previousDates, currentDates: dates) {
+            Haptics.play(.streakKept)
+        }
+    }
+
+    private func playCompletionHaptic() {
+        guard let kind = pendingCompletionHaptic else { return }
+        pendingCompletionHaptic = nil
+        // These completion cards are still layouts, so there is no animation delay to add.
+        Haptics.celebrate(kind, reduceMotion: reduceMotion)
     }
 
     /// The completion screen's explicit hand-off lets accumulated growth play on the island.

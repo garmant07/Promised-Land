@@ -118,6 +118,7 @@ struct ReflectionCard: View {
                 try JournalStore.save(in: context, notebook: notebook, text: text,
                                       bookID: book.id, chapter: chapter, prompt: pair.0)
                 savedAnswers.insert(index)
+                Haptics.play(.confirm)
             }
             onSaved?()
             dismiss()
@@ -264,7 +265,8 @@ struct LibraryShelfView: View {
                         DeleteShelfSheet(shelf: shelf, otherShelves: shelves.filter { $0.id != id },
                                          onDeleteEmpty: { delete(shelf) },
                                          onMoveAndDelete: { target in
-                            _ = withAnimation { try? JournalStore.moveJournalsAndDeleteShelf(in: context, shelf: shelf, to: target) }
+                            let deleted = withAnimation { try? JournalStore.moveJournalsAndDeleteShelf(in: context, shelf: shelf, to: target) }
+                            if deleted == true { Haptics.play(.deleteConfirmed) }
                         })
                     }
                 }
@@ -281,7 +283,7 @@ struct LibraryShelfView: View {
                     )
                 }
             }
-            .sensoryFeedback(.impact(weight: .light), trigger: actionMenu?.id)
+            .hapticFeedback(trigger: actionMenu?.id) { _, id in id == nil ? nil : .confirm }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { closeMenu() }
             }
@@ -390,7 +392,8 @@ struct LibraryShelfView: View {
     }
 
     private func delete(_ shelf: JournalShelf) {
-        _ = withAnimation { try? JournalStore.deleteEmptyShelf(in: context, shelf: shelf) }
+        let deleted = withAnimation { try? JournalStore.deleteEmptyShelf(in: context, shelf: shelf) }
+        if deleted == true { Haptics.play(.deleteConfirmed) }
     }
 }
 
@@ -502,7 +505,7 @@ struct JournalBookView: View {
                 guard let current, current.modelContext != nil else { return }
                 withAnimation {
                     context.delete(current)
-                    try? context.save()
+                    if (try? context.save()) != nil { Haptics.play(.deleteConfirmed) }
                     page = max(0, page - 1)
                 }
             }
@@ -744,6 +747,7 @@ struct JournalEditor: View {
         saveFailed = false
         do {
             if let entry {
+                let changed = entry.text != trimmed || entry.chapter != (chapter == 0 ? nil : chapter)
                 let previous = (entry.text, entry.chapter, entry.updated)
                 entry.text = trimmed
                 entry.chapter = chapter == 0 ? nil : chapter
@@ -755,12 +759,14 @@ struct JournalEditor: View {
                     entry.updated = previous.2
                     throw error
                 }
+                if changed { Haptics.play(.confirm) }
             } else {
                 let notebook = try selectedNotebook ?? (notebookID.flatMap { id in
                     try? context.fetch(FetchDescriptor<JournalNotebook>()).first { $0.id == id }
                 }) ?? JournalStore.preferredNotebook(in: context, bookID: bookID)
                 try JournalStore.save(in: context, notebook: notebook, text: trimmed,
                                       bookID: bookID, chapter: chapter == 0 ? nil : chapter)
+                Haptics.play(.confirm)
             }
             dismiss()
         } catch {
@@ -845,6 +851,7 @@ private struct ContinuedJournalEditor: View {
         saveFailed = false
         do {
             let saved = try JournalStore.continuePage(in: context, from: source, text: text)
+            Haptics.play(.confirm)
             onSaved(saved)
             dismiss()
         } catch {
