@@ -1,7 +1,15 @@
 import Foundation
+import SwiftData
 import Testing
+@testable import Promised_Land
 
+@MainActor
 struct ReadPlacementTests {
+    private func memoryContainer() throws -> ModelContainer {
+        try ModelContainer(for: Schema(AppSchema.models),
+                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    }
+
     private func square(x: Int, y: Int, size: Int) -> Set<Island.Tile> {
         Set((y..<y + size).flatMap { row in
             (x..<x + size).map { Island.Tile(x: $0, y: row) }
@@ -71,12 +79,54 @@ struct ReadPlacementTests {
     @Test("A seed makes placement repeatable")
     func seededPlacementRepeats() {
         let occupied = square(x: 0, y: 0, size: 5)
-        #expect(IslandPlacer.findSpot(occupied: occupied, footprintSize: 5, seed: 42).map { ($0.x, $0.y) }
-                == IslandPlacer.findSpot(occupied: occupied, footprintSize: 5, seed: 42).map { ($0.x, $0.y) })
+        let first = IslandPlacer.findSpot(occupied: occupied, footprintSize: 5, seed: 42)
+        let second = IslandPlacer.findSpot(occupied: occupied, footprintSize: 5, seed: 42)
+        #expect(first?.x == second?.x)
+        #expect(first?.y == second?.y)
     }
 
     @Test("No spot is returned when no neighbour can share an edge")
     func noResult() {
         #expect(IslandPlacer.findSpot(occupied: [Island.Tile(x: 0, y: 0)], footprintSize: 5, seed: 5) == nil)
+    }
+
+    @Test("The first counted chapter saves one tile and later chapters do not duplicate it")
+    func firstReadCreatesOneSavedTile() throws {
+        let container = try memoryContainer()
+        let context = container.mainContext
+        context.recordRead("genesis", 1, checked: true)
+        context.placeBookIfNeeded("genesis", seed: 11)
+        let first = try #require(try context.fetch(FetchDescriptor<PlacedItem>()).first { $0.key == "genesis" })
+        let position = (first.x, first.y)
+
+        context.recordRead("genesis", 2, checked: true)
+        context.placeBookIfNeeded("genesis", seed: 12)
+        let items = try context.fetch(FetchDescriptor<PlacedItem>()).filter { $0.key == "genesis" }
+        #expect(items.count == 1)
+        #expect(items[0].x == position.0)
+        #expect(items[0].y == position.1)
+    }
+
+    @Test("Backfill saves missing books in read order and is idempotent")
+    func backfillIsIdempotent() throws {
+        let container = try memoryContainer()
+        let context = container.mainContext
+        context.insert(ChapterRead(bookID: "genesis", chapterNumber: 1, date: Date(timeIntervalSince1970: 1)))
+        context.insert(ChapterRead(bookID: "exodus", chapterNumber: 1, date: Date(timeIntervalSince1970: 2)))
+        context.insert(ChapterRead(bookID: "leviticus", chapterNumber: 1, date: Date(timeIntervalSince1970: 3)))
+        context.insert(PlacedItem(key: "exodus", x: 100, y: 101, moved: true))
+        try context.save()
+
+        IslandBackfill.run(context)
+        let first = try context.fetch(FetchDescriptor<PlacedItem>()).sorted { $0.key < $1.key }
+        #expect(first.map(\.key) == ["exodus", "genesis", "leviticus"])
+        #expect(first.first(where: { $0.key == "exodus" }).map { ($0.x, $0.y) }.map { $0.0 } == 100)
+        let snapshot = first.map { ($0.key, $0.x, $0.y) }
+
+        IslandBackfill.run(context)
+        let second = try context.fetch(FetchDescriptor<PlacedItem>()).sorted { $0.key < $1.key }
+        #expect(second.map { ($0.key, $0.x, $0.y) }.map { $0.0 } == snapshot.map(\.0))
+        #expect(second.map { ($0.key, $0.x, $0.y) }.map { $0.1 } == snapshot.map(\.1))
+        #expect(second.map { ($0.key, $0.x, $0.y) }.map { $0.2 } == snapshot.map(\.2))
     }
 }

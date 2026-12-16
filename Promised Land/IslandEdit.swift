@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import SwiftData
 
 /// Where you've put a plot on your island (a book's plot, or the Library), saved when you
@@ -36,6 +37,28 @@ struct IslandPlacement: Equatable, Hashable {
 }
 
 extension ModelContext {
+    /// Saves the first core position for a book after its first counted chapter.
+    /// Existing rows win so a reread can never move or duplicate a Place.
+    func placeBookIfNeeded(_ bookID: String, seed: UInt64? = nil) {
+        guard let book = BibleCatalog.book(id: bookID) else { return }
+        let existing = (try? fetch(FetchDescriptor<PlacedItem>())) ?? []
+        guard !existing.contains(where: { $0.key == bookID }) else { return }
+
+        let placements = Dictionary(existing.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved)) },
+                                    uniquingKeysWith: { first, _ in first })
+        let keys = existing.compactMap { item in
+            BibleCatalog.book(id: item.key) == nil ? nil : item.key
+        }
+        let placer = IslandPlacer(placements: placements, keys: keys)
+        guard let spot = IslandPlacer.findSpot(occupied: placer.core,
+                                               footprintSize: PlaceData.spec(for: book.id).size,
+                                               seed: seed) else {
+            return
+        }
+        insert(PlacedItem(key: bookID, x: spot.x, y: spot.y))
+        try? save()
+    }
+
     /// Saves every plot's place (so unmoved plots stay exactly where they are), noting which
     /// ones you moved yourself.
     func savePlacements(_ placements: [String: IslandPlacement]) {
@@ -51,6 +74,42 @@ extension ModelContext {
         // Places for plots no longer in the draft (tidied up) are dropped, so they lay out again.
         for leftover in byKey.values { delete(leftover) }
         try? save()
+    }
+}
+
+/// Files the positions that were previously computed only in memory.
+/// It is safe to run on every launch: existing rows are never recalculated.
+enum IslandBackfill {
+    private static let log = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandBackfill")
+
+    static func run(_ context: ModelContext) {
+        let reads = (try? context.fetch(FetchDescriptor<ChapterRead>())) ?? []
+        let placed = (try? context.fetch(FetchDescriptor<PlacedItem>())) ?? []
+        let saved = Dictionary(placed.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved)) },
+                               uniquingKeysWith: { first, _ in first })
+        let chapters = reads.map { ($0.bookID, $0.chapterNumber, $0.date) }
+        let unchecked = reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) }
+        let tally = ReadTally(chapters: chapters, unchecked: unchecked)
+        guard !tally.booksInOrder.isEmpty else { return }
+
+        let journalCount = (try? context.fetchCount(FetchDescriptor<JournalEntry>())) ?? 0
+        let island = Island.build(chapters: chapters,
+                                  quizzes: [],
+                                  verses: [],
+                                  features: [.library],
+                                  placements: saved,
+                                  unchecked: unchecked,
+                                  journalNotes: journalCount)
+        for key in island.conflicts {
+            log.error("Keeping existing saved position for \(key, privacy: .public): it conflicts with another saved island core")
+        }
+        var inserted = 0
+        for bookID in tally.booksInOrder where saved[bookID] == nil {
+            guard let plot = island.plots.first(where: { $0.bookID == bookID }) else { continue }
+            context.insert(PlacedItem(key: bookID, x: plot.x, y: plot.y, rotation: plot.rotation))
+            inserted += 1
+        }
+        if inserted > 0 { try? context.save() }
     }
 }
 

@@ -13,6 +13,7 @@ import UIKit
             #endif
             // Synchronous: no scene or journal UI exists until every entry is filed.
             try JournalStore.backfill(in: container.mainContext)
+            IslandBackfill.run(container.mainContext)
             return container
         } catch {
             fatalError("Could not open the saved progress: \(error)")

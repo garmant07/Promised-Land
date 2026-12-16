@@ -284,7 +284,7 @@ struct Island: Equatable {
                 guard let size = IslandPlacer.size(of: key) else { continue }
                 let book = BibleCatalog.book(id: key)
                 let waterside = book != nil && PlaceData.spec(for: key).isWaterside
-                let plot = first.place(key, size: size, waterside: waterside, testament: book?.testament ?? .old)
+                guard let plot = first.place(key, size: size, waterside: waterside, testament: book?.testament ?? .old) else { continue }
                 before[key] = (plot.x, plot.y)
             }
         }
@@ -295,14 +295,14 @@ struct Island: Equatable {
         var forestPlot: Plot?
         for key in keys {
             if key == IslandPlacement.forestKey {
-                let plot = placer.place(key, size: IslandPlacer.forestSize, waterside: false, testament: .old, preferred: before[key])
+                guard let plot = placer.place(key, size: IslandPlacer.forestSize, waterside: false, testament: .old, preferred: before[key]) else { continue }
                 forestPlot = plot
                 continue
             }
             guard let book = BibleCatalog.book(id: key) else { continue }
             let spec = PlaceData.spec(for: key)
-            let plot = placer.place(key, size: spec.size, waterside: spec.isWaterside, testament: book.testament,
-                                    preferred: before[key])
+            guard let plot = placer.place(key, size: spec.size, waterside: spec.isWaterside, testament: book.testament,
+                                         preferred: before[key]) else { continue }
             plots.append(plot)
             let n = reads.distinct[key] ?? 0
             let growth = PlaceGrowth.after(n, spec: spec, chapters: book.chapterCount)

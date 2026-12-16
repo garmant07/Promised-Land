@@ -650,6 +650,7 @@ private struct ChapterReaderContent: View {
         } else {
             context.recordRead(book.id, chapter, checked: true)
         }
+        context.placeBookIfNeeded(book.id)
         if isFirstJourneyPsalm1 { FirstJourneyStore.advance() }
         counted = true
         reviewingQuestion = false

@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 
 /// Lays out Places loosely around the central plaza (the starting square and the Library).
 /// Each new Place goes in the nearest pleasant free spot: never overlapping, with at least one
@@ -8,6 +9,7 @@ import Foundation
 /// their outer side, so they sit on the coast. Places you've moved yourself are reserved first and
 /// never moved. Everything follows from the order books were first read, so nothing moves on its own.
 struct IslandPlacer {
+    private static let placementLog = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandPlacement")
     /// The starting square (2 × 2 tiles from the origin), where your character begins.
     static let start = (x: 0, y: 0, size: 2)
     /// The Library's default spot, beside the starting square: together they are the plaza.
@@ -118,6 +120,95 @@ struct IslandPlacer {
         return BibleCatalog.book(id: key).map { _ in PlaceData.spec(for: key).size }
     }
 
+    /// Finds a new core position beside the supplied occupied core tiles.
+    /// A valid position has one to three empty cells between its core and a neighbour,
+    /// shares at least three edge cells with that neighbour, and does not touch any core.
+    /// The optional seed makes tests repeatable; production callers use an unseeded result.
+    static func findSpot(occupied: Set<Island.Tile>, footprintSize: Int,
+                         seed: UInt64? = nil) -> (x: Int, y: Int)? {
+        guard footprintSize > 0, !occupied.isEmpty else {
+            placementLog.error("No placement: missing occupied core or invalid footprint size \(footprintSize, privacy: .public)")
+            return nil
+        }
+
+        let minX = (occupied.map(\.x).min() ?? 0) - 48
+        let maxX = (occupied.map(\.x).max() ?? 0) + 48 - footprintSize + 1
+        let minY = (occupied.map(\.y).min() ?? 0) - 48
+        let maxY = (occupied.map(\.y).max() ?? 0) + 48 - footprintSize + 1
+        var candidates: [(x: Int, y: Int)] = []
+
+        func edgeShare(_ x: Int, _ y: Int, _ gap: Int) -> Bool {
+            let topRow = y - gap - 1
+            let bottomRow = y + footprintSize + gap
+            let leftColumn = x - gap - 1
+            let rightColumn = x + footprintSize + gap
+            let top = (x..<x + footprintSize).filter { occupied.contains(Island.Tile(x: $0, y: topRow)) }.count
+            let bottom = (x..<x + footprintSize).filter { occupied.contains(Island.Tile(x: $0, y: bottomRow)) }.count
+            let left = (y..<y + footprintSize).filter { occupied.contains(Island.Tile(x: leftColumn, y: $0)) }.count
+            let right = (y..<y + footprintSize).filter { occupied.contains(Island.Tile(x: rightColumn, y: $0)) }.count
+            return top >= 3 || bottom >= 3 || left >= 3 || right >= 3
+        }
+
+        func hasZeroOffset(_ x: Int, _ y: Int, _ gap: Int) -> Bool {
+            let sameTop = (y - gap - 1..<y).contains { row in
+                let rowTiles = occupied.filter { $0.y == row }
+                guard let minOccupied = rowTiles.map(\.x).min(), let maxOccupied = rowTiles.map(\.x).max() else { return false }
+                return minOccupied == x && maxOccupied == x + footprintSize - 1
+            }
+            let sameSide = (x - gap - 1..<x).contains { column in
+                let columnTiles = occupied.filter { $0.x == column }
+                guard let minOccupied = columnTiles.map(\.y).min(), let maxOccupied = columnTiles.map(\.y).max() else { return false }
+                return minOccupied == y && maxOccupied == y + footprintSize - 1
+            }
+            return sameTop || sameSide
+        }
+
+        for y in minY...maxY {
+            for x in minX...maxX {
+                let footprint = Set((y..<y + footprintSize).flatMap { row in
+                    (x..<x + footprintSize).map { Island.Tile(x: $0, y: row) }
+                })
+                guard footprint.isDisjoint(with: occupied) else { continue }
+                let expanded = Set((y - 1...y + footprintSize).flatMap { row in
+                    (x - 1...x + footprintSize).map { Island.Tile(x: $0, y: row) }
+                })
+                guard expanded.subtracting(footprint).isDisjoint(with: occupied) else { continue }
+                guard (1...3).contains(where: { gap in
+                    edgeShare(x, y, gap) && (gap == 3 || !hasZeroOffset(x, y, gap))
+                }) else { continue }
+                candidates.append((x, y))
+            }
+        }
+
+        guard !candidates.isEmpty else {
+            placementLog.error("No valid placement for footprint size \(footprintSize, privacy: .public) beside \(occupied.count, privacy: .public) occupied core tiles")
+            return nil
+        }
+
+        var generator = seed.map(SeededPlacementGenerator.init) ?? SeededPlacementGenerator.random()
+        for index in stride(from: candidates.count - 1, through: 1, by: -1) {
+            let swap = Int(generator.next() % UInt64(index + 1))
+            candidates.swapAt(index, swap)
+        }
+        return candidates[0]
+    }
+
+    nonisolated private struct SeededPlacementGenerator {
+        private var state: UInt64
+
+        init(_ seed: UInt64) { state = seed == 0 ? 0x9E3779B97F4A7C15 : seed }
+
+        static func random() -> Self {
+            var generator = SystemRandomNumberGenerator()
+            return Self(generator.next())
+        }
+
+        mutating func next() -> UInt64 {
+            state = state &* 2862933555777941757 &+ 3037000493
+            return state
+        }
+    }
+
     /// The Library's footprint now.
     var libraryPlot: Island.Plot {
         Island.Plot(bookID: IslandPlacement.libraryKey, x: libraryRect.x, y: libraryRect.y, size: libraryRect.size,
@@ -166,7 +257,7 @@ struct IslandPlacer {
     /// - Parameter preferred: where it stood before the Library grew (kept if it still fits,
     ///   otherwise the nearest free spot, a little further out).
     mutating func place(_ key: String, size: Int, waterside: Bool, testament: Testament,
-                        preferred: (x: Int, y: Int)? = nil) -> Island.Plot {
+                        preferred: (x: Int, y: Int)? = nil) -> Island.Plot? {
         if let p = placements[key], nudged[key] == nil {
             regions.append((p.x, p.y, size))
             blockInside(p.x, p.y, size)
@@ -228,7 +319,10 @@ struct IslandPlacer {
             fallback = Island.Plot(bookID: key, x: x, y: y, size: size)
             break
         }
-        let plot = fallback ?? Island.Plot(bookID: key, x: 60, y: 60, size: size)
+        guard let plot = fallback else {
+            Self.placementLog.error("No valid legacy placement for \(key, privacy: .public) with footprint size \(size, privacy: .public)")
+            return nil
+        }
         mark(plot.x, plot.y, size)
         regions.append((plot.x, plot.y, size))
         blockInside(plot.x, plot.y, size)
