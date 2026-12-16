@@ -80,6 +80,7 @@ struct VisitedIsland: Identifiable {
 
 /// Full screen: their island, a title bar (back, whose island, about), and stepping inside.
 struct VisitedIslandView: View {
+    @Environment(\.appTheme) private var theme
     let visiting: VisitedIsland
     var onClose: () -> Void
 
@@ -158,13 +159,13 @@ struct VisitedIslandView: View {
                 Image(systemName: "chevron.backward")
                     .font(.headline)
                     .frame(width: 44, height: 44)
-                    .background(Color.cream.opacity(0.95), in: Circle())
+                    .background(theme.page.opacity(0.95), in: Circle())
             }
             .accessibilityLabel("Back")
             VStack(spacing: 2) {
                 Text(visiting.title)
                     .font(.serifTitle(.title3))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 if visiting.isPreview { PreviewTag() }
@@ -172,18 +173,18 @@ struct VisitedIslandView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
             .padding(.horizontal, 12)
-            .background(Color.cream.opacity(0.95), in: Capsule())
+            .background(theme.page.opacity(0.95), in: Capsule())
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
             Button { showingAbout = true } label: {
                 Image(systemName: "info")
                     .font(.headline)
                     .frame(width: 44, height: 44)
-                    .background(Color.cream.opacity(0.95), in: Circle())
+                    .background(theme.page.opacity(0.95), in: Circle())
             }
             .accessibilityLabel("About this island")
         }
-        .foregroundStyle(Color.primaryBrown)
+        .foregroundStyle(theme.accent)
         .padding(.horizontal, 12)
         .padding(.top, 4)
         .readableWidth(640)
@@ -193,6 +194,7 @@ struct VisitedIslandView: View {
 /// Inside one of their buildings (read-only): its art, which of the book's chapters built it, and
 /// any notes they shared about it.
 struct VisitedInsideView: View {
+    @Environment(\.appTheme) private var theme
     let visiting: VisitedIsland
     let bookID: String
     var onClose: () -> Void
@@ -209,19 +211,19 @@ struct VisitedInsideView: View {
                         .frame(height: 220)
                     Text(PlaceData.spec(for: bookID).name)
                         .font(.serifTitle(.largeTitle))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     if let book {
                         Text("\(read.count) of \(book.chapterCount) chapters of \(book.name) read")
                             .font(.subheadline)
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 8)], spacing: 8) {
                             ForEach(1...book.chapterCount, id: \.self) { chapter in
                                 let isRead = read.contains(chapter)
                                 Text("\(chapter)")
                                     .font(.headline.monospacedDigit())
-                                    .foregroundStyle(isRead ? Color.primaryBrown : Color.secondaryText)
+                                    .foregroundStyle(isRead ? theme.chipAccent : theme.secondary)
                                     .frame(maxWidth: .infinity, minHeight: 44)
-                                    .background(isRead ? Color.wheat.opacity(0.45) : Color.card,
+                                    .background(isRead ? theme.chip : theme.card,
                                                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                                     .accessibilityLabel("Chapter \(chapter), \(isRead ? "read" : "not read")")
                             }
@@ -229,12 +231,12 @@ struct VisitedInsideView: View {
                     }
                     ForEach(visiting.notes.filter { $0.bookID == bookID }) { note in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Shared note on chapter \(note.chapter)").font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
-                            Text("\u{201C}\(note.text)\u{201D}").italic().foregroundStyle(Color.bodyText)
+                            Text("Shared note on chapter \(note.chapter)").font(.caption.weight(.semibold)).foregroundStyle(theme.secondary)
+                            Text("\u{201C}\(note.text)\u{201D}").italic().foregroundStyle(theme.text)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(Color.cream, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
                 .padding(16)
@@ -247,7 +249,7 @@ struct VisitedInsideView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: onClose) { Label("Back to the island", systemImage: "chevron.backward") }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
             }
         }

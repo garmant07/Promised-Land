@@ -42,6 +42,7 @@ struct NextUnlock {
 }
 
 struct NextUnlockCard: View {
+    @Environment(\.appTheme) private var theme
     let next: NextUnlock
     @Binding var collapsed: Bool
     var open: (Landmark) -> Void
@@ -54,17 +55,17 @@ struct NextUnlockCard: View {
                 HStack {
                     Label("Next unlock", systemImage: "sparkle")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.terracotta)
+                        .foregroundStyle(theme.text)
                     if collapsed {
                         Text(next.title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .lineLimit(1)
                     }
                     Spacer()
                     Image(systemName: collapsed ? "chevron.up" : "chevron.down")
                         .font(.footnote.weight(.bold))
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
@@ -75,10 +76,10 @@ struct NextUnlockCard: View {
             if !collapsed {
                 Text(next.title)
                     .font(.serifTitle(.title3))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Text(next.detail)
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Open \(next.title)") { open(next.landmark) }
                     .buttonStyle(PrimaryButtonStyle())
@@ -86,7 +87,7 @@ struct NextUnlockCard: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: Color.primaryBrown.opacity(0.12), radius: 12, y: 4)
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .shadow(color: theme.accent.opacity(0.12), radius: 12, y: 4)
     }
 }

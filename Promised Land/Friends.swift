@@ -84,6 +84,7 @@ struct MockFriendsService: FriendsService {
 
 /// A friend's building or artifact: what built it, and any notes they shared about it.
 struct FriendItemCard: View {
+    @Environment(\.appTheme) private var theme
     struct Subject: Identifiable {
         let item: Island.Item
         let notes: [SharedNote]
@@ -95,18 +96,18 @@ struct FriendItemCard: View {
         let bookID = subject.item.source.bookID
         let book = bookID.flatMap { BibleCatalog.book(id: $0) }
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.serifTitle(.title2)).foregroundStyle(Color.bodyText)
+            Text(title).font(.serifTitle(.title2)).foregroundStyle(theme.text)
             if let book {
-                Text(detail(book)).font(.subheadline).foregroundStyle(Color.secondaryText)
+                Text(detail(book)).font(.subheadline).foregroundStyle(theme.secondary)
             }
             ForEach(subject.notes.filter { $0.bookID == bookID }) { note in
-                Text("\u{201C}\(note.text)\u{201D}").italic().foregroundStyle(Color.bodyText)
+                Text("\u{201C}\(note.text)\u{201D}").italic().foregroundStyle(theme.text)
             }
             Spacer(minLength: 0)
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.cream.ignoresSafeArea())
+        .background(theme.page.ignoresSafeArea())
     }
 
     private var title: String {
@@ -124,6 +125,7 @@ struct FriendItemCard: View {
 }
 
 struct FriendsView: View {
+    @Environment(\.appTheme) private var theme
     var service: any FriendsService = MockFriendsService()
     var groupsService: any GroupsService = MockGroupsService()
     @State private var friends: [FriendSummary] = []
@@ -138,14 +140,14 @@ struct FriendsView: View {
                     Label("Preview: friends coming soon. These are sample friends, not real people.",
                           systemImage: "sparkles")
                         .font(.subheadline)
-                        .foregroundStyle(Color.primaryBrown)
+                        .foregroundStyle(theme.chipAccent)
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.sand, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(theme.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     if !groups.isEmpty {
                         Text("Groups")
                             .font(.serifTitle(.title3))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.top, 4)
                         ForEach(groups) { group in
                             Button { visiting = VisitedIsland(owner: .group(group)) } label: { GroupRow(group: group) }
@@ -154,7 +156,7 @@ struct FriendsView: View {
                         }
                         Text("Friends")
                             .font(.serifTitle(.title3))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.top, 4)
                     }
                     ForEach(friends) { friend in
@@ -163,20 +165,20 @@ struct FriendsView: View {
                                 AvatarFigure(avatar: friend.avatar)
                                     .frame(width: 34, height: 60)
                                     .frame(width: 56, height: 64)
-                                    .background(Color.sand.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                    .background(theme.chip.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(friend.name).font(.headline).foregroundStyle(Color.bodyText)
+                                    Text(friend.name).font(.headline).foregroundStyle(theme.text)
                                     Text("\(friend.chaptersRead) chapters · \(friend.streak)-day streak")
                                         .font(.subheadline)
-                                        .foregroundStyle(Color.secondaryText)
+                                        .foregroundStyle(theme.secondary)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right")
                                     .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(Color.secondaryText.opacity(0.6))
+                                    .foregroundStyle(theme.secondary.opacity(0.6))
                             }
                             .padding(12)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                         }
                         .buttonStyle(.plain)
                     }
@@ -190,7 +192,7 @@ struct FriendsView: View {
             .fullScreenCover(item: $visiting) { VisitedIslandView(visiting: $0) { visiting = nil } }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
             .task {
@@ -210,6 +212,7 @@ struct FriendsView: View {
 
 /// A friend's stats and shared notes (in "About this island", over their full-screen island).
 struct FriendIslandDetails: View {
+    @Environment(\.appTheme) private var theme
     let friend: FriendSummary
     let island: Island
 
@@ -218,7 +221,7 @@ struct FriendIslandDetails: View {
             if friend.isSample {
                 Text("Preview: friends coming soon")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.onPrimary)
+                    .foregroundStyle(ReaderTheme.cream.text)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(Color.terracotta, in: Capsule())
@@ -230,16 +233,16 @@ struct FriendIslandDetails: View {
             }
             if !friend.notes.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Shared notes").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+                    Text("Shared notes").font(.serifTitle(.title3)).foregroundStyle(theme.text)
                     ForEach(friend.notes) { note in
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(BibleCatalog.book(id: note.bookID)?.name ?? note.bookID) \(note.chapter)")
-                                .font(.caption.weight(.semibold)).foregroundStyle(Color.secondaryText)
-                            Text(note.text).foregroundStyle(Color.bodyText)
+                                .font(.caption.weight(.semibold)).foregroundStyle(theme.secondary)
+                            Text(note.text).foregroundStyle(theme.text)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(Color.cream, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
                 .cardStyle()
@@ -249,11 +252,11 @@ struct FriendIslandDetails: View {
 
     private func stat(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.system(.title3, design: .serif).weight(.semibold)).foregroundStyle(Color.bodyText)
-            Text(label).font(.caption).foregroundStyle(Color.secondaryText)
+            Text(value).font(.system(.title3, design: .serif).weight(.semibold)).foregroundStyle(theme.text)
+            Text(label).font(.caption).foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 64)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 

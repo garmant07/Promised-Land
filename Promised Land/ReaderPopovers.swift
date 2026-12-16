@@ -53,7 +53,9 @@ struct ReaderAaPopover: View {
             .padding(.top, 8)
             label("THEME").padding(.top, 20)
             HStack(spacing: 10) {
-                ForEach(ReaderTheme.allCases) { item in themeTile(item) }
+                ForEach(AppThemeChoice.allCases) { choice in
+                    AppThemeTile(choice: choice, selection: $themeRaw, compact: true, compactHeight: 64)
+                }
             }
             .padding(.top, 10)
             label("FONT").padding(.top, 20)
@@ -88,25 +90,6 @@ struct ReaderAaPopover: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    private func themeTile(_ item: ReaderTheme) -> some View {
-        Button { themeRaw = item.rawValue } label: {
-            // Each tile wears its own theme, so the choice is visible before tapping.
-            Text(item.title).font(ReaderFonts.ui(14, weight: .bold)).foregroundStyle(item.text)
-                .frame(maxWidth: .infinity, minHeight: 56, alignment: .bottom).padding(.bottom, 8)
-                .background(item.page, in: RoundedRectangle(cornerRadius: 16))
-                .overlay { if item == .cream { RoundedRectangle(cornerRadius: 16).stroke(Color(hex: "DCCBAE"), lineWidth: 1) } }
-                .overlay {
-                    if item == ReaderTheme(rawValue: themeRaw) {
-                        RoundedRectangle(cornerRadius: 16).stroke(theme.accent, lineWidth: 3)
-                    }
-                }
-                .contentShape(RoundedRectangle(cornerRadius: 16))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(item.title) theme")
-        .accessibilityAddTraits(item.rawValue == themeRaw ? .isSelected : [])
     }
 
     private func row(_ title: String, value: String, action: @escaping () -> Void) -> some View {
@@ -253,4 +236,5 @@ struct VersePopover: View {
 #Preview("iPad Aa") {
     ReaderAaPopover(theme: .clay, themeRaw: .constant(ReaderTheme.clay.rawValue),
                     textSize: .constant(26), fontRaw: .constant(ReaderFontChoice.serif.rawValue), textLayout: {})
+        .environment(\.appTheme, .clay)
 }

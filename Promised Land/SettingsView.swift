@@ -23,6 +23,7 @@ enum StorageKeys {
 }
 
 struct SettingsView: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @AppStorage(StorageKeys.hasOnboarded) private var hasOnboarded = false
@@ -36,11 +37,17 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    NavigationLink { AppAppearanceView() } label: {
+                        Label("Appearance", systemImage: "circle.lefthalf.filled")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(SoftButtonStyle())
+
                     section("Your journey") {
                         if !playerName.isEmpty {
                             Text(playerName)
                                 .font(.serifTitle(.title2))
-                                .foregroundStyle(Color.bodyText)
+                                .foregroundStyle(theme.text)
                                 .accessibilityLabel("Your name: \(playerName)")
                         }
                         Button("Edit your character") { editingCharacter = true }
@@ -55,7 +62,7 @@ struct SettingsView: View {
                         if let message {
                             Text(message)
                                 .font(.footnote)
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
                     }
 
@@ -69,7 +76,7 @@ struct SettingsView: View {
                         Label("Your journal is private. Entries are stored only on this device and are never uploaded or shared.",
                               systemImage: "lock.fill")
                             .font(.subheadline)
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
 
                     #if DEBUG
@@ -78,12 +85,12 @@ struct SettingsView: View {
 
                     section("About") {
                         Text("ASV, KJV and BSB are built in and work offline. ESV comes from Crossway; NIV, NLT and CSB come from API.Bible.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         BibleTranslationNoticesView()
                         Text("Only Bible text is downloaded. Your reading, island and journal stay on this device, with no account, and everything else works offline. Your journal is private: it never leaves your phone. \"Reset all progress\" clears reading only; journal entries are kept.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                         Text("Reader typefaces: Literata and Bricolage Grotesque, licensed under the SIL Open Font License 1.1. Licence files are included with the app.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
                 }
                 .padding(16)
@@ -95,7 +102,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                         .frame(minHeight: 44)
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
             }
             .sheet(isPresented: $editingCharacter) { AvatarEditingFlowView { editingCharacter = false } }
@@ -111,7 +118,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
                 .font(.serifTitle(.title3))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             content()
         }
         .cardStyle()

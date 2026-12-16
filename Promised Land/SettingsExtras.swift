@@ -4,25 +4,26 @@ import SwiftData
 /// Settings: who's reading, and the "reading unlocks apps" idea (a stored preference only;
 /// no app limits are applied and FamilyControls isn't used).
 struct SettingsPreferencesSection: View {
+    @Environment(\.appTheme) private var theme
     @AppStorage(StorageKeys.ageGroup) private var ageGroup = ""
     @AppStorage(StorageKeys.readingUnlocksApps) private var readingUnlocksApps = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("You").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("You").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Picker("Age group", selection: $ageGroup) {
                 Text("Not set").tag("")
                 ForEach(AgeGroup.allCases) { Text($0.rawValue).tag($0.rawValue) }
             }
             .pickerStyle(.menu)
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
             .frame(minHeight: 44)
             Toggle("Reading unlocks apps", isOn: $readingUnlocksApps)
                 .tint(Color.olive)
                 .frame(minHeight: 44)
             Text("Coming later: read a chapter to unlock chosen apps. For now this is only a preference; nothing is limited.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .cardStyle()
     }
@@ -30,17 +31,18 @@ struct SettingsPreferencesSection: View {
 
 /// Whether each chapter must be answered before it counts.
 struct ReadingStrictnessSection: View {
+    @Environment(\.appTheme) private var theme
     @AppStorage(StorageKeys.readingStrictMode) private var strictMode = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Reading").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Reading").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Toggle("Strict mode", isOn: $strictMode)
                 .tint(Color.olive)
                 .frame(minHeight: 44)
             Text("When on, you have to answer the questions after each chapter. Skip is hidden.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .cardStyle()
     }
@@ -49,6 +51,7 @@ struct ReadingStrictnessSection: View {
 #if DEBUG
 /// DEBUG-only tools for testing the island and journeys.
 struct DebugToolsSection: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.modelContext) private var context
     @ProgressQuery private var progress: GameProgress
     @State private var confirmingWipe = false
@@ -61,7 +64,7 @@ struct DebugToolsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Developer").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Developer").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             Toggle("FPS overlay on the island", isOn: $showsFPS).tint(Color.olive).frame(minHeight: 44)
                 .onChange(of: showsFPS) { _, enabled in PerfProbe.setEnabled(enabled) }
             Toggle("API.Bible usage in the reader", isOn: $showsAPIUsage).tint(Color.olive).frame(minHeight: 44)
@@ -73,7 +76,7 @@ struct DebugToolsSection: View {
             .buttonStyle(SoftButtonStyle())
             if let api = (bible as? APIBibleService) ?? (bible as? RoutedBibleService)?.api {
                 Text(api.isLive ? "Key set · \(api.cache.count) chapters cached" : "No API key: built-in ASV available offline")
-                    .font(.footnote).foregroundStyle(Color.secondaryText)
+                    .font(.footnote).foregroundStyle(theme.secondary)
                 Button("Clear cached Bible text") { api.cache.removeAll(); message = "Cached chapters cleared." }
                     .buttonStyle(SoftButtonStyle())
             }
@@ -87,7 +90,7 @@ struct DebugToolsSection: View {
             if let book = BibleCatalog.book(id: previewSceneBook), SceneSystem.isSceneBook(book.id) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Stage \(previewSceneStage < 0 ? 0 : previewSceneStage) of \(book.chapterCount)")
-                        .font(.footnote).foregroundStyle(Color.secondaryText)
+                        .font(.footnote).foregroundStyle(theme.secondary)
                     Slider(value: Binding(get: {
                         Double(max(0, min(previewSceneStage, book.chapterCount)))
                     }, set: { previewSceneStage = Int($0.rounded()) }),
@@ -98,7 +101,7 @@ struct DebugToolsSection: View {
             Button("Add 10 random reads") { addRandomReads() }.buttonStyle(SoftButtonStyle())
             Button("Complete a journey") { completeJourney() }.buttonStyle(SoftButtonStyle())
             Button("Reset all data", role: .destructive) { confirmingWipe = true }.buttonStyle(SoftButtonStyle())
-            if let message { Text(message).font(.footnote).foregroundStyle(Color.secondaryText) }
+            if let message { Text(message).font(.footnote).foregroundStyle(theme.secondary) }
         }
         .cardStyle()
         .onAppear { updateScenePreview() }
@@ -173,4 +176,156 @@ struct DebugToolsSection: View {
     }
     .padding()
     .modelContainer(PreviewData.container)
+}
+
+/// Appearance uses the same choice as both reader Aa panels.
+struct AppAppearanceView: View {
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(ReaderSettings.theme) private var themeRaw = AppThemeChoice.system.rawValue
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 20, weight: .bold))
+                        .frame(width: 44, height: 44)
+                        .background(theme.chip, in: Circle())
+                }
+                .accessibilityLabel("Back to Settings")
+                Text("Appearance")
+                    .font(.custom("BricolageGrotesque-ExtraBold", size: 22, relativeTo: .title2))
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("THEME")
+                        .font(.custom("BricolageGrotesque-ExtraBold", size: 12, relativeTo: .caption))
+                        .tracking(1).foregroundStyle(theme.secondary)
+                    LazyVGrid(columns: [GridItem(.flexible(), alignment: .top), GridItem(.flexible(), alignment: .top)],
+                              alignment: .leading, spacing: 16) {
+                        ForEach(AppThemeChoice.allCases) { choice in
+                            AppThemeTile(choice: choice, selection: $themeRaw)
+                        }
+                    }
+                    Text("Your theme colours the whole app. On the island, only the bars change; the island stays as it is.")
+                        .font(.custom("BricolageGrotesque-Regular", size: 13, relativeTo: .footnote))
+                        .foregroundStyle(theme.secondary)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 26)
+                .padding(.bottom, 20)
+            }
+        }
+        .background(theme.page.ignoresSafeArea())
+        .foregroundStyle(theme.text)
+        .tint(theme.text)
+        .toolbar(.hidden, for: .navigationBar)
+        .toolbarBackground(theme.page, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarColorScheme(theme.colorScheme, for: .navigationBar)
+        .environment(\.colorScheme, theme.colorScheme)
+        .modifier(ReaderAppearanceScheme())
+    }
+}
+
+/// A split Cream/Night preview for the system choice; compact variants fit the existing Aa panels.
+struct AppThemeTile: View {
+    let choice: AppThemeChoice
+    @Binding var selection: String
+    var compact = false
+    var compactHeight: CGFloat = 48
+    @Environment(\.appTheme) private var theme
+
+    private var sample: ReaderTheme { choice.resolved(for: .light) }
+    private var selected: Bool { selection == choice.rawValue }
+
+    var body: some View {
+        Button { selection = choice.rawValue } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                preview
+                    .accessibilityHidden(true)
+                    .frame(height: compact ? compactHeight : 96)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(selected ? theme.accent : theme.line, lineWidth: selected ? 3 : 1)
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if selected && !compact {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 14, weight: .heavy))
+                                .foregroundStyle(theme.page)
+                                .frame(width: 24, height: 24)
+                                .background(theme.accent, in: Circle())
+                                .padding(8)
+                        }
+                    }
+                if !compact {
+                    Text(choice.title)
+                        .font(.custom("BricolageGrotesque-ExtraBold", size: 15, relativeTo: .subheadline))
+                        .foregroundStyle(theme.text)
+                    if choice == .system {
+                        Text("Cream by day, Night when your iPhone is dark")
+                            .font(.custom("BricolageGrotesque-Regular", size: 12, relativeTo: .caption))
+                            .foregroundStyle(theme.secondary)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(choice.title)
+        .accessibilityValue(selected ? "Selected" : "")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private var preview: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .topLeading) {
+                sample.page
+                if choice == .system {
+                    Path { path in
+                        path.move(to: CGPoint(x: geometry.size.width, y: 0))
+                        path.addLine(to: CGPoint(x: geometry.size.width, y: geometry.size.height))
+                        path.addLine(to: CGPoint(x: 0, y: geometry.size.height))
+                        path.closeSubpath()
+                    }.fill(ReaderTheme.night.page)
+                    Text("Aa").font(ReaderFonts.ui(compact ? 14 : 20, weight: .black))
+                        .foregroundStyle(ReaderTheme.cream.accent).padding(compact ? 6 : 14)
+                    Text("Aa").font(ReaderFonts.ui(compact ? 14 : 20, weight: .black))
+                        .foregroundStyle(ReaderTheme.night.accent)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                        .padding(compact ? 6 : 14)
+                    if !compact {
+                        Image(systemName: "circle.lefthalf.filled")
+                            .font(.system(size: 18)).foregroundStyle(ReaderTheme.night.text)
+                            .frame(maxWidth: .infinity, alignment: .trailing).padding(18)
+                    }
+                } else if compact {
+                    Text(choice.title).font(ReaderFonts.ui(14, weight: .bold))
+                        .foregroundStyle(sample.text)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .minimumScaleFactor(0.8)
+                } else {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Aa").font(ReaderFonts.ui(20, weight: .black))
+                            .foregroundStyle(sample.accent).padding(.bottom, 4)
+                        ForEach(0..<3) { index in
+                            Capsule().fill(sample.text.opacity(index == 2 ? 0.5 : 0.8))
+                                .frame(width: max(0, geometry.size.width - [40.0, 60.0, 50.0][index]), height: 6)
+                        }
+                    }.padding(14)
+                }
+            }
+        }
+    }
+}
+
+#Preview("Appearance") {
+    NavigationStack { AppAppearanceView() }
 }

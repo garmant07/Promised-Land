@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct FirstJourneyBubble: View {
+    @Environment(\.appTheme) private var theme
     let text: String
     var buttonTitle: String?
     var onButton: (() -> Void)?
@@ -9,7 +10,7 @@ struct FirstJourneyBubble: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(text)
                 .font(.body)
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .fixedSize(horizontal: false, vertical: true)
             if let buttonTitle, let onButton {
                 Button(buttonTitle, action: onButton)
@@ -18,12 +19,12 @@ struct FirstJourneyBubble: View {
         }
         .padding(18)
         .frame(maxWidth: 360, alignment: .leading)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primaryBrown.opacity(0.12), lineWidth: 1)
+                .stroke(theme.line, lineWidth: 1)
         }
-        .shadow(color: Color.primaryBrown.opacity(0.18), radius: 18, y: 7)
+        .shadow(color: theme.accent.opacity(0.18), radius: 18, y: 7)
         .accessibilityElement(children: .contain)
     }
 }
@@ -63,24 +64,25 @@ struct FirstJourneySpotlight: View {
 }
 
 struct FirstPlaceBanner: View {
+    @Environment(\.appTheme) private var theme
     var onDismiss: () -> Void
 
     var body: some View {
         VStack(spacing: 8) {
             Text("Your first Place")
                 .font(.serifTitle(.title2))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             Text("The tree by the water")
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             Button("Got it", action: onDismiss)
                 .buttonStyle(SoftButtonStyle())
                 .frame(maxWidth: 220)
         }
         .padding(18)
         .frame(maxWidth: 340)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: Color.primaryBrown.opacity(0.2), radius: 20, y: 8)
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .shadow(color: theme.accent.opacity(0.2), radius: 20, y: 8)
         .accessibilityElement(children: .contain)
     }
 }

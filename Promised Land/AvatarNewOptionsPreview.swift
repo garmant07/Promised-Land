@@ -24,5 +24,5 @@ import SwiftUI
         .frame(width: 80, height: 128)
     }
     .padding()
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

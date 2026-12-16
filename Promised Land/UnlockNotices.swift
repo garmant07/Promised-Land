@@ -73,6 +73,7 @@ enum UnlockNotices {
 
 /// The banner at the top of the island announcing an unlock.
 struct UnlockBanner: View {
+    @Environment(\.appTheme) private var theme
     let notice: UnlockNotice
     /// How many more are waiting after this one.
     var more = 0
@@ -83,36 +84,36 @@ struct UnlockBanner: View {
         HStack(spacing: 12) {
             Image(systemName: notice.symbol)
                 .font(.title3)
-                .foregroundStyle(Color.terracotta)
+                .foregroundStyle(theme.text)
                 .frame(width: 44, height: 44)
-                .background(Color.sand, in: Circle())
+                .background(theme.chip, in: Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text("NEW ON YOUR ISLAND" + (more > 0 ? " · \(more) MORE" : ""))
                     .font(.caption2.weight(.bold))
                     .tracking(1)
-                    .foregroundStyle(Color.terracotta)
+                    .foregroundStyle(theme.text)
                 Text(notice.title)
                     .font(.headline)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .lineLimit(2)
                 Text(notice.detail)
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .lineLimit(2)
             }
             Spacer(minLength: 4)
             if let onSee {
                 Button("See it", action: onSee)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
                     .padding(.horizontal, 12)
                     .frame(minHeight: 44)
-                    .background(Color.card, in: Capsule())
+                    .background(theme.card, in: Capsule())
             }
             Button(action: onDismiss) {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                     .frame(width: 32, height: 44)
             }
             .accessibilityLabel(more > 0 ? "Next" : "Dismiss")
@@ -120,8 +121,8 @@ struct UnlockBanner: View {
         .padding(.leading, 12)
         .padding(.trailing, 6)
         .padding(.vertical, 8)
-        .background(Color.cream.opacity(0.97), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: Color.primaryBrown.opacity(0.16), radius: 12, y: 4)
+        .background(theme.page.opacity(0.97), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: theme.accent.opacity(0.16), radius: 12, y: 4)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("New on your island: \(notice.title). \(notice.detail)")
     }

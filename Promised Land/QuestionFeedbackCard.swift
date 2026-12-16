@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct QuestionFeedbackCard: View {
+    @Environment(\.appTheme) private var theme
     let isRight: Bool
     let lesson: String?
     let canContinue: Bool
@@ -12,12 +13,12 @@ struct QuestionFeedbackCard: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(isRight ? "That's right" : "Not quite")
                 .font(.headline)
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
 
             if let lesson, !lesson.isEmpty {
                 Text(lesson)
                     .font(.body)
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -35,7 +36,7 @@ struct QuestionFeedbackCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
 
@@ -49,6 +50,6 @@ struct QuestionFeedbackCard: View {
         onContinue: {}
     )
     .padding()
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }
 

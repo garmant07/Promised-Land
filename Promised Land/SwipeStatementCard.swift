@@ -23,6 +23,7 @@ enum SwipeStatementDecision: Equatable {
 }
 
 struct SwipeStatementCard: View {
+    @Environment(\.appTheme) private var theme
     let statement: String
     let correctAnswer: TrueFalseAnswer
     let selectedAnswer: TrueFalseAnswer?
@@ -68,12 +69,12 @@ struct SwipeStatementCard: View {
     }
 
     private var tint: Color {
-        guard selectedAnswer != nil else { return Color.card }
+        guard selectedAnswer != nil else { return theme.card }
         return isRight ? Color.olive.opacity(0.22) : Color.terracotta.opacity(0.22)
     }
 
     private var border: Color {
-        guard selectedAnswer != nil else { return Color.primaryBrown.opacity(0.45) }
+        guard selectedAnswer != nil else { return theme.accent.opacity(0.45) }
         return isRight ? Color.olive : Color.terracotta
     }
 
@@ -83,14 +84,14 @@ struct SwipeStatementCard: View {
                 VStack(spacing: 12) {
                     Text(statement)
                         .font(.serifTitle(.title2))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
 
                     if showsAnswer {
                         Text("The answer is \(correctAnswer.label)")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -106,7 +107,7 @@ struct SwipeStatementCard: View {
                     if selectedAnswer == nil, dragOffset > 40 {
                         Text("True")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.olive)
+                            .foregroundStyle(theme.text)
                             .padding(.leading, 12)
                             .transition(.opacity)
                     }
@@ -115,7 +116,7 @@ struct SwipeStatementCard: View {
                     if selectedAnswer == nil, dragOffset < -40 {
                         Text("False")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.terracotta)
+                            .foregroundStyle(theme.text)
                             .padding(.trailing, 12)
                             .transition(.opacity)
                     }
@@ -124,7 +125,7 @@ struct SwipeStatementCard: View {
                     if selectedAnswer != nil {
                         Image(systemName: isRight ? "checkmark.circle.fill" : "xmark.circle.fill")
                             .font(.title2)
-                            .foregroundStyle(isRight ? Color.olive : Color.terracotta)
+                            .foregroundStyle(theme.text)
                             .padding(12)
                             .transition(.opacity)
                     }
@@ -132,7 +133,7 @@ struct SwipeStatementCard: View {
             }
             Text("Swipe right for true, left for false")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .offset(x: offset)
         .rotationEffect(.degrees(rotation))
@@ -188,5 +189,5 @@ struct SwipeStatementCard: View {
         onAnswer: { _ in }
     )
     .padding()
-    .background(Color.cream)
+    .background(ReaderTheme.cream.page)
 }

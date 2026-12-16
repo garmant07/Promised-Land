@@ -55,6 +55,7 @@ struct VerseShareCard: View {
 
 /// "Share a verse": pick one of three card looks, then Share or Save image.
 struct VerseShareSheet: View {
+    @Environment(\.appTheme) private var theme
     let target: VerseActionTarget
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWideWindow) private var isWide
@@ -63,14 +64,14 @@ struct VerseShareSheet: View {
     @State private var savedNote: String?
     @State private var showsActivity = false
 
-    private let ink = Color(hex: "FBEFE2")
+    private var ink: Color { theme.text }
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").font(.system(size: 17, weight: .semibold)).foregroundStyle(ink)
-                        .frame(width: 44, height: 44).background(Color(hex: "43271A"), in: Circle())
+                        .frame(width: 44, height: 44).background(theme.chip, in: Circle())
                 }
                 .accessibilityLabel("Close")
                 Spacer()
@@ -104,7 +105,7 @@ struct VerseShareSheet: View {
                 Button(action: save) {
                     Text("Save image").font(ReaderFonts.ui(16, weight: .semibold)).foregroundStyle(ink)
                         .frame(maxWidth: .infinity, minHeight: 56)
-                        .overlay { Capsule().stroke(Color(hex: "7A4F3B"), lineWidth: 1) }
+                        .overlay { Capsule().stroke(theme.line, lineWidth: 1) }
                 }
                 if let image {
                     if isWide {
@@ -122,8 +123,8 @@ struct VerseShareSheet: View {
         }
         .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 18)
         .foregroundStyle(ink)
-        .background(Color(hex: "2B170E").ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .background(theme.page.ignoresSafeArea())
+        .preferredColorScheme(theme.colorScheme)
         .presentationDragIndicator(.visible)
         .task(id: style) { image = card.render() }
         .readerCard(width: 620, height: 720)
@@ -135,8 +136,8 @@ struct VerseShareSheet: View {
     }
 
     private var shareLabel: some View {
-        Text("Share").font(ReaderFonts.ui(16, weight: .heavy)).foregroundStyle(Color(hex: "3B2417"))
-            .frame(maxWidth: .infinity, minHeight: 56).background(Color(hex: "FBEFE2"), in: Capsule())
+        Text("Share").font(ReaderFonts.ui(16, weight: .heavy)).foregroundStyle(theme.onText)
+            .frame(maxWidth: .infinity, minHeight: 56).background(theme.text, in: Capsule())
     }
 
     private func save() {

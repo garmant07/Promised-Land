@@ -26,7 +26,7 @@ struct LibraryHubView: View {
     private var isWide: Bool { WindowLayout.isWide(width: windowSize.width) }
     private var isLandscape: Bool { isWide && WindowLayout.isLandscape(windowSize) }
     private var translation = TranslationChoice()
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     init(onClose: @escaping () -> Void, onFocusPlace: @escaping (String) -> Void = { _ in }, startAt: ChapterRef? = nil) {
         self.onClose = onClose
@@ -321,8 +321,7 @@ struct BookSpine: View {
     @Environment(\.isWideWindow) private var isWide
     @ScaledMetric(relativeTo: .caption) private var scaledNameSize: CGFloat = 14
     @ScaledMetric(relativeTo: .caption2) private var scaledCountSize: CGFloat = 11
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     static let nameInk = Color(hex: "3B2417")
 
@@ -358,7 +357,7 @@ struct BookSpine: View {
                 if read >= book.chapterCount {
                     Rectangle().fill(Earthy.gold).frame(height: 6).padding(.top, 10)
                 } else {
-                    Rectangle().fill(Color.primaryBrown.opacity(0.18)).frame(height: 2).padding(.top, 12)
+                    Rectangle().fill(Self.nameInk.opacity(0.18)).frame(height: 2).padding(.top, 12)
                 }
                 Spacer(minLength: 0)
                 Text(book.name)
@@ -395,8 +394,7 @@ private struct RoomObject: View {
     let detail: String
     let symbol: String
     let color: Color
-    @AppStorage(ReaderSettings.theme) private var themeRaw = ReaderTheme.cream.rawValue
-    private var theme: ReaderTheme { ReaderTheme(rawValue: themeRaw) ?? .cream }
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -417,6 +415,8 @@ private struct RoomObject: View {
 /// Handwritten notes tucked into the top of a book: one slip per journal entry (up to three).
 private struct TuckedNotes: View {
     let count: Int
+    /// Paper slips sit on a book spine (content colour), so their ink is fixed like the spine's title.
+    private let ink = Color(hex: "3B2417")
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -426,7 +426,7 @@ private struct TuckedNotes: View {
                     .overlay(alignment: .top) {
                         VStack(spacing: 2) {
                             ForEach(0..<3, id: \.self) { _ in
-                                Capsule().fill(Color.primaryBrown.opacity(0.35)).frame(width: 9, height: 1)
+                                Capsule().fill(ink.opacity(0.35)).frame(width: 9, height: 1)
                             }
                         }
                         .padding(.top, 3)
@@ -434,12 +434,12 @@ private struct TuckedNotes: View {
                     .frame(width: 14, height: 20)
                     .rotationEffect(.degrees(Double(i - 1) * 9))
                     .offset(x: CGFloat(i - 1) * 6)
-                    .shadow(color: Color.primaryBrown.opacity(0.15), radius: 0.8, y: 0.5)
+                    .shadow(color: ink.opacity(0.15), radius: 0.8, y: 0.5)
             }
             if count > 3 {
                 Text("+\(count - 3)")
                     .font(.system(size: 8, weight: .bold))
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(ink)
                     .offset(x: 14, y: -6)
             }
         }

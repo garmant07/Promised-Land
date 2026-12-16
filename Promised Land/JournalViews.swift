@@ -17,6 +17,7 @@ private extension JournalNotebookColor {
 
 /// Optional, skippable questions after reading a chapter. Answers become journal entries.
 struct ReflectionCard: View {
+    @Environment(\.appTheme) private var theme
     let book: Book
     let chapter: Int
     /// Called after something is saved (the reading check counts a reflection).
@@ -41,18 +42,18 @@ struct ReflectionCard: View {
                     HStack(spacing: 8) {
                         Text("Reflect on \(book.name) \(chapter)")
                             .font(.serifTitle(.title2))
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                         if let specific { DraftBadge(item: specific) }
                     }
                     Text("Take a moment, or skip. Anything you write is saved privately in your journal.")
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
 
                     ForEach(prompts.indices, id: \.self) { i in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(prompts[i])
                                 .font(.system(.headline, design: .serif))
-                                .foregroundStyle(Color.bodyText)
+                                .foregroundStyle(theme.text)
                                 .fixedSize(horizontal: false, vertical: true)
                             TextEditor(text: $answers[i])
                                 .focused($focused, equals: i)
@@ -60,7 +61,7 @@ struct ReflectionCard: View {
                                 .scrollContentBackground(.hidden)
                                 .frame(minHeight: 96)
                                 .padding(8)
-                                .background(Color.cream, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .background(theme.page, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 .accessibilityLabel(prompts[i])
                         }
                         .cardStyle()
@@ -68,7 +69,7 @@ struct ReflectionCard: View {
 
                     if saveFailed {
                         Text("Couldn't save your note. Please try again.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
                     JournalDestinationRow(name: selectedNotebook?.name ?? "Choose a journal") {
                         picker = JournalPickerRoute()
@@ -78,7 +79,7 @@ struct ReflectionCard: View {
                         .disabled(answers.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
                     Button("Skip") { dismiss() }
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .padding(16)
@@ -102,7 +103,7 @@ struct ReflectionCard: View {
                     }
                 }
             }
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 
@@ -153,6 +154,7 @@ struct JournalVolume: Identifiable, Hashable {
 }
 
 struct LibraryShelfView: View {
+    @Environment(\.appTheme) private var theme
     @Query(sort: \JournalShelf.created) private var shelves: [JournalShelf]
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -180,10 +182,10 @@ struct LibraryShelfView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Text("Your journals")
                         .font(.serifTitle(.title2))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Text("Kept on this device. Choose a journal to open only the entries filed in it.")
                         .font(.subheadline)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                     ForEach(volumesByShelf, id: \.0.id) { shelf, volumes in
                         HStack(spacing: 8) {
                             LibraryShelfLabel(title: shelf.label, systemImage: "books.vertical")
@@ -202,9 +204,9 @@ struct LibraryShelfView: View {
                                 } label: {
                                     Image(systemName: "ellipsis")
                                         .font(.body.weight(.semibold))
-                                        .foregroundStyle(Color.primaryBrown)
+                                        .foregroundStyle(theme.accent)
                                         .frame(width: 28, height: 28)
-                                        .background(Color.card, in: Circle())
+                                        .background(theme.card, in: Circle())
                                         .frame(width: 44, height: 44)
                                         .contentShape(Rectangle())
                                 }
@@ -224,11 +226,11 @@ struct LibraryShelfView: View {
             .navigationDestination(for: JournalVolume.self) { JournalBookView(volume: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { sheet = JournalSheetRoute(kind: .newShelf) } label: { Label("Shelf", systemImage: "plus") }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                 }
             }
             .sheet(item: $sheet) { route in
@@ -267,7 +269,7 @@ struct LibraryShelfView: View {
                     }
                 }
             }
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
             .coordinateSpace(name: "journalPage")
             .overlay {
                 if let actionMenu {
@@ -371,15 +373,15 @@ struct LibraryShelfView: View {
         return VStack(spacing: 6) {
             Text(volume.title)
                 .font(.system(.caption, design: .serif).weight(.semibold))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(index == 7 ? ReaderTheme.cream.onText : ReaderTheme.cream.text)
                 .rotationEffect(.degrees(-90))
                 .fixedSize()
                 .frame(width: 20, height: height - 40)
             Text("\(volume.count)")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.onPrimary)
+                .foregroundStyle(theme.onText)
                 .frame(width: 24, height: 24)
-                .background(Color.primaryBrown.opacity(0.75), in: Circle())
+                .background(theme.text.opacity(0.75), in: Circle())
         }
         .frame(width: 52, height: height)
         .background(color, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
@@ -394,6 +396,7 @@ struct LibraryShelfView: View {
 
 /// One journal notebook: page through only the entries filed in it.
 struct JournalBookView: View {
+    @Environment(\.appTheme) private var theme
     let volume: JournalVolume
     /// Opens at this page, if given.
     var startAt: UUID? = nil
@@ -426,19 +429,19 @@ struct JournalBookView: View {
     var body: some View {
         VStack(spacing: 0) {
             JournalBookHeader(title: volume.title, startDate: startDate, pageCount: entries.count)
-            Divider().overlay(Color.secondaryText.opacity(0.35))
+            Divider().overlay(theme.line)
                 .padding(.horizontal, 22)
             if entries.isEmpty {
                 Spacer()
                 VStack(spacing: 8) {
                     Text("No pages yet")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.bodyText)
+                        .foregroundStyle(theme.text)
                     Text("Started \(startDate.formatted(date: .abbreviated, time: .omitted))")
                         .font(.footnote)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                     Text("Write your first page.")
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                     Button("Add a page") { addingPage = JournalPageRoute() }
                         .buttonStyle(PrimaryButtonStyle())
                 }
@@ -471,13 +474,13 @@ struct JournalBookView: View {
                 Spacer()
                 Text("Page \(entries.isEmpty ? 0 : min(page, entries.count - 1) + 1) of \(entries.count)")
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 Spacer()
                 Button(role: .destructive) { confirmingDelete = true } label: { Label("Delete", systemImage: "trash") }
                     .disabled(current == nil)
             }
         }
-        .tint(Color.primaryBrown)
+        .tint(theme.accent)
         .onAppear {
             if let startAt, let index = entries.firstIndex(where: { $0.id == startAt }) { page = index }
         }
@@ -511,6 +514,7 @@ struct JournalBookView: View {
 
 /// A single page, like a sheet of paper.
 struct JournalPageView: View {
+    @Environment(\.appTheme) private var theme
     let entry: JournalEntry
     let continuePage: () -> Void
 
@@ -519,25 +523,25 @@ struct JournalPageView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text(JournalPresentation.pageDetails(for: entry))
                     .font(.footnote)
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
                 if let prompt = entry.prompt {
                     Text(prompt)
                         .font(.system(.subheadline, design: .serif).italic())
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(theme.secondary)
                 }
                 Text(entry.text)
                     .font(.system(.body, design: .serif))
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                     .lineSpacing(6)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(action: continuePage) {
                     Label("Continue on a new page", systemImage: "plus")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(Color.primaryBrown)
+                        .foregroundStyle(theme.accent)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .overlay {
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .strokeBorder(Color.primaryBrown, style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
+                                .strokeBorder(theme.line, style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
                         }
                 }
                 .buttonStyle(.plain)
@@ -546,7 +550,7 @@ struct JournalPageView: View {
             .padding(.vertical, 18)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.cream)
+        .background(theme.page)
     }
 }
 
@@ -564,6 +568,7 @@ enum JournalPresentation {
 }
 
 private struct JournalBookHeader: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     let startDate: Date
     let pageCount: Int
@@ -572,10 +577,10 @@ private struct JournalBookHeader: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title)
                 .font(.serifTitle(.title2))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             Text("Started \(startDate.formatted(date: .abbreviated, time: .omitted)) · \(pageCount) \(pageCount == 1 ? "page" : "pages")")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 22)
@@ -595,6 +600,7 @@ private struct JournalContinuationRoute: Identifiable {
 
 /// Write or edit a page. For a book volume, the page can be tied to a chapter.
 struct JournalEditor: View {
+    @Environment(\.appTheme) private var theme
     let entry: JournalEntry?
     let bookID: String?
     var notebookID: UUID? = nil
@@ -642,27 +648,27 @@ struct JournalEditor: View {
                         if let bookID, let book = BibleCatalog.book(id: bookID) {
                             Text("Chapter")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                             Picker("Chapter", selection: $chapter) {
                                 Text("\(book.name) (whole book)")
-                                    .foregroundStyle(Color.secondaryText)
+                                    .foregroundStyle(theme.secondary)
                                     .tag(0)
                                 ForEach(Array(book.chapterNumbers), id: \.self) {
                                     Text("\(book.name) \($0)")
-                                        .foregroundStyle(Color.secondaryText)
+                                        .foregroundStyle(theme.secondary)
                                         .tag($0)
                                 }
                             }
-                            .tint(Color.primaryBrown)
+                            .tint(theme.accent)
                             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                             .padding(.horizontal, 14)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
 
                         if entry == nil && notebookID == nil {
                             Text("Save to")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                             JournalDestinationRow(name: selectedNotebook?.name ?? "Choose a journal") {
                                 picker = JournalPickerRoute()
                             }
@@ -671,31 +677,31 @@ struct JournalEditor: View {
                         if let prompt = entry?.prompt {
                             Text(prompt)
                                 .font(.system(.subheadline, design: .serif).italic())
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
 
                         if saveFailed {
                             Text("Couldn't save your note. Please try again.")
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
 
                         TextEditor(text: $text)
-                            .foregroundStyle(Color.bodyText)
-                            .tint(Color.primaryBrown)
+                            .foregroundStyle(theme.text)
+                            .tint(theme.accent)
                             .scrollContentBackground(.hidden)
                             .padding(10)
                             .frame(minHeight: 260)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .accessibilityLabel("Journal text")
                     }
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -705,7 +711,7 @@ struct JournalEditor: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .onAppear {
                 text = entry?.text ?? ""
@@ -729,7 +735,7 @@ struct JournalEditor: View {
                 }
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 
@@ -765,6 +771,7 @@ struct JournalEditor: View {
 
 /// The deliberately smaller editor used when a page continues an existing page.
 private struct ContinuedJournalEditor: View {
+    @Environment(\.appTheme) private var theme
     let source: JournalEntry
     let journalName: String
     let pageNumber: Int
@@ -792,31 +799,31 @@ private struct ContinuedJournalEditor: View {
                         if let reference = source.reference {
                             Text("\(reference) · today")
                                 .font(.footnote)
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
                         if saveFailed {
                             Text("Couldn't save your note. Please try again.")
                                 .font(.footnote)
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
                         TextEditor(text: $text)
                             .font(.system(.body, design: .serif))
-                            .foregroundStyle(Color.bodyText)
-                            .tint(Color.primaryBrown)
+                            .foregroundStyle(theme.text)
+                            .tint(theme.accent)
                             .scrollContentBackground(.hidden)
                             .padding(10)
                             .frame(minHeight: 260)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .accessibilityLabel("Journal text")
                     }
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -826,11 +833,11 @@ private struct ContinuedJournalEditor: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .onAppear { text = "" }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 
@@ -859,6 +866,7 @@ struct JournalPickerRoute: Identifiable {
 }
 
 struct JournalDestinationRow: View {
+    @Environment(\.appTheme) private var theme
     let name: String
     let action: () -> Void
 
@@ -866,16 +874,16 @@ struct JournalDestinationRow: View {
         Button(action: action) {
             HStack {
                 Text("Save to: \(name)")
-                    .foregroundStyle(Color.bodyText)
+                    .foregroundStyle(theme.text)
                 Spacer()
                 Image(systemName: "chevron.down")
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 12)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
@@ -895,6 +903,7 @@ struct JournalSheetRoute: Identifiable {
 }
 
 struct JournalDestinationPicker: View {
+    @Environment(\.appTheme) private var theme
     let bookID: String?
     let onSelected: (JournalNotebook) -> Void
     let onNewJournal: (JournalShelf?) -> Void
@@ -926,36 +935,38 @@ struct JournalDestinationPicker: View {
                                     dismiss()
                                 } label: {
                                     Label(notebook.name, systemImage: "book.closed")
-                                        .foregroundStyle(Color.bodyText)
+                                        .foregroundStyle(theme.text)
                                 }
                             }
                         } header: {
                             Text(shelf.label)
-                                .foregroundStyle(Color.secondaryText)
+                                .foregroundStyle(theme.secondary)
                         }
                     }
                     Button("New journal…") {
                         dismiss()
                         onNewJournal(shelves.first)
                     }
-                    .foregroundStyle(Color.primaryBrown)
+                    .foregroundStyle(theme.accent)
                 }
+                .listRowBackground(theme.card)
                 .scrollContentBackground(.hidden)
-                .background(Color.cream)
+                .background(theme.page)
             }
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 private struct JournalPreviewSpine: View {
+    @Environment(\.appTheme) private var theme
     let color: Color
 
     var body: some View {
@@ -963,9 +974,9 @@ private struct JournalPreviewSpine: View {
             Color.clear.frame(width: 20, height: 88)
             Text("0")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.onPrimary)
+                .foregroundStyle(theme.onText)
                 .frame(width: 24, height: 24)
-                .background(Color.primaryBrown.opacity(0.75), in: Circle())
+                .background(theme.text.opacity(0.75), in: Circle())
         }
         .frame(width: 52, height: 128)
         .background(color, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
@@ -974,6 +985,7 @@ private struct JournalPreviewSpine: View {
 }
 
 private struct JournalColorSwatches: View {
+    @Environment(\.appTheme) private var theme
     @Binding var selection: Int?
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
@@ -990,10 +1002,10 @@ private struct JournalColorSwatches: View {
                         .overlay {
                             if selection == index {
                                 Circle()
-                                    .stroke(Color.cream, lineWidth: 5)
+                                    .stroke(theme.page, lineWidth: 5)
                                     .padding(-4)
                                 Circle()
-                                    .stroke(Color.bodyText, lineWidth: 1.5)
+                                    .stroke(theme.line, lineWidth: 1.5)
                                     .padding(-4)
                             }
                         }
@@ -1009,6 +1021,7 @@ private struct JournalColorSwatches: View {
 }
 
 private struct JournalShelfSelection: View {
+    @Environment(\.appTheme) private var theme
     let shelves: [JournalShelf]
     let selectedShelf: JournalShelf?
     let select: (UUID) -> Void
@@ -1019,27 +1032,28 @@ private struct JournalShelfSelection: View {
                 Button { select(shelf.id) } label: {
                     HStack {
                         Text(shelf.label)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                         Spacer()
                         if shelf.id == selectedShelf?.id {
                             Image(systemName: "checkmark")
-                                .foregroundStyle(Color.primaryBrown)
+                                .foregroundStyle(theme.accent)
                         }
                     }
                     .frame(minHeight: 48)
                 }
                 .buttonStyle(.plain)
                 if index < shelves.count - 1 {
-                    Divider().overlay(Color.secondaryText.opacity(0.25))
+                    Divider().overlay(theme.line)
                 }
             }
         }
         .padding(.horizontal, 14)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
 struct NewShelfSheet: View {
+    @Environment(\.appTheme) private var theme
     var onCreate: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var label = ""
@@ -1057,22 +1071,22 @@ struct NewShelfSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Shelf label")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
-                        TextField("Shelf label", text: $label, prompt: Text("Shelf label").foregroundStyle(Color.secondaryText))
+                            .foregroundStyle(theme.secondary)
+                        TextField("Shelf label", text: $label, prompt: Text("Shelf label").foregroundStyle(theme.secondary))
                             .textInputAutocapitalization(.words)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 48)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1083,15 +1097,16 @@ struct NewShelfSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct NewJournalSheet: View {
+    @Environment(\.appTheme) private var theme
     let initialShelf: JournalShelf?
     var onCreate: (String, JournalShelf, Int?) -> Void
 
@@ -1119,23 +1134,23 @@ struct NewJournalSheet: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Name")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
-                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(Color.secondaryText))
+                            .foregroundStyle(theme.secondary)
+                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(theme.secondary))
                             .textInputAutocapitalization(.words)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 48)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                         Text("Colour")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                             .padding(.top, 4)
                         JournalColorSwatches(selection: $selectedColorIndex)
 
                         Text("Shelf")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                             .padding(.top, 4)
                         JournalShelfSelection(shelves: shelves, selectedShelf: selectedShelf) {
                             selectedShelfID = $0
@@ -1145,11 +1160,11 @@ struct NewJournalSheet: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .onAppear { selectedShelfID = initialShelf?.id ?? shelves.first?.id }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1161,15 +1176,16 @@ struct NewJournalSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct RenameJournalSheet: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     var onRename: (String) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -1194,22 +1210,22 @@ struct RenameJournalSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Name")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
-                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(Color.secondaryText))
+                            .foregroundStyle(theme.secondary)
+                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(theme.secondary))
                             .textInputAutocapitalization(.words)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 48)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1220,15 +1236,16 @@ struct RenameJournalSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct JournalColorSheet: View {
+    @Environment(\.appTheme) private var theme
     let notebook: JournalNotebook
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -1256,17 +1273,17 @@ struct JournalColorSheet: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Name")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
-                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(Color.secondaryText))
+                            .foregroundStyle(theme.secondary)
+                        TextField("Name", text: $name, prompt: Text("Name").foregroundStyle(theme.secondary))
                             .textInputAutocapitalization(.words)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 48)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                         Text("Colour")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                             .padding(.top, 4)
                         JournalColorSwatches(selection: $selectedColorIndex)
                     }
@@ -1274,10 +1291,10 @@ struct JournalColorSheet: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1290,15 +1307,16 @@ struct JournalColorSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct RenameShelfSheet: View {
+    @Environment(\.appTheme) private var theme
     let title: String
     var onRename: (String) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -1323,22 +1341,22 @@ struct RenameShelfSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Shelf label")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.secondaryText)
-                        TextField("Shelf label", text: $name, prompt: Text("Shelf label").foregroundStyle(Color.secondaryText))
+                            .foregroundStyle(theme.secondary)
+                        TextField("Shelf label", text: $name, prompt: Text("Shelf label").foregroundStyle(theme.secondary))
                             .textInputAutocapitalization(.words)
-                            .foregroundStyle(Color.bodyText)
+                            .foregroundStyle(theme.text)
                             .padding(.horizontal, 14)
                             .frame(minHeight: 48)
-                            .background(Color.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1349,15 +1367,16 @@ struct RenameShelfSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct MoveJournalSheet: View {
+    @Environment(\.appTheme) private var theme
     let notebook: JournalNotebook
     let shelves: [JournalShelf]
     var onMove: (JournalShelf) -> Void
@@ -1386,10 +1405,10 @@ struct MoveJournalSheet: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .background(Color.cream.ignoresSafeArea())
+            .background(theme.page.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -1401,15 +1420,16 @@ struct MoveJournalSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 8)
-                .background(Color.cream)
+                .background(theme.page)
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct DeleteShelfSheet: View {
+    @Environment(\.appTheme) private var theme
     let shelf: JournalShelf
     let otherShelves: [JournalShelf]
     var onDeleteEmpty: () -> Void
@@ -1428,17 +1448,18 @@ struct DeleteShelfSheet: View {
                 List {
                     if otherShelves.isEmpty {
                         Text("You need at least one shelf.")
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     } else {
-                        Section { Text("Delete “\(shelf.label)”?”").foregroundStyle(Color.bodyText) }
+                        Section { Text("Delete “\(shelf.label)”?”").foregroundStyle(theme.text) }
                         Button("Delete shelf", role: .destructive) {
                             onDeleteEmpty()
                             dismiss()
                         }
                     }
                 }
+                .listRowBackground(theme.card)
                 .scrollContentBackground(.hidden)
-                .background(Color.cream)
+                .background(theme.page)
             } else {
                 VStack(alignment: .leading, spacing: 16) {
                     JournalPopupHeader(title: "Delete shelf",
@@ -1452,7 +1473,7 @@ struct DeleteShelfSheet: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
-                .background(Color.cream.ignoresSafeArea())
+                .background(theme.page.ignoresSafeArea())
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     JournalPopupBottomButton(title: "Move and delete shelf",
                                              isDisabled: selectedShelf == nil,
@@ -1465,22 +1486,23 @@ struct DeleteShelfSheet: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 8)
-                    .background(Color.cream)
+                    .background(theme.page)
                 }
             }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Cancel") { dismiss() }.tint(theme.accent)
                 }
             }
             .themedScreen()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
         }
     }
 }
 
 struct JournalShelfAddSpine: View {
+    @Environment(\.appTheme) private var theme
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -1488,12 +1510,12 @@ struct JournalShelfAddSpine: View {
                 Image(systemName: "plus")
                     .font(.title2.weight(.semibold))
             }
-            .foregroundStyle(Color.primaryBrown)
+            .foregroundStyle(theme.accent)
             .frame(width: 52, height: 128)
             .background(
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
                     .stroke(style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
-                    .foregroundStyle(Color.primaryBrown.opacity(0.65))
+                    .foregroundStyle(theme.accent.opacity(0.65))
             )
         }
         .buttonStyle(.plain)

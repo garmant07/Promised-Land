@@ -13,6 +13,7 @@ enum ContentViewRouting {
 }
 
 struct ContentView: View {
+    @Environment(\.appTheme) private var theme
     @Environment(\.modelContext) private var context
     @AppStorage(StorageKeys.hasOnboarded) private var hasOnboarded = false
     @Query private var profiles: [AvatarProfile]
@@ -23,7 +24,7 @@ struct ContentView: View {
 
     var body: some View {
         HomeView()
-            .tint(Color.primaryBrown)
+            .tint(theme.accent)
             .environment(\.presentationGate, gate)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
             // Reject bad values and tiny changes so the layout never loops.

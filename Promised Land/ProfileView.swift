@@ -4,6 +4,7 @@ import SwiftData
 /// Profile: your character (tap to edit), your reading at a glance, your characters and
 /// crowns, and sharing. Settings are behind the gear.
 struct ProfileView: View {
+    @Environment(\.appTheme) private var theme
     /// Opens edit mode on the island (closing this sheet).
     var onEditIsland: (() -> Void)? = nil
     /// Your island, for the share image.
@@ -51,11 +52,11 @@ struct ProfileView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showingSettings = true } label: { Image(systemName: "gearshape.fill") }
-                        .tint(Color.primaryBrown)
+                        .tint(theme.accent)
                         .accessibilityLabel("Settings")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.tint(Color.primaryBrown)
+                    Button("Done") { dismiss() }.tint(theme.accent)
                 }
             }
             .sheet(isPresented: $showingSettings) { SettingsView() }
@@ -96,7 +97,7 @@ struct ProfileView: View {
             .accessibilityLabel("Edit your character")
             Text(avatar.name.isEmpty ? "Your character" : avatar.name)
                 .font(.serifTitle(.title2))
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
             // At the largest text sizes the two buttons stack so neither word breaks.
             let buttons = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
@@ -133,14 +134,14 @@ struct ProfileView: View {
         let top = counts.sorted { ($0.value, $1.key) > ($1.value, $0.key) }.prefix(3)
         if !top.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Most-read books").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+                Text("Most-read books").font(.serifTitle(.title3)).foregroundStyle(theme.text)
                 ForEach(Array(top), id: \.key) { entry in
                     HStack {
-                        Text(BibleCatalog.book(id: entry.key)?.name ?? entry.key).foregroundStyle(Color.bodyText)
+                        Text(BibleCatalog.book(id: entry.key)?.name ?? entry.key).foregroundStyle(theme.text)
                         Spacer()
                         Text("\(entry.value) \(entry.value == 1 ? "read" : "reads")")
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(Color.secondaryText)
+                            .foregroundStyle(theme.secondary)
                     }
                     .frame(minHeight: 32)
                 }
@@ -151,7 +152,7 @@ struct ProfileView: View {
 
     private var charactersShelf: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Characters").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+            Text("Characters").font(.serifTitle(.title3)).foregroundStyle(theme.text)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .bottom, spacing: 10) {
                     ForEach(CharacterJourneys.all) { j in
@@ -162,7 +163,7 @@ struct ProfileView: View {
                                     .frame(width: 58, height: 80)
                                     .saturation(done ? 1 : 0)
                                     .opacity(done ? 1 : 0.35)
-                                Text(j.name).font(.caption2.weight(.semibold)).foregroundStyle(Color.bodyText)
+                                Text(j.name).font(.caption2.weight(.semibold)).foregroundStyle(theme.text)
                             }
                         }
                         .buttonStyle(.plain)
@@ -179,15 +180,15 @@ struct ProfileView: View {
     private var crownsShelf: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Crowns").font(.serifTitle(.title3)).foregroundStyle(Color.bodyText)
+                Text("Crowns").font(.serifTitle(.title3)).foregroundStyle(theme.text)
                 Spacer()
                 Text("\(progress.totalCrownsAvailable) to lay down · \(progress.totalCrownsEarned) earned")
                     .font(.footnote.monospacedDigit())
-                    .foregroundStyle(Color.secondaryText)
+                    .foregroundStyle(theme.secondary)
             }
             Text("Each full reread of a book earns a crown. Read the whole Bible to open the throne room.")
                 .font(.footnote)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
             HStack(spacing: 10) {
                 Button("See your crowns") { showingCrowns = true }
                     .buttonStyle(SoftButtonStyle())
@@ -214,12 +215,12 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(value)
                 .font(.system(.title2, design: .serif).weight(.semibold).monospacedDigit())
-                .foregroundStyle(Color.bodyText)
+                .foregroundStyle(theme.text)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text(label)
                 .font(.subheadline)
-                .foregroundStyle(Color.secondaryText)
+                .foregroundStyle(theme.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -227,13 +228,13 @@ struct ProfileView: View {
 
     private func row(_ title: String, systemImage: String) -> some View {
         HStack {
-            Label(title, systemImage: systemImage).font(.headline).foregroundStyle(Color.bodyText)
+            Label(title, systemImage: systemImage).font(.headline).foregroundStyle(theme.text)
             Spacer()
-            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.secondaryText.opacity(0.6))
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(theme.secondary.opacity(0.6))
         }
         .padding(16)
         .frame(minHeight: 56)
-        .background(Color.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
