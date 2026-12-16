@@ -124,6 +124,7 @@ struct VerseNoteSheet: View {
         guard canSave else { return }
         do {
             try VerseNote.save(in: context, target: target, bookID: book.id, chapter: chapter, note: note, notebook: selectedNotebook)
+            Haptics.play(.confirm)
             dismiss()
         } catch {
             failed = true

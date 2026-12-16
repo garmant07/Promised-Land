@@ -58,6 +58,49 @@ struct HapticsTests {
         #expect(Haptics.feel(for: .holdTick(progress: 2)) == .rising(1))
     }
 
+    @Test("Each crown receipt is independent and cannot replay on reopening")
+    func rewardReceipts() {
+        var receipt = Haptics.Receipt()
+        let claims = [
+            receipt.claim("crown:ruth:1"),
+            receipt.claim("crown:ruth:1"),
+            receipt.claim("crown:ruth:2"),
+            receipt.claim("crown:john:1"),
+            receipt.claim("crown:ruth:1"),
+            receipt.claim("crown:ruth:2")
+        ]
+        #expect(claims == [true, false, true, true, false, false])
+    }
+
+    @Test("Celebration peaks match notice/welcome timing; Reduce Motion drops the delay")
+    func celebrationTiming() throws {
+        for (kind, peakTime) in [
+            (Haptics.Celebration.crown, 0.3), (.crown, 0.4),
+            (.character, 0.6), (.character, 1.6)
+        ] {
+            let peak = try #require(Haptics.pulses(for: kind).last)
+            let delay = Haptics.celebrationDelay(kind, peakAfter: peakTime, reduceMotion: false)
+            #expect(abs(delay + peak.time - peakTime) < 0.0001)
+            #expect(Haptics.celebrationDelay(kind, peakAfter: peakTime, reduceMotion: true) == 0)
+        }
+        #expect(Haptics.celebrationDelay(.book, peakAfter: 0, reduceMotion: false) == 0)
+        #expect(Haptics.celebrationDelay(.chapter, peakAfter: .infinity, reduceMotion: false) == 0)
+    }
+
+    @Test("Only the first checked read of the day keeps the streak")
+    func dailyStreakFeedback() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        // Across the autumn daylight-saving boundary: use calendar days, not 24-hour intervals.
+        let today = try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: 2, hour: 12)))
+        let yesterday = try #require(calendar.date(byAdding: .day, value: -1, to: today))
+        let earlierToday = try #require(calendar.date(byAdding: .hour, value: -1, to: today))
+        #expect(Haptics.keepsStreak(previousDates: [yesterday], currentDates: [yesterday, today], now: today, calendar: calendar))
+        #expect(Haptics.keepsStreak(previousDates: [], currentDates: [today], now: today, calendar: calendar))
+        #expect(!Haptics.keepsStreak(previousDates: [yesterday, earlierToday], currentDates: [yesterday, earlierToday, today], now: today, calendar: calendar))
+        #expect(!Haptics.keepsStreak(previousDates: [yesterday], currentDates: [yesterday], now: today, calendar: calendar))
+    }
+
     @Test("Celebrations are distinct, under a second, and build to one strongest tap")
     func celebrationPatterns() throws {
         var patterns: [[Haptics.Pulse]] = []

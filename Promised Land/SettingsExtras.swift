@@ -108,7 +108,10 @@ struct DebugToolsSection: View {
         .onChange(of: previewSceneBook) { _, _ in updateScenePreview() }
         .onChange(of: previewSceneStage) { _, _ in updateScenePreview() }
         .confirmationDialog("Reset all data?", isPresented: $confirmingWipe, titleVisibility: .visible) {
-            Button("Erase everything", role: .destructive) { wipe() }
+            Button("Erase everything", role: .destructive) {
+                Haptics.play(.deleteConfirmed)
+                wipe()
+            }
         } message: {
             Text("DEBUG only: every read, quiz, verse, journal entry, placement and setting is erased.")
         }

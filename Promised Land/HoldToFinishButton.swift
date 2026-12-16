@@ -162,10 +162,11 @@ struct HoldToFinishButton: View {
             holdTicks?.cancel()
             Haptics.play(.holdTick(progress: 0))
             holdTicks = Task { @MainActor in
-                for step in 1...3 {
-                    try? await Task.sleep(for: .seconds(Self.holdDuration / 4))
+                // Eight ticks across the hold (every 1/8 of the ring), rising in strength, so the fill is easy to feel.
+                for step in 1...7 {
+                    try? await Task.sleep(for: .seconds(Self.holdDuration / 8))
                     guard !Task.isCancelled, holdState.isHolding else { return }
-                    Haptics.play(.holdTick(progress: Double(step) / 4))
+                    Haptics.play(.holdTick(progress: Double(step) / 8))
                 }
             }
             if reduceMotion {

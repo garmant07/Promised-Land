@@ -2606,3 +2606,92 @@ iPad Pro 13-inch (M5), iOS 27.2, Debug, plus the iPhone 17 and SE earlier.
   feedback with the app switch on/off. Also check Feel with the largest text size and
   VoiceOver. No schema, reading history, review content or release-removal item changed.
 
+## Stage 38 — Checkpoint B (16 Dec 2026, uncommitted)
+
+- **Owner clarifications.** Rome approved A and committed it before B. The earned crown
+  moment is HomeView's notice, not the CrownViews browser/casting screen. Only new crown
+  notices celebrate; other notices stay silent. SwipeStatementCard is preview-only and
+  stays untouched. The live true/false and fill-in questions use FinishQuestionCard.
+- **Moments map (UI action/appearance locations, after this checkpoint).**
+
+  | Moment | Location | Event and conditions |
+  |---|---|---|
+  | Reader highlight, phone / iPad | `ContinuousReaderView.swift:583`, `:928` | confirm after a successful toggle returns the chosen colour; removal and failure are silent |
+  | Reader verse note | `Bible/VerseNoteSheet.swift:127` | confirm after successful save |
+  | Journal reflection answers | `JournalViews.swift:121` | confirm for each newly saved answer; retries skip saved answers |
+  | Journal editor save / Done | `JournalViews.swift:762`, `:769` | confirm after successful changed-entry save or new entry; unchanged Done and cancel are silent |
+  | Continue a journal page | `JournalViews.swift:854` | confirm after successful save |
+  | Hold to finish (A) | `HoldToFinishButton.swift:163`, `:168`, `:203` | rising ticks and holdComplete |
+  | Live multiple choice, true/false, fill-in (A) | `FinishQuestionCard.swift:60` | answerRight / answerMissed only when revealed changes to true |
+  | Standalone book quiz | `QuizView.swift:69` | answerRight / answerMissed in the guarded answer action |
+  | Written chapter reflection | `WrittenReflectionCard.swift:86` | one answerRight after actual save; no extra confirm layered over that success; failed save remains silent and keeps the existing count rule |
+  | Chapter / book completion | `ReadingViews.swift:567`, `:578`, `:585`, `:678` | consume a reader-session pending chapter or book event when the corresponding result card appears |
+  | Character welcome | `IslandCharacters.swift:188`, `HomeView.swift:619` | reveal callback consumes only the newly welcomed character's pending event |
+  | Earned crown notice | `HomeView.swift:431` | celebrate crown on visible, foreground notice appearance, one receipt per crown ID |
+  | Place founded / grown, combined and Library growth | `HomeView.swift:257` | one place at the existing reveal callback's landing, not per changing item |
+  | Place / extra dropped in edit mode | `HomeView.swift:760`, `:777` | one place for a moved, accepted drop; rejected drops and taps stay silent |
+  | Add an extra from the tray | `HomeView.swift:795` | place when the extra appears on open land |
+  | Collect All lands (A) | `HomeView.swift:419`, `collectLanded()` | the existing basket bounce triggers one place for the whole flight |
+  | Streak kept | `ReadingViews.swift:673` | streakKept on the first transition to a checked reading day, not later reads that day |
+  | Journal page delete | `JournalViews.swift:508` | deleteConfirmed after the confirmed deletion saves |
+  | Shelf delete / move-and-delete | `JournalViews.swift:396`, `:269` | deleteConfirmed only if the existing operation returns success; no move-only feedback added |
+  | Confirmed progress reset / DEBUG data erase | `SettingsView.swift:111`, `SettingsExtras.swift:112` | deleteConfirmed only from the final confirmation action; neither operation was exercised |
+
+- **Timing and repeat protection.** Chapter/book result cards are static: their patterns
+  start when the card appears, with no invented animation delay. A consumed reader-session
+  event prevents repeated onAppear calls, adaptive sheet recreation or reopening from
+  replaying it. Character feedback's strongest tap lands at the existing 0.6 s or 1.6 s
+  welcome reveal end. Crown feedback moved from queue insertion to visible appearance,
+  including each later queued crown. Its pattern now ends at 0.26 s so its strongest tap
+  can align with the existing 0.4 s first / 0.3 s subsequent notice transitions. Other
+  notice IDs never play feedback. Existing persisted welcome/unlock markers remain the
+  source of truth; no new persisted keys were added.
+- **Island landing and Reduce Motion.** HomeView schedules one tap per reveal beat at
+  0.15 + 0.9 s (or 0.15 + 0.7 s for growth), matching drawBeat's final landing/spread.
+  Combined changes play once, and skipping, ending or leaving cancels the pending tap.
+  Reduce Motion plays at the reveal callback without that delay and removes celebration
+  start delays. No Canvas, camera, drawing, LOD, sound or animation parameters changed.
+  No renderer performance measurements were run because this only uses the existing
+  event callbacks, not the renderer or frame loop.
+- **Checks on/off and scrolling.** Code review walked each row above: every route goes
+  through the shared preference gate (default on), and delayed imperative feedback checks
+  it again at playback. Imperative playback also requires an active app; turning the Feel
+  switch off still cancels pending custom playback. No feedback is attached to a scroll
+  offset, row appearance, Canvas draw, pan/zoom update, reading timer or gesture update.
+  Only edit drag completion, not drag movement, plays. Physical playback, scrolling on
+  hardware, app background/foreground behavior and Release behavior were not exercised.
+- **Verification.** Xcode Build Project passed with no reported errors, log
+  `BuildProject-Log-20261216-103835.txt`. The first test build caught a new-test-only Swift
+  Testing macro issue (mutating receipt calls inside #expect); storing results before
+  asserting fixed it. Final full suite: 618 tests, 617 passed, one failed, none skipped or
+  unrun. All six HapticsTests passed, including three new checks for independent crown
+  receipts, notice/welcome peak timing with Reduce Motion, and first checked read per day
+  across a daylight-saving boundary. The sole failure is the expected
+  `QuestionCitationTests.entireCorpus` (8,994 parsed / 518 fallbacks versus 9,416 / 96).
+  Result:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/08BCA054-7407-4078-BF1D-8360360C02FD/RunAllTests/Test-Promised Land-2026.12.16_10-39-01--0800.xcresult`.
+  `git diff --check` passed. The feedback API search still finds direct UIKit generators,
+  sensoryFeedback and CHHapticEngine only in Haptics.swift.
+- **Files changed.** Haptics.swift, HomeView.swift, ReadingViews.swift, IslandCharacters.swift,
+  ContinuousReaderView.swift, Bible/VerseNoteSheet.swift, WrittenReflectionCard.swift,
+  JournalViews.swift, QuizView.swift, SettingsView.swift, SettingsExtras.swift,
+  Promised Land Tests/HapticsTests.swift, and this NOTES.md entry. No edits to
+  SwipeStatementCard, CrownViews, schema, persistence helpers, design files or reading
+  rules. No REVIEW.md or Remove before release changes. No commits.
+- **iPhone handoff.** With Feel on, apply a highlight and save a note; check cancel,
+  unchanged Done and failed-save paths stay silent. Try right/missed answers and a saved
+  reflection; finish a chapter, book and character journey. Check every queued earned
+  crown gets its own pattern and revisiting doesn't replay it. Check accepted/rejected
+  edit drops, reveal skip, Collect All, first/second read that day and confirmed page
+  deletion. Repeat with Feel off and Reduce Motion on. Scroll the reader, Library and
+  island without other actions: silence. The Core Haptics / System Haptics finding is
+  unchanged from A: NOT confirmed on a real iPhone, no workaround added. Rome will test
+  with the iPhone's System Haptics off after B. Use disposable test data for deletes;
+  no reset/erase or other destructive flow was run by the agent.
+- **Rule for later stages.** Haptics confirm what the user did or earned. Later stages
+  call Haptics and never add their own one-off feedback. Verse selection, pin, swipe and
+  move remain deferred to Stages 39–41. Nothing remains for a product decision in B;
+  tactile timing and System Haptics behavior need Rome's phone check.
+
+
+- **Hold-to-finish ticks strengthened (Rome, 16 Dec):** 8 ticks (every 1/8 of the ring) instead of 4, medium weight, intensity 0.55 → 1.0. The light version was barely noticeable on device.

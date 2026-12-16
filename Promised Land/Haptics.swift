@@ -52,6 +52,29 @@ enum Haptics {
         player.play(feel(for: event), startDelay: startDelay.isFinite ? max(0, startDelay) : 0)
     }
 
+    /// Consumed by UI-owned sessions, so rebuilding or reopening a view cannot replay a reward.
+    struct Receipt {
+        private var claimed: Set<String> = []
+        mutating func claim(_ id: String) -> Bool { claimed.insert(id).inserted }
+    }
+
+    static func celebrationDelay(_ kind: Celebration, peakAfter: TimeInterval, reduceMotion: Bool) -> TimeInterval {
+        guard !reduceMotion, peakAfter.isFinite else { return 0 }
+        return max(0, peakAfter - (pulses(for: kind).last?.time ?? 0))
+    }
+
+    static func celebrate(_ kind: Celebration, peakAfter: TimeInterval = 0, reduceMotion: Bool) {
+        play(.celebrate(kind), startDelay: celebrationDelay(kind, peakAfter: peakAfter, reduceMotion: reduceMotion))
+    }
+
+    /// A checked read on a new calendar day keeps the streak; a second read that day does not.
+    static func keepsStreak(previousDates: [Date], currentDates: [Date], now: Date = .now,
+                            calendar: Calendar = .current) -> Bool {
+        !previousDates.contains { calendar.isDate($0, inSameDayAs: now) }
+            && currentDates.contains { calendar.isDate($0, inSameDayAs: now) }
+            && Streak.days(from: currentDates, now: now, calendar: calendar) > 0
+    }
+
     static func settingsChanged() {
         if !isEnabled() { SystemPlayer.shared.stop() }
     }
@@ -72,7 +95,7 @@ enum Haptics {
         case .chapter: [0, 0.10, 0.24]
         case .book: [0, 0.12, 0.26, 0.44]
         case .character: [0, 0.09, 0.22, 0.38]
-        case .crown: [0, 0.14, 0.32, 0.54]
+        case .crown: [0, 0.07, 0.16, 0.26]
         }
         return times.enumerated().map { index, time in
             Pulse(time: time, intensity: index == times.count - 1 ? 1 : Float(index + 1) * 0.16,
@@ -84,7 +107,7 @@ enum Haptics {
         switch feel(for: event) {
         case .selection: .selection
         case .light: .impact(weight: .light)
-        case .rising(let progress): .impact(weight: .light, intensity: 0.2 + 0.5 * progress)
+        case .rising(let progress): .impact(weight: .medium, intensity: 0.55 + 0.45 * progress)
         case .success: .success
         case .soft: .impact(flexibility: .soft, intensity: 0.6)
         case .warning: .warning
@@ -105,14 +128,15 @@ enum Haptics {
                 if startDelay > 0 {
                     try? await Task.sleep(for: .seconds(startDelay))
                 }
-                guard !Task.isCancelled, Haptics.isEnabled() else { return }
+                guard !Task.isCancelled, Haptics.isEnabled(),
+                      UIApplication.shared.applicationState == .active else { return }
                 switch feel {
                 case .selection:
                     UISelectionFeedbackGenerator().selectionChanged()
                 case .light:
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 case .rising(let progress):
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.2 + 0.5 * progress)
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.55 + 0.45 * progress)
                 case .success:
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 case .soft:
@@ -122,7 +146,8 @@ enum Haptics {
                 case .doubleLight:
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     try? await Task.sleep(for: .milliseconds(100))
-                    guard !Task.isCancelled, Haptics.isEnabled() else { return }
+                    guard !Task.isCancelled, Haptics.isEnabled(),
+                      UIApplication.shared.applicationState == .active else { return }
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 case .celebration(let kind):
                     playCelebration(kind)

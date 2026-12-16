@@ -580,6 +580,7 @@ struct ContinuousReaderView<Footer: View>: View {
                                                             verse: target.verse, colorHex: base, translation: text.translation,
                                                             everyTranslation: everyTranslation) {
                     marks = updated
+                    if updated[target.verse] == HighlightPalette.normalized(base) { Haptics.play(.confirm) }
                 }
             },
             onManage: { showsColours = true },
@@ -924,6 +925,7 @@ struct ContinuousReaderView<Footer: View>: View {
                                                                     verse: target.verse, colorHex: base, translation: text.translation,
                                                                     everyTranslation: everyTranslation) {
                             marks = updated
+                            if updated[target.verse] == HighlightPalette.normalized(base) { Haptics.play(.confirm) }
                         }
                     },
                     onCopy: { UIPasteboard.general.string = target.copyText; dismissVerseMenu() },

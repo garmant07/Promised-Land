@@ -104,6 +104,7 @@ struct HomeView: View {
     @State private var revealID = 0
     /// The beat of the "see it built" moment playing now (for its caption).
     @State private var revealing: RevealStep?
+    @State private var revealLandingHaptic: Task<Void, Never>?
     /// A short note under the status pill (e.g. produce collected).
     @State private var toast: String?
     /// The Library's stage when the island was last seen (-1: never), so its growth can be shown.
@@ -145,6 +146,10 @@ struct HomeView: View {
     @AppStorage("unlocks.ready") private var unlocksReady = false
     /// Banners waiting to be shown, oldest first.
     @State private var notices: [UnlockNotice] = []
+    @State private var crownHaptics = Haptics.Receipt()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var noticeAppearDuration = 0.4
+    @State private var pendingCharacterHaptic: String?
 
     /// Characters already welcomed (so each celebration shows once).
     @AppStorage("characters.celebrated") private var celebratedCharacters = ""
@@ -250,6 +255,17 @@ struct HomeView: View {
         let baskets = baskets(island)
         let waiting = baskets.values.reduce(0, +)
         let revealStepHandler: (RevealStep?) -> Void = { step in
+            revealLandingHaptic?.cancel()
+            if let step {
+                revealLandingHaptic = Task { @MainActor in
+                    if !reduceMotion {
+                        // drawBeat finishes its rise/spread at 0.15 + 0.9 (or 0.7 for growth).
+                        try? await Task.sleep(for: .seconds(step.kind == .grow ? 0.85 : 1.05))
+                    }
+                    guard !Task.isCancelled else { return }
+                    Haptics.play(.place)
+                }
+            }
             withAnimation(.easeInOut(duration: 0.35)) { revealing = step }
             if step == nil {
                 revealActive = false
@@ -412,10 +428,15 @@ struct HomeView: View {
                     .padding(.top, 54)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .id(notice.id)
+                    .onChange(of: showingIslandSky && scenePhase == .active, initial: true) { _, visible in
+                        if visible, notice.id.hasPrefix("crown:"), crownHaptics.claim(notice.id) {
+                            Haptics.celebrate(.crown, peakAfter: noticeAppearDuration, reduceMotion: reduceMotion)
+                        }
+                    }
                     .task(id: notice.id) {
                         // Moves on by itself after a while.
                         try? await Task.sleep(for: .seconds(7))
-                        if notices.first?.id == notice.id { nextNotice() }
+                        if !Task.isCancelled, notices.first?.id == notice.id { nextNotice() }
                     }
             }
         }
@@ -449,7 +470,10 @@ struct HomeView: View {
         }
         // The status bar follows the island's sky while the island is what you see; sheets and covers use the theme.
         .onChange(of: showingIslandSky, initial: true) { _, showing in IslandSkyState.shared.showingIsland = showing }
-        .onDisappear { IslandSkyState.shared.showingIsland = false }
+        .onDisappear {
+            IslandSkyState.shared.showingIsland = false
+            revealLandingHaptic?.cancel()
+        }
         .sheet(item: activeSheetBinding(reading: false), onDismiss: handleSheetDismissed) { sheet in
             content(for: sheet)
                 // A chapter opened from an Insight Card or a journey map: the reader's back goes to the Library.
@@ -592,7 +616,11 @@ struct HomeView: View {
             }, startAt: ref)
         case .character(let id):
             if let journey = CharacterJourneys.journey(id: id) {
-                CharacterUnlockView(journey: journey) {
+                CharacterUnlockView(journey: journey, onReveal: { duration in
+                    guard pendingCharacterHaptic == journey.id else { return }
+                    pendingCharacterHaptic = nil
+                    Haptics.celebrate(.character, peakAfter: duration, reduceMotion: reduceMotion)
+                }) {
                     Task { try? await Task.sleep(for: .milliseconds(450)); activeSheet = .journey(journey.id) }
                 }
             }
@@ -725,9 +753,11 @@ struct HomeView: View {
         if draft[key] != p { draft[key] = p }
         guard ended else { return }
         // Dropped somewhere it doesn't fit: back to where it started.
-        if island.conflicts.contains(key) {
+        let fits = !island.conflicts.contains(key)
+        if !fits {
             withAnimation(.easeOut(duration: 0.2)) { draft[key] = base }
         }
+        if (dx != 0 || dy != 0), fits { Haptics.play(.place) }
         if dx == 0 && dy == 0 { undoStack.removeLast() } // just a tap
         dragBase = nil
     }
@@ -740,9 +770,11 @@ struct HomeView: View {
         let moved = PlacedExtraInfo(id: id, kind: base.kind, x: base.x + CGFloat(dx), y: base.y + CGFloat(dy), rotation: base.rotation)
         if draftExtras[index] != moved { draftExtras[index] = moved }
         guard ended else { return }
-        if island.conflicts.contains("extra:\(id)") {
+        let fits = !island.conflicts.contains("extra:\(id)")
+        if !fits {
             withAnimation(.easeOut(duration: 0.2)) { draftExtras[index] = base }
         }
+        if (dx != 0 || dy != 0), fits { Haptics.play(.place) }
         if dx == 0 && dy == 0 { undoStack.removeLast() }
         extraDragBase = nil
     }
@@ -760,6 +792,7 @@ struct HomeView: View {
         let extra = PlacedExtraInfo(id: UUID().uuidString, kind: kind, x: CGFloat(spot.x) + 0.5, y: CGFloat(spot.y) + 0.5)
         draftExtras.append(extra)
         editSelected = "extra:\(extra.id)"
+        Haptics.play(.place)
     }
 
     private func removeSelectedExtra() {
@@ -851,6 +884,7 @@ struct HomeView: View {
         guard activeSheet == nil, let new = unlocked.first(where: { !seen.contains($0) }) else { return }
         seen.insert(new)
         celebratedCharacters = seen.sorted().joined(separator: ",")
+        pendingCharacterHaptic = new
         activeSheet = .character(new)
     }
 
@@ -874,16 +908,15 @@ struct HomeView: View {
         }
         let new = all.filter { !seen.contains($0.id) }
         guard !new.isEmpty else { return }
-        if new.contains(where: { $0.id.hasPrefix("crown:") }) {
-            Haptics.play(.celebrate(.crown), startDelay: reduceMotion ? 0 : 0.2)
-        }
         seen.formUnion(new.map(\.id))
         unlocksSeen = seen.sorted().joined(separator: ",")
+        if notices.isEmpty { noticeAppearDuration = 0.4 }
         withAnimation(.spring(duration: 0.4)) { notices += new.filter { n in !notices.contains { $0.id == n.id } } }
     }
 
     private func nextNotice() {
         guard !notices.isEmpty else { return }
+        noticeAppearDuration = 0.3
         withAnimation(.easeInOut(duration: 0.3)) { _ = notices.removeFirst() }
     }
 
