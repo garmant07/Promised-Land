@@ -203,7 +203,6 @@ enum IslandPainter {
     /// - Parameter visible: only tiles near this rect (in the layout's points) are drawn, so a
     ///   ground chunk draws just its own part of a big island.
     static func drawTiles(_ c: inout GraphicsContext, island: Island, layout: IslandLayout, visible: CGRect? = nil) {
-        let set = Set(island.tiles)
         let reach = layout.scale * 2 + layout.u * 30 + layout.depth
         let near: (Island.Tile) -> Bool = { t in
             guard let visible else { return true }
@@ -216,7 +215,7 @@ enum IslandPainter {
              layout.point(CGFloat(t.x + 1), CGFloat(t.y + 1)), layout.point(CGFloat(t.x), CGFloat(t.y + 1))]
         }
         let round = StrokeStyle(lineWidth: layout.u * 3, lineJoin: .round)
-        let down = layout.depth, half = layout.depth * 0.42
+        let down = layout.depth
 
         // Shallow water and foam around the shore, at sea level.
         let base = Path { p in
@@ -225,28 +224,26 @@ enum IslandPainter {
         c.stroke(base, with: .color(Earthy.shallow), style: StrokeStyle(lineWidth: layout.u * 30, lineJoin: .round))
         c.stroke(base, with: .color(Earthy.foam), style: StrokeStyle(lineWidth: layout.u * 9, lineJoin: .round))
 
-        // Earth sides where the edge faces you: an upper and a lower layer, left lighter.
-        func side(_ a: CGPoint, _ b: CGPoint, top: Color, bottom: Color) {
-            let upper = Path { $0.addLines([a, b, CGPoint(x: b.x, y: b.y + half), CGPoint(x: a.x, y: a.y + half)]); $0.closeSubpath() }
-            let lower = Path { $0.addLines([CGPoint(x: a.x, y: a.y + half), CGPoint(x: b.x, y: b.y + half),
-                                            CGPoint(x: b.x, y: b.y + down), CGPoint(x: a.x, y: a.y + down)]); $0.closeSubpath() }
-            c.fill(lower, with: .color(bottom)); c.stroke(lower, with: .color(bottom), style: round)
-            c.fill(upper, with: .color(top)); c.stroke(upper, with: .color(top), style: round)
-        }
-        // Neighbour across each edge (corner i to i + 1).
-        let across = [(0, -1), (1, 0), (0, 1), (-1, 0)]
-        for t in tiles.sorted(by: { corners($0).map(\.y).max()! < corners($1).map(\.y).max()! }) {
-            let q = corners(t)
-            let bottom = q.indices.max { q[$0].y < q[$1].y }!
-            // The two edges meeting at the lowest corner face the viewer.
-            for edge in [(bottom + 3) % 4, bottom] {
-                let n = across[edge]
-                guard !set.contains(Island.Tile(x: t.x + n.0, y: t.y + n.1)) else { continue }
-                let a = q[edge], b = q[(edge + 1) % 4]
-                let isLeft = min(a.x, b.x) < q[bottom].x - 0.5
-                side(a.x < b.x ? a : b, a.x < b.x ? b : a, top: isLeft ? Earthy.strataLeftTop : Earthy.strataRightTop,
-                     bottom: isLeft ? Earthy.strataLeft : Earthy.strataRight)
+        // Stage 5 terrain walls: one full-depth face for each land edge facing water.
+        // Derive from all land cells so a visible chunk never mistakes an off-screen land
+        // neighbour for water, then draw only walls owned by nearby cells.
+        let walls = IslandWallRules.walls(for: island.tiles).filter { near($0.tile) }
+        for wall in walls.sorted(by: {
+            corners($0.tile).map { $0.y }.max()! < corners($1.tile).map { $0.y }.max()!
+        }) {
+            let q = corners(wall.tile)
+            let edge: [CGPoint] = switch wall.face {
+            case .plusI: [q[1], q[2]]
+            case .plusJ: [q[2], q[3]]
             }
+            let depth = IslandWallRules.depth(forUnit: layout.u)
+            let wallPath = Path { path in
+                path.addLines(edge + Array(edge.map { CGPoint(x: $0.x, y: $0.y + depth) }.reversed()))
+                path.closeSubpath()
+            }
+            let colour = Color(hex: IslandWallRules.hex(for: wall.colour, face: wall.face))
+            c.fill(wallPath, with: .color(colour))
+            c.stroke(wallPath, with: .color(colour), style: round)
         }
         // Each land cell carries its derived colour in memory; this is never persisted.
         for t in tiles {

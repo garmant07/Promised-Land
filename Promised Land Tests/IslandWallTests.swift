@@ -1,4 +1,5 @@
 import Testing
+import CoreGraphics
 @testable import Promised_Land
 
 struct IslandWallTests {
@@ -12,13 +13,13 @@ struct IslandWallTests {
             tile(0, 0), tile(1, 0), tile(0, 1)
         ]))
 
-        #expect(walls.contains(IslandWall(tile: tile(0, 0), face: .plusJ, colour: .dirt)))
+        #expect(walls.contains(IslandWall(tile: tile(0, 0), face: .plusJ, colour: .dirt)) == false)
         #expect(walls.contains(IslandWall(tile: tile(0, 0), face: .plusI, colour: .dirt)) == false)
         #expect(walls.contains(IslandWall(tile: tile(1, 0), face: .plusI, colour: .dirt)))
         #expect(walls.contains(IslandWall(tile: tile(1, 0), face: .plusJ, colour: .dirt)))
         #expect(walls.contains(IslandWall(tile: tile(0, 1), face: .plusI, colour: .dirt)))
         #expect(walls.contains(IslandWall(tile: tile(0, 1), face: .plusJ, colour: .dirt)))
-        #expect(walls.count == 5)
+        #expect(walls.count == 4)
     }
 
     @Test("Walls inherit grass, sand and blend colours")

@@ -9,7 +9,7 @@ import SwiftUI
 /// plaza (the starting square and the Library), joined by dirt roads (see IslandPlacer).
 /// Everything is worked out from the reading history, so the island never changes on its own.
 struct Island: Equatable {
-    struct Tile: Hashable {
+    nonisolated struct Tile: Hashable, Sendable {
         let x: Int
         let y: Int
         var colour: LandColour = .sand

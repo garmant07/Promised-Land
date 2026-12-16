@@ -9,7 +9,7 @@ nonisolated enum LandColour: String, Hashable, Sendable {
 
 /// Pure rules for resolving the island's top colours from its land and biome cores.
 nonisolated enum LandColourRules {
-    static let version = 4
+    static let version = 5
     static let grass = Color(hex: "E3DCA6")
     static let sand = Color(hex: "F3DFB5")
     static let blend = Color(hex: "EDDAAA")
