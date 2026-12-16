@@ -281,7 +281,7 @@ struct LibraryShelfView: View {
                     )
                 }
             }
-            .sensoryFeedback(.impact(weight: .light), trigger: actionMenu?.id)
+            .hapticFeedback(trigger: actionMenu?.id) { _, id in id == nil ? nil : .confirm }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { closeMenu() }
             }

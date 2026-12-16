@@ -57,7 +57,9 @@ struct FinishQuestionCard: View {
         }
         .foregroundStyle(theme.text)
         .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 24)
-        .sensoryFeedback(answer.isRight ? .success : .error, trigger: answer.revealed)
+        .hapticFeedback(trigger: answer.revealed) { _, revealed in
+            revealed ? (answer.isRight ? .answerRight : .answerMissed) : nil
+        }
         .shortcuts(keyboardShortcuts)
     }
 

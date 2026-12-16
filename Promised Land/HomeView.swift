@@ -400,7 +400,7 @@ struct HomeView: View {
             .animation(.spring(duration: 0.35), value: visible)
             .animation(.easeInOut(duration: 0.3), value: collectSummary)
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: collectBounce)
+        .hapticFeedback(.place, trigger: collectBounce)
         .overlay(alignment: .top) { if editingIsland { editBar(island) } }
         .overlay(alignment: .bottom) { if editingIsland { extrasTray } }
         .overlay(alignment: .top) {
@@ -420,7 +420,6 @@ struct HomeView: View {
             }
         }
         .journalSaveNotice(isVisible: activeSheet == nil && interior == nil)
-        .sensoryFeedback(.success, trigger: notices.first?.id)
         .overlay(alignment: .bottom) {
             if !editingIsland && !firstJourneyLibraryLocked {
                 MainBar(active: activeSheet) { sheet in
@@ -875,6 +874,9 @@ struct HomeView: View {
         }
         let new = all.filter { !seen.contains($0.id) }
         guard !new.isEmpty else { return }
+        if new.contains(where: { $0.id.hasPrefix("crown:") }) {
+            Haptics.play(.celebrate(.crown), startDelay: reduceMotion ? 0 : 0.2)
+        }
         seen.formUnion(new.map(\.id))
         unlocksSeen = seen.sorted().joined(separator: ",")
         withAnimation(.spring(duration: 0.4)) { notices += new.filter { n in !notices.contains { $0.id == n.id } } }

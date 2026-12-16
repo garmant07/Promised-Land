@@ -2549,3 +2549,60 @@ iPad Pro 13-inch (M5), iOS 27.2, Debug, plus the iPhone 17 and SE earlier.
   start from the old "last collected" date and wait longer to show produce. It touches stored data, so it's left
   for Rome's call. The unthemed `ReadingViews` DEBUG-only line using `Color.terracotta` is a content colour and stays.
 
+## Stage 38 — Checkpoint A (16 Dec 2026, uncommitted)
+
+- **One helper.** `Haptics.swift` owns selection, confirm, rising hold ticks, hold success,
+  right/missed answers, chapter/book/character/crown celebrations, placing, streak and
+  confirmed-delete events. Calls and the SwiftUI modifier share the event-to-feel map and
+  `settings.haptics` gate (default on). A missed answer is a soft tap, never an error buzz.
+  Haptics confirm what the user did or earned; later stages call `Haptics` and never add
+  their own one-off feedback. No scrolling hooks were added.
+- **Custom patterns.** Four distinct patterns last less than a second and build to one
+  strongest tap. One lazy, haptics-only Core Haptics engine is shared; reset recovery hops
+  to the main actor, and the next play restarts a stopped engine with a fresh player.
+  Calls accept a start delay for animation timing. Unsupported hardware returns silently.
+  Turning the Feel switch off cancels pending calls and stops custom playback. No audio
+  session or sound behaviour changed.
+- **Feel.** Appearance adds FEEL / Haptics with the source mockup's exact subtitle, theme
+  card and text tokens, and the existing green/sand ReaderSwitchStyle. The stored setting
+  defaults to true. The accessibility label is Haptics; the existing style exposes a
+  standard Toggle for its on/off value. VoiceOver speech has not been exercised.
+- **Existing feedback moved.** Hold-to-finish ticks at the start and 25/50/75 percent,
+  then succeeds; release, disappearance and backgrounding cancel pending ticks. The
+  finish-question card only responds when an answer becomes revealed, not when it resets.
+  Reader notes and the current custom verse menu, the Library theme button, journal menu
+  opening and Collect All landing now use the helper. CollectAllButton itself had no
+  feedback; HomeView still owns the single landing trigger. The current verse menu isn't
+  Apple's standard menu yet: Stage 39 must drop its explicit confirm when adopting that.
+- **Removed feedback.** PlaceCard's unavailable message no longer taps. The blanket
+  success on notices was removed: notices include Library/forest/reward unlocks and also
+  advance automatically. Newly discovered crown notices use the crown pattern once at
+  enqueue, behind the existing persisted seen markers; other notices stay silent. The
+  remaining map moments and celebration animation timing pass belong to Checkpoint B.
+- **Build and tests.** Xcode Build Project succeeded with no reported errors, log
+  `BuildProject-Log-20261216-101340.txt`. Full suite: 615 tests, 614 passed, one failed,
+  none skipped or unrun. All three HapticsTests passed (fake-player preference gating,
+  every event's feel and delay, and the four celebration patterns). The only failure was
+  the expected `QuestionCitationTests.entireCorpus`: 8,994 parsed / 518 fallbacks rather
+  than 9,416 / 96. Result:
+  `/var/folders/kv/tx3wjttn72q122xhrpvw0bh00000gn/T/ActionArtifacts/08BCA054-7407-4078-BF1D-8360360C02FD/RunAllTests/Test-Promised Land-2026.12.16_10-13-50--0800.xcresult`.
+  The API search finds sensoryFeedback, UIKit generators and CHHapticEngine only in
+  Haptics.swift. `git diff --check` passed.
+- **Visual checks and limits.** Xcode RenderPreview timed out. A temporary RunCodeSnippet
+  hosting controller captured Appearance in Cream, Clay and Night at 390 pt; the Feel
+  row matches the source structure and colours. Match iPhone uses those same resolved
+  tokens; no new theme resolver was introduced. Maximum accessibility-size captures show
+  the wrapping subtitle and visible switch, but the hosted capture clips the bottom of
+  the row even after programmatic scrolling, so full largest-size scrolling remains a
+  device/Simulator check. Captures: `/tmp/stage38-a/host-*-default.png` and
+  `/tmp/stage38-a/large-settled-*.png`. Initial ImageRenderer-only and oversized hosted
+  captures were blank and are not validation evidence. No in-app flow, physical haptic,
+  VoiceOver or Release run was performed.
+- **System Haptics finding.** Apple documentation was checked for sensory feedback,
+  engine capability, resets and stoppages. It did not establish whether these custom
+  Core Haptics patterns stop with the iPhone's System Haptics switch. This has NOT been
+  confirmed on a real iPhone; no workaround or private preference read was added. Rome
+  should compare a crown unlock with System Haptics on/off, plus hold and missed-answer
+  feedback with the app switch on/off. Also check Feel with the largest text size and
+  VoiceOver. No schema, reading history, review content or release-removal item changed.
+

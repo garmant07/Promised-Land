@@ -103,7 +103,6 @@ struct PlaceCardView: View {
         }
         .themedScreen()
         .presentationDragIndicator(.visible)
-        .sensoryFeedback(.impact(weight: .light), trigger: unavailableMessageToken)
         .animation(reduceMotion ? nil : .easeIn(duration: 0.2), value: unavailableMessage != nil)
         .task(id: unavailableMessageToken) {
             guard unavailableMessageToken > 0 else { return }

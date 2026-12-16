@@ -517,7 +517,7 @@ struct ContinuousReaderView<Footer: View>: View {
 
     private func openNotes(verse: Int, notes: [Int: [JournalEntry]]) {
         guard let entries = notes[verse], !entries.isEmpty else { return }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Haptics.play(.confirm)
         notesRoute = VerseNotesRoute(verse: verse, reference: VerseQuote.reference(bookID: book.id, bookName: book.name,
                                                                                   chapter: text.chapter, verse: verse),
                                      entries: entries)
@@ -544,7 +544,7 @@ struct ContinuousReaderView<Footer: View>: View {
             }
         }
         guard let number, let verseText = text.verses.first(where: { $0.number == number }) else { return }
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        Haptics.play(.confirm)
         let target = VerseActionTarget(verse: number, text: verseText.text,
                                        reference: VerseQuote.reference(bookID: book.id, bookName: book.name, chapter: text.chapter, verse: number),
                                        translation: text.translation, rect: rect)
