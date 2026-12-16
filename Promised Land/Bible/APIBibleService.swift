@@ -67,13 +67,20 @@ final class APIBibleService: BibleService, BibleSearching {
         guard isLive else { return try await fallback.chapter(bookID: bookID, chapter: chapter, translation: nil) }
         let translation = translation ?? translations.first ?? .niv
         let cached = cache.loadFresh(translation: translation.abbreviation, bookID: bookID, chapter: chapter, now: now())
+            .flatMap { isComplete($0) ? $0 : nil }
         if var cached, now().timeIntervalSince(cached.fetched) < ChapterCache.maxAge {
             cached.origin = .cache
             return cached
         }
         do {
             guard let bibleID = TranslationCatalog.apiIDs[translation] else { throw BibleError.notOnPlan }
-            let fresh = try await fetchChapter(bibleID: bibleID, translation: translation, bookID: bookID, chapter: chapter)
+            var fresh = try await fetchChapter(bibleID: bibleID, translation: translation, bookID: bookID, chapter: chapter)
+            // A chapter that parses to far fewer verses than the Bible has is asked for once more. If it
+            // is still short it is neither saved nor shown as complete: the reader gets the built-in ASV.
+            if !isComplete(fresh) {
+                fresh = try await fetchChapter(bibleID: bibleID, translation: translation, bookID: bookID, chapter: chapter)
+                guard isComplete(fresh) else { throw BibleError.unreadable }
+            }
             cache.save(fresh)
             return fresh
         } catch {
@@ -84,9 +91,11 @@ final class APIBibleService: BibleService, BibleSearching {
 
     func cachedChapter(bookID: String, chapter: Int, translation: BibleTranslation?) -> ChapterText? {
         if let translation, let text = cache.loadFresh(translation: translation.abbreviation, bookID: bookID,
-                                                      chapter: chapter, now: now()) { return text }
+                                                      chapter: chapter, now: now()), isComplete(text) { return text }
         return fallback.cachedChapter(bookID: bookID, chapter: chapter, translation: .asv)
     }
+
+    func isComplete(_ text: ChapterText) -> Bool { ChapterCompleteness.isComplete(text, comparedWith: fallback) }
 
     func hasText(bookID: String, chapter: Int) -> Bool {
         isLive || fallback.hasText(bookID: bookID, chapter: chapter)
@@ -181,6 +190,22 @@ nonisolated struct ChapterResponse: Decodable, Sendable {
     }
 }
 
+// MARK: - Completeness
+
+/// A safety net for every online translation: a chapter that parses to far fewer verses than the Bible
+/// has is never saved or shown as complete.
+@MainActor
+enum ChapterCompleteness {
+    /// False when the chapter has less than half the verses the built-in ASV has for it. Versifications
+    /// differ by a verse or two, never by half, so this catches a parse that stopped early (NLT Genesis 1
+    /// once came out as 2 of 31). With no built-in chapter to compare, the text is taken as it is.
+    static func isComplete(_ text: ChapterText, comparedWith builtIn: any BibleService) -> Bool {
+        guard let expected = builtIn.cachedChapter(bookID: text.bookID, chapter: text.chapter, translation: .asv)?.verses.count
+        else { return true }
+        return text.verses.count * 2 >= expected
+    }
+}
+
 // MARK: - Parsing
 
 nonisolated enum ChapterParser {
@@ -238,6 +263,16 @@ final class ChapterCache {
     func load(translation: String, bookID: String, chapter: Int) -> ChapterText? {
         guard let data = try? Data(contentsOf: file(translation: translation, bookID: bookID, chapter: chapter)),
               var text = try? JSONDecoder().decode(ChapterText.self, from: data) else { return nil }
+        // Old flat verse text may stop at the first poetry line while the saved layout is complete.
+        // Rebuild only when the layout covers the same verses; retain the original download date.
+        if let layout = text.layout {
+            let verses = OnlinePassage.verses(layout)
+            if verses.map(\.number) == text.verses.map(\.number), verses.allSatisfy({ !$0.text.isEmpty }), verses != text.verses {
+                text = ChapterText(bookID: text.bookID, chapter: text.chapter, translation: text.translation,
+                                   verses: verses, title: text.title, layout: layout, copyright: text.copyright,
+                                   fetched: text.fetched, origin: .cache)
+            }
+        }
         text.origin = .cache
         return text
     }

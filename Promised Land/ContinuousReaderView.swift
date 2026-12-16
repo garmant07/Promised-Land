@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import SwiftData
 import UIKit
 
@@ -22,24 +23,20 @@ struct ReaderLoadingView: View {
 /// The reader's own coordinate space, so a press can be placed on screen.
 private let readerCoordinateSpace = "reader"
 
-/// Press and hold, as UIKit reports it from the text itself (so scrolling is never held up by a
-/// SwiftUI drag), and the tap-versus-hold bookkeeping.
+/// Press and hold is Apple's context menu on each row's text (UIKit, so scrolling is never held up by a
+/// SwiftUI drag). This hands the text view what the menu offers, and keeps the tap-versus-hold bookkeeping.
 @MainActor
 final class ReaderPressTracker {
-    /// Called when a hold on a row's text begins: the row, the point in the text, and in the window.
-    var onHold: ((Int, CGPoint, CGPoint) -> Void)?
-    /// A hold is down, or ended a moment ago: lifting the finger is not a tap.
+    /// What a hold at a point in a row's text offers: the row and the point in the text. `nil` means
+    /// the hold landed on no verse, so there is no menu.
+    var menuProvider: ((Int, CGPoint) -> ReaderHoldMenu?)?
+    /// The menu is open, or closed a moment ago: lifting the finger is not a tap.
     private(set) var holdActive = false
     private var holdEndedAt = Date.distantPast
     var isHoldTouch: Bool { holdActive || Date.now.timeIntervalSince(holdEndedAt) < 0.35 }
 
-    func holdBegan(row: Int, textPoint: CGPoint, windowPoint: CGPoint) {
-        holdActive = true
-        onHold?(row, textPoint, windowPoint)
-    }
+    func holdBegan() { holdActive = true }
     func holdEnded() { holdActive = false; holdEndedAt = .now }
-    /// The finger that opened the menu has moved on (a drag): the menu closes.
-    var onHoldDragged: (() -> Void)?
 }
 
 private struct ReaderPressKey: EnvironmentKey { static let defaultValue: ReaderPressTracker? = nil }
@@ -193,7 +190,6 @@ struct ContinuousReaderView<Footer: View>: View {
     @AppStorage(HighlightSettings.everyTranslation) private var everyTranslation = true
     @AppStorage(HighlightSettings.hiddenPresets) private var hiddenPresetsRaw = ""
     @AppStorage(HighlightSettings.customColours) private var customColoursRaw = ""
-    @AppStorage("highlights.tipSeen") private var highlightTipSeen = false
     @Environment(\.modelContext) private var modelContext
     /// Journal pages that remember a verse (made from Note). Live, so deleting a page removes its mark.
     @Query(filter: #Predicate<JournalEntry> { $0.verseStart != nil }) private var verseNotes: [JournalEntry]
@@ -225,22 +221,23 @@ struct ContinuousReaderView<Footer: View>: View {
     @State private var headingFrame = ReaderHeadingFrame()
     /// Verse actions: the verse held, the colours showing on this chapter's verses (base hex), and
     /// the screens the menu opens. None of this touches reading counts or the gate.
+    /// VoiceOver's "Verse actions": the same items as the hold menu, in a dialog.
     @State private var verseMenu: VerseActionTarget?
     @State private var marks: [Int: String] = [:]
     @State private var showsColours = false
     @State private var shareTarget: VerseActionTarget?
     @State private var noteTarget: VerseActionTarget?
+    /// Verses picked by tapping, and the "Copied …" toast.
+    @State private var selection = VerseSelection()
+    @State private var copiedMessage: String?
+    @State private var toastGeneration = 0
+    /// Share and Note started from the action bar clear the selection when they finish.
+    @State private var shareClearsSelection = false
+    @State private var noteClearsSelection = false
     @State private var notesRoute: VerseNotesRoute?
-    /// Whether this opening of the menu shows the first-use tip (decided when it opens).
-    @State private var menuShowsTip = false
     @State private var press = ReaderPressTracker()
-    /// Where the reader sits in the window, to turn a hold's window position into reader coordinates.
-    @State private var readerOrigin = CGPoint.zero
     @State private var scrollWidth: CGFloat = 0
     /// iPad: the reader's other pieces (popovers, search) and the reading position kept across a resize.
-    @State private var versePage = VersePopoverPage.menu
-    @State private var pendingVerseShare: VerseActionTarget?
-    @State private var pendingVerseNote: VerseActionTarget?
     @State private var showsAllBooks = false
     @State private var searchTarget: ReaderSearchTarget?
     @State private var settledVerse = 1
@@ -281,13 +278,12 @@ struct ContinuousReaderView<Footer: View>: View {
                                  showNumbers: showVerseNumbers, showItalics: showItalics,
                                  welcomeHighlight: welcomeVerse)
         let notes = chapterNotes
-        let _ = press.onHold = { rowID, textPoint, windowPoint in
-            guard rows.indices.contains(rowID) else { return }
+        let _ = press.menuProvider = { rowID, textPoint in
+            guard rows.indices.contains(rowID) else { return nil }
             let row = rows[rowID]
-            openVerseMenu(row: row, style: style, dropCap: row.id == dropCapIndex, noteVerses: row.noteVerses(in: notes),
-                          textPoint: textPoint, windowPoint: windowPoint)
+            return holdMenu(row: row, style: style, dropCap: row.id == dropCapIndex, noteVerses: row.noteVerses(in: notes),
+                            textPoint: textPoint)
         }
-        let _ = press.onHoldDragged = { dismissVerseMenu() }
         ZStack {
             theme.page.ignoresSafeArea()
             ScrollViewReader { proxy in
@@ -298,7 +294,8 @@ struct ContinuousReaderView<Footer: View>: View {
                         ForEach(rows) { row in
                             PassageBlockView(block: row.block, style: style, dropCap: row.id == dropCapIndex,
                                              highlightedVerse: highlightedVerse, inheritedVerse: row.inheritedVerse,
-                                             marks: rowMarks(row), noteVerses: row.noteVerses(in: notes), rowID: row.id)
+                                             marks: rowMarks(row), noteVerses: row.noteVerses(in: notes), rowID: row.id,
+                                             selected: rowSelected(row))
                                 .equatable()
                                 .padding(.top, PassageLayout.topPadding(blocks, index: row.id))
                                 .contentShape(Rectangle())
@@ -313,13 +310,24 @@ struct ContinuousReaderView<Footer: View>: View {
                                         openNotes(verse: verse, notes: notes)
                                         return
                                     }
-                                    guard let number = row.block.firstVerse,
-                                          let verse = text.verses.first(where: { $0.number == number }) else { return }
-                                    onDeepDive(verse)
-                                
+                                    // Text selects the verse under the finger; empty space shows or hides the bars.
+                                    let width = max(1, scrollWidth - metrics.sideMargin * 2)
+                                    let point = CGPoint(x: location.x, y: location.y - PassageLayout.topPadding(blocks, index: row.id))
+                                    if let verse = ReaderVerseLocation.tappedVerse(row: row, style: style, dropCap: row.id == dropCapIndex,
+                                                                                   width: width, point: point, noteVerses: noteVerses) {
+                                        toggleSelection(verse)
+                                    } else {
+                                        toggleControls()
+                                    }
                                 }
                                 .accessibilityElement(children: .combine)
+                                .accessibilityValue(rowSelected(row).isEmpty ? "" : "Selected")
+                                .accessibilityAddTraits(rowSelected(row).isEmpty ? [] : .isSelected)
                                 .accessibilityActions {
+                                    ForEach(row.shownVerses, id: \.self) { number in
+                                        let on = selection.contains(number)
+                                        Button(on ? "Deselect verse \(number)" : "Select verse \(number)") { toggleSelection(number) }
+                                    }
                                     ForEach(row.noteVerses(in: notes), id: \.self) { number in
                                         Button(row.noteVerses(in: notes).count > 1 ? "Your note, verse \(number)" : "Your note") {
                                             openNotes(verse: number, notes: notes)
@@ -327,10 +335,27 @@ struct ContinuousReaderView<Footer: View>: View {
                                     }
                                     ForEach(row.shownVerses, id: \.self) { number in
                                         Button(row.shownVerses.count > 1 ? "Verse actions, verse \(number)" : "Verse actions") {
-                                            openVerseMenu(row: row, style: style, dropCap: row.id == dropCapIndex, verse: number)
+                                            showVerseActions(verse: number)
                                         }
                                     }
                                 }
+                                #if DEBUG
+                                .overlay(alignment: .topLeading) {
+                                    // UI tests ("-exposeVerseTargets"): invisible markers over each verse's first words.
+                                    // They don't take touches, so a test's tap lands on the real text.
+                                    if ProcessInfo.processInfo.arguments.contains("-exposeVerseTargets") {
+                                        let width = max(1, scrollWidth - metrics.sideMargin * 2)
+                                        let top = PassageLayout.topPadding(blocks, index: row.id)
+                                        ForEach(ReaderVerseLocation.debugTapPoints(row: row, style: style, dropCap: row.id == dropCapIndex,
+                                                                                   width: width, noteVerses: row.noteVerses(in: notes)), id: \.verse) { target in
+                                            Color.clear.frame(width: 8, height: 8)
+                                                .accessibilityElement().accessibilityIdentifier(row.continuedVerse == target.verse ? "verse-\(target.verse)-continuation-\(row.id)" : "verse-\(target.verse)")
+                                                .position(x: target.point.x, y: target.point.y + top)
+                                                .allowsHitTesting(false)
+                                        }
+                                    }
+                                }
+                                #endif
                                 .onScrollVisibilityChange(threshold: 0.1) { isVisible in
                                     if isVisible && row.id == rows.count - 1 {
                                         endTracker.lastBlockBecameVisible(onReachedEnd)
@@ -374,7 +399,11 @@ struct ContinuousReaderView<Footer: View>: View {
                 .onScrollTargetVisibilityChange(idType: Int.self, threshold: 0.01) { visibleRows in
                     updateVisibleVerse(visibleRows: visibleRows, rows: rows)
                 }
-                .simultaneousGesture(TapGesture().onEnded { setControlsVisible(true, respectingInterval: false) })
+                // Taps on the margin or outside any text show or hide the bars (a tap on text is the row's).
+                .onTapGesture {
+                    guard !press.isHoldTouch else { return }
+                    toggleControls()
+                }
                 .onAppear {
                     if let request = reviewJump {
                         if let verse = request.verse { jump(to: verse, in: blocks, proxy: proxy) }
@@ -384,6 +413,10 @@ struct ContinuousReaderView<Footer: View>: View {
                     }
                     #if DEBUG
                     debugAutoScroll(proxy: proxy, targetRow: rows.count * 3 / 5)
+                    // DEBUG: "-selectVerses 3,5" starts the reader with those verses selected (for screenshots).
+                    if let list = OpenTiming.argument("-selectVerses") {
+                        list.split(separator: ",").compactMap { Int($0) }.forEach { if !selection.contains($0) { selection.toggle($0) } }
+                    }
                     #endif
                 }
                 .onChange(of: reviewJump) { _, request in
@@ -420,18 +453,33 @@ struct ContinuousReaderView<Footer: View>: View {
             }
             StatusBarFade(color: theme.page, extra: controlsVisible ? 52 : 0)
             if controlsVisible { controls.transition(.opacity) }
-            if let target = verseMenu, !metrics.isWide { verseActionOverlay(target) }
-            if metrics.isWide { versePopoverAnchor }
+            // First time here: "Tap a verse to select it". Never again once closed or after a first selection.
+            TipView(TapSelectTip(), arrowEdge: nil)
+                .tipViewStyle(ReaderTipStyle(theme: theme))
+                .padding(.horizontal, 16).padding(.top, 120)
+                .frame(maxWidth: metrics.isWide ? 560 : .infinity, maxHeight: .infinity, alignment: .top)
+                .frame(maxWidth: .infinity)
+            selectionOverlay
         }
         .coordinateSpace(.named(readerCoordinateSpace))
         .shortcuts(readerShortcuts, enabled: keysEnabled && !readerHasCardOpen)
         .environment(\.readerPress, press)
-        .onGeometryChange(for: CGPoint.self) { $0.frame(in: .global).origin } action: { origin in
-            if origin.x.isFinite, origin.y.isFinite { readerOrigin = origin }
-        }
         .task(id: marksKey) { refreshMarks() }
         .foregroundStyle(theme.text)
         .toolbar(.hidden, for: .navigationBar)
+        // VoiceOver's "Verse actions": the hold menu's items in a dialog (a system menu can't be opened by code).
+        .confirmationDialog(verseMenu?.reference ?? "", isPresented: Binding(get: { verseMenu != nil }, set: { if !$0 { verseMenu = nil } }),
+                            titleVisibility: .visible, presenting: verseMenu) { target in
+            let clears = selection.contains(target.verse)
+            Button("Copy") { copy(target, clearsSelection: clears) }
+            Button("Share…") { shareClearsSelection = clears; shareTarget = target }
+            Button("Note") { noteClearsSelection = clears; noteTarget = target }
+            if let dive = deepDiveAction(for: target) {
+                Button("Deep Dive", action: dive)
+            } else {
+                Button("Deep Dive, coming soon") {}.disabled(true)
+            }
+        }
         // The hidden navigation bar turns off the system edge swipe, so the reader supplies its own:
         // the same action as the back button.
         .overlay(alignment: .leading) {
@@ -463,9 +511,15 @@ struct ContinuousReaderView<Footer: View>: View {
             })
         }
         .sheet(isPresented: $showsMore) { ReaderFormattingView().readerCard(width: 560, height: 700) }
-        .sheet(isPresented: Binding(get: { showsColours && !metrics.isWide }, set: { showsColours = $0 })) { HighlightColoursSheet(theme: theme) }
-        .sheet(item: $shareTarget) { VerseShareSheet(target: $0) }
-        .sheet(item: $noteTarget) { VerseNoteSheet(target: $0, book: book, chapter: text.chapter, theme: theme) }
+        .sheet(isPresented: $showsColours) { HighlightColoursSheet(theme: theme) }
+        .sheet(item: $shareTarget, onDismiss: {
+            if shareClearsSelection { shareClearsSelection = false; clearSelection() }
+        }) { VerseShareSheet(target: $0) }
+        .sheet(item: $noteTarget, onDismiss: { noteClearsSelection = false }) { target in
+            VerseNoteSheet(target: target, book: book, chapter: text.chapter, theme: theme) {
+                if noteClearsSelection { clearSelection() }
+            }
+        }
         .sheet(item: $notesRoute) { VerseNotesSheet(route: $0, theme: theme).readerCard(width: 580, height: 700) }
         .onChange(of: showsQuick, initial: true) { _, _ in updateCovered() }
         .onChange(of: showsMore, initial: true) { _, _ in updateCovered() }
@@ -476,14 +530,125 @@ struct ContinuousReaderView<Footer: View>: View {
         .onChange(of: shareTarget) { _, _ in updateCovered() }
         .onChange(of: noteTarget) { _, _ in updateCovered() }
         .onChange(of: notesRoute?.id) { _, _ in updateCovered() }
+        // A new chapter, book or translation starts with nothing selected; so does closing the reader.
+        .onChange(of: "\(book.id).\(text.chapter).\(text.translation)") { _, _ in clearSelection() }
         .onDisappear {
             positionSaver.save(on: .disappear)
             isCovered = false
+            clearSelection()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { positionSaver.save(on: .background) }
         }
         .onChange(of: text) { _, _ in positionSaver.save(on: .chapterChange) }
+    }
+
+    // MARK: Tap to select
+
+    /// The selected verses inside one row (a continued verse counts in every row it appears in).
+    private func rowSelected(_ row: PassageRow) -> Set<Int> {
+        guard !selection.isEmpty else { return [] }
+        return Set(row.shownVerses.filter { selection.contains($0) })
+    }
+
+    private func toggleSelection(_ verse: Int) {
+        guard text.verses.contains(where: { $0.number == verse }) else { return }
+        selection.toggle(verse)
+        TapSelectTip().invalidate(reason: .actionPerformed)
+        Haptics.play(.selection)
+        copiedMessage = nil
+        dismissVerseMenu()
+    }
+
+    private func clearSelection() {
+        guard !selection.isEmpty else { return }
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { selection.clear() }
+    }
+
+    private func toggleControls() { setControlsVisible(!controlsVisible, respectingInterval: false) }
+
+    private func showCopiedToast(_ message: String) {
+        toastGeneration += 1
+        let generation = toastGeneration
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { copiedMessage = message }
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            guard generation == toastGeneration else { return }
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { copiedMessage = nil }
+        }
+    }
+
+    /// The action bar (in the progress pill's place) and the "Copied" toast above it.
+    @ViewBuilder
+    private var selectionOverlay: some View {
+        if !selection.isEmpty {
+            let reference = selection.reference(bookID: book.id, bookName: book.name, chapter: text.chapter)
+            let shown = selection.verses.compactMap { marks[$0] }
+            let shared = shown.count == selection.count && Set(shown).count == 1 ? shown.first : nil
+            ZStack(alignment: .bottom) {
+                LinearGradient(colors: [theme.page.opacity(0), theme.page], startPoint: .top, endPoint: .init(x: 0.5, y: 0.45))
+                    .frame(height: 300).frame(maxHeight: .infinity, alignment: .bottom)
+                    .ignoresSafeArea().allowsHitTesting(false)
+                VerseActionBar(theme: theme, reference: reference, countText: selection.countText,
+                               swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
+                               sharedColour: shared,
+                               onDone: clearSelection,
+                               onColour: applyColour,
+                               onManage: { showsColours = true },
+                               onCopy: copySelection,
+                               onShare: shareSelection,
+                               onNote: noteSelection)
+                    .frame(maxWidth: metrics.isWide ? 560 : .infinity)
+                    .padding(.horizontal, 16).padding(.bottom, 8)
+            }
+            .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
+        }
+        if let copiedMessage {
+            VerseCopiedToast(theme: theme, message: copiedMessage)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 8 + metrics.counterHeight + 14)
+                .allowsHitTesting(false)
+                .transition(.opacity)
+        }
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-exposeVerseTargets") {
+            // Keep the clipboard observable after the short-lived toast disappears.
+            Color.clear.frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityIdentifier("copied-verse-text")
+                .accessibilityLabel(UIPasteboard.general.string ?? "")
+                .allowsHitTesting(false)
+        }
+        #endif
+    }
+
+    /// Colour: removes it from every selected verse if they all have it, otherwise gives it to all of them.
+    private func applyColour(_ base: String) {
+        guard !selection.isEmpty else { return }
+        if let updated = try? HighlightStore.apply(in: modelContext, bookID: book.id, chapter: text.chapter,
+                                                   verses: selection.verses, colorHex: base,
+                                                   translation: text.translation, everyTranslation: everyTranslation) {
+            marks = updated
+            Haptics.play(.confirm)
+            clearSelection()
+        }
+    }
+
+    private func copySelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        copy(target, clearsSelection: true)
+    }
+
+    private func shareSelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        shareClearsSelection = true
+        shareTarget = target
+    }
+
+    private func noteSelection() {
+        guard let target = selection.target(book: book, text: text) else { return }
+        noteClearsSelection = true
+        noteTarget = target
     }
 
     // MARK: Verse actions and highlights
@@ -523,74 +688,63 @@ struct ContinuousReaderView<Footer: View>: View {
                                      entries: entries)
     }
 
-    /// Opens the verse menu. A real hold passes where the finger is (in the text and in the window);
-    /// VoiceOver passes the verse and no position.
-    private func openVerseMenu(row: PassageRow, style: PassageStyle, dropCap: Bool, verse: Int? = nil, noteVerses: [Int] = [],
-                               textPoint: CGPoint? = nil, windowPoint: CGPoint? = nil) {
-        var number = verse
-        var rect: CGRect?
-        if verse == nil {
-            // A real press: find the verse under the finger, and where it is on screen.
-            guard let textPoint, let windowPoint else { return }
-            guard let found = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: max(1, scrollWidth - metrics.sideMargin * 2),
-                                                      textPoint: textPoint, noteVerses: noteVerses) else { return }
-            let reader = CGPoint(x: windowPoint.x - readerOrigin.x, y: windowPoint.y - readerOrigin.y)
-            number = found.hit.verse
-            rect = found.hit.rect.offsetBy(dx: reader.x - found.rowPoint.x, dy: reader.y - found.rowPoint.y)
-            if metrics.isWide {
-                // The popover points at the part of the verse that was held, even when the verse
-                // spans several lines. iPhone keeps the complete rect for its lifted-verse menu.
-                rect = CGRect(x: reader.x - 1, y: reader.y - 1, width: 2, height: 2)
-            }
-        }
-        guard let number, let verseText = text.verses.first(where: { $0.number == number }) else { return }
-        Haptics.play(.confirm)
-        let target = VerseActionTarget(verse: number, text: verseText.text,
-                                       reference: VerseQuote.reference(bookID: book.id, bookName: book.name, chapter: text.chapter, verse: number),
-                                       translation: text.translation, rect: rect)
-        // The first-use tip shows the first time the menu opens, and never again.
-        menuShowsTip = !highlightTipSeen
-        highlightTipSeen = true
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.16)) { verseMenu = target }
+    /// The target a hold or VoiceOver acts on: the whole selection when `verse` is in it, otherwise just
+    /// that verse (and any selection is left alone). `clearsSelection` says whether finishing clears it.
+    private func actionTarget(forVerse verse: Int) -> (target: VerseActionTarget, clearsSelection: Bool)? {
+        selection.holdTarget(verse: verse, book: book, text: text)
     }
 
-    private func dismissVerseMenu() {
-        guard verseMenu != nil else { return }
-        versePage = .menu
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.12)) { verseMenu = nil }
+    /// Deep Dive for a target: only for a single verse, and only when there is something to open.
+    private func deepDiveAction(for target: VerseActionTarget) -> (() -> Void)? {
+        guard target.lastVerse == nil,
+              VerseDeepDiveRule.entry(bookID: book.id, chapter: text.chapter, verse: target.verse) != nil,
+              let verse = text.verses.first(where: { $0.number == target.verse }) else { return nil }
+        return { onDeepDive(verse) }
     }
 
-    private func completeVerseTask() {
-        if let target = pendingVerseShare {
-            pendingVerseShare = nil
-            shareTarget = target
-        } else if let target = pendingVerseNote {
-            pendingVerseNote = nil
-            noteTarget = target
-        }
+    /// What Apple's menu offers for a hold at `textPoint` in a row's text.
+    private func holdMenu(row: PassageRow, style: PassageStyle, dropCap: Bool, noteVerses: [Int], textPoint: CGPoint) -> ReaderHoldMenu? {
+        let width = max(1, scrollWidth - metrics.sideMargin * 2)
+        guard let held = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: width,
+                                                 textPoint: textPoint, noteVerses: noteVerses),
+              let (target, clears) = actionTarget(forVerse: held.hit.verse) else { return nil }
+        let lifted = selection.contains(held.hit.verse) ? row.shownVerses.filter { selection.contains($0) } : [held.hit.verse]
+        let rects = ReaderVerseLocation.lineRects(row: row, style: style, dropCap: dropCap, width: width, verses: lifted, noteVerses: noteVerses)
+        let verses = clears ? selection.verses : [held.hit.verse]
+        let showing = verses.compactMap { marks[$0] }
+        let shared = showing.count == verses.count && Set(showing).count == 1 ? showing.first : nil
+        return ReaderHoldMenu(lineRects: rects,
+                              previewText: VerseHoldPreview.text(target: target, chapter: text),
+                              font: style.bodyFont, textColor: UIColor(theme.text), cardColor: UIColor(theme.card),
+                              swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
+                              theme: theme, sharedColour: shared,
+                              onColour: { base in
+                                  if let updated = try? HighlightStore.apply(in: modelContext, bookID: book.id, chapter: text.chapter,
+                                                                            verses: verses, colorHex: base, translation: text.translation,
+                                                                            everyTranslation: everyTranslation) {
+                                      marks = updated
+                                      Haptics.play(.confirm)
+                                      if clears { clearSelection() }
+                                  }
+                              },
+                              onManage: { showsColours = true },
+                              onCopy: { copy(target, clearsSelection: clears) },
+                              onShare: { shareClearsSelection = clears; shareTarget = target },
+                              onNote: { noteClearsSelection = clears; noteTarget = target },
+                              onDeepDive: deepDiveAction(for: target))
     }
 
-    private func verseActionOverlay(_ target: VerseActionTarget) -> some View {
-        VerseActionOverlay(
-            target: target, theme: theme, size: textSize, fontChoice: fontChoice,
-            swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
-            current: marks[target.verse], showsTip: menuShowsTip,
-            onColour: { base in
-                if let updated = try? HighlightStore.toggle(in: modelContext, bookID: book.id, chapter: text.chapter,
-                                                            verse: target.verse, colorHex: base, translation: text.translation,
-                                                            everyTranslation: everyTranslation) {
-                    marks = updated
-                    if updated[target.verse] == HighlightPalette.normalized(base) { Haptics.play(.confirm) }
-                }
-            },
-            onManage: { showsColours = true },
-            onCopy: {
-                UIPasteboard.general.string = target.copyText
-                dismissVerseMenu()
-            },
-            onShare: { dismissVerseMenu(); shareTarget = target },
-            onNote: { dismissVerseMenu(); noteTarget = target },
-            onDismiss: dismissVerseMenu)
+    private func showVerseActions(verse: Int) {
+        guard let (target, _) = actionTarget(forVerse: verse) else { return }
+        verseMenu = target
+    }
+
+    private func dismissVerseMenu() { verseMenu = nil }
+
+    private func copy(_ target: VerseActionTarget, clearsSelection: Bool) {
+        UIPasteboard.general.string = target.copyText
+        showCopiedToast("Copied \(target.reference)")
+        if clearsSelection { clearSelection() }
     }
 
     private func open(in blocks: [PassageBlock], proxy: ScrollViewProxy) {
@@ -714,7 +868,7 @@ struct ContinuousReaderView<Footer: View>: View {
          (Shortcuts.nextChapter, { stepChapter(1) }),
          (Shortcuts.search, { showsAllBooks = true }),
          (Shortcuts.back, goBack),
-         (Shortcuts.escapeBack, goBack)]
+         (Shortcuts.escapeBack, { if selection.isEmpty { goBack() } else { clearSelection() } })]
     }
 
     private func navigateSavingPosition(_ route: ReaderRoute) {
@@ -894,7 +1048,7 @@ struct ContinuousReaderView<Footer: View>: View {
                 }
                 Spacer()
                 // iPad: at the end of the chapter the finish panel takes the counter's place.
-                if !(metrics.isWide && endAreaVisible) {
+                if !(metrics.isWide && endAreaVisible) && selection.isEmpty {
                 ReaderProgressPill(theme: theme, verse: visibleVerse, total: text.verses.count,
                                    readCount: readCount(text.chapter), wordsLeft: chapterCache.wordsLeft(at: visibleVerse),
                                    height: metrics.counterHeight)
@@ -905,34 +1059,6 @@ struct ContinuousReaderView<Footer: View>: View {
         }
         .foregroundStyle(theme.text)
         .transition(.opacity)
-    }
-
-    // MARK: iPad verse popover
-
-    /// iPad: a clear marker where the held verse is, so the popover points at it.
-    @ViewBuilder
-    private var versePopoverAnchor: some View {
-        let rect = verseMenu?.rect ?? CGRect(x: windowSize.width / 2 - 20, y: windowSize.height * 0.38, width: 40, height: 24)
-        VersePopoverPresenter(target: Binding(get: { verseMenu }, set: { if $0 == nil { dismissVerseMenu() } }),
-                              sourceRect: rect, background: theme.card, tallest: VersePopover.coloursHeight,
-                              onDismiss: completeVerseTask) { target, available in
-                VersePopover(
-                    target: target, theme: theme, page: $versePage, coloursHeight: available,
-                    swatches: HighlightSettings.menu(hiddenRaw: hiddenPresetsRaw, customRaw: customColoursRaw),
-                    current: marks[target.verse], showsTip: menuShowsTip,
-                    onColour: { base in
-                        if let updated = try? HighlightStore.toggle(in: modelContext, bookID: book.id, chapter: text.chapter,
-                                                                    verse: target.verse, colorHex: base, translation: text.translation,
-                                                                    everyTranslation: everyTranslation) {
-                            marks = updated
-                            if updated[target.verse] == HighlightPalette.normalized(base) { Haptics.play(.confirm) }
-                        }
-                    },
-                    onCopy: { UIPasteboard.general.string = target.copyText; dismissVerseMenu() },
-                    onShare: { pendingVerseShare = target; dismissVerseMenu() },
-                    onNote: { pendingVerseNote = target; dismissVerseMenu() })
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -1232,6 +1358,8 @@ private struct PassageBlockView: View, Equatable {
     var noteVerses: [Int] = []
     /// The row this block is, so a hold on its text can say where it happened.
     var rowID = -1
+    /// Verses in this block that are selected (tapped).
+    var selected: Set<Int> = []
 
     private var theme: ReaderTheme { style.theme }
     private var size: Double { style.size }
@@ -1268,13 +1396,14 @@ private struct PassageBlockView: View, Equatable {
                                          hiding: dropCap ? block.firstVerse : nil, startingVerse: inheritedVerse)
         if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
             DropCapitalParagraph(letter: drop.letter, pieces: drop.rest, style: style, highlightedVerse: highlightedVerse,
-                                 marks: marks, noteVerses: noteVerses, firstVerse: block.firstVerse, rowID: rowID)
+                                 marks: marks, noteVerses: noteVerses, firstVerse: block.firstVerse, rowID: rowID,
+                                 selected: selected)
                 .readerBleed()
                 .accessibilityElement()
                 .accessibilityLabel(drop.letter + drop.rest.map(\.string).joined())
         } else {
             HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: nil,
-                        hangingIndent: 0, marks: marks, noteVerses: noteVerses, rowID: rowID)
+                        hangingIndent: 0, marks: marks, noteVerses: noteVerses, rowID: rowID, selected: selected)
                 .readerBleed()
                 .accessibilityElement()
                 .accessibilityLabel(pieces.map(\.string).joined())
@@ -1293,13 +1422,14 @@ private struct PassageBlockView: View, Equatable {
         let numberTop = style.bodyFont.ascender - numberFont.ascender - style.numberRaise * 0.5
         let column = style.numberColumn
         // A highlighted verse's stroke runs back over its number, which sits in the gutter.
-        let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse)
-        let numberInk = marks[verse ?? 0] != nil ? Color(hex: HighlightPalette.ink) : theme.accent
+        let isSelected = verse.map { selected.contains($0) } ?? false
+        let numberInside = style.showNumbers && verse != nil && (marks[verse ?? 0] != nil || highlightedVerse == verse || isSelected)
+        let numberInk = marks[verse ?? 0] != nil && !isSelected ? Color(hex: HighlightPalette.ink) : theme.accent
         return ZStack(alignment: .topLeading) {
             // Wrapped parts of a poetry line hang further in, so they don't read as new lines.
             HangingLine(pieces: pieces, style: style, highlightedVerse: highlightedVerse, verse: verse ?? inheritedVerse,
                         hangingIndent: block.kind == "verse" ? 0 : 22, marks: marks, noteVerses: noteVerses,
-                        leadingReach: numberInside ? column + indent : 0, rowID: rowID)
+                        leadingReach: numberInside ? column + indent : 0, rowID: rowID, selected: selected)
                 .readerBleed(reach: numberInside ? column + indent : 0)
                 .accessibilityElement()
                 .accessibilityLabel(pieces.map(\.string).joined())
@@ -1375,7 +1505,8 @@ enum PassageText {
 
     static func attributed(_ pieces: [PassagePiece], style: PassageStyle, highlightedVerse: Int?,
                            verseForAll: Int? = nil, hangingIndent: CGFloat = 0,
-                           marks: [Int: String] = [:], noteVerses: [Int] = []) -> NSAttributedString {
+                           marks: [Int: String] = [:], noteVerses: [Int] = [],
+                           selected: Set<Int> = []) -> NSAttributedString {
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = style.lineSpacing
         paragraph.headIndent = hangingIndent
@@ -1396,7 +1527,16 @@ enum PassageText {
                 attributes[.kern] = numberGap
             }
             let verse = piece.verse ?? verseForAll
-            if piece.kind != .space, let fill = fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: verse) {
+            if piece.kind != .space, let verse, selected.contains(verse) {
+                // Selected: a soft accent tint and an accent underline, in place of any highlight, so it
+                // never reads as one. The words keep the theme's text colour.
+                attributes[strokeKey] = style.theme.selectTint
+                attributes[strokeVerseKey] = verse
+                if case .text = piece.kind {
+                    attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue
+                    attributes[.underlineColor] = UIColor(style.theme.accent)
+                }
+            } else if piece.kind != .space, let fill = fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: verse) {
                 attributes[strokeKey] = fill
                 attributes[strokeVerseKey] = verse ?? 0
                 // Highlighted words and their verse number are always dark ink.
@@ -1431,15 +1571,20 @@ private struct DropCapitalParagraph: UIViewRepresentable {
     /// The chapter's first verse, whose highlight the tile follows.
     var firstVerse: Int?
     var rowID = -1
+    var selected: Set<Int> = []
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
     func updateUIView(_ view: DropCapTextView, context: Context) {
-        view.listen(row: rowID, press: context.environment.readerPress)
-        let tile = PassageText.fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: firstVerse)
+        view.listen(row: rowID, press: context.environment.readerPress, card: UIColor(style.theme.card))
+        // A selected first verse puts the selection tint behind the big letter, never a highlight colour.
+        let isSelected = firstVerse.map { selected.contains($0) } ?? false
+        let tile = isSelected ? style.theme.selectTint
+            : PassageText.fill(style: style, highlightedVerse: highlightedVerse, marks: marks, verse: firstVerse)
         view.configure(letter: letter,
-                       text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse, marks: marks, noteVerses: noteVerses),
-                       letterColor: tile == nil ? UIColor(style.theme.dropCap) : UIColor(Color(hex: HighlightPalette.ink)),
+                       text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse, marks: marks,
+                                                    noteVerses: noteVerses, selected: selected),
+                       letterColor: tile == nil || isSelected ? UIColor(style.theme.dropCap) : UIColor(Color(hex: HighlightPalette.ink)),
                        bodyFont: style.bodyFont, tile: tile)
     }
 
@@ -1461,14 +1606,15 @@ struct HangingLine: UIViewRepresentable {
     /// How far the first line's stroke reaches left to take in a verse number sitting beside the text.
     var leadingReach: CGFloat = 0
     var rowID = -1
+    var selected: Set<Int> = []
 
     func makeUIView(context: Context) -> DropCapTextView { DropCapTextView() }
 
     func updateUIView(_ view: DropCapTextView, context: Context) {
-        view.listen(row: rowID, press: context.environment.readerPress)
+        view.listen(row: rowID, press: context.environment.readerPress, card: UIColor(style.theme.card))
         view.configure(letter: nil, text: PassageText.attributed(pieces, style: style, highlightedVerse: highlightedVerse,
                                                                   verseForAll: verse, hangingIndent: hangingIndent,
-                                                                  marks: marks, noteVerses: noteVerses),
+                                                                  marks: marks, noteVerses: noteVerses, selected: selected),
                        letterColor: .clear, bodyFont: style.bodyFont, leadingReach: leadingReach)
     }
 
@@ -1484,7 +1630,7 @@ struct HangingLine: UIViewRepresentable {
 /// own rounded rectangle, 5 pt corners, 2 pt above and below and 3 pt either side of the words, so
 /// there is air between lines and between verses. The view is bigger than its text by `bleed` so the
 /// strokes can reach past the text column; SwiftUI cancels that with negative padding (`readerBleed`).
-final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
+final class DropCapTextView: UIView, UIContextMenuInteractionDelegate {
     /// How far past the text the view reaches (left and right, top and bottom).
     static let sideBleed: CGFloat = 8
     static let verticalBleed: CGFloat = 4
@@ -1504,8 +1650,11 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
     private var configuredTile: UIColor?
     private var leadingReach: CGFloat = 0
     private var rowID = -1
-    private var holdStart = CGPoint.zero
     private weak var press: ReaderPressTracker?
+    /// The lines the open menu was made for, and the card colour behind them when they lift.
+    private var heldRects: [CGRect] = []
+    private var holdCard = UIColor.clear
+    private var heldMenu: ReaderHoldMenu?
 
     private var bleedLeft: CGFloat { Self.sideBleed + leadingReach }
     private var bleedRight: CGFloat { Self.sideBleed }
@@ -1515,14 +1664,9 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
         backgroundColor = .clear
         isOpaque = false
         contentMode = .redraw
-        // Press and hold is read here, in UIKit, so it works alongside the scroll view instead of
-        // competing with it.
-        let hold = UILongPressGestureRecognizer(target: self, action: #selector(holdChanged(_:)))
-        hold.minimumPressDuration = 0.4
-        hold.allowableMovement = 10
-        hold.cancelsTouchesInView = false
-        hold.delegate = self
-        addGestureRecognizer(hold)
+        // Press and hold is Apple's context menu, so it works alongside the scroll view the way
+        // every system menu does.
+        addInteraction(UIContextMenuInteraction(delegate: self))
         container.lineFragmentPadding = 0
         layoutManager.addTextContainer(container)
         storage.addLayoutManager(layoutManager)
@@ -1532,36 +1676,51 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func listen(row: Int, press: ReaderPressTracker?) {
+    func listen(row: Int, press: ReaderPressTracker?, card: UIColor = .clear) {
         rowID = row
         self.press = press
+        holdCard = card
     }
 
-    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
-                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
-        // Keep the original touch in the reader's pan recognizer after a hold opens the menu.
-        // It can then dismiss the menu and scroll without lifting the finger.
-        guard let scroll = otherGestureRecognizer.view as? UIScrollView,
-              otherGestureRecognizer === scroll.panGestureRecognizer else { return false }
-        return isDescendant(of: scroll)
+    // MARK: Press and hold (Apple's menu)
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
+                                configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
+        let textPoint = CGPoint(x: location.x - bleedLeft, y: location.y - Self.verticalBleed)
+        guard let hold = press?.menuProvider?(rowID, textPoint), !hold.lineRects.isEmpty else { return nil }
+        heldRects = hold.lineRects.map { $0.offsetBy(dx: bleedLeft, dy: Self.verticalBleed) }
+        heldMenu = hold
+        let configuration = UIContextMenuConfiguration(identifier: nil, previewProvider: {
+            VerseHoldPreview.controller(for: hold, width: min(380, max(200, self.bounds.width)))
+        }) { _ in VerseHoldMenuBuilder.menu(for: hold) }
+        configuration.preferredMenuElementOrder = .fixed
+        return configuration
     }
 
-    @objc private func holdChanged(_ recognizer: UILongPressGestureRecognizer) {
-        switch recognizer.state {
-        case .began:
-            holdStart = recognizer.location(in: nil)
-            let point = recognizer.location(in: self)
-            press?.holdBegan(row: rowID, textPoint: CGPoint(x: point.x - bleedLeft, y: point.y - Self.verticalBleed),
-                             windowPoint: recognizer.location(in: nil))
-        case .changed:
-            let point = recognizer.location(in: nil)
-            if holdStart == .zero { holdStart = point }
-            if hypot(point.x - holdStart.x, point.y - holdStart.y) > 14 { press?.onHoldDragged?() }
-        case .ended, .cancelled, .failed:
-            holdStart = .zero
-            press?.holdEnded()
-        default: break
-        }
+    /// The verse lifts as its own lines on a card (the same for opening and closing).
+    private func heldPreview() -> UITargetedPreview? {
+        guard let heldMenu, let rect = heldRects.first else { return nil }
+        let controller = VerseHoldPreview.controller(for: heldMenu, width: min(380, max(200, bounds.width)))
+        let parameters = UIPreviewParameters()
+        parameters.backgroundColor = heldMenu.cardColor
+        let target = UIPreviewTarget(container: self, center: CGPoint(x: rect.midX, y: rect.midY))
+        return UITargetedPreview(view: controller.view, parameters: parameters, target: target)
+    }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
+                                previewForHighlightingMenuWithConfiguration configuration: UIContextMenuConfiguration) -> UITargetedPreview? { heldPreview() }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
+                                previewForDismissingMenuWithConfiguration configuration: UIContextMenuConfiguration) -> UITargetedPreview? { heldPreview() }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willDisplayMenuFor configuration: UIContextMenuConfiguration,
+                               animator: UIContextMenuInteractionAnimating?) { press?.holdBegan() }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willEndFor configuration: UIContextMenuConfiguration,
+                               animator: UIContextMenuInteractionAnimating?) {
+        press?.holdEnded()
+        heldRects = []
+        heldMenu = nil
     }
 
     func configure(letter: String?, text: NSAttributedString, letterColor: UIColor, bodyFont: UIFont,
@@ -1663,6 +1822,17 @@ final class DropCapTextView: UIView, UIGestureRecognizerDelegate {
         layoutManager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0),
                                               in: container) { rect, _ in union = union.union(rect) }
         return union.isNull ? .zero : union
+    }
+
+    /// One rectangle per line of `range` (text coordinates), for lifting a verse.
+    func lineRects(characters range: NSRange, width: CGFloat) -> [CGRect] {
+        guard width.isFinite, width > 0, storage.length > 0, range.length > 0 else { return [] }
+        layout(forWidth: width)
+        let glyphs = layoutManager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+        var rects: [CGRect] = []
+        layoutManager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0),
+                                              in: container) { rect, _ in rects.append(rect) }
+        return rects
     }
 
     /// Where each note icon sits (text coordinates), with the verse it belongs to.
@@ -2575,6 +2745,16 @@ extension ReaderVerseLocation {
         return ReaderVerseHit(verse: hitVerse, rect: rect)
     }
 
+    /// The verse a tap on the text landed on, or nil when the tap is in empty space: between paragraphs,
+    /// below the text, or in a row with no Bible text (a heading). `point` is in the block's coordinates.
+    static func tappedVerse(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, point: CGPoint,
+                            noteVerses: [Int] = []) -> Int? {
+        guard let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return nil }
+        let height = measured.view.height(forWidth: measured.textWidth)
+        guard point.x >= 0, point.x <= width, point.y >= 0, point.y <= height + measured.origin.y else { return nil }
+        return hit(row: row, style: style, dropCap: dropCap, width: width, point: point, noteVerses: noteVerses)?.verse
+    }
+
     /// `hit` for a press reported in the text's own coordinates (UIKit). Also returns the same point in
     /// the row's coordinates, to place the verse on screen.
     static func hit(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, textPoint: CGPoint,
@@ -2584,6 +2764,49 @@ extension ReaderVerseLocation {
         guard let found = hit(row: row, style: style, dropCap: dropCap, width: width, point: rowPoint, noteVerses: noteVerses) else { return nil }
         return (found, rowPoint)
     }
+
+    /// The lines of `verses` inside this row, in the text view's coordinates (what a held verse lifts).
+    static func lineRects(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat, verses: [Int],
+                          noteVerses: [Int] = []) -> [CGRect] {
+        guard !verses.isEmpty,
+              let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return [] }
+        // A row of one verse lifts all of its text.
+        if measured.verses.count == 1 {
+            let total = (measured.offsets.last ?? 0) + (measured.pieces.last?.string.utf16.count ?? 0) + 1
+            return measured.view.lineRects(characters: NSRange(location: 0, length: total), width: measured.textWidth)
+        }
+        var rects: [CGRect] = []
+        for (index, piece) in measured.pieces.enumerated() {
+            guard let verse = piece.verse, verses.contains(verse), case .text = piece.kind else { continue }
+            let range = NSRange(location: measured.offsets[index], length: piece.string.utf16.count)
+            rects += measured.view.lineRects(characters: range, width: measured.textWidth)
+        }
+        return rects
+    }
+
+    #if DEBUG
+    /// DEBUG, for UI tests ("-exposeVerseTargets"): a point inside the first words of each verse in this row,
+    /// in the block's coordinates. The UI test taps these points on screen with a real touch.
+    static func debugTapPoints(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat,
+                               noteVerses: [Int] = []) -> [(verse: Int, point: CGPoint)] {
+        guard let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return [] }
+        var first: [Int: NSRange] = [:]
+        var order: [Int] = []
+        for (index, piece) in measured.pieces.enumerated() {
+            guard let verse = piece.verse, case .text = piece.kind, first[verse] == nil else { continue }
+            let length = piece.string.utf16.count
+            guard length > 0 else { continue }
+            first[verse] = NSRange(location: measured.offsets[index], length: min(5, length))
+            order.append(verse)
+        }
+        return order.compactMap { verse in
+            guard let range = first[verse] else { return nil }
+            let rect = measured.view.boundingRect(characters: range, width: measured.textWidth)
+            guard rect != .zero else { return nil }
+            return (verse, CGPoint(x: rect.midX + measured.origin.x, y: rect.midY + measured.origin.y))
+        }
+    }
+    #endif
 
     /// The verse whose note icon `point` (in the block's coordinates) lands on, with a finger-sized
     /// target around the 15 pt icon.

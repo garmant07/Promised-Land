@@ -29,11 +29,13 @@ final class ESVService: BibleService, BibleSearching {
 
     func cachedChapter(bookID: String, chapter: Int, translation: BibleTranslation?) -> ChapterText? {
         cache.load(bookID: bookID, chapter: chapter, opened: now())
+            .flatMap { ChapterCompleteness.isComplete($0, comparedWith: fallback) ? $0 : nil }
             ?? fallback.cachedChapter(bookID: bookID, chapter: chapter, translation: .asv)
     }
 
     func chapter(bookID: String, chapter: Int, translation: BibleTranslation?) async throws -> ChapterText {
-        if let saved = cache.load(bookID: bookID, chapter: chapter, opened: now()) { return saved }
+        if let saved = cache.load(bookID: bookID, chapter: chapter, opened: now()),
+           ChapterCompleteness.isComplete(saved, comparedWith: fallback) { return saved }
         guard let key else { return try await fallback.chapter(bookID: bookID, chapter: chapter, translation: .asv) }
         do {
             guard let book = BibleCatalog.book(id: bookID) else { throw BibleError.notFound }
@@ -47,17 +49,26 @@ final class ESVService: BibleService, BibleSearching {
             guard let endpoint = url.url else { throw BibleError.unreadable }
             var request = URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData)
             request.setValue("Token \(key)", forHTTPHeaderField: "Authorization")
-            let (data, response) = try await transport.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw BibleError.offline }
-            let payload = try JSONDecoder().decode(Response.self, from: data)
-            let blocks = try ESVHTMLParser.blocks(payload.passages.joined())
-            let text = ChapterText(bookID: bookID, chapter: chapter, translation: "ESV", verses: OnlinePassage.verses(blocks),
-                                   layout: blocks, copyright: BibleTranslation.esv.chapterNotice, fetched: now())
+            // A chapter that parses far too short is asked for once more, then never saved or shown as complete.
+            var text = try await download(request, bookID: bookID, chapter: chapter)
+            if !ChapterCompleteness.isComplete(text, comparedWith: fallback) {
+                text = try await download(request, bookID: bookID, chapter: chapter)
+                guard ChapterCompleteness.isComplete(text, comparedWith: fallback) else { throw BibleError.unreadable }
+            }
             cache.save(text, opened: now())
             return text
         } catch {
             return try await fallback.chapter(bookID: bookID, chapter: chapter, translation: .asv)
         }
+    }
+
+    private func download(_ request: URLRequest, bookID: String, chapter: Int) async throws -> ChapterText {
+        let (data, response) = try await transport.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { throw BibleError.offline }
+        let payload = try JSONDecoder().decode(Response.self, from: data)
+        let blocks = try ESVHTMLParser.blocks(payload.passages.joined())
+        return ChapterText(bookID: bookID, chapter: chapter, translation: "ESV", verses: OnlinePassage.verses(blocks),
+                           layout: blocks, copyright: BibleTranslation.esv.chapterNotice, fetched: now())
     }
 
     func search(_ query: String, translation: BibleTranslation, page: Int, scope: BibleSearchScope = .all) async throws -> BibleSearchPage {

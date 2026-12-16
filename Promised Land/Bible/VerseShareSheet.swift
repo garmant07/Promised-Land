@@ -31,7 +31,7 @@ struct VerseShareCard: View {
             .frame(width: 120, height: 150)
             .accessibilityHidden(true)
             Text(text)
-                .font(ReaderFonts.bible(22, choice: .serif)).lineSpacing(6)
+                .font(ReaderFonts.bible(text.count > 520 ? 14 : (text.count > 260 ? 17 : 22), choice: .serif)).lineSpacing(6)
                 .multilineTextAlignment(.center).minimumScaleFactor(0.6)
                 .padding(.top, 6)
             Text("\(reference) · \(translation)")

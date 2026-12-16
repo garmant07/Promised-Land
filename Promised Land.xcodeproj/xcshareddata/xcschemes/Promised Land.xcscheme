@@ -38,6 +38,16 @@
                ReferencedContainer = "container:Promised Land.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E25083AE30D34418006F0CB3"
+               BuildableName = "Promised Land UITests.xctest"
+               BlueprintName = "Promised Land UITests"
+               ReferencedContainer = "container:Promised Land.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
