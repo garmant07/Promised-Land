@@ -4,7 +4,7 @@ import SwiftUI
 
 extension Color {
     /// Creates a colour from a hex string such as "#FAF0DE" or "FAF0DE".
-    init(hex: String) {
+    nonisolated init(hex: String) {
         let cleaned = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
         var value: UInt64 = 0
         Scanner(string: cleaned).scanHexInt64(&value)

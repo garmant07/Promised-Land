@@ -975,7 +975,7 @@ final class IslandRenderCache {
 
     /// A key for each Place's contents (relative to its own corner), so moving it reuses its picture.
     private func placeContentKeys(_ island: Island) -> [String: Int] {
-        if placeKeys.signature == island.signature { return placeKeys.keys }
+        if island.signature != 0, placeKeys.signature == island.signature { return placeKeys.keys }
         var hashers: [String: Hasher] = [:]
         let plots = Dictionary(island.allPlots.map { ($0.bookID, $0) }, uniquingKeysWith: { a, _ in a })
         for item in island.items {
