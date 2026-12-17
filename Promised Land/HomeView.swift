@@ -752,8 +752,17 @@ struct HomeView: View {
         if dx != 0 || dy != 0 { p.moved = true }
         if draft[key] != p { draft[key] = p }
         guard ended else { return }
-        // Dropped somewhere it doesn't fit: back to where it started.
-        let fits = !island.conflicts.contains(key)
+        // Dropped somewhere it doesn't fit, or too far from every other core: back to where it started.
+        let overlaps = island.conflicts.contains(key)
+        let sizes = draft.reduce(into: [String: Int]()) { result, entry in
+            if entry.key == IslandPlacement.libraryKey {
+                result[entry.key] = LibraryStage.hut.size
+            } else if let size = IslandPlacer.size(of: entry.key) {
+                result[entry.key] = size
+            }
+        }
+        let tooFar = IslandCoreGap.gap(for: key, in: draft, sizes: sizes).map { $0 > 5 } ?? false
+        let fits = !overlaps && !tooFar
         if !fits {
             withAnimation(.easeOut(duration: 0.2)) { draft[key] = base }
         }

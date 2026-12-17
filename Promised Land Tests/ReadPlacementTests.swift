@@ -4,6 +4,7 @@ import Testing
 @testable import Promised_Land
 
 @MainActor
+@Suite(.serialized)
 struct ReadPlacementTests {
     private func memoryContainer() throws -> ModelContainer {
         try ModelContainer(for: Schema(AppSchema.models),
@@ -33,6 +34,52 @@ struct ReadPlacementTests {
             (spot.y..<spot.y + size).filter { occupied.contains(Island.Tile(x: column, y: $0)) }.count
         }
         return max(rows.max() ?? 0, columns.max() ?? 0)
+    }
+
+    @Test("Nearest core gap uses the existing Manhattan edge formula")
+    func nearestCoreGapFormula() {
+        let occupied = square(x: 0, y: 0, size: 5)
+        #expect(IslandCoreGap.gap(from: (x: 5, y: 0), size: 5, to: occupied) == 0)
+        #expect(IslandCoreGap.gap(from: (x: 6, y: 0), size: 5, to: occupied) == 1)
+        #expect(IslandCoreGap.gap(from: (x: 10, y: 0), size: 5, to: occupied) == 5)
+        #expect(IslandCoreGap.gap(from: (x: 11, y: 0), size: 5, to: occupied) == 6)
+    }
+
+    @Test("Nearest core gap covers Library and book footprints")
+    func nearestCoreGapFootprints() {
+        let library = square(x: 0, y: 0, size: 3)
+        let book = square(x: 4, y: 0, size: 5)
+        #expect(IslandCoreGap.gap(from: (x: 3, y: 0), size: 3, to: library) == 0)
+        #expect(IslandCoreGap.gap(from: (x: 8, y: 0), size: 5, to: library) == 5)
+        #expect(IslandCoreGap.gap(from: (x: 9, y: 0), size: 5, to: book) == 0)
+    }
+
+    @Test("Nearest core gap returns nil without another tile")
+    func nearestCoreGapWithoutNeighbour() {
+        #expect(IslandCoreGap.gap(from: (x: 0, y: 0), size: 5, to: []) == nil)
+    }
+
+    @Test("Nearest core gap uses Manhattan distance for diagonal cores")
+    func nearestCoreGapDiagonal() {
+        let occupied = square(x: 0, y: 0, size: 1)
+        #expect(IslandCoreGap.gap(from: (x: 2, y: 2), size: 1, to: occupied) == 3)
+    }
+
+    @Test("Tidy-up saves a result even when its gap is beyond five cells")
+    func tidyUpResultBeyondLimitIsSaved() throws {
+        let container = try memoryContainer()
+        let context = container.mainContext
+        let placements = [
+            "genesis": IslandPlacement(x: 0, y: 0, moved: true),
+            IslandPlacement.libraryKey: IslandPlacement(x: 11, y: 0)
+        ]
+        let sizes = ["genesis": 5, IslandPlacement.libraryKey: 3]
+        #expect(IslandCoreGap.gap(for: "genesis", in: placements, sizes: sizes) == 6)
+        context.savePlacements(placements)
+        let saved = try context.fetch(FetchDescriptor<PlacedItem>())
+        #expect(saved.first { $0.key == "genesis" }?.x == 0)
+        #expect(saved.first { $0.key == "genesis" }?.y == 0)
+        #expect(saved.first { $0.key == IslandPlacement.libraryKey }?.x == 11)
     }
 
     @Test("New spots keep a one-to-three-cell gap")

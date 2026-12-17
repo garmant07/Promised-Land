@@ -26,7 +26,7 @@ final class PlacedItem {
 }
 
 /// A plot's place on the island, as used when laying it out.
-struct IslandPlacement: Equatable, Hashable {
+nonisolated struct IslandPlacement: Equatable, Hashable {
     static let libraryKey = "feature:library"
     static let forestKey = "feature:forest"
 

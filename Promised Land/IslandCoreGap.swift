@@ -17,10 +17,10 @@ nonisolated enum IslandCoreGap {
     }
 
     /// Returns the nearest-other-core gap for a placed item.
-    static func gap(for key: String, in placements: [String: IslandPlacement]) -> Int? {
-        guard let candidate = placements[key], let size = IslandPlacer.size(of: key) else { return nil }
+    static func gap(for key: String, in placements: [String: IslandPlacement], sizes: [String: Int]) -> Int? {
+        guard let candidate = placements[key], let size = sizes[key] else { return nil }
         let occupied = placements.compactMap { otherKey, placement -> (placement: IslandPlacement, size: Int)? in
-            guard otherKey != key, let otherSize = IslandPlacer.size(of: otherKey) else { return nil }
+            guard otherKey != key, let otherSize = sizes[otherKey] else { return nil }
             return (placement, otherSize)
         }.reduce(into: Set<Island.Tile>()) { result, other in
             result.formUnion(square(x: other.placement.x, y: other.placement.y, size: other.size))
