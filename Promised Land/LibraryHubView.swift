@@ -80,7 +80,7 @@ struct LibraryHubView: View {
             .toolbar(.hidden, for: .navigationBar)
             .readingDestinations(onCatalogRead: { book in path.append(book) },
                                   onCatalogFocus: onFocusPlace)
-            .sheet(isPresented: $showingJournals) { LibraryShelfView() }
+            .sheet(isPresented: $showingJournals) { JournalHomeView() }
             .sheet(isPresented: $showingGoTo) {
                 GoToView(currentBook: BibleCatalog.books[0], currentChapter: 1, theme: theme) { route in
                     showingGoTo = false

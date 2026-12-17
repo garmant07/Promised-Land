@@ -228,3 +228,231 @@ enum JournalStore {
         return BibleCatalog.book(id: bookID)?.name ?? bookID
     }
 }
+
+
+// MARK: - Journal home queries (no saved-model changes)
+
+enum JournalHomePreferences {
+    static let viewKey = "journal.viewAs"
+    static let sortKey = "journal.sortBy"
+    static let groupKey = "journal.groupByDate"
+    static let defaultView = "list"
+}
+
+enum JournalSort: String, CaseIterable, Identifiable {
+    case edited, created, title
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .edited: "Date edited"
+        case .created: "Date created"
+        case .title: "Title"
+        }
+    }
+}
+
+enum JournalScope: Hashable {
+    case all
+    case recent
+    case pinned
+    case book(String)
+    case notebook(UUID, String)
+
+    var title: String {
+        switch self {
+        case .all: "Journal"
+        case .recent: "Recently edited"
+        case .pinned: "Pinned"
+        case .book(let id): BibleCatalog.book(id: id)?.name ?? id
+        case .notebook(_, let name): name
+        }
+    }
+    var bookID: String? { if case .book(let id) = self { id } else { nil } }
+}
+
+enum JournalFilter: Hashable {
+    case all, recent, pinned, book(String)
+    var bookTitle: String? {
+        if case .book(let id) = self { BibleCatalog.book(id: id)?.name ?? id } else { nil }
+    }
+}
+
+struct JournalDateSection: Identifiable {
+    let id: String
+    let title: String
+    var entries: [JournalEntry]
+}
+
+struct JournalBookCount: Identifiable {
+    let id: String
+    let title: String
+    let count: Int
+}
+
+struct JournalShelfSummary: Identifiable {
+    let id: UUID
+    let label: String
+    let volumes: [JournalVolume]
+    var count: Int { volumes.reduce(0) { $0 + $1.count } }
+}
+
+struct JournalSummary {
+    var total = 0
+    var recent = 0
+    var pinned = 0
+    var books: [JournalBookCount] = []
+    var shelves: [JournalShelfSummary] = []
+    var notebooks: [JournalVolume] { shelves.flatMap(\.volumes) }
+}
+
+extension JournalStore {
+    static func entryTitle(_ entry: JournalEntry) -> String {
+        if let title = entry.title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty { return title }
+        return entry.text.split(whereSeparator: \.isNewline).first.map(String.init) ?? "Untitled"
+    }
+
+    static func entryPreview(_ entry: JournalEntry) -> String {
+        let lines = entry.text.split(whereSeparator: \.isNewline)
+        return (entry.title?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+                ? lines[...] : lines.dropFirst()).joined(separator: " ")
+    }
+
+    static func entryDate(_ entry: JournalEntry, sort: JournalSort) -> Date {
+        sort == .created ? entry.created : (entry.edited ?? entry.created)
+    }
+
+    static func rowDate(_ entry: JournalEntry, sort: JournalSort, now: Date = .now,
+                        calendar: Calendar = .current) -> String {
+        let date = entryDate(entry, sort: sort)
+        if calendar.isDate(date, inSameDayAs: now) { return date.formatted(date: .omitted, time: .shortened) }
+        if calendar.isDateInYesterday(date) { return "Yesterday" }
+        if let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date),
+                                              to: calendar.startOfDay(for: now)).day, (1...6).contains(days) {
+            return date.formatted(.dateTime.weekday(.wide))
+        }
+        return date.formatted(date: .abbreviated, time: .omitted)
+    }
+
+    static func entryReference(_ entry: JournalEntry) -> String? { VerseNote.reference(for: entry) }
+
+    /// Predicates constrain the fetch before presentation. Computed fallback dates/titles are sorted once
+    /// after fetching because those derived fields deliberately aren't persisted in a new schema.
+    static func homeEntries(in context: ModelContext, scope: JournalScope = .all,
+                            filter: JournalFilter = .all, sort: JournalSort = .edited) throws -> [JournalEntry] {
+        var notebookID: UUID?
+        var bookID = scope.bookID
+        var pinnedOnly = scope == .pinned
+        var recentOnly = scope == .recent
+        if case .notebook(let id, _) = scope { notebookID = id }
+        switch filter {
+        case .all: break
+        case .recent: recentOnly = true
+        case .pinned: pinnedOnly = true
+        case .book(let id):
+            if let bookID, bookID != id { return [] }
+            bookID = id
+        }
+        let request = FetchDescriptor<JournalEntry>(
+            predicate: #Predicate { entry in
+                (notebookID == nil || entry.notebook?.id == notebookID) &&
+                (bookID == nil || entry.bookID == bookID) &&
+                (!pinnedOnly || entry.pinned)
+            }, sortBy: [SortDescriptor(\.created, order: .reverse)])
+        let entries = try context.fetch(request)
+        let ordered = entries.sorted { left, right in
+            if !recentOnly && sort == .title {
+                let comparison = entryTitle(left).localizedStandardCompare(entryTitle(right))
+                if comparison != .orderedSame { return comparison == .orderedAscending }
+            } else {
+                let effectiveSort: JournalSort = recentOnly ? .edited : sort
+                let l = entryDate(left, sort: effectiveSort)
+                let r = entryDate(right, sort: effectiveSort)
+                if l != r { return l > r }
+            }
+            return left.id.uuidString < right.id.uuidString
+        }
+        return recentOnly ? Array(ordered.prefix(20)) : ordered
+    }
+
+    static func dateSections(_ entries: [JournalEntry], sort: JournalSort, grouped: Bool,
+                             now: Date = .now, calendar: Calendar = .current) -> [JournalDateSection] {
+        guard !entries.isEmpty else { return [] }
+        guard grouped else { return [JournalDateSection(id: "all", title: "", entries: entries)] }
+        let today = calendar.startOfDay(for: now)
+        let seven = calendar.date(byAdding: .day, value: -7, to: today) ?? today
+        let thirty = calendar.date(byAdding: .day, value: -30, to: today) ?? today
+        var buckets: [String: JournalDateSection] = [:]
+        var monthDates: [String: Date] = [:]
+        for entry in entries {
+            let date = entryDate(entry, sort: sort)
+            let key: String
+            let title: String
+            if entry.pinned { key = "pinned"; title = "Pinned" }
+            else if date >= today { key = "today"; title = "Today" }
+            else if date >= seven { key = "seven"; title = "Previous 7 days" }
+            else if date >= thirty { key = "thirty"; title = "Previous 30 days" }
+            else {
+                let parts = calendar.dateComponents([.era, .year, .month], from: date)
+                key = "\(parts.era ?? 0)-\(parts.year ?? 0)-\(parts.month ?? 0)"
+                title = date.formatted(.dateTime.month(.wide).year())
+                monthDates[key] = date
+            }
+            if buckets[key] == nil { buckets[key] = JournalDateSection(id: key, title: title, entries: []) }
+            buckets[key]?.entries.append(entry)
+        }
+        let months = monthDates.keys.sorted { (monthDates[$0] ?? .distantPast) > (monthDates[$1] ?? .distantPast) }
+        return (["pinned", "today", "seven", "thirty"] + months).compactMap { buckets[$0] }
+    }
+
+    static func journalSummary(in context: ModelContext) throws -> JournalSummary {
+        let entries = try context.fetch(FetchDescriptor<JournalEntry>())
+        let shelves = try context.fetch(FetchDescriptor<JournalShelf>(sortBy: [SortDescriptor(\.created)]))
+        let books = Dictionary(grouping: entries.compactMap(\.bookID), by: { $0 })
+        let counts = Dictionary(grouping: entries, by: { $0.notebook?.id }).mapValues(\.count)
+        return JournalSummary(total: entries.count, recent: min(20, entries.count),
+                              pinned: entries.reduce(0) { $0 + ($1.pinned ? 1 : 0) },
+                              books: BibleCatalog.books.compactMap { book in
+            guard let count = books[book.id]?.count else { return nil }
+            return JournalBookCount(id: book.id, title: book.name, count: count)
+        }, shelves: shelves.map { shelf in
+            JournalShelfSummary(id: shelf.id, label: shelf.label,
+                volumes: shelf.notebooks.sorted { $0.created < $1.created }.map {
+                    JournalVolume(id: $0.id.uuidString, title: $0.name, count: counts[$0.id] ?? 0,
+                                  notebookID: $0.id, shelfID: shelf.id, colorIndex: $0.colorIndex, created: $0.created)
+                })
+        })
+    }
+
+    static func moveEntries(_ entries: [JournalEntry], to notebook: JournalNotebook,
+                            in context: ModelContext) throws {
+        guard notebook.modelContext === context,
+              entries.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else {
+            throw SaveError.invalidDestination
+        }
+        let previous = entries.map { $0.notebook }
+        for entry in entries { entry.notebook = notebook }
+        do { try context.save() }
+        catch {
+            for (entry, destination) in zip(entries, previous) { entry.notebook = destination }
+            throw error
+        }
+    }
+
+    /// The caller must show confirmation first. This guard is shared by single and multiple selection.
+    static func deleteEntries(_ entries: [JournalEntry], in context: ModelContext, confirmed: Bool) throws {
+        guard confirmed else { return }
+        guard entries.allSatisfy({ $0.modelContext === context && !$0.isDeleted }) else {
+            throw SaveError.invalidDestination
+        }
+        let notebooks = entries.map { $0.notebook }
+        for entry in entries { context.delete(entry) }
+        do { try context.save() }
+        catch {
+            for (entry, notebook) in zip(entries, notebooks) {
+                context.insert(entry)
+                entry.notebook = notebook
+            }
+            throw error
+        }
+    }
+}
