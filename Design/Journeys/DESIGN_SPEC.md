@@ -45,7 +45,7 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 • Search: one field for titles, notes and verse references ("John 3"), matches highlighted, All journals or the current one, offline.
 • View and sort menu (•••): View as List or Shelves; Sort by Date edited, Date created, Title; Group by date; Select entries; New journal. Apple's menu: light on Cream, dark on Clay and Night.
 • Swipe left: Pin, Move, Delete. Delete always asks first.
-• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked). There is no setting for where verse notes go: they go to My notes (or the journal chosen) and always show under their book.
+• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked). There is no setting for where verse notes go. The note sheet picks the journal as it does today (a journal named after the book, else the most recently used journal, else My notes), the user can change it there, and every note always shows under its book.
 • Nothing here changes reading history, quiz progress or the island.
 
 ## 5. Continue reading (Stage 42, `screens/11-continue-reading/`)

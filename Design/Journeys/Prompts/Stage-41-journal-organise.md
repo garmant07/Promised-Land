@@ -220,3 +220,11 @@ Then report as `AGENTS.md` §9 describes:
 - a suggested commit message (`Journal: Apple Notes-style home, shelves, search, Spotlight and Face ID lock`).
 
 Don't commit.
+
+---
+
+## Clarification (17 Dec, Rome)
+**Keep `JournalStore.preferredNotebook` exactly as it is.** It picks a journal named after the book first, then the
+most recently used journal, then "My notes", and the user can still change it on the note sheet. Where this prompt
+says verse notes go to "My notes", read it as "the journal `preferredNotebook` chooses". Don't change the
+destination logic. There is still no setting for it, and every note still shows under its book (By book).
