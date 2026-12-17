@@ -12,7 +12,7 @@ enum PerfProbe {
     /// Seconds spent in each section, and how many times it ran, since the last report.
     static var totals: [String: (time: Double, calls: Int)] = [:]
     static let logging = ProcessInfo.processInfo.arguments.contains("-perfLog")
-    static var enabled = UserDefaults.standard.bool(forKey: "debug.fpsOverlay") || logging
+    static var enabled = AppPreferences.defaults.bool(forKey: "debug.fpsOverlay") || logging
     private static let launchTime = CACurrentMediaTime()
     private static var firstSceneDraw: CFTimeInterval?
     private static var scenePictureBuilds = 0

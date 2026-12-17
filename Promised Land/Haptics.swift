@@ -38,12 +38,12 @@ enum Haptics {
         }
     }
 
-    static func isEnabled(in defaults: UserDefaults = .standard) -> Bool {
+    static func isEnabled(in defaults: UserDefaults = AppPreferences.defaults) -> Bool {
         defaults.object(forKey: settingsKey) == nil || defaults.bool(forKey: settingsKey)
     }
 
     static func play(_ event: Event, startDelay: TimeInterval = 0) {
-        play(event, startDelay: startDelay, defaults: .standard, player: SystemPlayer.shared)
+        play(event, startDelay: startDelay, defaults: AppPreferences.defaults, player: SystemPlayer.shared)
     }
 
     static func play(_ event: Event, startDelay: TimeInterval = 0,

@@ -48,11 +48,11 @@ enum FirstJourneyStore {
     static let versionKey = "firstJourney.version"
 
     static var step: FirstJourneyStep {
-        let raw = UserDefaults.standard.string(forKey: stepKey) ?? FirstJourneyStep.notStarted.rawValue
+        let raw = AppPreferences.defaults.string(forKey: stepKey) ?? FirstJourneyStep.notStarted.rawValue
         return FirstJourneyStep(rawValue: raw) ?? .notStarted
     }
 
-    static func bootstrap(hasOnboarded: Bool, defaults: UserDefaults = .standard) -> FirstJourneyStep {
+    static func bootstrap(hasOnboarded: Bool, defaults: UserDefaults = AppPreferences.defaults) -> FirstJourneyStep {
         if defaults.integer(forKey: versionKey) != version {
             defaults.set(version, forKey: versionKey)
             defaults.set(FirstJourneyStep.notStarted.rawValue, forKey: stepKey)
@@ -66,16 +66,16 @@ enum FirstJourneyStore {
         return FirstJourneyStep(rawValue: defaults.string(forKey: stepKey) ?? "") ?? .notStarted
     }
 
-    static func finishOnboarding(defaults: UserDefaults = .standard) {
+    static func finishOnboarding(defaults: UserDefaults = AppPreferences.defaults) {
         defaults.set(version, forKey: versionKey)
         set(.welcome, defaults: defaults)
     }
 
-    static func advance(defaults: UserDefaults = .standard) {
+    static func advance(defaults: UserDefaults = AppPreferences.defaults) {
         set(FirstJourneyTransition.advance(step), defaults: defaults)
     }
 
-    static func returnToLibrary(defaults: UserDefaults = .standard) {
+    static func returnToLibrary(defaults: UserDefaults = AppPreferences.defaults) {
         set(FirstJourneyTransition.readerClosedBeforeCounting(step), defaults: defaults)
     }
 

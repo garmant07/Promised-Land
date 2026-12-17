@@ -17,11 +17,15 @@ enum JournalStore {
     @discardableResult
     static func save(in context: ModelContext, notebook: JournalNotebook, text: String,
                      bookID: String? = nil, chapter: Int? = nil, verseStart: Int? = nil,
-                     verseEnd: Int? = nil, prompt: String? = nil) throws -> JournalEntry {
+                     verseEnd: Int? = nil, prompt: String? = nil, title: String? = nil,
+                     quote: String? = nil, verseRuns: String? = nil) throws -> JournalEntry {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { throw SaveError.emptyText }
+        guard !trimmed.isEmpty || normalizedTitle(title) != nil else { throw SaveError.emptyText }
         guard notebook.modelContext === context else { throw SaveError.invalidDestination }
         let entry = JournalEntry(bookID: bookID, chapter: chapter, prompt: prompt, text: trimmed)
+        entry.title = normalizedTitle(title)
+        entry.quote = quote
+        entry.verseRuns = verseRuns
         entry.verseStart = verseStart
         entry.verseEnd = verseEnd
         context.insert(entry)
@@ -32,6 +36,52 @@ enum JournalStore {
         } catch {
             entry.notebook = nil
             context.delete(entry)
+            throw error
+        }
+    }
+
+    private static func normalizedTitle(_ title: String?) -> String? {
+        let trimmed = title?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed?.isEmpty == false ? trimmed : nil
+    }
+
+    /// Only an actual title or text edit changes the edit date. Failed saves retain the draft's old values.
+    static func update(_ entry: JournalEntry, title: String?, text: String) throws {
+        guard let context = entry.modelContext else { throw SaveError.invalidDestination }
+        try update(entry, title: title, text: text, persist: { try context.save() })
+    }
+
+    /// A persistence closure allows the failure path to be exercised without a damaged store.
+    static func update(_ entry: JournalEntry, title: String?, text: String, persist: () throws -> Void) throws {
+        let title = normalizedTitle(title)
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard normalizedTitle(entry.title) != title ||
+                entry.text.trimmingCharacters(in: .whitespacesAndNewlines) != text else { return }
+        let previous = (entry.title, entry.text, entry.edited, entry.updated)
+        entry.title = title
+        entry.text = text
+        let now = Date.now
+        entry.edited = now
+        entry.updated = now
+        do { try persist() }
+        catch {
+            entry.title = previous.0
+            entry.text = previous.1
+            entry.edited = previous.2
+            entry.updated = previous.3
+            throw error
+        }
+        Haptics.play(.confirm)
+    }
+
+    static func setPinned(_ entry: JournalEntry, _ pinned: Bool) throws {
+        guard let context = entry.modelContext else { throw SaveError.invalidDestination }
+        guard entry.pinned != pinned else { return }
+        let previous = entry.pinned
+        entry.pinned = pinned
+        do { try context.save() }
+        catch {
+            entry.pinned = previous
             throw error
         }
     }

@@ -134,7 +134,7 @@ struct DebugToolsSection: View {
         try? context.delete(model: PlacedItem.self)
         try? context.save()
         for key in ["unlocks.seen", StorageKeys.gardenSeenChapters, StorageKeys.islandProgressSeen] {
-            UserDefaults.standard.removeObject(forKey: key)
+            AppPreferences.defaults.removeObject(forKey: key)
         }
         message = "The island will lay itself out again."
     }
@@ -163,8 +163,12 @@ struct DebugToolsSection: View {
         try? context.delete(model: JournalEntry.self)
         try? context.delete(model: PlacedItem.self)
         try? context.save()
-        if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
-        UserDefaults.standard.removePersistentDomain(forName: "PromisedLand.ReaderPosition")
+        if AppPreferences.isUITest {
+            AppPreferences.defaults.dictionaryRepresentation().keys.forEach { AppPreferences.defaults.removeObject(forKey: $0) }
+        } else {
+            if let domain = Bundle.main.bundleIdentifier { AppPreferences.defaults.removePersistentDomain(forName: domain) }
+            AppPreferences.defaults.removePersistentDomain(forName: "PromisedLand.ReaderPosition")
+        }
         message = "Everything was erased."
     }
 }

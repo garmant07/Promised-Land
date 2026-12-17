@@ -79,6 +79,9 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSwipe.png` | 7 · Swipe to pin, move, delete · Cream |
 | `JournalLock.png` | 8 · Locked with Face ID · Cream |
 | `JournalPrivacy.png` | 9 · Settings › Journal privacy · Cream |
+| `JournalEditorMenu.png` | 10 · Editor ••• menu · Continue, Delete · Cream |
+| `JournalOldNote.png` | 11 · Older note · quote in the text · chapter chip · Cream |
+| `JournalNotesSheet.png` | 12 · Reader › tap a note mark · notes sheet · Cream |
 | `JournalHome-Clay.png` | 1 · All entries · list view · Clay |
 | `JournalShelves-Clay.png` | 2 · Shelf view (View as › Shelves) · Clay |
 | `JournalEditor-Clay.png` | 3 · Edit · title · verses quoted · Clay |
@@ -88,6 +91,9 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSwipe-Clay.png` | 7 · Swipe to pin, move, delete · Clay |
 | `JournalLock-Clay.png` | 8 · Locked with Face ID · Clay |
 | `JournalPrivacy-Clay.png` | 9 · Settings › Journal privacy · Clay |
+| `JournalEditorMenu-Clay.png` | 10 · Editor ••• menu · Continue, Delete · Clay |
+| `JournalOldNote-Clay.png` | 11 · Older note · quote in the text · chapter chip · Clay |
+| `JournalNotesSheet-Clay.png` | 12 · Reader › tap a note mark · notes sheet · Clay |
 | `JournalHome-Night.png` | 1 · All entries · list view · Night |
 | `JournalShelves-Night.png` | 2 · Shelf view (View as › Shelves) · Night |
 | `JournalEditor-Night.png` | 3 · Edit · title · verses quoted · Night |
@@ -97,6 +103,9 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSwipe-Night.png` | 7 · Swipe to pin, move, delete · Night |
 | `JournalLock-Night.png` | 8 · Locked with Face ID · Night |
 | `JournalPrivacy-Night.png` | 9 · Settings › Journal privacy · Night |
+| `JournalEditorMenu-Night.png` | 10 · Editor ••• menu · Continue, Delete · Night |
+| `JournalOldNote-Night.png` | 11 · Older note · quote in the text · chapter chip · Night |
+| `JournalNotesSheet-Night.png` | 12 · Reader › tap a note mark · notes sheet · Night |
 
 ### 11 · Continue reading  (`screens/11-continue-reading/`)
 

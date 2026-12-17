@@ -39,6 +39,9 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 • A row shows the title (or the first line when there's no title, like Apple Notes), time and a preview, the journal colour, and the verse reference.
 • Journals screen (top left): All entries, Recently edited, Pinned; By book (automatic); My shelves with their journals and counts. New journal, New shelf.
 • Editor: optional title, 'Edited' time at the top, the quoted verses at the top of a note made from verses. Verses that skip show '…' between them. 'Open' goes to the reader. The bottom bar moves the entry to another journal, pins, shares. Standard text box, so dictation and Writing Tools work.
+• Editor ••• menu (`JournalEditorMenu`): Continue on a new page; Delete page (asks first). Apple's menu: light on Cream, dark on Clay and Night.
+• Older notes (`JournalOldNote`), written before titles and quote cards: the quoted verse stays inside the text and all of it is editable. No quote card, and never split automatically. Pages tied to a book show a chapter chip under the date.
+• Reader › tap a note mark (`JournalNotesSheet`): a sheet headed with the note's exact verses (NOTES · GENESIS 1:3, 5). One card per note: title, date, quote card, then a preview of the words. Older notes show their date and reference, then their text. Each card has an Edit button, so it's clear the note can be changed; tapping the card or Edit opens the editor, and changes save on their own.
 • Search: one field for titles, notes and verse references ("John 3"), matches highlighted, All journals or the current one, offline.
 • View and sort menu (•••): View as List or Shelves; Sort by Date edited, Date created, Title; Group by date; Select entries; New journal. Apple's menu: light on Cream, dark on Clay and Night.
 • Swipe left: Pin, Move, Delete. Delete always asks first.

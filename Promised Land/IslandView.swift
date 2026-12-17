@@ -711,7 +711,7 @@ struct PlatformScene: View {
         guard !cameraLoaded else { return }
         cameraLoaded = true
         if persistsCamera {
-            let d = UserDefaults.standard
+            let d = AppPreferences.defaults
             if d.object(forKey: Keys.zoom) != nil {
                 zoom = min(Self.zoomCeiling, max(IslandLayout.minZoom, d.double(forKey: Keys.zoom)))
                 pan = CGSize(width: d.double(forKey: Keys.panX), height: d.double(forKey: Keys.panY))
@@ -741,7 +741,7 @@ struct PlatformScene: View {
     /// recompute (its `@AppStorage`), which with a full Bible is a visible hitch mid-gesture.
     private func saveCamera() {
         guard persistsCamera, cameraLoaded else { return }
-        let d = UserDefaults.standard
+        let d = AppPreferences.defaults
         d.set(Double(zoomStart), forKey: Keys.zoom)
         d.set(Double(panStart.width), forKey: Keys.panX)
         d.set(Double(panStart.height), forKey: Keys.panY)

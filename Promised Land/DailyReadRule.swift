@@ -5,18 +5,18 @@ struct DailyReadRule {
     static let key = "reading.dailyRuleFirstRun"
     @AppStorage(key) private var firstRunSeconds = 0.0
 
-    init(store: UserDefaults = .standard) {
+    init(store: UserDefaults = AppPreferences.defaults) {
         _firstRunSeconds = AppStorage(wrappedValue: 0, Self.key, store: store)
     }
 
-    static var firstRun: Date { storedStart(in: .standard) }
+    static var firstRun: Date { storedStart(in: AppPreferences.defaults) }
 
     static func storedStart(in store: UserDefaults) -> Date {
         let stored = DailyReadRule(store: store).firstRunSeconds
         return stored == 0 ? .distantFuture : Date(timeIntervalSince1970: stored)
     }
 
-    static func start(now: Date = .now, store: UserDefaults = .standard) {
+    static func start(now: Date = .now, store: UserDefaults = AppPreferences.defaults) {
         let storage = DailyReadRule(store: store)
         if storage.firstRunSeconds == 0 { storage.firstRunSeconds = now.timeIntervalSince1970 }
     }

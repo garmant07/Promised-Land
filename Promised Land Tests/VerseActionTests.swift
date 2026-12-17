@@ -152,8 +152,9 @@ struct VerseActionTests {
 
         let entry = try VerseNote.save(in: context, target: target(), bookID: "john", chapter: 3,
                                        note: "Worth remembering", notebook: notebook)
-        #expect(entry.text.hasPrefix("“For God so loved the world.”\n— John 3:16 ESV\n\n"))
-        #expect(entry.text.hasSuffix("Worth remembering"))
+        #expect(entry.quote == target().copyText)
+        #expect(entry.verseRuns == "16")
+        #expect(entry.text == "Worth remembering")
         #expect(entry.bookID == "john" && entry.chapter == 3 && entry.verseStart == 16 && entry.verseEnd == 16)
         #expect(entry.notebook?.id == notebook.id)
         #expect(try context.fetch(FetchDescriptor<JournalEntry>()).count == 1)
@@ -168,6 +169,45 @@ struct VerseActionTests {
     }
 
     // MARK: Layout
+
+    @Test("Reader notes use exact runs in their header and fall back to the legacy range")
+    func noteSheetReference() {
+        let note = JournalEntry(bookID: "psalms", chapter: 23, text: "My words")
+        note.verseStart = 1
+        note.verseEnd = 2
+        note.verseRuns = "1-2"
+        #expect(VerseNotesSheet.title(entries: [note], fallback: "Psalm 23:2") == "NOTES · PSALM 23:1–2")
+        note.verseRuns = "1,3-4"
+        note.verseEnd = 4
+        #expect(VerseNotesSheet.title(entries: [note], fallback: "Psalm 23:4") == "NOTES · PSALM 23:1, 3–4")
+        note.verseRuns = nil
+        #expect(VerseNotesSheet.title(entries: [note], fallback: "Psalm 23:4") == "NOTES · PSALM 23:1–4")
+        note.verseRuns = "invalid"
+        #expect(VerseNote.reference(for: note) == "Psalm 23:1–4")
+        note.verseEnd = 1
+        #expect(VerseNote.reference(for: note) == "Psalm 23:1")
+    }
+
+    @Test("A range or gapped note creates one mark after its last verse, on its last poetry line")
+    func rangeNoteMarkPlacement() {
+        let note = JournalEntry(bookID: "psalms", chapter: 23, text: "My words")
+        note.verseStart = 1
+        note.verseEnd = 4
+        note.verseRuns = "1,3-4"
+        let grouped = VerseNote.grouped([note], bookID: "psalms", chapter: 23)
+        #expect(Set(grouped.keys) == [4])
+        #expect(grouped[4]?.map(\.id) == [note.id])
+        #expect(VerseNote.grouped([note], bookID: "psalms", chapter: 22).isEmpty)
+        let rows = PassageLayout.rows(for: [
+            PassageBlock(kind: "q1", runs: [PassageRun(verse: 4, text: "First line", italic: nil, wordsOfJesus: nil)]),
+            PassageBlock(kind: "q2", runs: [PassageRun(verse: nil, text: "Last line", italic: nil, wordsOfJesus: nil)])
+        ])
+        #expect(rows[0].noteVerses(in: grouped).isEmpty)
+        #expect(rows[1].noteVerses(in: grouped) == [4])
+        note.verseRuns = nil
+        note.verseEnd = 2
+        #expect(Set(VerseNote.grouped([note], bookID: "psalms", chapter: 23).keys) == [2])
+    }
 
     @Test("Rows know which verse a continuing line belongs to")
     func inheritedVerse() {
@@ -260,9 +300,9 @@ struct VerseActionTests {
             let container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none))
             let context = container.mainContext
             for chapter in 1...3 { context.insert(ChapterRead(bookID: "john", chapterNumber: chapter, date: created.addingTimeInterval(Double(chapter)))) }
-            let shelf = JournalShelf(label: "Personal", created: created)
-            let notebook = JournalNotebook(name: "John", shelf: shelf, created: created)
-            let entry = JournalEntry(bookID: "john", chapter: 3, text: "Kept exactly", date: created)
+            let shelf = SchemaV5.JournalShelf(label: "Personal", created: created)
+            let notebook = SchemaV5.JournalNotebook(name: "John", shelf: shelf, created: created)
+            let entry = SchemaV5.JournalEntry(bookID: "john", chapter: 3, text: "Kept exactly", date: created)
             entryID = entry.id
             entry.verseStart = 16
             entry.verseEnd = 16

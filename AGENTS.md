@@ -141,6 +141,8 @@ The island is the most delicate part of the app. Most recent rounds have been pe
 
 ### Running and checking flows
 
+- **Tests and reset arguments never run against a real device's data.** Every UI test throws `XCTSkip` outside the Simulator and launches with DEBUG `-uiTestStore` (throwaway SwiftData store and separate preferences suite), never `-resetProgress`. DEBUG `-resetProgress`, `-resetProduce` and `-resetTips` are ignored with warnings on real devices.
+
 - DEBUG launch arguments jump straight to screens and states, e.g. `-skipOnboarding`, `-seedAll`, `-resetProgress`, `-openLibrary`, `-openBook`, `-openChapter`, `-openPlace`, `-editIsland`, `-visitIsland`, `-islandZoom`, `-islandPan`, `-islandTurn`, `-readerLastPage`, `-showHitBoxes`. Grep for `arguments.contains` / the flag name to see what each takes.
 - A successful compile does not prove the flow works. State what was actually exercised (Simulator, device, Debug or Release), and give the owners short device test steps for gestures, timing, animation and performance changes.
 - For layout, gesture, animation and lifecycle changes, check Release behaviour where practical.

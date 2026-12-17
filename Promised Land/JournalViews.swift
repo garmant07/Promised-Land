@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-private extension JournalNotebookColor {
+extension JournalNotebookColor {
     static let names = ["Lavender", "Blue", "Wheat", "Clay", "Sage", "Rose", "Teal", "Walnut"]
 
     static func color(at index: Int) -> Color {
@@ -487,7 +487,7 @@ struct JournalBookView: View {
         .onAppear {
             if let startAt, let index = entries.firstIndex(where: { $0.id == startAt }) { page = index }
         }
-        .sheet(item: $editing) { JournalEditor(entry: $0, bookID: volume.bookID) }
+        .sheet(item: $editing) { JournalEditor(entry: $0, bookID: $0.bookID ?? volume.bookID) }
         .sheet(item: $addingPage) { _ in JournalEditor(entry: nil, bookID: volume.bookID, notebookID: volume.notebookID) }
         .sheet(item: $continuing) { route in
             ContinuedJournalEditor(source: route.source, journalName: volume.title,
@@ -524,9 +524,13 @@ struct JournalPageView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if let title = entry.title {
+                    Text(title).font(.title.bold()).foregroundStyle(theme.text)
+                }
                 Text(JournalPresentation.pageDetails(for: entry))
                     .font(.footnote)
                     .foregroundStyle(theme.secondary)
+                if entry.quote != nil { JournalQuoteBlock(entry: entry) }
                 if let prompt = entry.prompt {
                     Text(prompt)
                         .font(.system(.subheadline, design: .serif).italic())
@@ -601,182 +605,8 @@ private struct JournalContinuationRoute: Identifiable {
     let source: JournalEntry
 }
 
-/// Write or edit a page. For a book volume, the page can be tied to a chapter.
-struct JournalEditor: View {
-    @Environment(\.appTheme) private var theme
-    let entry: JournalEntry?
-    let bookID: String?
-    var notebookID: UUID? = nil
-
-    @Query(sort: \JournalNotebook.created) private var notebooks: [JournalNotebook]
-    @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
-    @State private var text = ""
-    @State private var chapter = 0 // 0 = whole book
-    @State private var saveFailed = false
-    @State private var selectedNotebook: JournalNotebook?
-    @State private var picker: JournalPickerRoute?
-    @State private var newJournal: JournalSheetRoute?
-
-    private var journalName: String {
-        selectedNotebook?.name
-            ?? notebooks.first { $0.id == notebookID }?.name
-            ?? entry?.notebook?.name
-            ?? "Journal"
-    }
-
-    private var popupTitle: String {
-        entry == nil ? "New page" : "Edit page"
-    }
-
-    private var popupHint: String {
-        if let entry {
-            return "\(journalName) · \(entry.created.formatted(date: .abbreviated, time: .omitted))"
-        }
-        return "\(journalName) · today"
-    }
-
-    private var isBlank: Bool {
-        text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 0) {
-                JournalPopupHeader(title: popupTitle, hint: popupHint, graphic: .page)
-                    .padding(.bottom, 12)
-
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        if let bookID, let book = BibleCatalog.book(id: bookID) {
-                            Text("Chapter")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(theme.secondary)
-                            Picker("Chapter", selection: $chapter) {
-                                Text("\(book.name) (whole book)")
-                                    .foregroundStyle(theme.secondary)
-                                    .tag(0)
-                                ForEach(Array(book.chapterNumbers), id: \.self) {
-                                    Text("\(book.name) \($0)")
-                                        .foregroundStyle(theme.secondary)
-                                        .tag($0)
-                                }
-                            }
-                            .tint(theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                            .padding(.horizontal, 14)
-                            .background(theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        }
-
-                        if entry == nil && notebookID == nil {
-                            Text("Save to")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(theme.secondary)
-                            JournalDestinationRow(name: selectedNotebook?.name ?? "Choose a journal") {
-                                picker = JournalPickerRoute()
-                            }
-                        }
-
-                        if let prompt = entry?.prompt {
-                            Text(prompt)
-                                .font(.system(.subheadline, design: .serif).italic())
-                                .foregroundStyle(theme.secondary)
-                        }
-
-                        if saveFailed {
-                            Text("Couldn't save your note. Please try again.")
-                                .foregroundStyle(theme.secondary)
-                        }
-
-                        TextEditor(text: $text)
-                            .foregroundStyle(theme.text)
-                            .tint(theme.accent)
-                            .scrollContentBackground(.hidden)
-                            .padding(10)
-                            .frame(minHeight: 260)
-                            .background(theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            .accessibilityLabel("Journal text")
-                    }
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .background(theme.page.ignoresSafeArea())
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.tint(theme.accent)
-                }
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                JournalPopupBottomButton(title: entry == nil ? "Save page" : "Save changes", isDisabled: isBlank) {
-                    save()
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 8)
-                .background(theme.page)
-            }
-            .onAppear {
-                text = entry?.text ?? ""
-                chapter = entry?.chapter ?? 0
-                if entry == nil && notebookID == nil {
-                    selectedNotebook = try? JournalStore.preferredNotebook(in: context, bookID: bookID)
-                }
-            }
-            .sheet(item: $picker) { _ in
-                JournalDestinationPicker(bookID: bookID, onSelected: { selectedNotebook = $0 },
-                                         onNewJournal: { shelf in newJournal = JournalSheetRoute(kind: .newJournal(shelf?.id)) })
-            }
-            .sheet(item: $newJournal) { route in
-                if case .newJournal(let shelfID) = route.kind {
-                    NewJournalSheet(initialShelf: (try? context.fetch(FetchDescriptor<JournalShelf>())).flatMap { $0.first { $0.id == shelfID } }) { name, shelf, colorIndex in
-                        let notebook = JournalNotebook(name: name, shelf: shelf, colorIndex: colorIndex)
-                        context.insert(notebook)
-                        selectedNotebook = notebook
-                        try? context.save()
-                    }
-                }
-            }
-            .themedScreen()
-            .tint(theme.accent)
-        }
-    }
-
-    private func save() {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        saveFailed = false
-        do {
-            if let entry {
-                let changed = entry.text != trimmed || entry.chapter != (chapter == 0 ? nil : chapter)
-                let previous = (entry.text, entry.chapter, entry.updated)
-                entry.text = trimmed
-                entry.chapter = chapter == 0 ? nil : chapter
-                entry.updated = .now
-                do { try context.save() }
-                catch {
-                    entry.text = previous.0
-                    entry.chapter = previous.1
-                    entry.updated = previous.2
-                    throw error
-                }
-                if changed { Haptics.play(.confirm) }
-            } else {
-                let notebook = try selectedNotebook ?? (notebookID.flatMap { id in
-                    try? context.fetch(FetchDescriptor<JournalNotebook>()).first { $0.id == id }
-                }) ?? JournalStore.preferredNotebook(in: context, bookID: bookID)
-                try JournalStore.save(in: context, notebook: notebook, text: trimmed,
-                                      bookID: bookID, chapter: chapter == 0 ? nil : chapter)
-                Haptics.play(.confirm)
-            }
-            dismiss()
-        } catch {
-            saveFailed = true
-        }
-    }
-}
-
 /// The deliberately smaller editor used when a page continues an existing page.
-private struct ContinuedJournalEditor: View {
+struct ContinuedJournalEditor: View {
     @Environment(\.appTheme) private var theme
     let source: JournalEntry
     let journalName: String
@@ -862,6 +692,11 @@ private struct ContinuedJournalEditor: View {
 
 #Preview("Library") {
     LibraryShelfView()
+        .modelContainer(PreviewData.container)
+}
+
+#Preview("Journal page") {
+    JournalPageView(entry: JournalEntry(text: "A thought to return to."), continuePage: {})
         .modelContainer(PreviewData.container)
 }
 

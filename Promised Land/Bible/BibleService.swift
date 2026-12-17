@@ -269,7 +269,13 @@ final class BundledBibleService: BibleService {
 /// The app's one Bible service.
 @MainActor
 enum BibleServices {
-    static let shared: any BibleService = RoutedBibleService.fromBundle()
+    static let shared: any BibleService = {
+        #if DEBUG
+        // Automation uses bundled text only, never network services or the app's API cache.
+        if AppPreferences.isUITest { return LocalBibleService.shared }
+        #endif
+        return RoutedBibleService.fromBundle()
+    }()
 }
 
 extension EnvironmentValues {

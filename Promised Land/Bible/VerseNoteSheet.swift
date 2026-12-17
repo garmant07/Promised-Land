@@ -4,12 +4,6 @@ import SwiftData
 /// Filing a note about a verse. Only Save writes anything; Cancel leaves the journal untouched.
 @MainActor
 enum VerseNote {
-    /// The page text: the verse and its reference quoted first, then the reader's own words.
-    static func entryText(target: VerseActionTarget, note: String) -> String {
-        "“\(VerseQuote.clean(target.text))”\n— \(target.reference) \(target.translation)\n\n"
-            + note.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
     /// Saves an ordinary journal page about the verse. `notebook` nil uses the book's notebook, or
     /// the most recent one (the same order every note-save picker uses).
     @discardableResult
@@ -18,8 +12,9 @@ enum VerseNote {
         let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw JournalStore.SaveError.emptyText }
         let destination = try notebook ?? JournalStore.preferredNotebook(in: context, bookID: bookID)
-        return try JournalStore.save(in: context, notebook: destination, text: entryText(target: target, note: trimmed),
-                                     bookID: bookID, chapter: chapter, verseStart: target.verse, verseEnd: target.lastVerse ?? target.verse)
+        return try JournalStore.save(in: context, notebook: destination, text: trimmed,
+                                     bookID: bookID, chapter: chapter, verseStart: target.verse, verseEnd: target.lastVerse ?? target.verse,
+                                     quote: target.copyText, verseRuns: target.verseRuns ?? "\(target.verse)")
     }
 }
 

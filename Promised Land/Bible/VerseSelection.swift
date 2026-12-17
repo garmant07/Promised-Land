@@ -74,7 +74,8 @@ struct VerseSelection: Equatable {
         guard !words.isEmpty else { return nil }
         return VerseActionTarget(verse: first, text: words,
                                  reference: reference(bookID: book.id, bookName: book.name, chapter: text.chapter),
-                                 translation: text.translation, rect: nil, lastVerse: last)
+                                 translation: text.translation, rect: nil, lastVerse: last,
+                                 verseRuns: runs.map { $0.lowerBound == $0.upperBound ? "\($0.lowerBound)" : "\($0.lowerBound)-\($0.upperBound)" }.joined(separator: ","))
     }
 }
 

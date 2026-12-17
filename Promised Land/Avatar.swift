@@ -55,7 +55,7 @@ final class AvatarProfile {
     @discardableResult
     static func ensure(in context: ModelContext) -> AvatarProfile {
         if let existing = try? context.fetch(FetchDescriptor<AvatarProfile>()).first { return existing }
-        let d = UserDefaults.standard
+        let d = AppPreferences.defaults
         var legacy = Avatar.default
         legacy.name = d.string(forKey: LegacyAvatarKeys.name) ?? ""
         if d.string(forKey: LegacyAvatarKeys.robe) != nil {

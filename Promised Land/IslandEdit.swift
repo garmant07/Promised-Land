@@ -200,7 +200,7 @@ enum IslandMigration {
     static let versionKey = "island.layoutVersion"
     static let current = 2
 
-    static func run(_ context: ModelContext, defaults: UserDefaults = .standard) {
+    static func run(_ context: ModelContext, defaults: UserDefaults = AppPreferences.defaults) {
         guard defaults.integer(forKey: versionKey) < current else { return }
         let placed = (try? context.fetch(FetchDescriptor<PlacedItem>())) ?? []
         for item in placed where !item.moved { context.delete(item) }

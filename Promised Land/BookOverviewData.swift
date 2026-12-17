@@ -98,10 +98,11 @@ nonisolated enum ReaderResumeRule {
 enum ReaderResumeStore {
     private static let prefix = "reader.resume."
     static let defaults: UserDefaults = {
+        if AppPreferences.isUITest { return AppPreferences.defaults }
         guard let store = UserDefaults(suiteName: "PromisedLand.ReaderPosition") else {
             preconditionFailure("Cannot open reader position preferences")
         }
-        migrate(from: .standard, to: store)
+        migrate(from: AppPreferences.defaults, to: store)
         return store
     }()
 

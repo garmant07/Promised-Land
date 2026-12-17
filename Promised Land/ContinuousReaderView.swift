@@ -353,6 +353,13 @@ struct ContinuousReaderView<Footer: View>: View {
                                                 .position(x: target.point.x, y: target.point.y + top)
                                                 .allowsHitTesting(false)
                                         }
+                                        ForEach(ReaderVerseLocation.debugNoteMarkPoints(row: row, style: style, dropCap: row.id == dropCapIndex,
+                                                                                        width: width, noteVerses: row.noteVerses(in: notes)), id: \.verse) { target in
+                                            Color.clear.frame(width: 8, height: 8)
+                                                .accessibilityElement().accessibilityIdentifier("note-mark-\(target.verse)")
+                                                .position(x: target.point.x, y: target.point.y + top)
+                                                .allowsHitTesting(false)
+                                        }
                                     }
                                 }
                                 #endif
@@ -672,12 +679,7 @@ struct ContinuousReaderView<Footer: View>: View {
 
     /// Journal pages about this chapter's verses, by the verse their note mark sits after.
     private var chapterNotes: [Int: [JournalEntry]] {
-        var result: [Int: [JournalEntry]] = [:]
-        for entry in verseNotes where entry.bookID == book.id && entry.chapter == text.chapter {
-            guard let start = entry.verseStart else { continue }
-            result[entry.verseEnd ?? start, default: []].append(entry)
-        }
-        return result
+        VerseNote.grouped(verseNotes, bookID: book.id, chapter: text.chapter)
     }
 
     private func openNotes(verse: Int, notes: [Int: [JournalEntry]]) {
@@ -975,7 +977,7 @@ struct ContinuousReaderView<Footer: View>: View {
         .padding(.bottom, 20)
     }
 
-    private var selectedTranslation: String { UserDefaults.standard.string(forKey: StorageKeys.bibleTranslation) ?? "ASV" }
+    private var selectedTranslation: String { AppPreferences.defaults.string(forKey: StorageKeys.bibleTranslation) ?? "ASV" }
 
     private var offlineBanner: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -2804,6 +2806,16 @@ extension ReaderVerseLocation {
             let rect = measured.view.boundingRect(characters: range, width: measured.textWidth)
             guard rect != .zero else { return nil }
             return (verse, CGPoint(x: rect.midX + measured.origin.x, y: rect.midY + measured.origin.y))
+        }
+    }
+
+    /// The real attachment's centre, so automation taps the icon through a non-interactive marker.
+    static func debugNoteMarkPoints(row: PassageRow, style: PassageStyle, dropCap: Bool, width: CGFloat,
+                                   noteVerses: [Int]) -> [(verse: Int, point: CGPoint)] {
+        guard !noteVerses.isEmpty,
+              let measured = measure(row: row, style: style, dropCap: dropCap, width: width, noteVerses: noteVerses) else { return [] }
+        return measured.view.noteMarkRects(width: measured.textWidth).map {
+            ($0.verse, CGPoint(x: $0.rect.midX + measured.origin.x, y: $0.rect.midY + measured.origin.y))
         }
     }
     #endif

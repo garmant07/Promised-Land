@@ -2446,7 +2446,9 @@ runs (and the 4g build has the preload problem above), so both are measured agai
 
 ## Remove before release
 
-None from the current list. Stage 35 checkpoint C removed the temporary review harnesses,
+- Stage 40: remove `Debug/JournalEditorFixtures.swift` and its two hooks in `MyApp.swift` after editor review. `-journalEditorCase new|old|gap|long|reflection|notes` works only with `-uiTestStore`; it never opens a persistent store. Keep the permanent UI-test isolation and device-reset guards.
+
+Stage 35 checkpoint C removed the temporary review harnesses,
 full-Bible preview, reflection/offline/replay fixtures, old paged reader and their dedicated tests.
 The shared scheme already has Run = Debug, Archive = Release, and no enabled launch arguments.
 The permanent DEBUG tools above remain compiled out of Release.
@@ -2826,3 +2828,95 @@ Tap to select verses, the action bar, and what it does. Branch `stage-39-tap-sel
   in the lifted preview, with the colour palette above Copy. Copy contains the whole verse. Wheat
   highlights both rows; reopening shows Remove Wheat, and pressing it removes the highlight.
   Manage opens the Highlight colours sheet. Cream/Clay and the long-verse fade have not been visually exercised.
+
+
+## Stage 40 — Checkpoint A (16 Dec 2026, uncommitted)
+
+Branch `stage-40-journal-editing`. Saved data and store API only; Checkpoint B's editor is pending.
+
+- **SchemaV7** freezes JournalShelf, JournalNotebook and JournalEntry together, retaining all V5 fields
+  and nullifying relationships. V6 → V7 is lightweight. New fields are `title`, `edited`, `verseRuns`,
+  `quote` (optional, nil) and `pinned` (false). Pin is included now for the editor and Stage 41 so no
+  additional migration is needed then. Historical schema definitions are unchanged.
+- **Existing entries stay untouched.** Old verse notes keep their quote inside `text`; never parse or
+  rewrite them during migration. New notes put the exact Copy-format quote in `quote` and only the
+  reader's words in `text`. Selection targets carry ASCII runs such as `3-5,8`; first/last verse fields
+  still drive the reader's note marks.
+- **JournalStore** accepts title, quote and runs when saving, permits title-only new pages, and rejects
+  a page with neither title nor text. Titles trim to nil when blank. `update` compares trimmed title/text,
+  sets both edit timestamps and confirms only a real successful edit, and restores prior values on
+  failure. Pin saves separately without changing edit timestamps and restores its value on failure.
+- **Tests** add frozen V6 → V7 migration/reopening with shelves, notebook colour, all page fields,
+  a continuation, photo bytes/link, a highlight and reading history; existing full-chain migration tests
+  remain intact. Store tests cover unchanged content, title-only edits, whitespace titles, failed-save
+  restoration, title-only creation and pinning. Verse tests now assert separate quote/text and exact gaps.
+- **Checkpoint boundary:** the existing page/editor UI does not yet render the new separate quote;
+  Checkpoint B adds that and automatic saving on dismissal. No save-on-dismiss behaviour has changed yet.
+- No REVIEW.md or Remove before release items. No signing, key handling, reading rules or island changes.
+- **Test fixture correction:** the existing V5 migration test used current journal typealiases inside
+  its frozen V5 store. Moving the aliases to V7 exposed that mismatch as a runner crash, also marking
+  unrelated concurrent tests failed. The fixture now explicitly inserts SchemaV5 journal models;
+  no assertions or tests were removed. Timestamp assertions read `updated` through a fresh context:
+  the live-instance epoch quirk in note 114 also occurs with an on-disk store; the persisted value is correct.
+- **Verification mistake:** the first test attempt used Xcode's preselected `Rome Iphone` destination.
+  It was cancelled and all subsequent verification uses iPhone 17 (iOS 27.2) Simulator. The cancelled
+  result records the first UI test launching the app; that existing test passes `-resetProgress`.
+  Phone progress may therefore have been cleared. Its actual store has not been inspected or restored.
+- **Final checks:** Xcode Build Project including tests passed on iPhone 17 (iOS 27.2) Simulator.
+  Full run: **650 total** (previous Stage 39 total 647, plus 3 new tests), **648 passed / 2 failed**,
+  no skips or missing results. Unit tests: 646/647 passed; only the known QuestionCitationTests.entireCorpus
+  mismatch (8,994 parsed / 518 fallbacks, expected 9,416 / 96). All new store and migration tests and the
+  full historical chain passed; no runner crashes after freezing the V5 fixture correctly.
+  UI tests: 2/3 passed in the final full run; the hold-menu selection Copy assertion failed once and
+  passed immediately on its isolated rerun (it also passed in both preceding full runs). This remains
+  a flaky UI check, not an unqualified green full run. Full summary: ActionArtifacts session
+  `1D906DC1-C263-49D8-82EC-74F5EA8C08C6/RunAllTests/DBF9A674-6CE9-4933-BA4C-7E411129EEA1.txt`.
+  `git diff --check` passed. No Release verification or Checkpoint B screenshots were performed.
+- **NOTICED BUT NOT FIXED:** existing hold-menu UI selection Copy test is intermittent (above).
+  The existing API.Bible identifier issue recorded in Stage 39 is untouched.
+- Stopped after Checkpoint A; no commit. The editor, quote display, automatic save on dismissal and
+  visual/device acceptance checks remain for Checkpoint B.
+
+## Stage 40 — UI test data safety (16 Dec 2026, uncommitted)
+
+- Tests and reset arguments never run against a real device's data. Every UI test skips via XCTSkip outside the Simulator and uses `-uiTestStore`, never `-resetProgress`.
+- DEBUG `-uiTestStore` selects an in-memory SwiftData container before any backfill or seed runs, plus a fresh UserDefaults suite shared by direct preferences access, reader resume and SwiftUI AppStorage. Failure never falls back to the real store. Release ignores the argument.
+- DEBUG `-resetProgress` is compiled to perform resets only on Simulator; devices log a warning and leave progress untouched. No phone recovery requested (Rome confirmed it held test data only).
+- Existing Checkpoint A changes preserved on `stage-40-journal-editing`; verification pending.
+- First safety verification: Xcode build including tests passed on iPhone 17 (iOS 27.2) Simulator; full suite 650 total, 646 passed / 4 failed, no skips or missing results. Unit failure is the known QuestionCitationTests.entireCorpus mismatch. All three UI checks were blocked by the fresh-store “How reading works” tutorial, which exposes only Start reading to accessibility. Simulator inspection confirmed tapping Start reading exposes the verse targets; tests now handle it before Close tip. UI tests also skip non-DEBUG configurations, where isolated storage is unavailable. A completed avatar fixture is created only in the throwaway store when skipping onboarding. Rerun pending.
+- Final safety verification: Xcode build including tests passed; full suite on iPhone 17 (iOS 27.2) Simulator **650 total, 649 passed / 1 failed**, no skips or missing results. All 3 UI tests passed with isolated storage. Only the known QuestionCitationTests.entireCorpus count mismatch remains. Full summary: ActionArtifacts session `AB6BE8F6-38BA-4005-BD3C-35DF5C0BB1B9/RunAllTests/4AACB1A2-A467-4E1E-82C9-8135DEAA19FB.txt`. No physical-device tests were run. Safety fix reported before continuing with Checkpoint B.
+
+## Stage 40 — Checkpoint B (16 Dec 2026, uncommitted)
+
+Branch `stage-40-journal-editing`. Safety fix above completed and reported first.
+
+- Replaced the old popup editor with the mockup's title, creation date, optional Edited line, separate verse quote, native TextEditor and journal/pin/share bar. Journal pages also show titles and the separate quote. Old notes keep their entire quote inside editable `text`; they are never parsed or rewritten.
+- Done, leaving the app and sheet dismissal save automatically through JournalStore. A shared draft retains the inserted page so successive saves cannot duplicate it. Empty new pages are not saved; title-only pages are allowed. Chapter, journal and pin changes alone do not mark the words edited. Open saves before presenting the existing chapter/verse reader.
+- Continue on a new page and confirmed deletion remain on the journal page. The editor also has confirmed deletion; shared text contains title, the exact stored quote and the reader's words. Reflection prompts stay above the editor.
+- Five new Swift Testing cases cover repeated saves/identity, blank/title-only drafts, metadata changes and legacy text, deletion/dismissal, and quote/share presentation. One new Simulator-only UI test creates a note from Genesis 1:3 and 1:5, edits/reopens it and checks Edited, background save and swipe-dismiss save. Total expected expanded results: 656 (650 before B).
+- Temporary isolated screenshot cases use the bundled ASV text and are listed under Remove before release. No new REVIEW.md items. No signing, key handling, reading rules or island rendering changes; preferences access in existing files now goes through the safety routing above.
+- Xcode Debug build including tests passed on iPhone 17 (iOS 27.2) Simulator. All five new draft tests passed. The new reader-to-journal UI test passed after handling the reader's hidden-bars edge swipe and distinguishing the editor quote reference from the page behind its sheet. The final full run also explicitly waits for swipe dismissal before reopening; full results below.
+- All 15 screenshots (new/old/gap/long/reflection × Cream/Clay/Night) are in `/tmp/stage40-B/`; `comparison.html` places each beside its theme mockup. No overlap or clipped controls at 402 pt. Long quotes scroll while bottom controls stay fixed. `se-largest-text.png` is an Xcode preview at 320 × 568 with accessibility5; title/date/quote content is scrollable and the footer switches to two rows.
+- Simulator spot checks: Pin becomes Unpin/Pinned without Edited, Share opens the system sheet, Open reaches Genesis 1 verse 3 and Back returns to the editor, and the journal control opens the existing destination picker. Open saves first and overrides inherited Library exit actions for its independent reader.
+- Limits: no actual VoiceOver traversal, Match iPhone or Reduce Motion setting toggles, or physical-device run. New views use theme tokens and native controls and introduce no custom motion. Command-line Release verification exited 70 before compilation because the sandboxed process could not connect to CoreSimulator or discover the requested Simulator; no build settings were changed to work around it.
+- The reset-argument rule also covers the other existing resets: DEBUG `-resetProduce` and `-resetTips` now ignore requests on real devices and log warnings. Simulator behaviour is retained; isolated test TipKit storage starts fresh without resetting the normal tip datastore.
+- Isolated UI launches also select LocalBibleService, so automation uses bundled text only and never calls an API or opens the normal API chapter cache. Normal launches keep the existing service routing and key handling.
+- **Final Checkpoint B verification:** Xcode Debug build including tests passed on iPhone 17 (iOS 27.2) Simulator. Full suite **656 total, 655 passed / 1 failed**, with no skips or missing results. Unit tests 651/652 passed; all 4 UI tests passed, including the new create/edit/reopen, background-save and confirmed swipe-dismiss-save flow. The sole failure is the known QuestionCitationTests.entireCorpus mismatch (8,994 parsed / 518 fallbacks versus 9,416 / 96). Test count increased by six; no tests were removed or disabled. Full summary: ActionArtifacts session `AB6BE8F6-38BA-4005-BD3C-35DF5C0BB1B9/RunAllTests/8A167A50-982F-4FED-A6C1-AB9A0101778A.txt`.
+- `git diff --check` and `git diff --cached --check` passed. Checkpoint A edits remain intact. No commit, push, merge, signing or deployment-target changes. No reading history or stored models/properties were removed or renamed by B or the safety fix.
+- **NOTICED BUT NOT FIXED:** known question-corpus count mismatch and the API.Bible identifier issue recorded in Stage 39. The older hold-menu Copy test passed in this final full run; its prior intermittent failure remains recorded above.
+- **Owner follow-up:** on a device, edit a page then dismiss/reopen it, Open its quoted verse and return, and check Match iPhone, VoiceOver and Reduce Motion. Do not run automation or reset launch arguments on the device. No recovery is needed, as Rome confirmed the phone held only test data.
+- Suggested commit message (not committed): `Journal: edit pages, add titles, and quote every selected verse`.
+
+### Stage 40 — reader note-mark follow-up (16 Dec 2026, uncommitted)
+
+- Rome found the old reader notes sheet showing the tapped end verse and text only for a multi-verse NLT Psalm 23 note. The sheet now formats each note's exact `verseRuns`, falling back to `verseStart`–`verseEnd`. Psalm notes use the singular Psalm name; gaps remain gaps. Multiple references are retained in the header without duplicate citations.
+- Each note displays its optional title, the shared journal quote card when `quote` is present, and its text. Tapping the note opens the same JournalEditor, so Done, backgrounding and swipe dismissal use the already-tested automatic-saving draft. The reader's theme is passed through to the sheet and editor. Old notes keep their whole text, with no attempt to split an old inline quote.
+- The reader's existing end-of-note grouping is now shared/testable and takes the final exact run (legacy end/start as fallback). Each entry contributes one mark only, after its last verse; existing row/attachment logic keeps it on that verse's final poetry line. No stored records or schema definitions are changed.
+- Added two unit tests: exact/range/gapped Psalm header text and final-verse/final-poetry-line grouping. Added one Simulator-only UI test that creates a Genesis 1:3, 5 note, checks there is one mark, taps the real attachment via a non-interactive DEBUG geometry marker, checks the full header and quote, edits it, then reopens the saved title/text and Edited label. The marker extends the existing `-exposeVerseTargets` mechanism, stays inside DEBUG, and handles no touches itself.
+- Targeted tests passed: both new unit cases and the new mark-to-editor UI flow. Xcode Debug build including tests passed on iPhone 17 (iOS 27.2) Simulator. The destination was explicitly switched away from Rome Iphone before any build or test. Final results are below.
+- No new REVIEW.md or Remove before release items; no commit. The temporary Stage 40 screenshot fixtures remain listed above.
+- **Final follow-up verification (16 Dec 2026):** destination was already iPhone 17 (iOS 27.2) Simulator, not Rome Iphone; no reset arguments were used on a device. Full suite **659 total, 658 passed / 1 failed**, no skips or missing results (656 + 2 unit + 1 UI, as expected). The sole failure is the known QuestionCitationTests.entireCorpus mismatch (8,994 parsed / 518 fallbacks versus 9,416 / 96). All 4 existing UI tests and the new mark-to-editor flow passed.
+- **Theme check:** new temporary DEBUG fixture `-journalEditorCase notes` (isolated store only) seeds Psalm 23:1–2 with a titled note with its quote and an old note with no quote, and shows the real `VerseNotesSheet`. In Cream, Clay and Night the header reads "NOTES · PSALM 23:1–2", the title, date, quote card and words are legible, and tapping each note opens the editor in the same theme (titled: quote card with Open; old: empty Title placeholder, whole text kept, no quote card). No clipping or contrast problems seen. Screenshots: `/tmp/stage40-notes/{cream,clay,night}-sheet.png`, `*-editor-titled.png`, `*-editor-old.png`. The fixture hook is in `MyApp.swift` and `Debug/JournalEditorFixtures.swift`; remove with the other Stage 40 fixtures.
+- Not done: VoiceOver, Reduce Motion and Match iPhone were not exercised; no physical device. No commit.
+- **Design update (16 Dec 2026, uncommitted):** (1) The reader notes sheet now has an "Edit" chip (pencil, theme chip fill and chip accent) beside each note's date, a separate button with VoiceOver label "Edit note"; the title/date row and the card body also open the editor. Older notes without a title show "date · reference" (e.g. "Dec 16, 2026 · Psalm 23:1–2"). Footer: "Tap a note to edit it. Changes save on their own." (2) The editor's ••• menu now lists "Continue on a new page" above "Delete page"; it saves the page first, then opens the existing continuation editor (`ContinuedJournalEditor`, now internal) and closes the editor once the new page is saved. It is disabled while the page has no title or words. `.menuOrder(.fixed)` keeps the order as designed, because the menu opens upward and the system otherwise reverses it. Checked in Cream and Night on the iPhone 17 Simulator (`/tmp/stage40-notes/*-sheet-v2.png`, `*-editor-menu.png`); Clay not re-checked. Full suite on iPhone 17 (iOS 27.2): 659 total, 658 passed / 1 failed (the known QuestionCitationTests.entireCorpus). No new automated tests for these two changes.
+- **Verification mistake:** before this update's first build, Xcode's active destination had gone back to "Rome Iphone", so that one build compiled for the device (build only: nothing was installed or run on it). It was switched back to iPhone 17 and rebuilt; every run and test after that used the Simulator.

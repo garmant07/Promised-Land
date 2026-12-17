@@ -129,10 +129,10 @@ struct SettingsView: View {
 
     private func resetProgress() {
         context.resetAllProgress()
-        UserDefaults.standard.removeObject(forKey: StorageKeys.celebrated)
-        UserDefaults.standard.removeObject(forKey: StorageKeys.journeyStopsSeen)
-        UserDefaults.standard.removeObject(forKey: StorageKeys.journeysCompleted)
-        UserDefaults.standard.removeObject(forKey: StorageKeys.throneRevealed)
+        AppPreferences.defaults.removeObject(forKey: StorageKeys.celebrated)
+        AppPreferences.defaults.removeObject(forKey: StorageKeys.journeyStopsSeen)
+        AppPreferences.defaults.removeObject(forKey: StorageKeys.journeysCompleted)
+        AppPreferences.defaults.removeObject(forKey: StorageKeys.throneRevealed)
         message = "Progress cleared. A fresh start."
     }
 }

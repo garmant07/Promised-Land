@@ -5,6 +5,12 @@ import XCTest
 /// so the test knows where to tap; the markers take no touches, so the tap lands on the real text.
 final class VerseTapSelectUITests: XCTestCase {
     override func setUpWithError() throws {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("UI tests run only on a Simulator to protect device data.")
+        #endif
+        #if !DEBUG
+        throw XCTSkip("UI tests require DEBUG isolated storage.")
+        #endif
         continueAfterFailure = false
     }
 
@@ -29,8 +35,10 @@ final class VerseTapSelectUITests: XCTestCase {
     @MainActor
     private func launchReader() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-skipOnboarding", "-resetProgress", "-resetTips", "-openChapter", "genesis:1", "-exposeVerseTargets"]
+        app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "genesis:1", "-exposeVerseTargets"]
         app.launch()
+        let start = app.buttons["Start reading"]
+        if start.waitForExistence(timeout: 5) { start.tap() }
         // The first-time tip sits over the first lines (as in the mockup); close it like a reader would.
         let close = app.buttons["Close tip"]
         if close.waitForExistence(timeout: 5) { close.tap() }
@@ -72,9 +80,11 @@ final class VerseTapSelectUITests: XCTestCase {
     @MainActor
     func testHoldingSecondPoetryLineCopiesWholeVerse() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-skipOnboarding", "-resetProgress", "-resetTips", "-openChapter", "psalms:6",
+        app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "psalms:6",
                                "-exposeVerseTargets", "-bible.translation", "ASV", "-reader.layout", "paragraphs"]
         app.launch()
+        let start = app.buttons["Start reading"]
+        if start.waitForExistence(timeout: 5) { start.tap() }
         let close = app.buttons["Close tip"]
         if close.waitForExistence(timeout: 5) { close.tap() }
         let continuation = app.descendants(matching: .any)
@@ -98,6 +108,112 @@ final class VerseTapSelectUITests: XCTestCase {
         scrollToVerse(verse, in: app)
         app.descendants(matching: .any)["verse-\(verse)"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             .press(forDuration: 1.2)
+    }
+
+    @MainActor
+    func testNoteMarkShowsExactGappedReferenceAndOpensJournalEditor() throws {
+        let app = launchReader()
+        tapVerse(3, in: app)
+        tapVerse(5, in: app)
+        app.buttons["action-bar-Note"].tap()
+        let note = app.textViews["Your note"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        note.tap()
+        note.typeText("Words from the reader")
+        app.buttons["Save note"].tap()
+        scrollToVerse(5, in: app)
+        let mark = app.descendants(matching: .any)["note-mark-5"]
+        XCTAssertTrue(mark.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'note-mark-'")).count, 1)
+        mark.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let header = app.staticTexts["verse-notes-reference"]
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        XCTAssertEqual(header.label, "NOTES · GENESIS 1:3, 5")
+        XCTAssertTrue(app.staticTexts["journal-quote-reference"].exists)
+        let page = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'verse-note-'")).firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: 5))
+        page.tap()
+        let title = app.textFields["journal-editor-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        title.tap()
+        title.typeText("Light in the dark")
+        let text = app.textViews["journal-editor-text"]
+        text.tap()
+        text.typeText(" More thoughts")
+        app.buttons["journal-editor-done"].tap()
+        XCTAssertTrue(app.staticTexts["Light in the dark"].waitForExistence(timeout: 5))
+        page.tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.value as? String, "Light in the dark")
+        XCTAssertTrue((text.value as? String ?? "").contains("More thoughts"))
+        XCTAssertTrue(app.staticTexts["journal-edited"].exists)
+    }
+
+    @MainActor
+    func testGappedVerseNoteCanBeTitledEditedAndReopenedFromJournal() throws {
+        let app = launchReader()
+        tapVerse(3, in: app)
+        tapVerse(5, in: app)
+        app.buttons["action-bar-Note"].tap()
+        let note = app.textViews["Your note"]
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        note.tap()
+        note.typeText("My first words")
+        app.buttons["Save note"].tap()
+        let back = app.buttons["Back to Library"]
+        if back.waitForExistence(timeout: 2) {
+            back.tap()
+        } else {
+            // Scrolling to verse 5 can hide the reader's bars; its edge swipe still goes back.
+            let window = app.windows.firstMatch
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.45))
+                .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.45)))
+        }
+        let journals = app.buttons["Your journals"]
+        XCTAssertTrue(journals.waitForExistence(timeout: 5))
+        journals.tap()
+        let notebook = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'My notes, 1 entry'")).firstMatch
+        XCTAssertTrue(notebook.waitForExistence(timeout: 5))
+        notebook.tap()
+        app.buttons["Edit"].tap()
+        let reference = app.staticTexts["journal-editor-quote-reference"]
+        XCTAssertTrue(reference.waitForExistence(timeout: 5))
+        XCTAssertEqual(reference.label, "GENESIS 1:3, 5 · ASV")
+        let title = app.textFields["journal-editor-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        title.tap()
+        title.typeText("Light in the dark")
+        let text = app.textViews["journal-editor-text"]
+        text.tap()
+        text.typeText(" More thoughts")
+        app.buttons["journal-editor-done"].tap()
+        XCTAssertTrue(app.staticTexts["Light in the dark"].waitForExistence(timeout: 5))
+        app.buttons["Edit"].tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.value as? String, "Light in the dark")
+        XCTAssertTrue((text.value as? String ?? "").contains("More thoughts"))
+        XCTAssertTrue(app.staticTexts["journal-edited"].exists)
+        text.tap()
+        text.typeText(" Saved in background")
+        // Background saves use the same draft and cannot create a duplicate page.
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        app.buttons["journal-editor-done"].tap()
+        XCTAssertTrue(app.staticTexts["Page 1 of 1"].waitForExistence(timeout: 5))
+        app.buttons["Edit"].tap()
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        XCTAssertTrue((text.value as? String ?? "").contains("Saved in background"))
+        text.tap()
+        text.typeText(" Saved on dismissal")
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08))
+            .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: title)
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed, "The swipe must actually dismiss the editor")
+        XCTAssertTrue(app.buttons["Edit"].waitForExistence(timeout: 5))
+        app.buttons["Edit"].tap()
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        XCTAssertTrue((text.value as? String ?? "").contains("Saved on dismissal"))
     }
 
     /// Scrolls until the verse's marker is in the upper part of the window (clear of the action bar), then taps it.

@@ -27,7 +27,7 @@ enum PreviewData {
 /// DEBUG-only helper so features can be checked in the simulator without tapping.
 ///
 /// Launch arguments (all optional):
-///   -resetProgress                       clear all stored progress first
+///   -resetProgress                       clear stored progress (Simulator only)
 ///   -skipOnboarding                      mark onboarding as seen
 ///   -seed ruth:1-4 genesis:1 john:15*3 quiz:ruth memo:ruth journal:ruth.1   (*3 = read three times)
 ///   -openReading <book:chapter>          open reading at a chapter on launch
@@ -39,24 +39,38 @@ enum DebugSeed {
     static func apply(to context: ModelContext) {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-resetProgress") {
+            #if targetEnvironment(simulator)
             context.resetAllProgress()
-            UserDefaults.standard.removeObject(forKey: StorageKeys.celebrated)
-            UserDefaults.standard.removeObject(forKey: StorageKeys.libraryRevealed)
-            UserDefaults.standard.removeObject(forKey: StorageKeys.journeyStopsSeen)
-            UserDefaults.standard.removeObject(forKey: StorageKeys.journeysCompleted)
-            UserDefaults.standard.removeObject(forKey: StorageKeys.throneRevealed)
+            AppPreferences.defaults.removeObject(forKey: StorageKeys.celebrated)
+            AppPreferences.defaults.removeObject(forKey: StorageKeys.libraryRevealed)
+            AppPreferences.defaults.removeObject(forKey: StorageKeys.journeyStopsSeen)
+            AppPreferences.defaults.removeObject(forKey: StorageKeys.journeysCompleted)
+            AppPreferences.defaults.removeObject(forKey: StorageKeys.throneRevealed)
             try? context.delete(model: JournalEntry.self)
             try? context.delete(model: VerseHighlight.self)
+            #else
+            NSLog("WARNING: -resetProgress ignored on a real device; saved data is protected.")
+            #endif
         }
         // "-resetProduce" empties the collection and gift history so the baskets fill up again from the seeded
         // reading days. ("-resetProgress" leaves them alone, like Settings → Reset all progress.)
         if args.contains("-resetProduce") {
+            #if targetEnvironment(simulator)
             try? context.delete(model: ProduceCollection.self)
             try? context.delete(model: ProduceGift.self)
             try? context.save()
+            #else
+            NSLog("WARNING: -resetProduce ignored on a real device; saved data is protected.")
+            #endif
         }
         if args.contains("-skipOnboarding") {
-            UserDefaults.standard.set(true, forKey: StorageKeys.hasOnboarded)
+            AppPreferences.defaults.set(true, forKey: StorageKeys.hasOnboarded)
+            if AppPreferences.isUITest {
+                // A fresh test store needs a completed avatar too; otherwise the legacy
+                // avatar-update cover hides the screen requested by the UI test.
+                AvatarProfile.ensure(in: context).apply(AvatarSexRules.defaults(for: .male))
+                try? context.save()
+            }
         }
         // "-seedHighlights" marks Genesis 1:1-4 in four colours and adds a note on verse 3 (for checking the reader).
         if args.contains("-seedHighlights") {

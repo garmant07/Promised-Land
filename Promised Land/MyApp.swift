@@ -8,9 +8,20 @@ import TipKit
     private let container: ModelContainer = {
         do {
             DailyReadRule.start()
-            let container = try AppSchema.container()
+            let container: ModelContainer
+            #if DEBUG
+            if AppPreferences.isUITest {
+                container = try ModelContainer(for: Schema(AppSchema.models), configurations:
+                    ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+            } else {
+                container = try AppSchema.container()
+            }
+            #else
+            container = try AppSchema.container()
+            #endif
             #if DEBUG
             DebugSeed.apply(to: container.mainContext)
+            try JournalEditorFixtures.prepare(in: container.mainContext)
             #endif
             // Synchronous: no scene or journal UI exists until every entry is filed.
             try JournalStore.backfill(in: container.mainContext)
@@ -22,16 +33,36 @@ import TipKit
     }()
 
     #if DEBUG
-    @AppStorage("debug.fpsOverlay") private var showsFPS = false
+    @AppStorage("debug.fpsOverlay", store: AppPreferences.defaults) private var showsFPS = false
     #endif
 
     init() {
         AppThemeChoice.initializeDefault()
         #if DEBUG
         // "-resetTips" shows every tip again (before TipKit starts).
-        if ProcessInfo.processInfo.arguments.contains("-resetTips") { try? Tips.resetDatastore() }
+        if ProcessInfo.processInfo.arguments.contains("-resetTips") {
+            #if targetEnvironment(simulator)
+            if !AppPreferences.isUITest { try? Tips.resetDatastore() }
+            #else
+            NSLog("WARNING: -resetTips ignored on a real device; saved data is protected.")
+            #endif
+        }
         #endif
+        #if DEBUG
+        if AppPreferences.isUITest {
+            let location = FileManager.default.temporaryDirectory.appendingPathComponent("UITestTips-\(UUID().uuidString)")
+            do {
+                try FileManager.default.createDirectory(at: location, withIntermediateDirectories: true)
+                try Tips.configure([.displayFrequency(.immediate), .datastoreLocation(.url(location))])
+            } catch {
+                fatalError("Cannot configure isolated UI test tips: \(error)")
+            }
+        } else {
+            try? Tips.configure([.displayFrequency(.immediate)])
+        }
+        #else
         try? Tips.configure([.displayFrequency(.immediate)])
+        #endif
         // Migrate before ContentView and any @AppStorage-backed setting can be read.
         ReadingStrictMode.migrate()
         let navigationAppearance = UINavigationBarAppearance()
@@ -49,7 +80,7 @@ import TipKit
             SpriteBaseExporter.export()
         }
         // "-perfLog" prints frame rate and the island's main-thread time once a second.
-        PerfProbe.setEnabled(UserDefaults.standard.bool(forKey: "debug.fpsOverlay"))
+        PerfProbe.setEnabled(AppPreferences.defaults.bool(forKey: "debug.fpsOverlay"))
         #endif
     }
 
@@ -61,6 +92,7 @@ import TipKit
                 #endif
         }
         .modelContainer(container)
+        .defaultAppStorage(AppPreferences.defaults)
     }
 }
 
@@ -74,7 +106,19 @@ private struct AppThemeRoot: View {
         ZStack {
             Color.clear
             if systemStyle != .unspecified {
+                #if DEBUG
+                if JournalEditorFixtures.requestedCase != nil {
+                    if JournalEditorFixtures.requestedCase == "notes" {
+                        JournalNotesFixtureScreen()
+                    } else {
+                        JournalEditorFixtureScreen()
+                    }
+                } else {
+                    ContentView()
+                }
+                #else
                 ContentView()
+                #endif
             }
         }
         .modifier(ReaderAppearanceScheme())
@@ -168,4 +212,30 @@ private struct SystemAppearanceReader: UIViewRepresentable {
             }
         }
     }
+}
+
+/// One preferences entry point for direct access and SwiftUI storage.
+/// UI automation never opens the app's persistent preferences domains.
+enum AppPreferences {
+    static var isUITest: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-uiTestStore")
+        #else
+        false
+        #endif
+    }
+
+    static let defaults: UserDefaults = {
+        #if DEBUG
+        if isUITest {
+            let name = "PromisedLand.UITests.\(UUID().uuidString)"
+            guard let defaults = UserDefaults(suiteName: name) else {
+                preconditionFailure("Cannot open isolated UI test preferences")
+            }
+            // A fresh suite for every launch; never fall back to the real store.
+            return defaults
+        }
+        #endif
+        return UserDefaults.standard
+    }()
 }

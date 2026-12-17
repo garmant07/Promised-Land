@@ -17,7 +17,7 @@ enum AppThemeChoice: String, CaseIterable, Identifiable {
     }
 
     /// A missing key distinguishes an existing Cream user from a new installation.
-    static func initializeDefault(in defaults: UserDefaults = .standard) {
+    static func initializeDefault(in defaults: UserDefaults = AppPreferences.defaults) {
         guard defaults.object(forKey: ReaderSettings.theme) == nil else { return }
         defaults.set(defaults.bool(forKey: StorageKeys.hasOnboarded) ? cream.rawValue : system.rawValue,
                      forKey: ReaderSettings.theme)

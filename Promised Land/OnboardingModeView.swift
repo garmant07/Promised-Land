@@ -3,7 +3,7 @@ import SwiftUI
 enum OnboardingModeChoice {
     static let defaultIsStrict = false
 
-    static func save(isStrict: Bool, defaults: UserDefaults = .standard) {
+    static func save(isStrict: Bool, defaults: UserDefaults = AppPreferences.defaults) {
         defaults.set(isStrict, forKey: ReadingStrictMode.key)
     }
 }

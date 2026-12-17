@@ -46,7 +46,7 @@ enum ReadingStrictMode {
     static let key = "reading.strictMode"
     static let migrationKey = "reading.strictMode.migrated"
 
-    static func migrate(defaults: UserDefaults = .standard) {
+    static func migrate(defaults: UserDefaults = AppPreferences.defaults) {
         guard !defaults.bool(forKey: migrationKey) else { return }
         if defaults.object(forKey: key) == nil {
             let oldValue = defaults.string(forKey: StorageKeys.readingStrictness)?.lowercased()
@@ -55,7 +55,7 @@ enum ReadingStrictMode {
         defaults.set(true, forKey: migrationKey)
     }
 
-    static func isStrict(defaults: UserDefaults = .standard) -> Bool {
+    static func isStrict(defaults: UserDefaults = AppPreferences.defaults) -> Bool {
         defaults.bool(forKey: key)
     }
 }

@@ -134,7 +134,7 @@ struct VerseSelectionTests {
 
     // MARK: Note
 
-    @Test("A note from one verse is saved as today")
+    @Test("A note from one verse stores its quote separately")
     func noteOneVerse() throws {
         let store = try container()
         let context = store.mainContext
@@ -143,7 +143,9 @@ struct VerseSelectionTests {
         let entry = try VerseNote.save(in: context, target: target, bookID: "genesis", chapter: 1,
                                        note: "Light first.", notebook: nil)
         #expect(entry.verseStart == 3 && entry.verseEnd == 3)
-        #expect(entry.text.hasPrefix("“\(verses[2].text)”\n— Genesis 1:3 ASV\n\nLight first."))
+        #expect(entry.text == "Light first.")
+        #expect(entry.quote == target.copyText)
+        #expect(entry.verseRuns == "3")
         #expect(entry.bookID == "genesis" && entry.chapter == 1)
     }
 
@@ -155,8 +157,10 @@ struct VerseSelectionTests {
         let target = try #require(selection([3, 5, 4, 8]).target(book: genesis, text: chapter()))
         let entry = try VerseNote.save(in: context, target: target, bookID: "genesis", chapter: 1,
                                        note: "Days one and two.", notebook: nil)
-        #expect(entry.text.contains("— Genesis 1:3–5, 8 ASV"))
-        #expect(entry.text.contains(verses[2].text) && entry.text.contains(verses[7].text))
+        #expect(entry.text == "Days one and two.")
+        #expect(entry.quote == target.copyText)
+        #expect(entry.quote == "\(verses[2].text) \(verses[3].text) \(verses[4].text) … \(verses[7].text) — Genesis 1:3–5, 8 ASV")
+        #expect(entry.verseRuns == "3-5,8")
         #expect(entry.verseStart == 3 && entry.verseEnd == 8)
         #expect(try context.fetchCount(FetchDescriptor<JournalEntry>()) == 1)
     }

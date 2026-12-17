@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import UIKit
 
 /// The small note icon shown right after a verse you wrote about (`HlPolish`, verse 3). It is part of
@@ -44,6 +45,39 @@ enum NoteMarkIcon {
 }
 
 extension VerseNote {
+    /// Exact stored runs take precedence over the legacy bounding range.
+    static func runs(for entry: JournalEntry) -> [ClosedRange<Int>] {
+        if let encoded = entry.verseRuns, !encoded.isEmpty {
+            let parts = encoded.split(separator: ",", omittingEmptySubsequences: false)
+            let runs: [ClosedRange<Int>] = parts.compactMap { part in
+                let bounds = part.trimmingCharacters(in: .whitespaces).split(separator: "-", omittingEmptySubsequences: false)
+                guard (1...2).contains(bounds.count), let start = Int(bounds[0]), start > 0,
+                      let end = Int(bounds.last ?? ""), end >= start else { return nil }
+                return start...end
+            }
+            if runs.count == parts.count { return runs }
+        }
+        guard let start = entry.verseStart, start > 0 else { return [] }
+        return [start...max(start, entry.verseEnd ?? start)]
+    }
+
+    static func reference(for entry: JournalEntry) -> String? {
+        guard let id = entry.bookID, let book = BibleCatalog.book(id: id), let chapter = entry.chapter else { return entry.reference }
+        let runs = runs(for: entry)
+        guard !runs.isEmpty else { return entry.reference }
+        return VerseQuote.reference(bookID: id, bookName: book.name, chapter: chapter, runs: runs)
+    }
+
+    /// One entry belongs to one mark, after the last selected verse, including selections with gaps.
+    static func grouped(_ entries: [JournalEntry], bookID: String, chapter: Int) -> [Int: [JournalEntry]] {
+        var result: [Int: [JournalEntry]] = [:]
+        for entry in entries where entry.bookID == bookID && entry.chapter == chapter {
+            guard let last = runs(for: entry).map(\.upperBound).max() else { continue }
+            result[last, default: []].append(entry)
+        }
+        return result
+    }
+
     /// The reader's own words: the page text without the quoted verse the Note sheet put on top.
     static func ownText(_ text: String) -> String {
         guard text.hasPrefix("“"), let split = text.range(of: "\n\n") else { return text }
@@ -59,75 +93,130 @@ struct VerseNotesRoute: Identifiable {
     let entries: [JournalEntry]
 }
 
-/// A note opened from its mark: one note shows directly; several show a short list (date and first
-/// line) to pick from.
+/// Notes opened from a reader mark use the same content and editor as the journal.
 struct VerseNotesSheet: View {
     let route: VerseNotesRoute
     let theme: ReaderTheme
     @Environment(\.dismiss) private var dismiss
-    @State private var opened: JournalEntry?
+    @State private var editing: JournalEntry?
 
-    private var entries: [JournalEntry] { route.entries.sorted { $0.created > $1.created } }
+    private var entries: [JournalEntry] {
+        route.entries.filter { $0.modelContext != nil && !$0.isDeleted }.sorted { $0.created > $1.created }
+    }
+
+    static func title(entries: [JournalEntry], fallback: String) -> String {
+        var references: [String] = []
+        for entry in entries {
+            if let reference = VerseNote.reference(for: entry), !references.contains(reference) { references.append(reference) }
+        }
+        return "NOTES · \(references.isEmpty ? fallback.uppercased() : references.joined(separator: " · ").uppercased())"
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Text("NOTES · \(route.reference.uppercased())")
-                        .font(ReaderFonts.ui(13, weight: .semibold)).tracking(1.6).foregroundStyle(theme.secondary)
-                    Spacer()
-                    Button(shown == nil || entries.count == 1 ? "Done" : "Back") {
-                        if opened != nil, entries.count > 1 { opened = nil } else { dismiss() }
-                    }
-                    .font(ReaderFonts.ui(15, weight: .semibold)).foregroundStyle(theme.secondary)
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(Self.title(entries: entries, fallback: route.reference))
+                        .font(.caption.weight(.semibold)).tracking(1.6)
+                        .foregroundStyle(theme.secondary)
+                        .accessibilityIdentifier("verse-notes-reference")
+                    Spacer(minLength: 8)
+                    Button("Done") { dismiss() }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("verse-notes-done")
                 }
-                if let entry = shown { page(entry) } else { list }
+                ForEach(entries) { entry in
+                    VerseNotePageContent(entry: entry) { editing = entry }
+                }
+                Text("Tap a note to edit it. Changes save on their own.")
+                    .font(.footnote)
+                    .foregroundStyle(theme.secondary)
+                    .padding(.top, 4)
             }
-            .padding(.horizontal, 22).padding(.top, 26).padding(.bottom, 24)
+            .padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 24)
         }
         .foregroundStyle(theme.text)
-        .background(theme.card.ignoresSafeArea())
-        .presentationBackground(theme.card)
+        .tint(theme.accent)
+        .background(theme.page.ignoresSafeArea())
+        .presentationBackground(theme.page)
         .preferredColorScheme(theme.colorScheme)
         .presentationDetents([.medium, .large])
+        .environment(\.appTheme, theme)
+        .sheet(item: $editing) { entry in
+            JournalEditor(entry: entry, bookID: entry.bookID)
+                .environment(\.appTheme, theme)
+        }
     }
+}
 
-    /// The page being read: the only note, or the one picked from the list.
-    private var shown: JournalEntry? { entries.count == 1 ? entries.first : opened }
+private struct VerseNotePageContent: View {
+    @Environment(\.appTheme) private var theme
+    let entry: JournalEntry
+    let edit: () -> Void
 
-    private var list: some View {
-        VStack(spacing: 10) {
-            ForEach(entries, id: \.id) { entry in
-                Button { opened = entry } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(entry.created.formatted(date: .abbreviated, time: .omitted))
-                            .font(ReaderFonts.ui(13, weight: .semibold)).foregroundStyle(theme.secondary)
-                        Text(firstLine(entry)).font(ReaderFonts.ui(16)).lineLimit(2).multilineTextAlignment(.leading)
+    private var date: String { entry.created.formatted(date: .abbreviated, time: .omitted) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // The title row is tappable too, so the whole card opens the editor; the Edit chip
+            // is its own button so VoiceOver can find it.
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    if let title = entry.title {
+                        Text(title).font(.title.bold())
+                        Text(date).font(.footnote).foregroundStyle(theme.secondary)
+                    } else {
+                        Text([date, VerseNote.reference(for: entry)].compactMap { $0 }.joined(separator: " · "))
+                            .font(.footnote.weight(.semibold)).foregroundStyle(theme.secondary)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16).padding(.vertical, 12)
-                    .overlay { RoundedRectangle(cornerRadius: 16).stroke(theme.line, lineWidth: 1) }
-                    .contentShape(Rectangle())
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: edit)
+                Button(action: edit) {
+                    Label("Edit", systemImage: "pencil")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(theme.chipAccent)
+                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(theme.chip, in: Capsule())
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Your note, \(entry.created.formatted(date: .abbreviated, time: .omitted)). \(firstLine(entry))")
+                .accessibilityLabel("Edit note")
             }
+            Button(action: edit) {
+                VStack(alignment: .leading, spacing: 16) {
+                    if entry.quote != nil {
+                        JournalQuoteBlock(entry: entry, showsOpenButton: false)
+                    }
+                    Text(entry.text)
+                        .font(entry.quote == nil ? .system(.body, design: .serif) : .body)
+                        .lineSpacing(5)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("verse-note-\(entry.id)")
+            .accessibilityHint("Opens this note for editing")
         }
-        .padding(.top, 16)
+        .foregroundStyle(theme.text)
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.bottom, 12)
     }
+}
 
-    private func page(_ entry: JournalEntry) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(entry.created.formatted(date: .abbreviated, time: .omitted))
-                .font(ReaderFonts.ui(14, weight: .semibold)).foregroundStyle(theme.secondary)
-            Text(entry.text).font(ReaderFonts.bible(17, choice: .serif)).lineSpacing(5)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.top, 16)
-    }
-
-    private func firstLine(_ entry: JournalEntry) -> String {
-        let own = VerseNote.ownText(entry.text)
-        return own.split(whereSeparator: \.isNewline).first.map(String.init) ?? own
-    }
+#Preview("Reader notes") {
+    let entry: JournalEntry = {
+        let entry = JournalEntry(bookID: "psalms", chapter: 23, text: "A thought to return to.")
+        entry.verseStart = 1
+        entry.verseEnd = 2
+        PreviewData.container.mainContext.insert(entry)
+        return entry
+    }()
+    VerseNotesSheet(route: VerseNotesRoute(verse: 2, reference: "Psalm 23:2", entries: [entry]), theme: .cream)
+        .modelContainer(PreviewData.container)
 }

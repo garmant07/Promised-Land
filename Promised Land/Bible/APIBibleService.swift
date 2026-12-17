@@ -34,7 +34,7 @@ final class APIBibleService: BibleService, BibleSearching {
 
     /// Nil arguments mean the app's own URLSession, cache folder, shared counter and sample fallback.
     init(key: String?, transport: HTTPTransport? = nil, cache: ChapterCache? = nil, usage: APIUsage? = nil,
-         fallback: (any BibleService)? = nil, defaults: UserDefaults = .standard) {
+         fallback: (any BibleService)? = nil, defaults: UserDefaults = AppPreferences.defaults) {
         let key = key?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.key = Self.configuredKey(key)
         self.transport = transport ?? URLSessionTransport()
@@ -316,7 +316,7 @@ final class APIUsage {
     @ObservationIgnored private let storageKey: String
     private(set) var counts: [String: Int]
 
-    init(defaults: UserDefaults = .standard, storageKey: String = "bible.apiCalls") {
+    init(defaults: UserDefaults = AppPreferences.defaults, storageKey: String = "bible.apiCalls") {
         self.defaults = defaults
         self.storageKey = storageKey
         counts = defaults.dictionary(forKey: storageKey) as? [String: Int] ?? [:]

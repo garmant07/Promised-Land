@@ -356,3 +356,143 @@ extension SchemaMigrationTests {
         #expect(saved.shelf?.id == shelf.id)
     }
 }
+
+
+extension SchemaMigrationTests {
+    @Test("Frozen V6 shelves, journals, pages, photos and highlights survive V7 and reopening")
+    func v6JournalFieldsSurviveV7() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("journal-v6.store")
+        let created = Date(timeIntervalSince1970: 1_700_000_000)
+        let updated = created.addingTimeInterval(400)
+        let shelfID = UUID()
+        let notebookID = UUID()
+        let ids = (0..<4).map { _ in UUID() }
+        let texts = ["  Free page\nkept exactly  ", "“Light”\n— Genesis 1:3 ASV\n\nMy words", "Continued", "Photo page"]
+        let bytes = Data([1, 2, 3, 4])
+        let photoID = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV6.self)
+            let container = try ModelContainer(for: schema, configurations:
+                ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none))
+            let context = container.mainContext
+            let shelf = SchemaV5.JournalShelf(label: "Personal", created: created)
+            shelf.id = shelfID
+            let notebook = SchemaV5.JournalNotebook(name: "Genesis", shelf: shelf, created: created, colorIndex: 3)
+            notebook.id = notebookID
+            context.insert(shelf)
+            context.insert(notebook)
+            for index in 0..<4 {
+                let entry = SchemaV5.JournalEntry(bookID: index == 0 ? nil : "genesis",
+                    chapter: index == 0 ? nil : 1, prompt: index == 3 ? "Reflect" : nil,
+                    text: texts[index], date: created)
+                entry.id = ids[index]
+                entry.updated = updated
+                entry.notebook = notebook
+                entry.verseStart = index == 1 ? 3 : nil
+                entry.verseEnd = index == 1 ? 5 : nil
+                entry.pageOrder = Double(index)
+                entry.isContinuation = index == 2
+                context.insert(entry)
+            }
+            let photo = ReadingPhoto(bookID: "genesis", chapter: 1, imageData: bytes, journalEntryID: ids[3], date: created)
+            photo.uid = photoID
+            context.insert(photo)
+            context.insert(ChapterRead(bookID: "genesis", chapterNumber: 1, date: created))
+            try HighlightStore.toggle(in: context, bookID: "genesis", chapter: 1, verse: 3,
+                colorHex: HighlightPalette.presets[0].base, translation: "ASV", everyTranslation: true)
+            try context.save()
+        }
+        for _ in 0..<2 {
+            let container = try AppSchema.container(url: url)
+            let context = container.mainContext
+            let shelf = try #require(context.fetch(FetchDescriptor<JournalShelf>()).first)
+            #expect(try context.fetchCount(FetchDescriptor<JournalShelf>()) == 1)
+            #expect(shelf.id == shelfID && shelf.label == "Personal" && shelf.created == created)
+            let notebook = try #require(context.fetch(FetchDescriptor<JournalNotebook>()).first)
+            #expect(try context.fetchCount(FetchDescriptor<JournalNotebook>()) == 1)
+            #expect(notebook.id == notebookID && notebook.name == "Genesis" && notebook.created == created)
+            #expect(notebook.colorIndex == 3 && notebook.shelf?.id == shelfID)
+            #expect(shelf.notebooks.map(\.id) == [notebookID])
+            #expect(Set(notebook.entries.map(\.id)) == Set(ids))
+            let entries = try context.fetch(FetchDescriptor<JournalEntry>())
+            #expect(entries.count == 4)
+            for index in 0..<4 {
+                let entry = try #require(entries.first { $0.id == ids[index] })
+                #expect(entry.created == created && entry.updated == updated)
+                #expect(entry.bookID == (index == 0 ? nil : "genesis"))
+                #expect(entry.chapter == (index == 0 ? nil : 1))
+                #expect(entry.prompt == (index == 3 ? "Reflect" : nil))
+                #expect(entry.text == texts[index] && entry.notebook?.id == notebookID)
+                #expect(entry.verseStart == (index == 1 ? 3 : nil))
+                #expect(entry.verseEnd == (index == 1 ? 5 : nil))
+                #expect(entry.pageOrder == Double(index) && entry.isContinuation == (index == 2))
+                #expect(entry.title == nil && entry.edited == nil && entry.verseRuns == nil)
+                #expect(entry.quote == nil && !entry.pinned)
+            }
+            let photos = try context.fetch(FetchDescriptor<ReadingPhoto>())
+            #expect(photos.count == 1)
+            let photo = try #require(photos.first)
+            #expect(photo.uid == photoID && photo.journalEntryID == ids[3])
+            #expect(photo.bookID == "genesis" && photo.chapter == 1 && photo.date == created && photo.imageData == bytes)
+            #expect(try context.fetchCount(FetchDescriptor<VerseHighlight>()) == 1)
+            #expect(try context.fetchCount(FetchDescriptor<ChapterRead>()) == 1)
+            try context.save()
+        }
+    }
+
+    @Test("Journal edits trim, ignore unchanged content, and preserve timestamps on failure")
+    func journalUpdateSemantics() throws {
+        // Note 114: a live model can read `updated` as the epoch after saving.
+        // Assert the saved timestamp through a fresh context on the on-disk store.
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let container = try AppSchema.container(url: directory.appendingPathComponent("editing.store"))
+        let context = container.mainContext
+        let notebook = try JournalStore.defaultNotebook(in: context, bookID: nil)
+        let entry = try JournalStore.save(in: context, notebook: notebook, text: "Original")
+        let originalUpdated = entry.updated
+        try JournalStore.update(entry, title: "  ", text: " Original ")
+        #expect(entry.edited == nil && entry.updated == originalUpdated && entry.title == nil)
+        try JournalStore.update(entry, title: " Title ", text: "Original")
+        #expect(entry.title == "Title" && entry.text == "Original")
+        #expect(entry.edited != nil)
+        let persisted = try #require(ModelContext(container).fetch(FetchDescriptor<JournalEntry>()).first)
+        #expect(persisted.updated == entry.edited)
+        let previousUpdated = entry.updated
+        let edited = entry.edited
+        try JournalStore.update(entry, title: "Title", text: "Original")
+        #expect(entry.edited == edited)
+        enum Failure: Error { case save }
+        #expect(throws: Failure.self) {
+            try JournalStore.update(entry, title: "Lost", text: "Lost", persist: { throw Failure.save })
+        }
+        #expect(entry.title == "Title" && entry.text == "Original")
+        #expect(entry.edited == edited)
+        #expect(entry.updated == previousUpdated)
+        try JournalStore.update(entry, title: " \n ", text: "Original")
+        #expect(entry.title == nil)
+        let lastEdited = entry.edited
+        try JournalStore.setPinned(entry, true)
+        #expect(entry.pinned && entry.edited == lastEdited)
+        #expect(try context.fetchCount(FetchDescriptor<ChapterRead>()) == 0)
+    }
+
+    @Test("New pages permit title only and normalize a whitespace title to nil")
+    func journalSaveTitle() throws {
+        let container = try ModelContainer(for: Schema(AppSchema.models), configurations:
+            ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let notebook = try JournalStore.defaultNotebook(in: context, bookID: nil)
+        let titled = try JournalStore.save(in: context, notebook: notebook, text: " ", title: " Title ")
+        #expect(titled.title == "Title" && titled.text.isEmpty && titled.edited == nil)
+        let untitled = try JournalStore.save(in: context, notebook: notebook, text: "Words", title: " ")
+        #expect(untitled.title == nil)
+        #expect(throws: JournalStore.SaveError.emptyText) {
+            try JournalStore.save(in: context, notebook: notebook, text: " ", title: " ")
+        }
+    }
+}

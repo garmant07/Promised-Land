@@ -1177,7 +1177,7 @@ struct ReadingSuggestion {
 
     /// First verse of the chapter if it's on the device, otherwise where it fits in the world.
     func preview(using bible: any BibleService) -> String {
-        let selected = BibleTranslation(rawValue: UserDefaults.standard.string(forKey: StorageKeys.bibleTranslation) ?? "ASV") ?? .asv
+        let selected = BibleTranslation(rawValue: AppPreferences.defaults.string(forKey: StorageKeys.bibleTranslation) ?? "ASV") ?? .asv
         if let text = bible.cachedChapter(bookID: book.id, chapter: chapter, translation: selected),
            let verse = text.verses.first {
             return "\(verse.text) (\(text.translation))"
