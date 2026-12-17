@@ -4,17 +4,22 @@ import SwiftData
 /// Filing a note about a verse. Only Save writes anything; Cancel leaves the journal untouched.
 @MainActor
 enum VerseNote {
+    static func canSave(title: String, note: String) -> Bool {
+        !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+            note.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2
+    }
+
     /// Saves an ordinary journal page about the verse. `notebook` nil uses the book's notebook, or
     /// the most recent one (the same order every note-save picker uses).
     @discardableResult
     static func save(in context: ModelContext, target: VerseActionTarget, bookID: String, chapter: Int,
-                     note: String, notebook: JournalNotebook?) throws -> JournalEntry {
+                     note: String, notebook: JournalNotebook?, title: String? = nil) throws -> JournalEntry {
         let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { throw JournalStore.SaveError.emptyText }
+        guard canSave(title: title ?? "", note: note) else { throw JournalStore.SaveError.emptyText }
         let destination = try notebook ?? JournalStore.preferredNotebook(in: context, bookID: bookID)
         return try JournalStore.save(in: context, notebook: destination, text: trimmed,
                                      bookID: bookID, chapter: chapter, verseStart: target.verse, verseEnd: target.lastVerse ?? target.verse,
-                                     quote: target.copyText, verseRuns: target.verseRuns ?? "\(target.verse)")
+                                     title: title, quote: target.copyText, verseRuns: target.verseRuns ?? "\(target.verse)")
     }
 }
 
@@ -37,6 +42,7 @@ struct VerseNoteSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWideWindow) private var isWide
+    @State private var title = ""
     @State private var note = ""
     @State private var selectedNotebook: JournalNotebook?
     @State private var picker: JournalPickerRoute?
@@ -44,7 +50,7 @@ struct VerseNoteSheet: View {
     @State private var failed = false
     @FocusState private var focused: Bool
 
-    private var canSave: Bool { note.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2 }
+    private var canSave: Bool { VerseNote.canSave(title: title, note: note) }
 
     var body: some View {
         ScrollView {
@@ -60,6 +66,13 @@ struct VerseNoteSheet: View {
                     .font(ReaderFonts.bible(isWide ? 19 : 17, choice: .serif)).lineSpacing(5).padding(.top, 12)
                 Text("— \(target.reference) \(target.translation)")
                     .font(ReaderFonts.ui(14, weight: .semibold)).foregroundStyle(theme.secondary).padding(.top, 4)
+                TextField("Title (optional)", text: $title)
+                    .font(ReaderFonts.ui(isWide ? 19 : 18, weight: .heavy))
+                    .padding(.horizontal, 14).padding(.vertical, 14)
+                    .background(theme.page, in: RoundedRectangle(cornerRadius: 16))
+                    .overlay { RoundedRectangle(cornerRadius: 16).stroke(theme.line, lineWidth: 1) }
+                    .padding(.top, 16)
+                    .accessibilityIdentifier("reader-note-title")
                 TextEditor(text: $note)
                     .font(ReaderFonts.bible(isWide ? 19 : 17, choice: .serif))
                     .scrollContentBackground(.hidden).frame(minHeight: isWide ? 196 : 132)
@@ -67,7 +80,7 @@ struct VerseNoteSheet: View {
                     .background(theme.page, in: RoundedRectangle(cornerRadius: 18))
                     .overlay { RoundedRectangle(cornerRadius: 18).stroke(theme.text, lineWidth: 2) }
                     .focused($focused)
-                    .padding(.top, 16)
+                    .padding(.top, 10)
                     .accessibilityLabel("Your note")
                 Text(failed ? "Couldn’t save your note. Try again." : "Saved privately in your journal.")
                     .font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary).padding(.top, 10)
@@ -120,7 +133,7 @@ struct VerseNoteSheet: View {
     private func save() {
         guard canSave else { return }
         do {
-            try VerseNote.save(in: context, target: target, bookID: book.id, chapter: chapter, note: note, notebook: selectedNotebook)
+            try VerseNote.save(in: context, target: target, bookID: book.id, chapter: chapter, note: note, notebook: selectedNotebook, title: title)
             Haptics.play(.confirm)
             onSaved()
             dismiss()

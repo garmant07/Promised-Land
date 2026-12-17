@@ -5,8 +5,10 @@ import UIKit
 /// Journal navigation keeps the same editor and the same saved notebooks.
 struct JournalHomeView: View {
     var body: some View {
-        NavigationStack {
-            JournalHomeContent(scope: .all, isRoot: true)
+        JournalLockGate {
+            NavigationStack {
+                JournalHomeContent(scope: .all, isRoot: true)
+            }
         }
         .presentationDetents([.large])
     }
@@ -32,6 +34,7 @@ struct JournalHomeContent: View {
     @State private var selecting = false
     @State private var selected: Set<UUID> = []
     @State private var errorMessage: String?
+    @State private var searching = false
     @State private var refreshID = UUID()
 
     private var displayTitle: String {
@@ -45,25 +48,15 @@ struct JournalHomeContent: View {
     private var showsShelves: Bool { scope == .all && viewAs == "shelves" && !selecting }
 
     var body: some View {
-        VStack(spacing: 0) {
-            JournalHomeHeading(title: displayTitle, showsFilters: !showsShelves,
-                               filter: $filter, books: summary.books) {
-                menu
-            }
-            if let errorMessage {
-                Text(errorMessage).font(.footnote).foregroundStyle(theme.accent).padding(12)
-            }
-            if showsShelves {
-                LibraryShelfView(summary: summary) { management = $0 }
+        Group {
+            if searching {
+                JournalSearchScreen(scope: scope, scopeTitle: displayTitle) {
+                    searching = false
+                    refresh()
+                }
             } else {
-                JournalHomeList(sections: sections, selecting: selecting, selected: $selected,
-                                sort: sort, empty: summary.total == 0,
-                                open: { editor = JournalHomeEditorRoute(entry: $0, notebookID: nil) },
-                                pin: pin, move: { move = JournalMoveRoute(entries: [$0]) },
-                                delete: { pendingDelete = [$0] })
+                mainContent
             }
-            JournalHomeBottom(count: showsShelves ? summary.total : entryCount, selecting: selecting, selectionCount: selected.count,
-                              add: newEntry, move: moveSelected, delete: deleteSelected)
         }
         .background(theme.page.ignoresSafeArea())
         .toolbar {
@@ -77,7 +70,7 @@ struct JournalHomeContent: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(isRoot && !selecting ? .hidden : .visible, for: .navigationBar)
+        .toolbar((isRoot && !selecting) || searching ? .hidden : .visible, for: .navigationBar)
         .themedScreen()
         .tint(theme.accent)
         .sheet(item: $editor, onDismiss: refresh) { route in
@@ -108,6 +101,29 @@ struct JournalHomeContent: View {
         .onChange(of: sortBy) { _, _ in refresh() }
         .onChange(of: groupByDate) { _, _ in refresh() }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh() } }
+    }
+
+    private var mainContent: some View {
+        VStack(spacing: 0) {
+            JournalHomeHeading(title: displayTitle, showsFilters: !showsShelves,
+                               filter: $filter, books: summary.books, search: { searching = true }) {
+                menu
+            }
+            if let errorMessage {
+                Text(errorMessage).font(.footnote).foregroundStyle(theme.accent).padding(12)
+            }
+            if showsShelves {
+                LibraryShelfView(summary: summary) { management = $0 }
+            } else {
+                JournalHomeList(sections: sections, selecting: selecting, selected: $selected,
+                                sort: sort, empty: summary.total == 0,
+                                open: { editor = JournalHomeEditorRoute(entry: $0, notebookID: nil) },
+                                pin: pin, move: { move = JournalMoveRoute(entries: [$0]) },
+                                delete: { pendingDelete = [$0] })
+            }
+            JournalHomeBottom(count: showsShelves ? summary.total : entryCount, selecting: selecting, selectionCount: selected.count,
+                              add: newEntry, move: moveSelected, delete: deleteSelected)
+        }
     }
 
     private var menu: some View {
@@ -203,6 +219,7 @@ private struct JournalHomeHeading<Options: View>: View {
     let showsFilters: Bool
     @Binding var filter: JournalFilter
     let books: [JournalBookCount]
+    let search: () -> Void
     @ViewBuilder let options: () -> Options
 
     var body: some View {
@@ -218,14 +235,19 @@ private struct JournalHomeHeading<Options: View>: View {
                 options()
             }
             Text(title).font(ReaderFonts.ui(34, weight: .heavy))
-            // Search becomes interactive at Checkpoint B.
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                Text("Search titles, notes, verses")
+            // Tapping the field opens the search screen, which takes the keyboard straight away.
+            Button(action: search) {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                    Text("Search titles, notes, verses")
+                }
+                .font(ReaderFonts.ui(15)).foregroundStyle(theme.secondary)
+                .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+                .padding(.horizontal, 12).background(theme.chip, in: RoundedRectangle(cornerRadius: 12))
             }
-            .font(ReaderFonts.ui(15)).foregroundStyle(theme.secondary)
-            .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
-            .padding(.horizontal, 12).background(theme.chip, in: RoundedRectangle(cornerRadius: 12))
+            .buttonStyle(.plain)
+            .accessibilityLabel("Search titles, notes, verses")
+            .accessibilityIdentifier("journal-search-open")
             if showsFilters {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
@@ -376,16 +398,32 @@ private final class JournalSwipeTouchObserver: UIGestureRecognizer {
     }
 }
 
-/// Shared with search in Checkpoint B.
+/// Shared by the home list and search results. Search passes the typed words to highlight.
 struct JournalEntryListRow: View {
     @Environment(\.appTheme) private var theme
     let entry: JournalEntry
     let sort: JournalSort
+    var terms: [String] = []
+    var matchedField: JournalSearchField? = nil
+
+    private func marked(_ text: String) -> Text {
+        guard !terms.isEmpty else { return Text(text) }
+        return Text(JournalSearch.highlighted(text, terms: terms, tint: theme.accent.opacity(0.18), underline: theme.accent))
+    }
+
+    /// The row's preview line: a piece of the note or quote around the match when that's where it matched.
+    private var previewText: String {
+        switch matchedField {
+        case .note: JournalSearch.snippet(entry.text, terms: terms)
+        case .quote: JournalSearch.snippet(entry.quote ?? "", terms: terms)
+        default: JournalStore.entryPreview(entry)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
-                Text(JournalStore.entryTitle(entry)).font(ReaderFonts.ui(16, weight: .heavy)).lineLimit(1)
+                marked(JournalStore.entryTitle(entry)).font(ReaderFonts.ui(16, weight: .heavy)).lineLimit(1)
                 Spacer(minLength: 0)
                 if entry.pinned {
                     Image(systemName: "pin.fill").font(.caption).foregroundStyle(theme.accent)
@@ -394,7 +432,7 @@ struct JournalEntryListRow: View {
             }
             HStack(spacing: 8) {
                 Text(JournalStore.rowDate(entry, sort: sort)).fontWeight(.semibold).foregroundStyle(theme.text)
-                Text(JournalStore.entryPreview(entry)).foregroundStyle(theme.secondary)
+                marked(previewText).foregroundStyle(theme.secondary)
             }
             .font(ReaderFonts.ui(14)).lineLimit(1)
             HStack(spacing: 10) {
@@ -404,7 +442,7 @@ struct JournalEntryListRow: View {
                 }
                 .foregroundStyle(theme.secondary)
                 if let reference = JournalStore.entryReference(entry) {
-                    Text(reference).fontWeight(.heavy).foregroundStyle(theme.accent)
+                    marked(reference).fontWeight(.heavy).foregroundStyle(theme.accent)
                 }
             }
             .font(ReaderFonts.ui(12, weight: .semibold)).lineLimit(1)

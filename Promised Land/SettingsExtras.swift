@@ -48,6 +48,85 @@ struct ReadingStrictnessSection: View {
     }
 }
 
+/// Settings › Journal (`JournalPrivacy` mockup): one PRIVACY section with two switches.
+struct JournalPrivacyView: View {
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(JournalSpotlight.showInSearchKey) private var showInSearch = true
+    @State private var lock = JournalLockState.shared
+    @State private var message: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("PRIVACY").font(ReaderFonts.ui(13, weight: .heavy)).tracking(1.4)
+                    .foregroundStyle(theme.secondary).padding(.leading, 8)
+                VStack(spacing: 0) {
+                    row("Lock journal with Face ID", "Asks for Face ID or your passcode each time you open your journal",
+                        isOn: Binding(get: { lock.isEnabled }, set: { wanted in
+                            // Turning it on or off asks for Face ID first; the switch only moves if that works.
+                            message = nil
+                            Task {
+                                let changed = await lock.setEnabled(wanted)
+                                if !changed && wanted != lock.isEnabled {
+                                    message = "Couldn't confirm it was you, so the lock was left as it was."
+                                }
+                            }
+                        }), id: "journal-lock-switch")
+                        .disabled(!lock.isAvailable && !lock.isEnabled)
+                    Divider().overlay(theme.line)
+                    row("Show in iPhone search", "Find entries by their title or by words inside them when you search from the Home Screen. Hidden while your journal is locked.",
+                        isOn: $showInSearch, id: "journal-search-switch")
+                }
+                .background(theme.card, in: RoundedRectangle(cornerRadius: 22))
+                if !lock.isAvailable && !lock.isEnabled {
+                    Text("Set a passcode in iOS Settings to use Face ID for your journal.")
+                        .font(.footnote).foregroundStyle(theme.secondary).padding(.horizontal, 8)
+                }
+                if let message {
+                    Text(message).font(.footnote).foregroundStyle(theme.accent).padding(.horizontal, 8)
+                }
+                Text("Notes you write from verses go to the journal shown when you save them, and always show under their book. Your journal stays on this iPhone.")
+                    .font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary).padding(.horizontal, 8).padding(.top, 4)
+            }
+            .padding(.horizontal, 20).padding(.top, 12)
+        }
+        .foregroundStyle(theme.text)
+        .safeAreaInset(edge: .top, spacing: 0) { header }
+        .themedScreen()
+        .navigationBarBackButtonHidden()
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    /// `JournalPrivacy` mockup: a filled round back button with the title beside it, left-aligned.
+    private var header: some View {
+        HStack(spacing: 12) {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left").font(.body.bold())
+                    .frame(width: 44, height: 44).background(theme.chip, in: Circle())
+            }
+            .accessibilityLabel("Back")
+            Text("Journal").font(ReaderFonts.ui(22, weight: .heavy)).accessibilityAddTraits(.isHeader)
+            Spacer()
+        }
+        .foregroundStyle(theme.text)
+        .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 8)
+        .background(theme.page)
+    }
+
+    private func row(_ title: String, _ detail: String, isOn: Binding<Bool>, id: String) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(ReaderFonts.ui(17, weight: .bold))
+                Text(detail).font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary)
+            }
+        }
+        .tint(Color(hex: "6B9A4B"))
+        .padding(16)
+        .accessibilityIdentifier(id)
+    }
+}
+
 #if DEBUG
 /// DEBUG-only tools for testing the island and journeys.
 struct DebugToolsSection: View {

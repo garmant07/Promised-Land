@@ -41,11 +41,12 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 • Editor: optional title, 'Edited' time at the top, the quoted verses at the top of a note made from verses. Verses that skip show '…' between them. 'Open' goes to the reader. The bottom bar moves the entry to another journal, pins, shares. Standard text box, so dictation and Writing Tools work.
 • Editor ••• menu (`JournalEditorMenu`): Continue on a new page; Delete page (asks first). Apple's menu: light on Cream, dark on Clay and Night.
 • Older notes (`JournalOldNote`), written before titles and quote cards: the quoted verse stays inside the text and all of it is editable. No quote card, and never split automatically. Pages tied to a book show a chapter chip under the date.
+• Reader › Note from selected verses (`ReaderNoteNew`): an optional Title field above the note. Save works with a title, words, or both.
 • Reader › tap a note mark (`JournalNotesSheet`): a sheet headed with the note's exact verses (NOTES · GENESIS 1:3, 5). One card per note: title, date, quote card, then a preview of the words. Older notes show their date and reference, then their text. Each card has an Edit button, so it's clear the note can be changed; tapping the card or Edit opens the editor, and changes save on their own.
 • Search: one field for titles, notes and verse references ("John 3"), matches highlighted, All journals or the current one, offline.
 • View and sort menu (•••): View as List or Shelves; Sort by Date edited, Date created, Title; Group by date; Select entries; New journal. Apple's menu: light on Cream, dark on Clay and Night.
 • Swipe left: Pin, Move, Delete. Delete always asks first.
-• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked). There is no setting for where verse notes go. The note sheet picks the journal as it does today (a journal named after the book, else the most recently used journal, else My notes), the user can change it there, and every note always shows under its book.
+• Settings › Reflection & journal (`JournalPrivacy`): the two switches sit on the main Settings page, with no separate privacy screen: Lock journal with Face ID (off by default) and Show in iPhone search (on; hidden while locked). iPhone search finds entries by their title or by words inside them. There is no setting for where verse notes go. The note sheet picks the journal as it does today (a journal named after the book, else the most recently used journal, else My notes), the user can change it there, and every note always shows under its book.
 • Nothing here changes reading history, quiz progress or the island.
 
 ## 5. Continue reading (Stage 42, `screens/11-continue-reading/`)
@@ -75,3 +76,26 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
   Mary, Solomon, Daniel, John). Hair black `#2E2420`, except David (auburn) and Abraham and Moses (white).
   Eyes one shade darker than before.
 - The `char_*` pictures are already updated. Stage 37 adds the matching avatar options and presets.
+
+## 8. Profile & Settings (`screens/13-profile-settings/`)
+
+Simple enough for a high school student to find anything fast.
+
+• Every row says what it is in plain words, with a one-line explanation under it when the label alone isn't enough. A small icon sits on the left. Values (Match iPhone, ASV, 16–18) sit on the right before the chevron; switches replace the chevron.
+• **Profile** (`ProfileTop`, `ProfileBottom`):
+  - A labelled **Settings** button (gear plus the word "Settings") top left, Done top right.
+  - Your character card (Edit avatar, Share).
+  - Four tiles: day streak, chapters this year, % of the Bible, places on your island.
+  - Scrolled: Your journeys (tap a person to open their journey; finished ones in full colour), Crowns (See your crowns, Throne room), then Reading history, Your basket, Edit island.
+  - Rereads and most-read books move into Reading history. Journeys completed shows in the Your journeys card.
+• **Settings** (`SettingsTop`, `SettingsBottom`), groups in order:
+  1. Look and feel: Appearance (opens the theme screen), Haptics.
+  2. Reading: Bible translation (opens the translation list), Always answer chapter questions (today's Strict mode).
+  3. Journal: Lock journal with Face ID, Show in iPhone search, footer.
+  4. You: Edit your character, Age group, Reading unlocks apps (coming later).
+  5. Help: Show the welcome again, About Promised Land (translations, privacy, credits on their own page).
+  6. Start over: Reset reading progress, in red; asks first; the journal is kept.
+• These Settings screens replace the earlier card layout in `JournalPrivacy` (that mockup still shows the journal section's wording).
+• Under-13 rules unchanged: on a Kids profile, turning off "Always answer chapter questions" needs the grown-up check.
+• Developer tools stay at the very bottom, in debug builds only.
+• Character pictures in these mockups are placeholders for the player's own avatar and each journey character's art.

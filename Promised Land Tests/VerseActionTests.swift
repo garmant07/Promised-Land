@@ -160,6 +160,38 @@ struct VerseActionTests {
         #expect(try context.fetch(FetchDescriptor<JournalEntry>()).count == 1)
     }
 
+    @Test("Reader notes save a title alone or with words and preserve their verse quote")
+    func noteTitleSaved() throws {
+        let container = try memoryContainer()
+        let context = container.mainContext
+        for text in ["", "x", "My words"] {
+            let entry = try VerseNote.save(in: context, target: target(), bookID: "john", chapter: 3,
+                                           note: text, notebook: nil, title: "  Light  ")
+            let id = entry.id
+            let saved = try #require(context.fetch(FetchDescriptor<JournalEntry>(predicate: #Predicate { $0.id == id })).first)
+            #expect(saved.title == "Light" && saved.text == text)
+            #expect(saved.quote == target().copyText)
+            #expect(saved.bookID == "john" && saved.chapter == 3 && saved.verseRuns == "16")
+        }
+    }
+
+    @Test("Reader Save requires a nonblank title or at least two trimmed text characters")
+    func noteSaveEligibility() throws {
+        #expect(!VerseNote.canSave(title: " ", note: " "))
+        #expect(!VerseNote.canSave(title: "", note: " x "))
+        #expect(VerseNote.canSave(title: "", note: " ab "))
+        #expect(VerseNote.canSave(title: " T ", note: ""))
+        #expect(VerseNote.canSave(title: "T", note: "words"))
+        let container = try memoryContainer()
+        let context = container.mainContext
+        #expect(throws: JournalStore.SaveError.emptyText) {
+            try VerseNote.save(in: context, target: target(), bookID: "john", chapter: 3,
+                               note: "x", notebook: nil, title: " ")
+        }
+        #expect(try context.fetchCount(FetchDescriptor<JournalEntry>()) == 0)
+        #expect(try context.fetchCount(FetchDescriptor<JournalNotebook>()) == 0)
+    }
+
     @Test("The verse card renders in all three looks")
     func shareCardRenders() {
         for style in VerseCardStyle.allCases {

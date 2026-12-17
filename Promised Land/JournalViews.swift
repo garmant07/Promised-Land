@@ -612,7 +612,10 @@ struct JournalBookView: View {
                                       oldestPageDate: entries.map(\.created).min())
     }
 
-    var body: some View {
+    /// Paged reading shows entry text, so it is behind the journal lock too.
+    var body: some View { JournalLockGate { bookContent } }
+
+    private var bookContent: some View {
         VStack(spacing: 0) {
             JournalBookHeader(title: volume.title, startDate: startDate, pageCount: entries.count)
             Divider().overlay(theme.line)

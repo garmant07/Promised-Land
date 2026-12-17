@@ -77,6 +77,15 @@ struct SettingsView: View {
                               systemImage: "lock.fill")
                             .font(.subheadline)
                             .foregroundStyle(theme.secondary)
+                        NavigationLink { JournalPrivacyView() } label: {
+                            HStack {
+                                Text("Journal privacy").foregroundStyle(theme.text)
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.footnote.bold()).foregroundStyle(theme.secondary)
+                            }
+                            .frame(minHeight: 44)
+                        }
+                        .accessibilityIdentifier("settings-journal-privacy")
                     }
 
                     #if DEBUG
