@@ -123,6 +123,8 @@ private struct AppThemeRoot: View {
         }
         .modifier(ReaderAppearanceScheme())
         .environment(\.appTheme, theme)
+        // Re-locks the journal in the background, keeps Spotlight current and opens entries from it.
+        .journalSpotlight()
         .background {
             SystemAppearanceReader(followsSystem: themeRaw == AppThemeChoice.system.rawValue) { systemStyle = $0 }
                 .frame(width: 0, height: 0)

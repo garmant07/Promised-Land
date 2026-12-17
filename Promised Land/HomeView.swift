@@ -41,10 +41,10 @@ enum ActiveSheet: Identifiable, Equatable {
         }
     }
 
-    /// Reading and celebrations open full height; everything else starts at half.
+    /// Reading, journals and celebrations open full height; other sheets start at half.
     var detents: Set<PresentationDetent> {
         switch self {
-        case .chapter, .character, .journey: [.large]
+        case .library, .chapter, .character, .journey: [.large]
         default: [.medium, .large]
         }
     }
@@ -604,7 +604,7 @@ struct HomeView: View {
                 startEditing(nil)
             }, island: island)
         case .library:
-            LibraryShelfView()
+            JournalHomeView()
         case .basket:
             BasketView()
         case .insight(let subject):

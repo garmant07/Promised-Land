@@ -154,248 +154,431 @@ struct JournalVolume: Identifiable, Hashable {
     var bookID: String? { id == "free" ? nil : id }
 }
 
+/// Shelves is one presentation of the journal home, with automatic book filters first.
 struct LibraryShelfView: View {
     @Environment(\.appTheme) private var theme
-    @Query(sort: \JournalShelf.created) private var shelves: [JournalShelf]
-    @Environment(\.modelContext) private var context
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var sheet: JournalSheetRoute?
-    @State private var actionMenu: JournalActionMenuTarget?
-    @State private var navigationPath = NavigationPath()
+    let summary: JournalSummary
+    let manage: (JournalSheetRoute) -> Void
 
-    private var volumesByShelf: [(JournalShelf, [JournalVolume])] {
-        shelves.filter { $0.modelContext != nil }.map { shelf in
-            let volumes = shelf.notebooks
-                .filter { $0.modelContext != nil }
-                .sorted { $0.created < $1.created }
-                .map { JournalVolume(id: $0.id.uuidString, title: $0.name, count: $0.entries.count,
-                                     notebookID: $0.id, shelfID: shelf.id, colorIndex: $0.colorIndex,
-                                     created: $0.created) }
-            return (shelf, volumes)
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if !summary.books.isEmpty {
+                    VStack(spacing: 6) {
+                        HStack {
+                            Label("By book", systemImage: "book")
+                                .font(ReaderFonts.ui(17, weight: .heavy))
+                            Spacer()
+                            Text("automatic").font(ReaderFonts.ui(12, weight: .semibold))
+                                .foregroundStyle(theme.secondary)
+                        }
+                        .frame(minHeight: 44)
+                        JournalSpineShelf {
+                            ForEach(summary.books) { book in
+                                NavigationLink {
+                                    JournalHomeContent(scope: .book(book.id))
+                                } label: {
+                                    JournalHomeSpine(title: book.title, count: book.count,
+                                                     color: JournalStore.bookColor(book.id))
+                                }
+                            }
+                        }
+                    }
+                }
+                ForEach(summary.shelves) { shelf in
+                    VStack(spacing: 6) {
+                        HStack {
+                            Label(shelf.label, systemImage: "books.vertical")
+                                .font(ReaderFonts.ui(17, weight: .heavy))
+                            Spacer()
+                            Menu {
+                                Button("Rename") { manage(JournalSheetRoute(kind: .renameShelf(shelf.id))) }
+                                Button("Delete shelf", role: .destructive) {
+                                    manage(JournalSheetRoute(kind: .deleteShelf(shelf.id)))
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis").frame(width: 44, height: 44)
+                            }
+                            .accessibilityLabel("More options for \(shelf.label)")
+                        }
+                        JournalSpineShelf {
+                            ForEach(shelf.volumes) { volume in
+                                NavigationLink {
+                                    JournalHomeContent(scope: .notebook(volume.notebookID ?? shelf.id, volume.title))
+                                } label: {
+                                    JournalHomeSpine(title: volume.title, count: volume.count,
+                                                     color: JournalStore.volumeColor(volume))
+                                }
+                                .contextMenu {
+                                    JournalNotebookMenu(volume: volume, manage: manage)
+                                }
+                            }
+                            Button { manage(JournalSheetRoute(kind: .newJournal(shelf.id))) } label: {
+                                Image(systemName: "plus").font(.title2)
+                                    .frame(width: 48, height: 118)
+                                    .background(theme.chip, in: RoundedRectangle(cornerRadius: 6))
+                                    .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(theme.line, style: StrokeStyle(lineWidth: 1, dash: [4])) }
+                            }
+                            .accessibilityLabel("New journal on \(shelf.label)")
+                        }
+                    }
+                }
+            }
+            .foregroundStyle(theme.text).padding(.horizontal, 20).padding(.bottom, 20)
         }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct JournalSpineShelf<Spines: View>: View {
+    @ViewBuilder let spines: () -> Spines
+    var body: some View {
+        VStack(spacing: 2) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .bottom, spacing: 9) {
+                    spines()
+                    Spacer(minLength: 0)
+                }
+                .padding(.top, 2)
+            }
+            RoundedRectangle(cornerRadius: 4).fill(Color(hex: "C79B72")).frame(height: 8)
+        }
+    }
+}
+
+struct JournalHomeSpine: View {
+    let title: String
+    let count: Int
+    let color: Color
+    @ScaledMetric(relativeTo: .caption) private var nameSize: CGFloat = 14
+
+    private var ink: Color {
+        let components = UIColor(color).cgColor.components ?? []
+        let lightness = components.prefix(3).reduce(0, +) / 3
+        return lightness < 0.55 ? Color(hex: "FFF9EE") : Color(hex: "3B2417")
+    }
+
+    private var height: CGFloat {
+        let font = UIFont(name: "Literata18pt-Regular", size: nameSize) ?? .systemFont(ofSize: nameSize)
+        let nameWidth = (title as NSString).size(withAttributes: [.font: font]).width
+        return max(118 + CGFloat(min(count, 50)) * 0.9, ceil(nameWidth) + 54)
     }
 
     var body: some View {
-        NavigationStack(path: $navigationPath) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Your journals")
-                        .font(.serifTitle(.title2))
-                        .foregroundStyle(theme.text)
-                    Text("Kept on this device. Choose a journal to open only the entries filed in it.")
-                        .font(.subheadline)
-                        .foregroundStyle(theme.secondary)
-                    ForEach(volumesByShelf, id: \.0.id) { shelf, volumes in
-                        HStack(spacing: 8) {
-                            LibraryShelfLabel(title: shelf.label, systemImage: "books.vertical")
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                .accessibilityAction(named: "Rename") {
-                                    sheet = JournalSheetRoute(kind: .renameShelf(shelf.id))
-                                }
-                                .accessibilityAction(named: "Delete shelf") {
-                                    sheet = JournalSheetRoute(kind: .deleteShelf(shelf.id))
-                                }
-
-                            GeometryReader { proxy in
-                                Button {
-                                    openMenu(.shelf(id: shelf.id, title: shelf.label),
-                                             anchor: proxy.frame(in: .named("journalPage")))
-                                } label: {
-                                    Image(systemName: "ellipsis")
-                                        .font(.body.weight(.semibold))
-                                        .foregroundStyle(theme.accent)
-                                        .frame(width: 28, height: 28)
-                                        .background(theme.card, in: Circle())
-                                        .frame(width: 44, height: 44)
-                                        .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel("More options for \(shelf.label)")
-                            }
-                            .frame(width: 44, height: 44)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        shelfSpines(volumes, shelf: shelf)
-                    }
-                }
-                .padding(16)
-            }
-            .themedScreen()
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: JournalVolume.self) { JournalBookView(volume: $0) }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Done") { dismiss() }.tint(theme.accent)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { sheet = JournalSheetRoute(kind: .newShelf) } label: { Label("Shelf", systemImage: "plus") }
-                        .tint(theme.accent)
-                }
-            }
-            .sheet(item: $sheet) { route in
-                switch route.kind {
-                case .newShelf:
-                    NewShelfSheet { label in
-                        context.insert(JournalShelf(label: label)); try? context.save()
-                    }
-                case .renameShelf(let id):
-                    if let shelf = shelves.first(where: { $0.id == id }) {
-                        RenameShelfSheet(title: shelf.label) { label in shelf.label = label; try? context.save() }
-                    }
-                case .newJournal(let shelfID):
-                    NewJournalSheet(initialShelf: shelves.first { $0.id == shelfID }) { name, shelf, colorIndex in
-                        context.insert(JournalNotebook(name: name, shelf: shelf, colorIndex: colorIndex)); try? context.save()
-                    }
-                case .renameJournal(let id):
-                    if let journal = shelves.flatMap(\.notebooks).first(where: { $0.id == id }) {
-                        RenameJournalSheet(title: journal.name) { name in journal.name = name; try? context.save() }
-                    }
-                case .colorJournal(let id):
-                    if let journal = shelves.flatMap(\.notebooks).first(where: { $0.id == id }) {
-                        JournalColorSheet(notebook: journal)
-                    }
-                case .moveJournal(let id):
-                    if let journal = shelves.flatMap(\.notebooks).first(where: { $0.id == id }) {
-                        MoveJournalSheet(notebook: journal, shelves: shelves) { shelf in journal.shelf = shelf; try? context.save() }
-                    }
-                case .deleteShelf(let id):
-                    if let shelf = shelves.first(where: { $0.id == id }) {
-                        DeleteShelfSheet(shelf: shelf, otherShelves: shelves.filter { $0.id != id },
-                                         onDeleteEmpty: { delete(shelf) },
-                                         onMoveAndDelete: { target in
-                            let deleted = withAnimation { try? JournalStore.moveJournalsAndDeleteShelf(in: context, shelf: shelf, to: target) }
-                            if deleted == true { Haptics.play(.deleteConfirmed) }
-                        })
-                    }
-                }
-            }
-            .tint(theme.accent)
-            .coordinateSpace(name: "journalPage")
-            .overlay {
-                if let actionMenu {
-                    JournalActionMenuOverlay(
-                        target: actionMenu,
-                        reduceMotion: reduceMotion,
-                        onDismiss: closeMenu,
-                        onAction: chooseAction
-                    )
-                }
-            }
-            .hapticFeedback(trigger: actionMenu?.id) { _, id in id == nil ? nil : .confirm }
-            .onChange(of: scenePhase) { _, phase in
-                if phase != .active { closeMenu() }
-            }
-            .onChange(of: shelves.map { $0.id }) { _, ids in
-                if case .shelf(let id, _) = actionMenu?.kind, !ids.contains(id) {
-                    closeMenu()
-                }
-            }
-            .onChange(of: shelves.flatMap { $0.notebooks }.map { $0.id }) { _, ids in
-                if case .journal(let id, _, _) = actionMenu?.kind, !ids.contains(id) {
-                    closeMenu()
-                }
-            }
-        }
-    }
-
-    private func openMenu(_ kind: JournalActionMenuTarget.Kind, anchor: CGRect) {
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.15)) {
-            actionMenu = JournalActionMenuTarget(kind: kind, anchor: anchor)
-        }
-    }
-
-    private func closeMenu() {
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.15)) {
-            actionMenu = nil
-        }
-    }
-
-    private func chooseAction(_ action: JournalActionMenuAction) {
-        guard let actionMenu else { return }
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.15), completionCriteria: .logicallyComplete) {
-            self.actionMenu = nil
-        } completion: {
-            route(action, for: actionMenu)
-        }
-    }
-
-    private func route(_ action: JournalActionMenuAction, for target: JournalActionMenuTarget) {
-        switch (target.kind, action) {
-        case (.journal(let id, _, _), .rename): sheet = JournalSheetRoute(kind: .renameJournal(id))
-        case (.journal(let id, _, _), .colour): sheet = JournalSheetRoute(kind: .colorJournal(id))
-        case (.journal(let id, _, _), .moveToShelf): sheet = JournalSheetRoute(kind: .moveJournal(id))
-        case (.shelf(let id, _), .rename): sheet = JournalSheetRoute(kind: .renameShelf(id))
-        case (.shelf(let id, _), .deleteShelf): sheet = JournalSheetRoute(kind: .deleteShelf(id))
-        default: break
-        }
-    }
-
-    private func shelfSpines(_ items: [JournalVolume], shelf: JournalShelf) -> some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .bottom, spacing: 10) {
-                    ForEach(items) { volume in
-                        JournalLongPressCapture(content: spine(volume), onTap: {
-                            navigationPath.append(volume)
-                        }) { anchor in
-                            let id = volume.notebookID ?? UUID()
-                            let color = JournalNotebookColor.color(at: volume.colorIndex ?? JournalNotebookColor.automaticIndex(for: id))
-                            openMenu(.journal(id: id, title: volume.title, color: color), anchor: anchor)
-                        }
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityAction {
-                            navigationPath.append(volume)
-                        }
-                        .accessibilityAction(named: "Rename") {
-                            if let id = volume.notebookID { sheet = JournalSheetRoute(kind: .renameJournal(id)) }
-                        }
-                        .accessibilityAction(named: "Colour") {
-                            if let id = volume.notebookID { sheet = JournalSheetRoute(kind: .colorJournal(id)) }
-                        }
-                        .accessibilityAction(named: "Move to shelf…") {
-                            if let id = volume.notebookID { sheet = JournalSheetRoute(kind: .moveJournal(id)) }
-                        }
-                    }
-                    JournalShelfAddSpine { sheet = JournalSheetRoute(kind: .newJournal(shelf.id)) }
-                    Spacer(minLength: 0)
-                }
-            }
-            .padding(.horizontal, 12)
-            LibraryPlank()
+            Rectangle().fill(ink.opacity(0.18)).frame(height: 2).padding(.top, 12)
+            Spacer(minLength: 0)
+            Text(title).font(.custom("Literata18pt-Regular", fixedSize: nameSize).weight(.semibold))
+                .lineLimit(1).fixedSize().rotationEffect(.degrees(-90))
+                .frame(width: 32, height: height - 54)
+            Spacer(minLength: 0)
+            Text("\(count)").font(ReaderFonts.ui(11, weight: .heavy))
+                .padding(.bottom, 8)
         }
-    }
-
-    private func spine(_ volume: JournalVolume) -> some View {
-        let id = volume.notebookID ?? UUID(uuidString: volume.id) ?? UUID()
-        let index = volume.colorIndex ?? JournalNotebookColor.automaticIndex(for: id)
-        let color = JournalNotebookColor.color(at: index)
-        let height: CGFloat = 128
-        return VStack(spacing: 6) {
-            Text(volume.title)
-                .font(.system(.caption, design: .serif).weight(.semibold))
-                .foregroundStyle(index == 7 ? ReaderTheme.cream.onText : ReaderTheme.cream.text)
-                .rotationEffect(.degrees(-90))
-                .fixedSize()
-                .frame(width: 20, height: height - 40)
-            Text("\(volume.count)")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(theme.onText)
-                .frame(width: 24, height: 24)
-                .background(theme.text.opacity(0.75), in: Circle())
-        }
-        .frame(width: 52, height: height)
-        .background(color, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .foregroundStyle(ink)
+        .frame(width: 48, height: height)
+        .background(color, in: RoundedRectangle(cornerRadius: 6))
+        .shadow(color: Color.black.opacity(0.12), radius: 1.5, x: 1)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(volume.title), \(volume.count) \(volume.count == 1 ? "entry" : "entries")")
-    }
-
-    private func delete(_ shelf: JournalShelf) {
-        let deleted = withAnimation { try? JournalStore.deleteEmptyShelf(in: context, shelf: shelf) }
-        if deleted == true { Haptics.play(.deleteConfirmed) }
+        .accessibilityLabel("\(title), \(count) \(count == 1 ? "entry" : "entries")")
     }
 }
+
+struct JournalFoldersView: View {
+    @Environment(\.appTheme) private var theme
+    @Environment(\.modelContext) private var context
+    @State private var summary = JournalSummary()
+    @State private var editing = false
+    @State private var sheet: JournalSheetRoute?
+    @State private var errorMessage: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            JournalFoldersHeading(editing: $editing)
+            List {
+                Section {
+                    folderRow("All entries", count: summary.total, symbol: "tray", scope: .all)
+                    folderRow("Recently edited", count: summary.recent, symbol: "clock", scope: .recent)
+                    folderRow("Pinned", count: summary.pinned, symbol: "pin", scope: .pinned)
+                }
+                Section {
+                    ForEach(summary.books) { book in
+                        folderRow(book.title, count: book.count, symbol: "book", scope: .book(book.id))
+                    }
+                } header: {
+                    HStack(spacing: 8) {
+                        Text("BY BOOK").font(ReaderFonts.ui(12, weight: .heavy))
+                        Text("made from your verse notes").font(ReaderFonts.ui(12))
+                            .textCase(nil)
+                    }
+                    .foregroundStyle(theme.secondary)
+                }
+                Section {
+                    ForEach(summary.shelves) { shelf in
+                        HStack {
+                            Label(shelf.label, systemImage: "folder").fontWeight(.bold)
+                            Spacer()
+                            Text("\(shelf.count)").foregroundStyle(theme.secondary)
+                            if editing {
+                                Menu {
+                                    Button("Rename") { sheet = JournalSheetRoute(kind: .renameShelf(shelf.id)) }
+                                    Button("Delete shelf", role: .destructive) {
+                                        sheet = JournalSheetRoute(kind: .deleteShelf(shelf.id))
+                                    }
+                                } label: { Image(systemName: "ellipsis").frame(width: 44, height: 44) }
+                                .accessibilityLabel("Edit \(shelf.label)")
+                            }
+                        }
+                        .frame(minHeight: 47)
+                        .listRowBackground(theme.card)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                        ForEach(shelf.volumes) { volume in
+                            HStack {
+                                NavigationLink {
+                                    JournalHomeContent(scope: .notebook(volume.notebookID ?? shelf.id, volume.title))
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        Circle().fill(JournalStore.volumeColor(volume)).frame(width: 10, height: 10)
+                                        Text(volume.title)
+                                        Spacer()
+                                        Text("\(volume.count)").foregroundStyle(theme.secondary)
+                                    }
+                                }
+                                .accessibilityIdentifier("journal-folder-\(volume.id)")
+                                if editing {
+                                    Menu {
+                                        JournalNotebookMenu(volume: volume, manage: { sheet = $0 })
+                                    } label: { Image(systemName: "ellipsis").frame(width: 44, height: 44) }
+                                    .accessibilityLabel("Edit \(volume.title)")
+                                }
+                            }
+                            .frame(minHeight: 47)
+                            .listRowBackground(theme.card)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 40, bottom: 0, trailing: 16))
+                        }
+                    }
+                } header: { Text("MY SHELVES").font(ReaderFonts.ui(12, weight: .heavy)).foregroundStyle(theme.secondary) }
+            }
+            .listStyle(.insetGrouped).listSectionSpacing(12).contentMargins(.top, 0)
+            .scrollContentBackground(.hidden)
+        }
+        .font(ReaderFonts.ui(16))
+        .foregroundStyle(theme.text)
+        .listRowBackground(theme.card)
+        .scrollContentBackground(.hidden)
+        .background(theme.page.ignoresSafeArea())
+        .navigationBarBackButtonHidden()
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .bottom) {
+            HStack(spacing: 10) {
+                Button {
+                    sheet = JournalSheetRoute(kind: .newJournal(nil))
+                } label: {
+                    Label("New journal", systemImage: "plus")
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background(theme.text, in: Capsule()).foregroundStyle(theme.onText)
+                }
+                Button {
+                    sheet = JournalSheetRoute(kind: .newShelf)
+                } label: {
+                    Label("New shelf", systemImage: "folder.badge.plus")
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background(theme.chip, in: Capsule()).foregroundStyle(theme.text)
+                }
+            }
+            .buttonStyle(.plain)
+            .font(ReaderFonts.ui(14, weight: .bold)).padding(20).background(theme.page)
+        }
+        .sheet(item: $sheet, onDismiss: load) { JournalManagementSheet(route: $0) }
+        .task { load() }
+        .onAppear { load() }
+        .themedScreen()
+        .alert("Couldn't load journals", isPresented: Binding(get: { errorMessage != nil },
+                                                             set: { if !$0 { errorMessage = nil } })) {
+            Button("OK") { errorMessage = nil }
+        } message: { Text(errorMessage ?? "") }
+    }
+
+    private func folderRow(_ title: String, count: Int, symbol: String, scope: JournalScope) -> some View {
+        NavigationLink {
+            JournalHomeContent(scope: scope)
+        } label: {
+            HStack {
+                Label { Text(title) } icon: {
+                    Image(systemName: symbol).foregroundStyle(theme.accent)
+                }
+                Spacer()
+                Text("\(count)").foregroundStyle(theme.secondary)
+            }
+            .font(ReaderFonts.ui(16, weight: .semibold))
+            .frame(minHeight: 47)
+        }
+        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+        .listRowBackground(theme.card)
+    }
+
+    private func load() {
+        do { summary = try JournalStore.journalSummary(in: context) }
+        catch { errorMessage = "Couldn't load your journals. Please try again." }
+    }
+}
+
+private struct JournalFoldersHeading: View {
+    @Environment(\.appTheme) private var theme
+    @Environment(\.dismiss) private var dismiss
+    @Binding var editing: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left").font(.body.bold())
+                        .frame(width: 44, height: 44).background(theme.chip, in: Circle())
+                }
+                .accessibilityLabel("Back to Journal")
+                Spacer()
+                Button(editing ? "Done" : "Edit") { editing.toggle() }
+                    .font(ReaderFonts.ui(15, weight: .bold))
+                    .padding(.horizontal, 16).frame(height: 44)
+                    .background(theme.chip, in: Capsule())
+            }
+            Text("Journals").font(ReaderFonts.ui(34, weight: .heavy))
+        }
+        .buttonStyle(.plain).foregroundStyle(theme.text)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 8)
+    }
+}
+
+private struct JournalNotebookMenu: View {
+    let volume: JournalVolume
+    let manage: (JournalSheetRoute) -> Void
+    var body: some View {
+        if let id = volume.notebookID {
+            Button("Rename") { manage(JournalSheetRoute(kind: .renameJournal(id))) }
+            Button("Colour") { manage(JournalSheetRoute(kind: .colorJournal(id))) }
+            Button("Move to shelf…") { manage(JournalSheetRoute(kind: .moveJournal(id))) }
+            NavigationLink("Read as pages") { JournalBookView(volume: volume) }
+            Button("Delete journal", role: .destructive) {
+                manage(JournalSheetRoute(kind: .deleteJournal(id)))
+            }
+        }
+    }
+}
+
+/// The existing management sheets remain the one place to name, colour and file journals.
+struct JournalManagementSheet: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \JournalShelf.created) private var shelves: [JournalShelf]
+    let route: JournalSheetRoute
+    var onCreated: ((JournalNotebook) -> Void)? = nil
+
+    var body: some View {
+        Group {
+            switch route.kind {
+            case .newShelf:
+                NewShelfSheet { label in
+                    context.insert(JournalShelf(label: label))
+                    try? context.save()
+                }
+            case .renameShelf(let id):
+                if let shelf = shelves.first(where: { $0.id == id }) {
+                    RenameShelfSheet(title: shelf.label) { shelf.label = $0; try? context.save() }
+                }
+            case .newJournal(let shelfID):
+                NewJournalSheet(initialShelf: shelves.first { $0.id == shelfID }) { name, shelf, color in
+                    let notebook = JournalNotebook(name: name, shelf: shelf, colorIndex: color)
+                    context.insert(notebook)
+                    try? context.save()
+                    onCreated?(notebook)
+                }
+            case .renameJournal(let id):
+                if let notebook = notebook(id) {
+                    RenameJournalSheet(title: notebook.name) { notebook.name = $0; try? context.save() }
+                }
+            case .colorJournal(let id):
+                if let notebook = notebook(id) { JournalColorSheet(notebook: notebook) }
+            case .moveJournal(let id):
+                if let notebook = notebook(id) {
+                    MoveJournalSheet(notebook: notebook, shelves: shelves) { notebook.shelf = $0; try? context.save() }
+                }
+            case .deleteShelf(let id):
+                if let shelf = shelves.first(where: { $0.id == id }) {
+                    DeleteShelfSheet(shelf: shelf, otherShelves: shelves.filter { $0.id != id },
+                                     onDeleteEmpty: {
+                        if (try? JournalStore.deleteEmptyShelf(in: context, shelf: shelf)) == true {
+                            Haptics.play(.deleteConfirmed)
+                        }
+                    }, onMoveAndDelete: { target in
+                        if (try? JournalStore.moveJournalsAndDeleteShelf(in: context, shelf: shelf, to: target)) == true {
+                            Haptics.play(.deleteConfirmed)
+                        }
+                    })
+                }
+            case .deleteJournal(let id):
+                if let notebook = notebook(id) { JournalDeleteNotebookSheet(notebook: notebook) }
+            }
+        }
+    }
+
+    private func notebook(_ id: UUID) -> JournalNotebook? {
+        shelves.flatMap(\.notebooks).first { $0.id == id }
+    }
+}
+
+private struct JournalDeleteNotebookSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    @Environment(\.appTheme) private var theme
+    let notebook: JournalNotebook
+    @State private var confirming = false
+    @State private var failed = false
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text("Delete \(notebook.name)?").font(.title2.bold())
+                Text("This deletes the journal and its \(notebook.entries.count) entries. Your reading and your island aren't affected.")
+                if failed { Text("Couldn't delete this journal. Please try again.") }
+                Button("Delete journal", role: .destructive) { confirming = true }
+            }
+            .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
+            .foregroundStyle(theme.text).background(theme.page)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .confirmationDialog("Delete this journal and its entries?", isPresented: $confirming,
+                                titleVisibility: .visible) {
+                Button("Delete journal", role: .destructive) {
+                    do {
+                        try JournalStore.deleteEntries(notebook.entries, in: context, confirmed: true)
+                        context.delete(notebook)
+                        try context.save()
+                        Haptics.play(.deleteConfirmed)
+                        dismiss()
+                    } catch { failed = true }
+                }
+            }
+        }
+        .themedScreen()
+    }
+}
+
+extension JournalStore {
+    static func volumeColor(_ volume: JournalVolume) -> Color {
+        JournalNotebookColor.color(at: volume.colorIndex ??
+            JournalNotebookColor.automaticIndex(for: volume.notebookID ?? UUID(uuidString: volume.id) ?? UUID()))
+    }
+
+    static func notebookColor(_ notebook: JournalNotebook?) -> Color {
+        guard let notebook else { return .lavender }
+        return JournalNotebookColor.color(at: notebook.colorIndex ?? JournalNotebookColor.automaticIndex(for: notebook.id))
+    }
+
+    static func bookColor(_ id: String) -> Color {
+        let color = BookSection.all.first { $0.books.contains { $0.id == id } }?.color ?? .lavender
+        return BookSpine.unreadColor(for: color)
+    }
+}
+
 
 /// One journal notebook: page through only the entries filed in it.
 struct JournalBookView: View {
@@ -429,7 +612,10 @@ struct JournalBookView: View {
                                       oldestPageDate: entries.map(\.created).min())
     }
 
-    var body: some View {
+    /// Paged reading shows entry text, so it is behind the journal lock too.
+    var body: some View { JournalLockGate { bookContent } }
+
+    private var bookContent: some View {
         VStack(spacing: 0) {
             JournalBookHeader(title: volume.title, startDate: startDate, pageCount: entries.count)
             Divider().overlay(theme.line)
@@ -691,8 +877,23 @@ struct ContinuedJournalEditor: View {
 }
 
 #Preview("Library") {
-    LibraryShelfView()
+    JournalHomeView()
         .modelContainer(PreviewData.container)
+}
+
+#Preview("Journal shelves") {
+    NavigationStack {
+        LibraryShelfView(summary: JournalSummary(
+            books: [JournalBookCount(id: "genesis", title: "Genesis", count: 6)],
+            shelves: [JournalShelfSummary(id: UUID(), label: "My journals", volumes: [
+                JournalVolume(id: "free", title: "My notes", count: 5, colorIndex: 0)
+            ])]
+        )) { _ in }
+    }
+}
+
+#Preview("Journal folders") {
+    NavigationStack { JournalFoldersView() }.modelContainer(PreviewData.container)
 }
 
 #Preview("Journal page") {
@@ -738,6 +939,7 @@ struct JournalSheetRoute: Identifiable {
         case colorJournal(UUID)
         case moveJournal(UUID)
         case deleteShelf(UUID)
+        case deleteJournal(UUID)
     }
 
     let id = UUID()
@@ -749,14 +951,16 @@ struct JournalDestinationPicker: View {
     let bookID: String?
     let onSelected: (JournalNotebook) -> Void
     let onNewJournal: (JournalShelf?) -> Void
+    var autoDismiss = true
 
     @Query(sort: \JournalShelf.created) private var shelves: [JournalShelf]
 
     init(bookID: String?, onSelected: @escaping (JournalNotebook) -> Void,
-         onNewJournal: @escaping (JournalShelf?) -> Void) {
+         onNewJournal: @escaping (JournalShelf?) -> Void, autoDismiss: Bool = true) {
         self.bookID = bookID
         self.onSelected = onSelected
         self.onNewJournal = onNewJournal
+        self.autoDismiss = autoDismiss
     }
     @Environment(\.dismiss) private var dismiss
 
@@ -774,7 +978,7 @@ struct JournalDestinationPicker: View {
                             ForEach(shelf.notebooks.sorted { $0.created < $1.created }, id: \.id) { notebook in
                                 Button {
                                     onSelected(notebook)
-                                    dismiss()
+                                    if autoDismiss { dismiss() }
                                 } label: {
                                     Label(notebook.name, systemImage: "book.closed")
                                         .foregroundStyle(theme.text)
@@ -786,7 +990,7 @@ struct JournalDestinationPicker: View {
                         }
                     }
                     Button("New journal…") {
-                        dismiss()
+                        if autoDismiss { dismiss() }
                         onNewJournal(shelves.first)
                     }
                     .foregroundStyle(theme.accent)

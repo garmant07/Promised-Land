@@ -78,10 +78,11 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSort.png` | 6 · View and sort menu · Cream |
 | `JournalSwipe.png` | 7 · Swipe to pin, move, delete · Cream |
 | `JournalLock.png` | 8 · Locked with Face ID · Cream |
-| `JournalPrivacy.png` | 9 · Settings › Journal privacy · Cream |
+| `JournalPrivacy.png` | 9 · Settings › Reflection & journal · switches on the main page · Cream |
 | `JournalEditorMenu.png` | 10 · Editor ••• menu · Continue, Delete · Cream |
 | `JournalOldNote.png` | 11 · Older note · quote in the text · chapter chip · Cream |
 | `JournalNotesSheet.png` | 12 · Reader › tap a note mark · notes sheet · Cream |
+| `ReaderNoteNew.png` | 13 · Reader › Note from verses · optional title · Cream |
 | `JournalHome-Clay.png` | 1 · All entries · list view · Clay |
 | `JournalShelves-Clay.png` | 2 · Shelf view (View as › Shelves) · Clay |
 | `JournalEditor-Clay.png` | 3 · Edit · title · verses quoted · Clay |
@@ -90,10 +91,11 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSort-Clay.png` | 6 · View and sort menu · Clay |
 | `JournalSwipe-Clay.png` | 7 · Swipe to pin, move, delete · Clay |
 | `JournalLock-Clay.png` | 8 · Locked with Face ID · Clay |
-| `JournalPrivacy-Clay.png` | 9 · Settings › Journal privacy · Clay |
+| `JournalPrivacy-Clay.png` | 9 · Settings › Reflection & journal · switches on the main page · Clay |
 | `JournalEditorMenu-Clay.png` | 10 · Editor ••• menu · Continue, Delete · Clay |
 | `JournalOldNote-Clay.png` | 11 · Older note · quote in the text · chapter chip · Clay |
 | `JournalNotesSheet-Clay.png` | 12 · Reader › tap a note mark · notes sheet · Clay |
+| `ReaderNoteNew-Clay.png` | 13 · Reader › Note from verses · optional title · Clay |
 | `JournalHome-Night.png` | 1 · All entries · list view · Night |
 | `JournalShelves-Night.png` | 2 · Shelf view (View as › Shelves) · Night |
 | `JournalEditor-Night.png` | 3 · Edit · title · verses quoted · Night |
@@ -102,10 +104,11 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `JournalSort-Night.png` | 6 · View and sort menu · Night |
 | `JournalSwipe-Night.png` | 7 · Swipe to pin, move, delete · Night |
 | `JournalLock-Night.png` | 8 · Locked with Face ID · Night |
-| `JournalPrivacy-Night.png` | 9 · Settings › Journal privacy · Night |
+| `JournalPrivacy-Night.png` | 9 · Settings › Reflection & journal · switches on the main page · Night |
 | `JournalEditorMenu-Night.png` | 10 · Editor ••• menu · Continue, Delete · Night |
 | `JournalOldNote-Night.png` | 11 · Older note · quote in the text · chapter chip · Night |
 | `JournalNotesSheet-Night.png` | 12 · Reader › tap a note mark · notes sheet · Night |
+| `ReaderNoteNew-Night.png` | 13 · Reader › Note from verses · optional title · Night |
 
 ### 11 · Continue reading  (`screens/11-continue-reading/`)
 
@@ -127,13 +130,33 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `StopContext.png` | 3 · Stop · the world back then · Cream |
 | `LetterTray.png` | 4 · Letters to read · Cream |
 | `SourcesSheet.png` | 5 · Sources · Cream |
+| `LetterStop.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Cream |
 | `JourneyMeet-Clay.png` | 1 · Meet Paul · short intro · Clay |
 | `JourneyTimeline-Clay.png` | 2 · Timeline with dates and letter stops · Clay |
 | `StopContext-Clay.png` | 3 · Stop · the world back then · Clay |
 | `LetterTray-Clay.png` | 4 · Letters to read · Clay |
 | `SourcesSheet-Clay.png` | 5 · Sources · Clay |
+| `LetterStop-Clay.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Clay |
 | `JourneyMeet-Night.png` | 1 · Meet Paul · short intro · Night |
 | `JourneyTimeline-Night.png` | 2 · Timeline with dates and letter stops · Night |
 | `StopContext-Night.png` | 3 · Stop · the world back then · Night |
 | `LetterTray-Night.png` | 4 · Letters to read · Night |
 | `SourcesSheet-Night.png` | 5 · Sources · Night |
+| `LetterStop-Night.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Night |
+
+### 13 · Profile & Settings  (`screens/13-profile-settings/`)
+
+| File | Screen |
+|---|---|
+| `ProfileTop.png` | 1 · Profile · your character and reading at a glance · Cream |
+| `ProfileBottom.png` | 2 · Profile · scrolled: journeys, crowns, more · Cream |
+| `SettingsTop.png` | 3 · Settings · look and feel, reading, journal · Cream |
+| `SettingsBottom.png` | 4 · Settings · scrolled: you, help, start over · Cream |
+| `ProfileTop-Clay.png` | 1 · Profile · your character and reading at a glance · Clay |
+| `ProfileBottom-Clay.png` | 2 · Profile · scrolled: journeys, crowns, more · Clay |
+| `SettingsTop-Clay.png` | 3 · Settings · look and feel, reading, journal · Clay |
+| `SettingsBottom-Clay.png` | 4 · Settings · scrolled: you, help, start over · Clay |
+| `ProfileTop-Night.png` | 1 · Profile · your character and reading at a glance · Night |
+| `ProfileBottom-Night.png` | 2 · Profile · scrolled: journeys, crowns, more · Night |
+| `SettingsTop-Night.png` | 3 · Settings · look and feel, reading, journal · Night |
+| `SettingsBottom-Night.png` | 4 · Settings · scrolled: you, help, start over · Night |

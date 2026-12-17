@@ -172,10 +172,9 @@ final class VerseTapSelectUITests: XCTestCase {
         let journals = app.buttons["Your journals"]
         XCTAssertTrue(journals.waitForExistence(timeout: 5))
         journals.tap()
-        let notebook = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'My notes, 1 entry'")).firstMatch
-        XCTAssertTrue(notebook.waitForExistence(timeout: 5))
-        notebook.tap()
-        app.buttons["Edit"].tap()
+        let entry = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'journal-entry-'")).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        entry.tap()
         let reference = app.staticTexts["journal-editor-quote-reference"]
         XCTAssertTrue(reference.waitForExistence(timeout: 5))
         XCTAssertEqual(reference.label, "GENESIS 1:3, 5 · ASV")
@@ -188,7 +187,7 @@ final class VerseTapSelectUITests: XCTestCase {
         text.typeText(" More thoughts")
         app.buttons["journal-editor-done"].tap()
         XCTAssertTrue(app.staticTexts["Light in the dark"].waitForExistence(timeout: 5))
-        app.buttons["Edit"].tap()
+        entry.tap()
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertEqual(title.value as? String, "Light in the dark")
         XCTAssertTrue((text.value as? String ?? "").contains("More thoughts"))
@@ -199,8 +198,9 @@ final class VerseTapSelectUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         app.activate()
         app.buttons["journal-editor-done"].tap()
-        XCTAssertTrue(app.staticTexts["Page 1 of 1"].waitForExistence(timeout: 5))
-        app.buttons["Edit"].tap()
+        XCTAssertTrue(app.staticTexts["1 entry"].waitForExistence(timeout: 5), "Background saves must not create duplicate entries")
+        XCTAssertTrue(app.staticTexts["Light in the dark"].waitForExistence(timeout: 5))
+        entry.tap()
         XCTAssertTrue(text.waitForExistence(timeout: 5))
         XCTAssertTrue((text.value as? String ?? "").contains("Saved in background"))
         text.tap()
@@ -210,8 +210,8 @@ final class VerseTapSelectUITests: XCTestCase {
             .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
         let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: title)
         XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 5), .completed, "The swipe must actually dismiss the editor")
-        XCTAssertTrue(app.buttons["Edit"].waitForExistence(timeout: 5))
-        app.buttons["Edit"].tap()
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+        entry.tap()
         XCTAssertTrue(text.waitForExistence(timeout: 5))
         XCTAssertTrue((text.value as? String ?? "").contains("Saved on dismissal"))
     }

@@ -113,6 +113,22 @@ struct VerseNotesSheet: View {
     }
 
     var body: some View {
+        // Note marks stay visible in the reader; only the notes' text is behind the journal lock.
+        JournalLockGate { notes }
+            .foregroundStyle(theme.text)
+            .tint(theme.accent)
+            .background(theme.page.ignoresSafeArea())
+            .presentationBackground(theme.page)
+            .preferredColorScheme(theme.colorScheme)
+            .presentationDetents([.medium, .large])
+            .environment(\.appTheme, theme)
+            .sheet(item: $editing) { entry in
+                JournalEditor(entry: entry, bookID: entry.bookID)
+                    .environment(\.appTheme, theme)
+            }
+    }
+
+    private var notes: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .firstTextBaseline) {
@@ -135,17 +151,6 @@ struct VerseNotesSheet: View {
                     .padding(.top, 4)
             }
             .padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 24)
-        }
-        .foregroundStyle(theme.text)
-        .tint(theme.accent)
-        .background(theme.page.ignoresSafeArea())
-        .presentationBackground(theme.page)
-        .preferredColorScheme(theme.colorScheme)
-        .presentationDetents([.medium, .large])
-        .environment(\.appTheme, theme)
-        .sheet(item: $editing) { entry in
-            JournalEditor(entry: entry, bookID: entry.bookID)
-                .environment(\.appTheme, theme)
         }
     }
 }

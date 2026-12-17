@@ -22,7 +22,10 @@ struct JournalEditor: View {
     private var effectiveBookID: String? { entry?.bookID ?? bookID }
     private var journalName: String { draft.notebook?.name ?? "Choose a journal" }
 
-    var body: some View {
+    /// The journal lock covers the editor too; the draft stays alive underneath it.
+    var body: some View { JournalLockGate { editorContent } }
+
+    private var editorContent: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
