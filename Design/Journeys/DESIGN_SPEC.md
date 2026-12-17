@@ -81,7 +81,7 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 
 Simple enough for a high school student to find anything fast.
 
-• Every row says what it is in plain words, with a one-line explanation under it when the label alone isn't enough. A small icon sits on the left. Values (Match iPhone, ASV, 16–18) sit on the right before the chevron; switches replace the chevron.
+• Every row says what it is in plain words, with a one-line explanation under it when the label alone isn't enough. A small icon sits on the left. Values (Match iPhone, ASV, 13–17) sit on the right before the chevron; switches replace the chevron.
 • **Profile** (`ProfileTop`, `ProfileBottom`):
   - A labelled **Settings** button (gear plus the word "Settings") top left, Done top right.
   - Your character card (Edit avatar, Share).
