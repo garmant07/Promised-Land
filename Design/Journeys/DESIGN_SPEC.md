@@ -96,6 +96,6 @@ Simple enough for a high school student to find anything fast.
   5. Help: Show the welcome again, About Promised Land (translations, privacy, credits on their own page).
   6. Start over: Reset reading progress, in red; asks first; the journal is kept.
 • These Settings screens replace the earlier card layout in `JournalPrivacy` (that mockup still shows the journal section's wording).
-• Under-13 rules unchanged: on a Kids profile, turning off "Always answer chapter questions" needs the grown-up check.
+• "Always answer chapter questions" is today's Strict mode: a plain switch, off by default for everyone, with no grown-up check (the Kids rules were removed earlier; see NOTES).
 • Developer tools stay at the very bottom, in debug builds only.
 • Character pictures in these mockups are placeholders for the player's own avatar and each journey character's art.

@@ -164,3 +164,10 @@ Then report as `AGENTS.md` §9 describes:
 - a suggested commit message (`Profile and Settings: simpler layout with clear labels`).
 
 Don't commit.
+
+---
+
+## Clarification (17 Dec, Rome)
+**Keep today's behaviour for "Always answer chapter questions".** It's a plain switch on the same key, off by
+default for every profile, Kids included, with **no** grown-up check. The Kids rules were removed earlier (NOTES
+~line 875). Ignore this prompt's mentions of a Kids default or grown-up check, and record the correction in NOTES.
