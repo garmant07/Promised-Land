@@ -45,7 +45,7 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 • Search: one field for titles, notes and verse references ("John 3"), matches highlighted, All journals or the current one, offline.
 • View and sort menu (•••): View as List or Shelves; Sort by Date edited, Date created, Title; Group by date; Select entries; New journal. Apple's menu: light on Cream, dark on Clay and Night.
 • Swipe left: Pin, Move, Delete. Delete always asks first.
-• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked).
+• Settings › Journal: Face ID lock (off by default) and iPhone search (on; hidden while locked). There is no setting for where verse notes go: they go to My notes (or the journal chosen) and always show under their book.
 • Nothing here changes reading history, quiz progress or the island.
 
 ## 5. Continue reading (Stage 42, `screens/11-continue-reading/`)
@@ -63,6 +63,7 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 • Letters button (bottom left) opens Letters to read. Saved letters still count toward the journey.
 • Stop sheet: What happened (from the Bible), then 'The world back then' with Political, Cultural and Spiritual tabs, each with its sources.
 • Sources sheet: scholar, degree, book, page, and what each source supports. Only Christian scholars with an MDiv, ThD, PhD or DPhil.
+• Letter stops (`LetterStop`): the letter, where and when Paul wrote it, a short story line, Read now and Save for later, then an **Encouragement** card. Encouragement appears only at letter stops: a short pastoral devotion rooted in that letter, with a title, a few warm sentences with one or two short ASV quotes, 'Think about it' (one question), 'Pray' (one line), then the references.
 • 'Draft · not reviewed' shows only in debug builds. Unreviewed content never ships.
 
 - Journey text in the mockups (Corinth, Meet Paul, sources) is a draft for layout only.

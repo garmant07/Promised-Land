@@ -127,13 +127,16 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 | `StopContext.png` | 3 · Stop · the world back then · Cream |
 | `LetterTray.png` | 4 · Letters to read · Cream |
 | `SourcesSheet.png` | 5 · Sources · Cream |
+| `LetterStop.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Cream |
 | `JourneyMeet-Clay.png` | 1 · Meet Paul · short intro · Clay |
 | `JourneyTimeline-Clay.png` | 2 · Timeline with dates and letter stops · Clay |
 | `StopContext-Clay.png` | 3 · Stop · the world back then · Clay |
 | `LetterTray-Clay.png` | 4 · Letters to read · Clay |
 | `SourcesSheet-Clay.png` | 5 · Sources · Clay |
+| `LetterStop-Clay.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Clay |
 | `JourneyMeet-Night.png` | 1 · Meet Paul · short intro · Night |
 | `JourneyTimeline-Night.png` | 2 · Timeline with dates and letter stops · Night |
 | `StopContext-Night.png` | 3 · Stop · the world back then · Night |
 | `LetterTray-Night.png` | 4 · Letters to read · Night |
 | `SourcesSheet-Night.png` | 5 · Sources · Night |
+| `LetterStop-Night.png` | 6 · Letter stop · Read now, Save for later · Encouragement · Night |
