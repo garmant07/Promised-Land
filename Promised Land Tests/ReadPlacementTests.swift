@@ -65,6 +65,25 @@ struct ReadPlacementTests {
         #expect(IslandCoreGap.gap(from: (x: 2, y: 2), size: 1, to: occupied) == 3)
     }
 
+    @Test("Dragged draft gap flag is true above five and false at five")
+    func draggedDraftGapFlag() {
+        let sizes = ["genesis": 5, IslandPlacement.libraryKey: 3]
+        let gapSixDraft = [
+            "genesis": IslandPlacement(x: 0, y: 0),
+            IslandPlacement.libraryKey: IslandPlacement(x: 11, y: 0)
+        ]
+        let gapFiveDraft = [
+            "genesis": IslandPlacement(x: 0, y: 0),
+            IslandPlacement.libraryKey: IslandPlacement(x: 10, y: 0)
+        ]
+
+        let gapSixFlag = IslandCoreGap.gap(for: "genesis", in: gapSixDraft, sizes: sizes).map { $0 > 5 } ?? false
+        let gapFiveFlag = IslandCoreGap.gap(for: "genesis", in: gapFiveDraft, sizes: sizes).map { $0 > 5 } ?? false
+
+        #expect(gapSixFlag)
+        #expect(!gapFiveFlag)
+    }
+
     @Test("Tidy-up saves a result even when its gap is beyond five cells")
     func tidyUpResultBeyondLimitIsSaved() throws {
         let container = try memoryContainer()

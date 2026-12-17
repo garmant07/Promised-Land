@@ -117,6 +117,8 @@ enum IslandBackfill {
 struct IslandEditing {
     /// The plot picked (to turn it), if any.
     var selected: String?
+    /// The draft placements currently shown by the editing island.
+    var placements: [String: IslandPlacement]
     /// Dragging a plot: its key, the whole-tile offset so far, and whether the finger lifted.
     var onDrag: (String, Int, Int, Bool) -> Void
     /// Tapping a plot picks it; tapping elsewhere clears the pick.

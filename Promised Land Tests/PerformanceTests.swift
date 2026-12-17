@@ -29,7 +29,7 @@ struct PerformanceTests {
     func smallPansDontRedraw() {
         func key(_ pan: CGSize) -> IslandGroundLayer.Key {
             .init(signature: Self.island.signature, zoom: 2, pan: PanStep.drawPan(pan), size: Self.size, insets: EdgeInsets(),
-                  selected: nil, editing: false, editSelected: nil, overrides: [:], hidden: [])
+                  selected: nil, editing: false, editSelected: nil, draggedKey: nil, overrides: [:], hidden: [])
         }
         #expect(key(.zero) == key(CGSize(width: 20, height: -30)))
         #expect(key(.zero) != key(CGSize(width: PanStep.size, height: 0)))

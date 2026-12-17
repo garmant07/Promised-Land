@@ -82,6 +82,7 @@ struct IslandGroundLayer: View, Equatable {
         let selected: Int?
         let editing: Bool
         let editSelected: String?
+        let draggedKey: String?
         let overrides: [Int: CGFloat]
         let hidden: Set<Int>
         /// Bumped when a picture it was waiting for has been rendered (`IslandRenderProgress`).
@@ -130,7 +131,8 @@ struct IslandGroundLayer: View, Equatable {
                     }
                 }
                 if let editing {
-                    PlatformScene.drawEditGrid(&context, island: island, layout: layout, editing: editing)
+                    PlatformScene.drawEditGrid(&context, island: island, layout: layout, editing: editing,
+                                               draggedKey: k.draggedKey)
                     PlatformScene.drawExtraRings(&context, island: island, layout: layout, editing: editing)
                 }
                 // Only what's on screen is drawn: anything whose picture reaches into the canvas

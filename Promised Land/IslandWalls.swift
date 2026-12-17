@@ -49,8 +49,8 @@ nonisolated enum IslandWallRules {
 
     static func wallColour(for landColour: LandColour) -> IslandWallColour {
         switch landColour {
-        case .grass: .dirt
-        case .sand: .sand
+        case .grass, .grassCore: .dirt
+        case .sand, .sandCore: .sand
         case .blend: .blend
         }
     }

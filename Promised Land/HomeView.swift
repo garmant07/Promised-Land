@@ -711,7 +711,8 @@ struct HomeView: View {
     // MARK: Edit mode
 
     private var editing: IslandEditing {
-        IslandEditing(selected: editSelected, onDrag: { key, dx, dy, ended in editDrag(key, dx, dy, ended: ended) },
+        IslandEditing(selected: editSelected, placements: draft,
+                      onDrag: { key, dx, dy, ended in editDrag(key, dx, dy, ended: ended) },
                       onSelect: { editSelected = $0 })
     }
 

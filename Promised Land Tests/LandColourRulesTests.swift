@@ -10,19 +10,25 @@ struct LandColourRulesTests {
         Dictionary(uniqueKeysWithValues: values.enumerated().map { (tile($0.offset), $0.element) })
     }
 
-    @Test("Grass and sand cores keep their own colours")
-    func coreColours() {
-        let land = Set((0...2).map { tile($0) })
-        #expect(LandColourRules.resolve(land: land, grass: [tile(0)], sand: [tile(2)])[tile(0)] == .grass)
-        #expect(LandColourRules.resolve(land: land, grass: [tile(0)], sand: [tile(2)])[tile(2)] == .sand)
+    @Test("Grass and sand cores are darker while skirts keep the original colours")
+    func coreAndSkirtColours() {
+        let grassCore = tile(0), sandCore = tile(2)
+        let grassSkirt = tile(1), sandSkirt = tile(3)
+        let result = LandColourRules.resolve(land: [grassCore, sandCore, grassSkirt, sandSkirt],
+                                              grass: [grassCore], sand: [sandCore],
+                                              grassSkirt: [grassSkirt], sandSkirt: [sandSkirt])
+        #expect(LandColourRules.color(for: result[grassCore]!) == LandColourRules.grassCore)
+        #expect(LandColourRules.color(for: result[sandCore]!) == LandColourRules.sandCore)
+        #expect(LandColourRules.color(for: result[grassSkirt]!) == LandColourRules.grass)
+        #expect(LandColourRules.color(for: result[sandSkirt]!) == LandColourRules.sand)
     }
 
     @Test("Library and plaza cells are grass when supplied as grass cores")
     func libraryAndPlazaAreGrass() {
         let library = tile(-4, -4), plaza = tile(0, 0)
         let result = LandColourRules.resolve(land: [library, plaza], grass: [library, plaza], sand: [])
-        #expect(result[library] == .grass)
-        #expect(result[plaza] == .grass)
+        #expect(result[library] == .grassCore)
+        #expect(result[plaza] == .grassCore)
     }
 
     @Test("A grass book skirt is grass")
@@ -57,16 +63,16 @@ struct LandColourRulesTests {
         #expect(result[tile(1)] == .blend)
     }
 
-    @Test("Colour rules version is 6")
-    func versionIsFive() {
-        #expect(LandColourRules.version == 6)
+    @Test("Colour rules version is 7")
+    func versionIsSeven() {
+        #expect(LandColourRules.version == 7)
     }
 
     @Test("One-cell gap is exactly one blend cell")
     func oneCellGap() {
         let land = Set((0...2).map { tile($0) })
         let result = LandColourRules.resolve(land: land, grass: [tile(0)], sand: [tile(2)])
-        #expect(result == colours([.grass, .blend, .sand]))
+        #expect(result == colours([.grassCore, .blend, .sandCore]))
     }
 
     @Test("Infill takes the page result from neighbouring footprints")

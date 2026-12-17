@@ -4,14 +4,18 @@ import SwiftUI
 nonisolated enum LandColour: String, Hashable, Sendable {
     case grass
     case sand
+    case grassCore
+    case sandCore
     case blend
 }
 
 /// Pure rules for resolving the island's top colours from its land and biome cores.
 nonisolated enum LandColourRules {
-    static let version = 6
+    static let version = 7
     static let grass = Color(hex: "E3DCA6")
     static let sand = Color(hex: "F3DFB5")
+    static let grassCore = Color(hex: "DCD5A1")
+    static let sandCore = Color(hex: "ECD8B0")
     static let blend = Color(hex: "EDDAAA")
 
     /// Resolves every ground cell using the tile builder's full footprint and four-neighbour rules.
@@ -25,9 +29,10 @@ nonisolated enum LandColourRules {
 
         for tile in land {
             if grassCells.contains(tile) {
-                result[tile] = .grass
+                result[tile] = .grassCore
+                continue
             } else if sandCells.contains(tile) {
-                result[tile] = .sand
+                result[tile] = .sandCore
                 continue
             }
             let inGrass = grassFootprint.contains(tile)
@@ -56,6 +61,8 @@ nonisolated enum LandColourRules {
         switch colour {
         case .grass: grass
         case .sand: sand
+        case .grassCore: grassCore
+        case .sandCore: sandCore
         case .blend: blend
         }
     }

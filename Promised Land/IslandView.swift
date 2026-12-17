@@ -239,7 +239,8 @@ struct PlatformScene: View {
                         ZStack(alignment: .topLeading) {
                             IslandGroundLayer(key: .init(signature: island.signature, zoom: zoom, pan: drawPan, size: geo.size,
                                                          insets: insets, selected: selected.wrappedValue, editing: editing != nil,
-                                                         editSelected: editing?.selected, overrides: overrides, hidden: moving,
+                                                         editSelected: editing?.selected, draggedKey: draggingPlot?.key,
+                                                         overrides: overrides, hidden: moving,
                                                          rendered: IslandRenderProgress.shared.generation + SceneSystem.renderGeneration),
                                               island: island, ordered: ordered, editing: editing)
                                 .equatable()
@@ -1199,7 +1200,8 @@ struct PlatformScene: View {
 
     /// Edit mode: a faint tile grid, and each plot outlined (green when picked and free,
     /// red where it would overlap another).
-    static func drawEditGrid(_ c: inout GraphicsContext, island: Island, layout: IslandLayout, editing: IslandEditing) {
+    static func drawEditGrid(_ c: inout GraphicsContext, island: Island, layout: IslandLayout,
+                              editing: IslandEditing, draggedKey: String?) {
         let grid = Path { p in
             for t in island.tiles {
                 p.addLines([layout.point(CGFloat(t.x), CGFloat(t.y)), layout.point(CGFloat(t.x + 1), CGFloat(t.y)),
@@ -1208,10 +1210,16 @@ struct PlatformScene: View {
             }
         }
         c.stroke(grid, with: .color(Color.primaryBrown.opacity(0.12)), lineWidth: 0.6)
+        let sizes = island.allPlots.reduce(into: [String: Int]()) { result, plot in
+            result[plot.bookID] = plot.size
+        }
+        let draggedPlaceIsTooFar = draggedKey.flatMap { key in
+            IslandCoreGap.gap(for: key, in: editing.placements, sizes: sizes).map { $0 > 5 }
+        } ?? false
         for plot in island.allPlots {
             let x0 = CGFloat(plot.x), y0 = CGFloat(plot.y), x1 = x0 + CGFloat(plot.size), y1 = y0 + CGFloat(plot.size)
             let outline = Path { $0.addLines([layout.point(x0, y0), layout.point(x1, y0), layout.point(x1, y1), layout.point(x0, y1)]); $0.closeSubpath() }
-            if island.conflicts.contains(plot.bookID) {
+            if island.conflicts.contains(plot.bookID) || (draggedPlaceIsTooFar && draggedKey == plot.bookID) {
                 c.fill(outline, with: .color(Color.red.opacity(0.22)))
                 c.stroke(outline, with: .color(Color.red.opacity(0.8)), lineWidth: 2)
             } else if editing.selected == plot.bookID {
