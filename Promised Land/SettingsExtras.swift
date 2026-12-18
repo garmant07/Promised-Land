@@ -1,129 +1,107 @@
 import SwiftUI
 import SwiftData
 
-/// Settings: who's reading, and the "reading unlocks apps" idea (a stored preference only;
-/// no app limits are applied and FamilyControls isn't used).
+/// Settings › YOU: edit the character, age group, and the "reading unlocks apps" idea (a stored
+/// preference only; no app limits are applied and FamilyControls isn't used).
 struct SettingsPreferencesSection: View {
-    @Environment(\.appTheme) private var theme
     @AppStorage(StorageKeys.ageGroup) private var ageGroup = ""
     @AppStorage(StorageKeys.readingUnlocksApps) private var readingUnlocksApps = false
+    let onEditCharacter: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("You").font(.serifTitle(.title3)).foregroundStyle(theme.text)
+        SettingsGroupTitle(title: "YOU")
+        SettingsCard {
+            SettingsActionRow(spec: SettingsCatalog.editCharacter, action: onEditCharacter)
+            AgeGroupRow(ageGroup: $ageGroup)
+            SettingsToggleRow(spec: SettingsCatalog.readingUnlocksApps, isOn: $readingUnlocksApps)
+        }
+    }
+}
+
+/// Age group: the same options and key as before, picked from a menu.
+private struct AgeGroupRow: View {
+    @Binding var ageGroup: String
+
+    var body: some View {
+        Menu {
             Picker("Age group", selection: $ageGroup) {
                 Text("Not set").tag("")
                 ForEach(AgeGroup.allCases) { Text($0.rawValue).tag($0.rawValue) }
             }
-            .pickerStyle(.menu)
-            .tint(theme.accent)
-            .frame(minHeight: 44)
-            Toggle("Reading unlocks apps", isOn: $readingUnlocksApps)
-                .tint(Color.olive)
-                .frame(minHeight: 44)
-            Text("Coming later: read a chapter to unlock chosen apps. For now this is only a preference; nothing is limited.")
-                .font(.footnote)
-                .foregroundStyle(theme.secondary)
+        } label: {
+            SettingsRowBody(spec: SettingsCatalog.ageGroup, value: SettingsValues.ageGroup(ageGroup), showsChevron: true)
         }
-        .cardStyle()
+        .buttonStyle(SettingsRowButtonStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("settings-row-ageGroup")
     }
 }
 
-/// Whether each chapter must be answered before it counts.
+/// The short values shown on the right of a row.
+enum SettingsValues {
+    static func ageGroup(_ stored: String) -> String { stored.isEmpty ? "Not set" : stored }
+    static func theme(_ stored: String) -> String { (AppThemeChoice(rawValue: stored) ?? .system).title }
+}
+
+/// Settings › READING: the translation, and whether every chapter must end with an answer
+/// (today's Strict mode, same key, off by default for everyone).
 struct ReadingStrictnessSection: View {
-    @Environment(\.appTheme) private var theme
+    @Environment(\.bibleService) private var service
     @AppStorage(StorageKeys.readingStrictMode) private var strictMode = false
+    private var choice = TranslationChoice()
+    @State private var pickingTranslation = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Reading").font(.serifTitle(.title3)).foregroundStyle(theme.text)
-            Toggle("Strict mode", isOn: $strictMode)
-                .tint(Color.olive)
-                .frame(minHeight: 44)
-            Text("When on, you have to answer the questions after each chapter. Skip is hidden.")
-                .font(.footnote)
-                .foregroundStyle(theme.secondary)
+        SettingsGroupTitle(title: "READING")
+        SettingsCard {
+            SettingsActionRow(spec: SettingsCatalog.translation, value: choice.current?.abbreviation ?? "ASV") {
+                pickingTranslation = true
+            }
+            SettingsToggleRow(spec: SettingsCatalog.answerQuestions, isOn: $strictMode)
         }
-        .cardStyle()
+        .task { await service.prepare() }
+        .sheet(isPresented: $pickingTranslation) { TranslationPickerSheet() }
     }
 }
 
-/// Settings › Journal (`JournalPrivacy` mockup): one PRIVACY section with two switches.
-struct JournalPrivacyView: View {
+/// The translation list, in the theme of the screen that opened it.
+private struct TranslationPickerSheet: View {
     @Environment(\.appTheme) private var theme
-    @Environment(\.dismiss) private var dismiss
+    var body: some View { TranslationPickerView(theme: theme) }
+}
+
+/// Settings › JOURNAL: the Face ID lock and iPhone search (they used to live on their own screen).
+struct JournalSettingsSection: View {
+    @Environment(\.appTheme) private var theme
     @AppStorage(JournalSpotlight.showInSearchKey) private var showInSearch = true
     @State private var lock = JournalLockState.shared
     @State private var message: String?
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("PRIVACY").font(ReaderFonts.ui(13, weight: .heavy)).tracking(1.4)
-                    .foregroundStyle(theme.secondary).padding(.leading, 8)
-                VStack(spacing: 0) {
-                    row("Lock journal with Face ID", "Asks for Face ID or your passcode each time you open your journal",
-                        isOn: Binding(get: { lock.isEnabled }, set: { wanted in
-                            // Turning it on or off asks for Face ID first; the switch only moves if that works.
-                            message = nil
-                            Task {
-                                let changed = await lock.setEnabled(wanted)
-                                if !changed && wanted != lock.isEnabled {
-                                    message = "Couldn't confirm it was you, so the lock was left as it was."
-                                }
-                            }
-                        }), id: "journal-lock-switch")
-                        .disabled(!lock.isAvailable && !lock.isEnabled)
-                    Divider().overlay(theme.line)
-                    row("Show in iPhone search", "Find entries by their title or by words inside them when you search from the Home Screen. Hidden while your journal is locked.",
-                        isOn: $showInSearch, id: "journal-search-switch")
-                }
-                .background(theme.card, in: RoundedRectangle(cornerRadius: 22))
-                if !lock.isAvailable && !lock.isEnabled {
-                    Text("Set a passcode in iOS Settings to use Face ID for your journal.")
-                        .font(.footnote).foregroundStyle(theme.secondary).padding(.horizontal, 8)
-                }
-                if let message {
-                    Text(message).font(.footnote).foregroundStyle(theme.accent).padding(.horizontal, 8)
-                }
-                Text("Notes you write from verses go to the journal shown when you save them, and always show under their book. Your journal stays on this iPhone.")
-                    .font(ReaderFonts.ui(14)).foregroundStyle(theme.secondary).padding(.horizontal, 8).padding(.top, 4)
-            }
-            .padding(.horizontal, 20).padding(.top, 12)
+        SettingsGroupTitle(title: "JOURNAL")
+        SettingsCard {
+            SettingsToggleRow(spec: SettingsCatalog.journalLock, isOn: Binding(
+                get: { lock.isEnabled },
+                set: { wanted in
+                    // Turning it on or off asks for Face ID first; the switch only moves if that works.
+                    message = nil
+                    Task {
+                        let changed = await lock.setEnabled(wanted)
+                        if !changed && wanted != lock.isEnabled {
+                            message = "Couldn't confirm it was you, so the lock was left as it was."
+                        }
+                    }
+                }))
+                .disabled(!lock.isAvailable && !lock.isEnabled)
+            SettingsToggleRow(spec: SettingsCatalog.journalSearch, isOn: $showInSearch)
         }
-        .foregroundStyle(theme.text)
-        .safeAreaInset(edge: .top, spacing: 0) { header }
-        .themedScreen()
-        .navigationBarBackButtonHidden()
-        .toolbar(.hidden, for: .navigationBar)
-    }
-
-    /// `JournalPrivacy` mockup: a filled round back button with the title beside it, left-aligned.
-    private var header: some View {
-        HStack(spacing: 12) {
-            Button { dismiss() } label: {
-                Image(systemName: "chevron.left").font(.body.bold())
-                    .frame(width: 44, height: 44).background(theme.chip, in: Circle())
-            }
-            .accessibilityLabel("Back")
-            Text("Journal").font(ReaderFonts.ui(22, weight: .heavy)).accessibilityAddTraits(.isHeader)
-            Spacer()
+        if !lock.isAvailable && !lock.isEnabled {
+            SettingsFootnote(text: SettingsCatalog.noPasscodeNote)
         }
-        .foregroundStyle(theme.text)
-        .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 8)
-        .background(theme.page)
-    }
-
-    private func row(_ title: String, _ detail: String, isOn: Binding<Bool>, id: String) -> some View {
-        Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(ReaderFonts.ui(17, weight: .bold))
-                Text(detail).font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary)
-            }
+        if let message {
+            SettingsFootnote(text: message, color: theme.accent)
         }
-        .tint(Color(hex: "6B9A4B"))
-        .padding(16)
-        .accessibilityIdentifier(id)
+        SettingsFootnote(text: SettingsCatalog.journalFooter)
     }
 }
 
@@ -255,7 +233,7 @@ struct DebugToolsSection: View {
 
 #Preview {
     VStack {
-        SettingsPreferencesSection()
+        SettingsPreferencesSection(onEditCharacter: {})
         #if DEBUG
         DebugToolsSection()
         #endif
