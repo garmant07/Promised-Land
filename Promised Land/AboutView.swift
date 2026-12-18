@@ -27,7 +27,7 @@ struct AboutView: View {
                     Text("ASV, KJV and BSB are built in and work offline. ESV comes from Crossway; NIV, NLT and CSB come from API.Bible.")
                         .foregroundStyle(theme.secondary)
                     BibleTranslationNoticesView()
-                    Text("Only Bible text is downloaded. Your reading, island and journal stay on this device, with no account, and everything else works offline. Your journal is private: it never leaves your phone. \"Reset all progress\" clears reading only; journal entries are kept.")
+                    Text("Only Bible text is downloaded. Your reading, island and journal stay on this device, with no account, and everything else works offline. Your journal is private: it never leaves your phone. \"Reset reading progress\" clears reading only; journal entries are kept.")
                         .foregroundStyle(theme.secondary)
                     Text("Reader typefaces: Literata and Bricolage Grotesque, licensed under the SIL Open Font License 1.1. Licence files are included with the app.")
                         .foregroundStyle(theme.secondary)
