@@ -136,7 +136,9 @@ struct PathTests {
         let moved = tile(9, 2, book: "second")
         let dropped = PathPlanner.compute(tiles: [first, moved], land: land(for: [first, moved]), storedPaths: [stored])
         #expect(dropped.stored.validPaths.isEmpty)
-        #expect(dropped.stored.pairsNeedingNewPaths == [(first.origin, second.origin)])
+        #expect(dropped.stored.pairsNeedingNewPaths.count == 1)
+        #expect(dropped.stored.pairsNeedingNewPaths[0].0 == first.origin)
+        #expect(dropped.stored.pairsNeedingNewPaths[0].1 == second.origin)
     }
 
     @Test("A stored path touching a new path is dropped")
@@ -167,6 +169,8 @@ struct PathTests {
         )
 
         #expect(result.stored.validPaths == [kept])
-        #expect(result.stored.pairsNeedingNewPaths == [(first.origin, third.origin)])
+        #expect(result.stored.pairsNeedingNewPaths.count == 1)
+        #expect(result.stored.pairsNeedingNewPaths[0].0 == first.origin)
+        #expect(result.stored.pairsNeedingNewPaths[0].1 == third.origin)
     }
 }

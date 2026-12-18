@@ -236,7 +236,7 @@ nonisolated enum PathPlanner {
                           let path = route(from: sources, accepting: {
                               $0 != index && !joined.contains(pair(index, $0))
                           }),
-                          let first = path.first, let last = path.last,
+                          let last = path.last,
                           let end = owner[last] else { break }
                     links.append(Link(start: tile, end: tiles[end]))
                     commit(path)
