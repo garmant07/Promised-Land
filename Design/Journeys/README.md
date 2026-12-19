@@ -116,10 +116,13 @@ Pictures were rendered on 15 December 2026 with Bricolage Grotesque and Literata
 |---|---|
 | `IslandContinue.png` | 1 · Island · Continue button · Cream |
 | `Widgets.png` | 2 · Home and Lock Screen widgets · Cream |
+| `IslandContinueBasket.png` | 3 · Island · Continue beside the basket · Cream |
 | `IslandContinue-Clay.png` | 1 · Island · Continue button · Clay |
 | `Widgets-Clay.png` | 2 · Home and Lock Screen widgets · Clay |
+| `IslandContinueBasket-Clay.png` | 3 · Island · Continue beside the basket · Clay |
 | `IslandContinue-Night.png` | 1 · Island · Continue button · Night |
 | `Widgets-Night.png` | 2 · Home and Lock Screen widgets · Night |
+| `IslandContinueBasket-Night.png` | 3 · Island · Continue beside the basket · Night |
 
 ### 12 · Journeys  (`screens/12-journeys/`)
 
