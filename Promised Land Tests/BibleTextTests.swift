@@ -177,6 +177,57 @@ struct APIBibleServiceTests {
         }
     }
 
+    @Test("A 403 error body ignores metadata fields and uses its message")
+    func apiErrorBody() async throws {
+        let s = make()
+        s.transport.route("/search", status: 403,
+                          body: #"{"statusCode":403,"error":"Forbidden","message":"Invalid API key"}"#)
+
+        do {
+            _ = try await s.service.search("shepherd", translation: .niv, page: 1)
+            Issue.record("Expected the 403 response to fail")
+        } catch let error as BibleError {
+            #expect(error == .badKey)
+        } catch {
+            Issue.record("Unexpected error: \\(error)")
+        }
+    }
+
+    @Test("API.Bible maps HTTP statuses to BibleError values")
+    func statusMapping() async throws {
+        let cases: [(status: Int, body: String, headers: [String: String], expected: BibleError)] = [
+            (401, "{}", [:], .badKey),
+            (403, #"{"message":"Invalid API key"}"#, [:], .badKey),
+            (403, #"{"message":"Translation is not included in your plan"}"#, [:], .notOnPlan),
+            (404, "{}", [:], .notFound),
+            (429, "{}", ["Retry-After": "120"], .rateLimited(retryAfter: 120)),
+            (500, "{}", [:], .server(500)),
+        ]
+
+        for scenario in cases {
+            let s = make()
+            s.transport.route("/search", status: scenario.status, body: scenario.body, headers: scenario.headers)
+            do {
+                _ = try await s.service.search("shepherd", translation: .niv, page: 1)
+                Issue.record("Expected HTTP \(scenario.status) to fail")
+            } catch let error as BibleError {
+                #expect(error == scenario.expected)
+            } catch {
+                Issue.record("Unexpected error: \\(error)")
+            }
+        }
+    }
+
+    @Test("BibleError titles and messages remain useful without server numbers")
+    func errorMessages() {
+        #expect(!BibleError.badKey.message.isEmpty)
+        #expect(!BibleError.notOnPlan.message.isEmpty)
+        #expect(!BibleError.server(503).message.contains("503"))
+        #expect(BibleError.server(503).message == "The Bible text service had a problem. Please try again.")
+        #expect(!BibleError.badKey.title.isEmpty)
+        #expect(!BibleError.notOnPlan.title.isEmpty)
+    }
+
     @Test("Server errors and rate limits show ASV without hiding a keyed translation")
     func httpErrors() async throws {
         for status in [401, 403, 404, 429, 500] {

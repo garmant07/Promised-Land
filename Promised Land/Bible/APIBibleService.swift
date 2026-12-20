@@ -175,8 +175,6 @@ final class APIBibleService: BibleService, BibleSearching {
 
 /// API.Bible's error answer: {"statusCode": 403, "error": "Forbidden", "message": "Invalid API key"}.
 nonisolated struct APIErrorBody: Decodable, Sendable {
-    let statusCode: Int?
-    let error: String?
     let message: String?
 }
 
