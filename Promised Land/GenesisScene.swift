@@ -117,7 +117,7 @@ enum SceneSystem {
         let clampedStage = max(0, min(stage, layout.chapters))
         let key = "\(bookID)|\(clampedStage)"
         if let cached = eventsCache[key] { return cached }
-        let result = layout.events(at: clampedStage)
+        let result = layout.islandEvents(bookID: bookID, at: clampedStage)
         eventsCache[key] = result
         return result
     }

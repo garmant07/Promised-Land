@@ -6,6 +6,28 @@ import SwiftUI
 
 @MainActor
 struct GenesisSceneTests {
+    @Test("Batch one keeps the original slots and finishes on one hard landmark")
+    func batchOneLayouts() throws {
+        let counts = [39, 37, 24, 36, 31, 15, 15, 15, 23, 19, 19]
+        for (id, count) in zip(sceneBookIDs, counts) {
+            let source = try #require(SceneLayoutLoader.load(bookID: id))
+            let layout = CodeSpriteLayouts.layout(for: id, source: source)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == source.chapters)
+            #expect(CodeSprite(rawValue: final.sprite)?.tag == .hard)
+            for stage in 1...source.chapters {
+                let events = layout.events(at: stage)
+                let slots = Set(events.map(\.slot))
+                #expect(slots.isSuperset(of: source.events(at: stage).map(\.slot)))
+                #expect(events.filter { CodeSprite(rawValue: $0.sprite)?.tag == .hard }.count <= 1)
+            }
+            let visible = SceneSystem.activeEvents(for: id, at: source.chapters)
+            #expect(visible.count == count)
+            #expect((6...20).contains(Set(visible.map(\.sprite)).count))
+            #expect(visible.contains(final))
+        }
+    }
+
     private let sceneBookIDs = [
         "genesis", "exodus", "leviticus", "numbers", "deuteronomy", "joshua", "judges",
         "ruth", "1samuel", "2samuel", "1kings", "2kings", "1chronicles", "2chronicles",
