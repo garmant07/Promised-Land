@@ -27,6 +27,7 @@ enum CodeSprite: String, CaseIterable {
     case shiloh = "code_1samuel_shiloh"
     case citadel = "code_2samuel_citadel"
     case temple = "code_1kings_temple"
+    case gate = "code_nehemiah_gate"
 
     enum Tag: String { case soft, hard }
 
@@ -164,6 +165,27 @@ enum CodeSprite: String, CaseIterable {
                 box(0, 0, 85, 54, 48, 20, wall)
                 box(0, 0, 105, 26, 21, 22, wood)
             }
+        case .gate:
+            func tower(_ x: CGFloat) {
+                box(x, 0, 0, 26, 24, 18, rock)
+                box(x, 0, 18, 23, 21, 126, wall)
+                box(x, 22, 96, 5, 1, 26, (E.window, E.woodDeep, E.wood))
+                box(x, 0, 144, 27, 25, 13, clay)
+                for y: CGFloat in [-13, 13] {
+                    for offset: CGFloat in [-15, 15] {
+                        box(x + offset, y, 157, 10, 9, 19, wall)
+                    }
+                }
+            }
+            tower(-67)
+            box(0, 8, 0, 46, 6, 94, (E.woodDark, E.woodDeep, E.wood))
+            for x: CGFloat in [-22, 22] {
+                box(x, 16, 0, 21, 2, 90, wood)
+                for z: CGFloat in [18, 65] { box(x, 20, z, 21, 2, 7, rock) }
+            }
+            box(0, 0, 94, 48, 19, 24, wall)
+            box(0, 0, 118, 49, 22, 9, clay)
+            tower(67)
         case .sheaves:
             for x: CGFloat in [-39, 0, 39] {
                 let h: CGFloat = x == 0 ? 141 : 102

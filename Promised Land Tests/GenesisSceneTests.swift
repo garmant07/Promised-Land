@@ -28,6 +28,54 @@ struct GenesisSceneTests {
         }
     }
 
+    @Test("Batch two preserves every chapter's slots and finishes on the expected landmark")
+    func batchTwoLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite, Bool)] = [
+            ("2kings", 25, 21, 8, "HO", .house, false),
+            ("1chronicles", 29, 27, 10, "RH", .house, false),
+            ("2chronicles", 36, 33, 11, "AL", .altar, false),
+            ("ezra", 10, 19, 9, "TE", .temple, true),
+            ("nehemiah", 13, 23, 9, "GA", .gate, true),
+            ("esther", 10, 19, 9, "KG", .gate, true),
+            ("job", 42, 26, 8, "HO", .house, true)
+        ]
+        for (id, chapters, count, distinct, slot, landmark, grows) in books {
+            let source = try #require(SceneLayoutLoader.load(bookID: id))
+            let layout = CodeSpriteLayouts.layout(for: id, source: source)
+            #expect(layout.chapters == chapters)
+            #expect(layout.events.count == source.events.count + (grows ? 1 : 0))
+            for (event, original) in zip(layout.events, source.events) {
+                #expect(event.chapter == original.chapter && event.slot == original.slot)
+                if id == "job", original.chapter == 42, original.slot == "FO", original.sprite == "obj_flock_4" {
+                    #expect(event.action == original.action && event.width == 0.0688)
+                } else {
+                    #expect(event.action == original.action && event.width == original.width)
+                }
+                #expect(event.u == original.u && event.v == original.v)
+            }
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            if grows {
+                let prior = try #require(source.events.last { $0.slot == slot })
+                #expect(final.action == "grow" && final.width == prior.width * 1.08)
+                #expect(final.u == prior.u && final.v == prior.v)
+            }
+            for stage in 1...chapters {
+                let events = SceneSystem.activeEvents(for: id, at: stage)
+                #expect(Set(events.map(\.slot)) == Set(source.events(at: stage).map(\.slot)))
+                let sprites = events.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == events.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+            }
+            let visible = SceneSystem.activeEvents(for: id, at: chapters)
+            #expect(visible.count == count && count >= 15)
+            #expect(Set(visible.map(\.sprite)).count == distinct, "\(id)")
+            #expect((6...20).contains(distinct))
+            #expect(visible.contains(final))
+        }
+    }
+
     private let sceneBookIDs = [
         "genesis", "exodus", "leviticus", "numbers", "deuteronomy", "joshua", "judges",
         "ruth", "1samuel", "2samuel", "1kings", "2kings", "1chronicles", "2chronicles",
