@@ -28,6 +28,7 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.lake.rawValue || sprite == CodeSprite.lakeSide.rawValue
             || sprite == CodeSprite.meadow.rawValue || sprite == CodeSprite.road.rawValue
             || sprite == CodeSprite.roadSide.rawValue || sprite == CodeSprite.gardenBeds.rawValue
+            || sprite == CodeSprite.riverBend.rawValue || sprite == CodeSprite.lampStreet.rawValue
     }
 
     let u: CGFloat

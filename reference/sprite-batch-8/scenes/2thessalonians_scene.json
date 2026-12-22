@@ -1,0 +1,199 @@
+{
+  "book": "2 Thessalonians",
+  "chapters": 3,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_SQ",
+      "sprite": "code_town_square",
+      "u": 0.58,
+      "v": 0.6,
+      "width": 0.8,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_WS",
+      "sprite": "code_workshop_1",
+      "u": 0.28,
+      "v": 0.26,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "A workshop takes shape"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_LR",
+      "sprite": "code_lumber_rack",
+      "u": 0.14,
+      "v": 0.68,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_SW",
+      "sprite": "code_saw_horse",
+      "u": 0.44,
+      "v": 0.64,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_SP",
+      "sprite": "code_sapling",
+      "u": 0.97,
+      "v": 0.68,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_P1",
+      "sprite": "code_pebbles",
+      "u": 0.95,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_WS",
+      "sprite": "code_workshop_2",
+      "u": 0.28,
+      "v": 0.26,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "Strong beams hold the workshop firm"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_TR",
+      "sprite": "code_tool_rack",
+      "u": 0.62,
+      "v": 0.38,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_FG",
+      "sprite": "code_forge",
+      "u": 0.84,
+      "v": 0.2,
+      "width": 0.26,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "12_GS",
+      "sprite": "code_grindstone",
+      "u": 0.66,
+      "v": 0.62,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_J1",
+      "sprite": "code_jars",
+      "u": 0.1,
+      "v": 0.86,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "03_C1",
+      "sprite": "code_cypress",
+      "u": 0.58,
+      "v": 0.06,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "14_CB",
+      "sprite": "code_carpenter_bench",
+      "u": 0.52,
+      "v": 0.86,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "Every bench is busy with quiet work"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "13_LO",
+      "sprite": "code_loom",
+      "u": 0.86,
+      "v": 0.5,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_HC",
+      "sprite": "code_hand_cart",
+      "u": 0.8,
+      "v": 0.8,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "09_BO",
+      "sprite": "code_bread_oven",
+      "u": 0.27,
+      "v": 0.88,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_LM",
+      "sprite": "code_lamp",
+      "u": 0.38,
+      "v": 0.78,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "02_F1",
+      "sprite": "code_flowers",
+      "u": 0.04,
+      "v": 0.52,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_WS",
+      "sprite": "code_workshop_3",
+      "u": 0.28,
+      "v": 0.26,
+      "width": 0.48,
+      "mirror": false
+    }
+  ]
+}

@@ -293,9 +293,49 @@ struct GenesisSceneTests {
         }
     }
 
+    private var batchEightIDs: [String] {
+        ["philippians", "colossians", "1thessalonians", "2thessalonians", "1timothy"]
+    }
+
+    @Test("Batch eight uses direct sprite names and the captioned chapter picture")
+    func batchEightLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("philippians", 4, 19, 17, "02_LH", .lydiaHouse3),
+            ("colossians", 4, 18, 14, "01_HT", .hilltown3),
+            ("1thessalonians", 5, 17, 13, "03_SH", .streetHomes3),
+            ("2thessalonians", 3, 17, 17, "01_WS", .workshop3),
+            ("1timothy", 6, 19, 17, "01_TH", .teacherHouse3)
+        ]
+        #expect(books.map { $0.0 } == batchEightIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
     @Test("Water draws first and all other pieces keep their previous depth order")
     func groundDrawOrder() throws {
-        let batchSixAndSevenGround: [String: [CodeSprite]] = [
+        let groundByBook: [String: [CodeSprite]] = [
             "matthew": [.lake],
             "mark": [.meadow, .lakeSide],
             "luke": [.road],
@@ -304,7 +344,12 @@ struct GenesisSceneTests {
             "1corinthians": [.townSquare],
             "2corinthians": [.harbourWater],
             "galatians": [.gardenBeds],
-            "ephesians": [.townSquare]
+            "ephesians": [.townSquare],
+            "philippians": [.riverBend],
+            "colossians": [.meadow],
+            "1thessalonians": [.lampStreet],
+            "2thessalonians": [.townSquare],
+            "1timothy": [.townSquare]
         ]
         for id in sceneBookIDs {
             let layout = try #require(SceneLayoutLoader.load(bookID: id))
@@ -319,7 +364,7 @@ struct GenesisSceneTests {
             } else if id == "zephaniah" {
                 #expect(order.first?.sprite == CodeSprite.townSquare.rawValue)
                 #expect(Array(order.dropFirst()) == old.filter { $0.sprite != CodeSprite.townSquare.rawValue })
-            } else if let ground = batchSixAndSevenGround[id]?.map(\.rawValue) {
+            } else if let ground = groundByBook[id]?.map(\.rawValue) {
                 #expect(order.prefix(ground.count).map(\.sprite) == ground)
                 #expect(Array(order.dropFirst(ground.count)) == old.filter { !ground.contains($0.sprite) })
             } else {
@@ -333,7 +378,7 @@ struct GenesisSceneTests {
             "genesis", "exodus", "leviticus", "numbers", "deuteronomy", "joshua", "judges",
             "ruth", "1samuel", "2samuel", "1kings", "2kings", "1chronicles", "2chronicles",
             "ezra", "nehemiah", "esther", "job"
-        ] + batchThreeIDs + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs
+        ] + batchThreeIDs + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs + batchEightIDs
     }
 
     @Test("Every bundled scene passes the generic layout checks")

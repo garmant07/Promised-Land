@@ -188,6 +188,58 @@ enum CodeSprite: String, CaseIterable {
     case cornerstone = "code_cornerstone"
     case armourBench = "code_armour_bench"
 
+    case riverBend = "code_river_bend"
+    case lydiaHouse1 = "code_lydia_house_1"
+    case lydiaHouse2 = "code_lydia_house_2"
+    case lydiaHouse3 = "code_lydia_house_3"
+    case prison1 = "code_prison_1"
+    case prison2 = "code_prison_2"
+    case prayerSpot = "code_prayer_spot"
+    case dyeVats = "code_dye_vats"
+    case purpleCloth = "code_purple_cloth"
+    case footBridge = "code_foot_bridge"
+    case willowTree = "code_willow_tree"
+    case hilltown1 = "code_hilltown_1"
+    case hilltown2 = "code_hilltown_2"
+    case hilltown3 = "code_hilltown_3"
+    case rootedTree1 = "code_rooted_tree_1"
+    case rootedTree2 = "code_rooted_tree_2"
+    case robeLine = "code_robe_line"
+    case woolBaskets = "code_wool_baskets"
+    case saltTable = "code_salt_table"
+    case terraceGarden = "code_terrace_garden"
+    case lampStreet = "code_lamp_street"
+    case streetHomes1 = "code_street_homes_1"
+    case streetHomes2 = "code_street_homes_2"
+    case streetHomes3 = "code_street_homes_3"
+    case streetLamp1 = "code_street_lamp_1"
+    case streetLamp2 = "code_street_lamp_2"
+    case trumpetStand = "code_trumpet_stand"
+    case cradle = "code_cradle"
+    case travelPack = "code_travel_pack"
+    case fountain = "code_fountain"
+    case workshop1 = "code_workshop_1"
+    case workshop2 = "code_workshop_2"
+    case workshop3 = "code_workshop_3"
+    case carpenterBench = "code_carpenter_bench"
+    case toolRack = "code_tool_rack"
+    case sawHorse = "code_saw_horse"
+    case grindstone = "code_grindstone"
+    case forge = "code_forge"
+    case loom = "code_loom"
+    case lumberRack = "code_lumber_rack"
+    case handCart = "code_hand_cart"
+    case teacherHouse1 = "code_teacher_house_1"
+    case teacherHouse2 = "code_teacher_house_2"
+    case teacherHouse3 = "code_teacher_house_3"
+    case scrollTable = "code_scroll_table"
+    case scrollShelf = "code_scroll_shelf"
+    case readingBench = "code_reading_bench"
+    case prayerMats = "code_prayer_mats"
+    case truthPillar = "code_truth_pillar"
+    case threshingOx = "code_threshing_ox"
+    case scrollChest = "code_scroll_chest"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -217,6 +269,15 @@ enum CodeSprite: String, CaseIterable {
              .gardenGate, .armourStand, .armourBelt, .armourBreastplate,
              .armourShoes, .armourShield, .armourHelmet, .armourSword,
              .cornerstone, .armourBench: return .soft
+        case .riverBend, .prison1, .prison2, .prayerSpot,
+             .dyeVats, .purpleCloth, .footBridge, .willowTree,
+             .rootedTree1, .rootedTree2, .robeLine, .woolBaskets,
+             .saltTable, .terraceGarden, .lampStreet, .streetLamp1,
+             .streetLamp2, .trumpetStand, .cradle, .travelPack,
+             .fountain, .carpenterBench, .toolRack, .sawHorse,
+             .grindstone, .forge, .loom, .lumberRack,
+             .handCart, .scrollTable, .scrollShelf, .readingBench,
+             .prayerMats, .truthPillar, .threshingOx, .scrollChest: return .soft
         default: return .hard
         }
     }
@@ -266,6 +327,20 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .riverBend, .lydiaHouse1, .lydiaHouse2, .lydiaHouse3,
+             .prison1, .prison2, .prayerSpot, .dyeVats,
+             .purpleCloth, .footBridge, .willowTree, .hilltown1,
+             .hilltown2, .hilltown3, .rootedTree1, .rootedTree2,
+             .robeLine, .woolBaskets, .saltTable, .terraceGarden,
+             .lampStreet, .streetHomes1, .streetHomes2, .streetHomes3,
+             .streetLamp1, .streetLamp2, .trumpetStand, .cradle,
+             .travelPack, .fountain, .workshop1, .workshop2,
+             .workshop3, .carpenterBench, .toolRack, .sawHorse,
+             .grindstone, .forge, .loom, .lumberRack,
+             .handCart, .teacherHouse1, .teacherHouse2, .teacherHouse3,
+             .scrollTable, .scrollShelf, .readingBench, .prayerMats,
+             .truthPillar, .threshingOx, .scrollChest:
+            BatchEightArt(drawBox: box).draw(self)
         case .roadSide, .romeTown1, .romeTown2, .romeTown3,
              .romeTown4, .letterPost, .graftedOlive, .romanArch,
              .cypress, .pottersWheel, .tentShop, .clothRack,

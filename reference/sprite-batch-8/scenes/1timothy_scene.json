@@ -1,0 +1,222 @@
+{
+  "book": "1 Timothy",
+  "chapters": 6,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_SQ",
+      "sprite": "code_town_square",
+      "u": 0.58,
+      "v": 0.62,
+      "width": 0.66,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_TH",
+      "sprite": "code_teacher_house_1",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "A house opens its door to learners"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.04,
+      "v": 0.52,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "19_P1",
+      "sprite": "code_pebbles",
+      "u": 0.95,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "13_PM",
+      "sprite": "code_prayer_mats",
+      "u": 0.4,
+      "v": 0.8,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "Mats are laid out for prayer"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_OT",
+      "sprite": "code_olive_tree",
+      "u": 0.1,
+      "v": 0.76,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_F1",
+      "sprite": "code_flowers",
+      "u": 0.22,
+      "v": 0.92,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "03_TP",
+      "sprite": "code_truth_pillar",
+      "u": 0.68,
+      "v": 0.12,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "A strong pillar is raised"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_L1",
+      "sprite": "code_lamp",
+      "u": 0.4,
+      "v": 0.58,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "05_J1",
+      "sprite": "code_jars",
+      "u": 0.27,
+      "v": 0.6,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "10_ST",
+      "sprite": "code_scroll_table",
+      "u": 0.58,
+      "v": 0.6,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "The scroll table is set for reading"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_TH",
+      "sprite": "code_teacher_house_2",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.46,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "16_RB",
+      "sprite": "code_reading_bench",
+      "u": 0.62,
+      "v": 0.84,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_OX",
+      "sprite": "code_threshing_ox",
+      "u": 0.86,
+      "v": 0.25,
+      "width": 0.25,
+      "mirror": false,
+      "caption": "An ox treads out the grain"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "14_GS",
+      "sprite": "code_grain_sacks",
+      "u": 0.95,
+      "v": 0.42,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "18_FD",
+      "sprite": "code_field",
+      "u": 0.985,
+      "v": 0.62,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "11_SS",
+      "sprite": "code_scroll_shelf",
+      "u": 0.74,
+      "v": 0.443,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "15_SC",
+      "sprite": "code_scroll_chest",
+      "u": 0.8,
+      "v": 0.64,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "17_L2",
+      "sprite": "code_lamp",
+      "u": 0.8,
+      "v": 0.8,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "07_C2",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.985,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_TH",
+      "sprite": "code_teacher_house_3",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.48,
+      "mirror": false,
+      "caption": "The teacher's house is complete"
+    }
+  ]
+}
