@@ -121,6 +121,7 @@ private struct AppThemeRoot: View {
                 #endif
             }
         }
+        .appLinks()
         .modifier(ReaderAppearanceScheme())
         .environment(\.appTheme, theme)
         // Re-locks the journal in the background, keeps Spotlight current and opens entries from it.
