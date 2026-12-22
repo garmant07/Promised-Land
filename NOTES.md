@@ -3047,3 +3047,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 - Tests now use Revelation as the example book without a scene.
 - Of 9,512 questions, 8,994 cite a verse and 518 use the chapter fallback.
+
+### Sprite batch 6 — Matthew, Mark, Luke, John and Acts scenes
+- Lake, lake side, meadow and road draw as ground pieces below standing pieces and walking figures.

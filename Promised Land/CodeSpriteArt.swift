@@ -91,6 +91,48 @@ enum CodeSprite: String, CaseIterable {
     case refinersFire = "code_refiners_fire"
     case sunrise = "code_sunrise"
 
+    case lake = "code_lake"
+    case fishingHut = "code_fishing_hut"
+    case fishingBoat = "code_fishing_boat"
+    case netRack = "code_net_rack"
+    case hillside = "code_hillside"
+    case shoreHomes1 = "code_shore_homes_1"
+    case shoreHomes2 = "code_shore_homes_2"
+    case shoreHomes3 = "code_shore_homes_3"
+    case marketStall = "code_market_stall"
+    case loavesFish = "code_loaves_fish"
+    case mustardTree = "code_mustard_tree"
+    case palm = "code_palm"
+    case lakeSide = "code_lake_side"
+    case lakeHut1 = "code_lake_hut_1"
+    case lakeHut2 = "code_lake_hut_2"
+    case sailBoat = "code_sail_boat"
+    case openRoofHouse = "code_open_roof_house"
+    case meadow = "code_meadow"
+    case road = "code_road"
+    case stable = "code_stable"
+    case hillHomes = "code_hill_homes"
+    case inn1 = "code_inn_1"
+    case inn2 = "code_inn_2"
+    case donkey = "code_donkey"
+    case table = "code_table"
+    case stoneJars = "code_stone_jars"
+    case jacobsWell = "code_jacobs_well"
+    case canaHouse1 = "code_cana_house_1"
+    case canaHouse2 = "code_cana_house_2"
+    case canaHouse3 = "code_cana_house_3"
+    case vineyard1 = "code_vineyard_1"
+    case vineyard2 = "code_vineyard_2"
+    case gardenTomb1 = "code_garden_tomb_1"
+    case gardenTomb2 = "code_garden_tomb_2"
+    case upperRoom1 = "code_upper_room_1"
+    case upperRoom2 = "code_upper_room_2"
+    case upperRoom3 = "code_upper_room_3"
+    case upperRoom4 = "code_upper_room_4"
+    case paulShip = "code_paul_ship"
+    case shipwreck = "code_shipwreck"
+    case scrollDesk = "code_scroll_desk"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -104,6 +146,12 @@ enum CodeSprite: String, CaseIterable {
              .tabletStand, .deerHeights, .townSquare, .singers1, .singers2,
              .cutStones, .timber, .hoist, .lampstand, .oliveTree,
              .redHorse, .whiteHorse, .grainSacks, .refinersFire, .sunrise: return .soft
+        case .lake, .fishingHut, .fishingBoat, .netRack, .hillside,
+             .marketStall, .loavesFish, .mustardTree, .palm, .lakeSide,
+             .sailBoat, .openRoofHouse, .meadow, .road, .stable,
+             .hillHomes, .donkey, .table, .stoneJars, .jacobsWell,
+             .vineyard1, .vineyard2, .gardenTomb1, .gardenTomb2, .paulShip,
+             .shipwreck, .scrollDesk: return .soft
         default: return .hard
         }
     }
@@ -153,6 +201,16 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .lake, .fishingHut, .fishingBoat, .netRack, .hillside,
+             .shoreHomes1, .shoreHomes2, .shoreHomes3, .marketStall, .loavesFish,
+             .mustardTree, .palm, .lakeSide, .lakeHut1, .lakeHut2,
+             .sailBoat, .openRoofHouse, .meadow, .road, .stable,
+             .hillHomes, .inn1, .inn2, .donkey, .table,
+             .stoneJars, .jacobsWell, .canaHouse1, .canaHouse2, .canaHouse3,
+             .vineyard1, .vineyard2, .gardenTomb1, .gardenTomb2, .upperRoom1,
+             .upperRoom2, .upperRoom3, .upperRoom4, .paulShip, .shipwreck,
+             .scrollDesk:
+            BatchSixArt(drawBox: box).draw(self)
         case .watchtower1, .watchtower, .tabletStand, .deerHeights, .townSquare,
              .squareHouses, .singers1, .singers2, .templeWall1, .templeWall2,
              .cutStones, .timber, .hoist, .lampstand, .oliveTree,

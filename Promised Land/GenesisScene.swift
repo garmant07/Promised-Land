@@ -25,6 +25,8 @@ struct SceneEvent: Decodable, Equatable {
     var isGroundPiece: Bool {
         sprite == CodeSprite.harbourWater.rawValue || sprite == CodeSprite.riverChannel.rawValue
             || sprite == CodeSprite.townSquare.rawValue
+            || sprite == CodeSprite.lake.rawValue || sprite == CodeSprite.lakeSide.rawValue
+            || sprite == CodeSprite.meadow.rawValue || sprite == CodeSprite.road.rawValue
     }
 
     let u: CGFloat
