@@ -121,14 +121,15 @@ struct PlaceGrowthTests {
         #expect(BuildPreview.characterLine("exodus") == "Counts toward Moses's journey")
     }
 
-    @Test("One Place on its own (for its inside page) has all its pieces")
-    func single() {
+    @Test("A scene book is drawn as one scene")
+    func single() throws {
         let island = Island.single(bookID: "psalms", distinct: 150, totalReads: 150)
-        let pieces = island.items.filter { item in
-            if case .piece = item.kind { return true }
-            return false
-        }
-        #expect(pieces.count == PlaceData.spec(for: "psalms").pieces.count)
+        #expect(island.items.count == 1)
+        let item = try #require(island.items.first)
+        #expect(item.kind == .piece(.soil))
+        #expect(item.source == .place(book: "psalms", piece: 0))
+        #expect(item.progress == 150)
+        #expect(item.total == 150)
     }
 
     @Test("Psalm 1 starts with the tree by the water, then the pavilion")
@@ -140,14 +141,16 @@ struct PlaceGrowthTests {
     }
 
     @Test("Books without scenes keep their existing piece layout")
-    func nonGenesisPlacesRemainUnchanged() {
-        let island = Island.single(bookID: "psalms", distinct: 150, totalReads: 150)
+    func nonGenesisPlacesRemainUnchanged() throws {
+        try #require(!SceneSystem.isSceneBook("revelation"),
+                     "Revelation now has a scene. Review the old piece layout tests.")
+        let island = Island.single(bookID: "revelation", distinct: 22, totalReads: 22)
         let pieces = island.items.filter { item in
             if case .piece = item.kind { return true }
             return false
         }
-        #expect(pieces.count == PlaceData.spec(for: "psalms").pieces.count)
-        #expect(island.items.allSatisfy { $0.source.bookID == "psalms" })
+        #expect(pieces.count == PlaceData.spec(for: "revelation").pieces.count)
+        #expect(island.items.allSatisfy { $0.source.bookID == "revelation" })
         #expect(!island.items.contains { $0.kind == .piece(.soil) })
     }
 }
@@ -298,23 +301,36 @@ struct PlacementTests {
 
     @Test("Saved Place rotation is ignored while its position and pieces remain stable")
     func savedRotationIsIgnored() throws {
-        let chapterOne = Island.build(chapters: [("psalms", 1, start)], quizzes: [], verses: [])
-        #expect(chapterOne.items.contains { $0.kind == .piece(.streamTree) })
-        #expect(!chapterOne.items.contains { $0.kind == .piece(.pavilion) })
+        try #require(!SceneSystem.isSceneBook("revelation"),
+                     "Revelation now has a scene. Review the old piece layout tests.")
+        let chapterOne = Island.build(chapters: [("revelation", 1, start)], quizzes: [], verses: [])
+        #expect(chapterOne.items.contains { $0.kind == .piece(.goldGate) })
+        #expect(!chapterOne.items.contains { $0.kind == .piece(.wall) })
 
-        let chapters = [("psalms", 1, start), ("psalms", 2, start.addingTimeInterval(86_400))]
+        let chapters = [("revelation", 1, start), ("revelation", 2, start.addingTimeInterval(86_400))]
         let plain = Island.build(chapters: chapters, quizzes: [], verses: [],
-                                 placements: ["psalms": IslandPlacement(x: 20, y: 20, rotation: 0, moved: true)])
+                                 placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 0, moved: true)])
         let i = Island.build(chapters: chapters, quizzes: [], verses: [],
-                             placements: ["psalms": IslandPlacement(x: 20, y: 20, rotation: 3, moved: true)])
+                             placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 3, moved: true)])
         #expect(i.signature == plain.signature)
         #expect(i.plots.map { "\($0.x),\($0.y)" } == plain.plots.map { "\($0.x),\($0.y)" })
         #expect(i.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" } == plain.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" })
         let layout = IslandLayout(island: i, size: CGSize(width: 390, height: 844), zoom: 3)
-        let index = try #require(i.items.firstIndex { $0.kind == .piece(.pavilion) })
-        #expect(i.items[index].source == .place(book: "psalms", piece: 1))
+        let index = try #require(i.items.firstIndex { $0.kind == .piece(.wall) })
+        #expect(i.items[index].source == .place(book: "revelation", piece: 1))
         let b = i.items[index]
         let hit = IslandHitTester.hit(point: layout.point(b.gx, b.gy), layout: layout, items: i.items)
-        #expect(hit.map { i.items[$0].source.bookID } == "psalms")
+        #expect(hit.map { i.items[$0].source.bookID } == "revelation")
+
+        do {
+            let chapters = [("psalms", 1, start), ("psalms", 2, start.addingTimeInterval(86_400))]
+            let plain = Island.build(chapters: chapters, quizzes: [], verses: [],
+                                     placements: ["psalms": IslandPlacement(x: 20, y: 20, rotation: 0, moved: true)])
+            let i = Island.build(chapters: chapters, quizzes: [], verses: [],
+                                 placements: ["psalms": IslandPlacement(x: 20, y: 20, rotation: 3, moved: true)])
+            #expect(i.signature == plain.signature)
+            #expect(i.plots.map { "\($0.x),\($0.y)" } == plain.plots.map { "\($0.x),\($0.y)" })
+            #expect(i.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" } == plain.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" })
+        }
     }
 }

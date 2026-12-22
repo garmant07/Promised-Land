@@ -3044,3 +3044,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 5 — Habakkuk, Zephaniah, Haggai, Zechariah and Malachi scenes
 - Zephaniah’s town square draws as a ground piece, below the singers and walking figures.
+
+- Tests now use Revelation as the example book without a scene.
+- Of 9,512 questions, 8,994 cite a verse and 518 use the chapter fallback.

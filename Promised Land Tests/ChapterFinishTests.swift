@@ -116,13 +116,15 @@ struct ChapterFinishTests {
 
     @Test("A book without scene captions keeps the current Place caption on cards and reveal")
     func placeFallback() throws {
-        let book = try #require(BibleCatalog.book(id: "psalms"))
+        try #require(!SceneSystem.isSceneBook("revelation"),
+                     "Revelation now has a scene. Review the old piece layout tests.")
+        let book = try #require(BibleCatalog.book(id: "revelation"))
         let expected = PlaceData.spec(for: book.id).pieces[0].caption
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: [], chapter: 1)
         #expect(growth.caption == expected)
         let island = Island.build(chapters: [(book.id, 1, Date())], quizzes: [], verses: [])
         let reveal = RevealPlanner.plan(island: island, before: [:], chapterOrder: [book.id: [1]])
-        #expect(reveal.steps.first?.caption == "Psalms 1: \(expected)")
+        #expect(reveal.steps.first?.caption == "Revelation 1: \(expected)")
         #expect(growth.sprite == nil)
     }
 
