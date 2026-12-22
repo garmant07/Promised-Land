@@ -1,0 +1,156 @@
+{
+  "book": "Joel",
+  "chapters": 3,
+  "coordinates": "u,v run 0-1 across the plot diamond. (0,0)=back (top) corner, (1,0)=right corner, (0,1)=left corner, (1,1)=front (bottom) corner. Screen point = centre + (u-v)*halfWidth, (u+v-1)*halfHeight.",
+  "sprite_canvas": {
+    "size_px": [
+      256,
+      384
+    ],
+    "scale": "@2x",
+    "ground_point_px": [
+      128,
+      300
+    ]
+  },
+  "width": "Drawn width of the whole 256px sprite canvas, as a fraction of the plot width (left corner to right corner). Height follows at 1.5x width.",
+  "shadowWidth": "Full width of the soft shadow ellipse under the sprite, as a fraction of the plot width. Height is 0.28x that.",
+  "depth": "Draw in order of u+v, smallest first (back to front).",
+  "grow": "A grow event replaces the sprite already in that slot (same position).",
+  "shared_sprites": "Sprites not in this folder live elsewhere in Art/Sprites/ (Shared/, Genesis/ or the book folder that first used them). Every sprite name is unique across Art/Sprites.",
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "VN",
+      "sprite": "obj_joel_vine",
+      "u": 0.3405,
+      "v": 0.3786,
+      "width": 0.3097,
+      "mirror": false,
+      "shadowWidth": 0.252,
+      "caption": "The locusts strip the land"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "FG",
+      "sprite": "obj_joel_fig",
+      "u": 0.8679,
+      "v": 0.2988,
+      "width": 0.1966,
+      "mirror": false,
+      "shadowWidth": 0.16
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "F1",
+      "sprite": "obj_flower_seed",
+      "u": 0.1984,
+      "v": 0.6982,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "FG_copy3",
+      "sprite": "obj_joel_fig",
+      "u": 0.1631,
+      "v": 0.8655,
+      "width": 0.1966,
+      "mirror": false,
+      "shadowWidth": 0.16
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "FG_copy3_copy4",
+      "sprite": "obj_joel_fig",
+      "u": 0.075,
+      "v": 0.5774,
+      "width": 0.1966,
+      "mirror": false,
+      "shadowWidth": 0.16
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "G1",
+      "sprite": "obj_grass",
+      "u": 0.896,
+      "v": 0.5744,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "F2",
+      "sprite": "obj_flower_sprout",
+      "u": 0.8641,
+      "v": 0.8211,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "F2_copy5",
+      "sprite": "obj_flower_sprout",
+      "u": 0.8724,
+      "v": 0.0985,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "F2_copy5_copy6",
+      "sprite": "obj_flower_sprout",
+      "u": 0.4665,
+      "v": 0.5996,
+      "width": 0.0369,
+      "mirror": false,
+      "shadowWidth": 0.03
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "TF",
+      "sprite": "obj_joel_threshing_floor",
+      "u": 0.5869,
+      "v": 0.4036,
+      "width": 0.1843,
+      "mirror": false,
+      "shadowWidth": 0.15
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "G2",
+      "sprite": "obj_grass",
+      "u": 0.5722,
+      "v": 0.903,
+      "width": 0.0508,
+      "mirror": false,
+      "shadowWidth": 0.041
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "TF_copy1",
+      "sprite": "obj_joel_threshing_floor",
+      "u": 0.5655,
+      "v": 0.1488,
+      "width": 0.1843,
+      "mirror": false,
+      "shadowWidth": 0.15
+    }
+  ]
+}

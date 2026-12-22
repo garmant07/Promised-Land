@@ -244,7 +244,9 @@ enum SceneSystem {
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
-        for event in events.sorted(by: { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }) {
+        let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
+        let drawOrder = item.source.bookID == "psalms" ? CodeSpriteLayouts.psalmDrawOrder(sorted) : sorted
+        for event in drawOrder {
             let tall = isTall(event, item: item)
             let visible: Bool
             switch layer {
