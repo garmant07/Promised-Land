@@ -1,0 +1,262 @@
+{
+  "book": "Romans",
+  "chapters": 16,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_RD",
+      "sprite": "code_road_side",
+      "u": 0.575,
+      "v": 0.5,
+      "width": 0.82,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_SE",
+      "sprite": "code_lake_side",
+      "u": 0.875,
+      "v": 0.5,
+      "width": 0.8,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_LP",
+      "sprite": "code_letter_post",
+      "u": 0.42,
+      "v": 0.6,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "A letter arrives for the believers in Rome"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "14_LM",
+      "sprite": "code_lamp",
+      "u": 0.49,
+      "v": 0.74,
+      "width": 0.055,
+      "mirror": false,
+      "caption": "A lamp shines for those in the dark"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "01_TN",
+      "sprite": "code_rome_town_1",
+      "u": 0.26,
+      "v": 0.23,
+      "width": 0.45,
+      "mirror": false,
+      "caption": "The first house stands on the coast road"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_C1",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "05_OT",
+      "sprite": "code_olive_tree",
+      "u": 0.15,
+      "v": 0.8,
+      "width": 0.3,
+      "mirror": false,
+      "caption": "An olive tree grows beside the road"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "04_J1",
+      "sprite": "code_jars",
+      "u": 0.45,
+      "v": 0.46,
+      "width": 0.06,
+      "mirror": false,
+      "caption": "Full jars are ready to pour out"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "17_WA",
+      "sprite": "code_water",
+      "u": 0.44,
+      "v": 0.94,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "A pool of fresh water fills"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "18_P1",
+      "sprite": "code_pebbles",
+      "u": 0.67,
+      "v": 0.72,
+      "width": 0.045,
+      "mirror": false,
+      "caption": "Smooth stones edge the road"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "15_G1",
+      "sprite": "code_grass",
+      "u": 0.42,
+      "v": 0.82,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "13_FD",
+      "sprite": "code_field",
+      "u": 0.17,
+      "v": 0.985,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "The first grain ripens"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "03_PW",
+      "sprite": "code_potters_wheel",
+      "u": 0.29,
+      "v": 0.57,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A potter's wheel stands by the homes"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "07_F1",
+      "sprite": "code_flowers",
+      "u": 0.34,
+      "v": 0.67,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "02_AR",
+      "sprite": "code_roman_arch",
+      "u": 0.575,
+      "v": 0.13,
+      "width": 0.28,
+      "mirror": false,
+      "caption": "An arch opens the road for good news"
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "05_OT",
+      "sprite": "code_grafted_olive",
+      "u": 0.15,
+      "v": 0.8,
+      "width": 0.3,
+      "mirror": false,
+      "caption": "New branches are grafted into the olive tree"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "11_F2",
+      "sprite": "code_flowers",
+      "u": 0.37,
+      "v": 0.72,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "01_TN",
+      "sprite": "code_rome_town_2",
+      "u": 0.26,
+      "v": 0.23,
+      "width": 0.45,
+      "mirror": false,
+      "caption": "Another home joins the town"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "09_L2",
+      "sprite": "code_lamp",
+      "u": 0.67,
+      "v": 0.36,
+      "width": 0.055,
+      "mirror": false,
+      "caption": "Lamps light the road before daybreak"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "12_TB",
+      "sprite": "code_table",
+      "u": 0.33,
+      "v": 0.79,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "A table has room for everyone"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "20_SP",
+      "sprite": "code_sail_boat",
+      "u": 0.87,
+      "v": 0.62,
+      "width": 0.24,
+      "mirror": false,
+      "caption": "A ship is ready for the next journey"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "21_R1",
+      "sprite": "code_reeds",
+      "u": 0.68,
+      "v": 0.94,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 16,
+      "action": "add",
+      "slot": "19_B1",
+      "sprite": "code_bush",
+      "u": 0.53,
+      "v": 0.95,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 16,
+      "action": "grow",
+      "slot": "01_TN",
+      "sprite": "code_rome_town_4",
+      "u": 0.26,
+      "v": 0.23,
+      "width": 0.45,
+      "mirror": false,
+      "caption": "The town on the coast road is complete"
+    }
+  ]
+}

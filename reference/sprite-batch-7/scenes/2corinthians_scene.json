@@ -1,0 +1,259 @@
+{
+  "book": "2 Corinthians",
+  "chapters": 13,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_HW",
+      "sprite": "code_harbour_water",
+      "u": 0.5,
+      "v": 0.83,
+      "width": 0.72,
+      "mirror": false,
+      "caption": "The harbour opens to the sea"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_LT",
+      "sprite": "code_lighthouse_1",
+      "u": 0.17,
+      "v": 0.36,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_TJ",
+      "sprite": "code_treasure_jars_1",
+      "u": 0.52,
+      "v": 0.46,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "18_DK",
+      "sprite": "code_dock",
+      "u": 0.6,
+      "v": 0.82,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_J1",
+      "sprite": "code_jars",
+      "u": 0.38,
+      "v": 0.57,
+      "width": 0.055,
+      "mirror": false,
+      "caption": "Perfume jars scent the air"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "19_P1",
+      "sprite": "code_pebbles",
+      "u": 0.985,
+      "v": 0.53,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_MR",
+      "sprite": "code_bronze_mirror",
+      "u": 0.61,
+      "v": 0.3,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "A polished mirror catches the light"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "09_TJ",
+      "sprite": "code_treasure_jars_2",
+      "u": 0.52,
+      "v": 0.46,
+      "width": 0.24,
+      "mirror": false,
+      "caption": "Treasure shines in jars of clay"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "02_F1",
+      "sprite": "code_flowers",
+      "u": 0.28,
+      "v": 0.1,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "11_TT",
+      "sprite": "code_tent",
+      "u": 0.91,
+      "v": 0.17,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "A tent stands beside the harbour"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "12_CF",
+      "sprite": "code_campfire",
+      "u": 0.76,
+      "v": 0.323,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "03_LT",
+      "sprite": "code_lighthouse_2",
+      "u": 0.17,
+      "v": 0.36,
+      "width": 0.32,
+      "mirror": false,
+      "caption": "The harbour tower climbs higher"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "01_PM",
+      "sprite": "code_palm",
+      "u": 0.05,
+      "v": 0.1,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "13_SP",
+      "sprite": "code_paul_ship",
+      "u": 0.27,
+      "v": 0.83,
+      "width": 0.3,
+      "mirror": false,
+      "caption": "A ship brings good news"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "14_GC",
+      "sprite": "code_gift_chest",
+      "u": 0.67,
+      "v": 0.6,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "Gifts are gathered for those in need"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "15_AM",
+      "sprite": "code_amphora_rack",
+      "u": 0.8,
+      "v": 0.48,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "10_GS",
+      "sprite": "code_grain_sacks",
+      "u": 0.7,
+      "v": 0.37,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "Seed is stored for sowing"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "20_CN",
+      "sprite": "code_harbour_crane",
+      "u": 0.91,
+      "v": 0.66,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "A crane unloads the ship"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "04_BW",
+      "sprite": "code_wall_basket",
+      "u": 0.46,
+      "v": 0.12,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A basket hangs from a window in the wall"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "06_PW",
+      "sprite": "code_potters_wheel",
+      "u": 0.7,
+      "v": 0.2,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "17_TH",
+      "sprite": "code_thorn_bush",
+      "u": 0.96,
+      "v": 0.42,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "A thorn bush grows by the path"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "05_G1",
+      "sprite": "code_grass",
+      "u": 0.72,
+      "v": 0.1,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "21_B2",
+      "sprite": "code_fishing_boat",
+      "u": 0.8,
+      "v": 0.9,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "03_LT",
+      "sprite": "code_lighthouse_3",
+      "u": 0.17,
+      "v": 0.36,
+      "width": 0.32,
+      "mirror": false,
+      "caption": "The harbour light shines out to sea"
+    }
+  ]
+}

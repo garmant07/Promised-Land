@@ -1,0 +1,282 @@
+{
+  "book": "Ephesians",
+  "chapters": 6,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_SQ",
+      "sprite": "code_town_square",
+      "u": 0.62,
+      "v": 0.65,
+      "width": 0.76,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_HM",
+      "sprite": "code_armoury_home_1",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.42,
+      "mirror": false,
+      "caption": "A family home is built in Ephesus"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_A1",
+      "sprite": "code_armour_stand",
+      "u": 0.35,
+      "v": 0.62,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.04,
+      "v": 0.5,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "19_P1",
+      "sprite": "code_pebbles",
+      "u": 0.97,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_CS",
+      "sprite": "code_cornerstone",
+      "u": 0.1,
+      "v": 0.67,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "A cornerstone is laid"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "13_A2",
+      "sprite": "code_armour_stand",
+      "u": 0.4,
+      "v": 0.86,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_J1",
+      "sprite": "code_jars",
+      "u": 0.2,
+      "v": 0.8,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_TR",
+      "sprite": "code_fig_tree",
+      "u": 0.9,
+      "v": 0.12,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "A tree puts down deep roots"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_A3",
+      "sprite": "code_armour_stand",
+      "u": 0.6,
+      "v": 0.62,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "12_F1",
+      "sprite": "code_flowers",
+      "u": 0.97,
+      "v": 0.253,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_HM",
+      "sprite": "code_armoury_home_2",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.42,
+      "mirror": false,
+      "caption": "The home is built up, room by room"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "17_A4",
+      "sprite": "code_armour_stand",
+      "u": 0.64,
+      "v": 0.88,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_C2",
+      "sprite": "code_cypress",
+      "u": 0.57,
+      "v": 0.05,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "10_LM",
+      "sprite": "code_lamp",
+      "u": 0.76,
+      "v": 0.3,
+      "width": 0.065,
+      "mirror": false,
+      "caption": "Lamps fill the courtyard with light"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "18_L2",
+      "sprite": "code_lamp",
+      "u": 0.82,
+      "v": 0.83,
+      "width": 0.065,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_A5",
+      "sprite": "code_armour_stand",
+      "u": 0.66,
+      "v": 0.363,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "16_A6",
+      "sprite": "code_armour_stand",
+      "u": 0.87,
+      "v": 0.62,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "05_A1",
+      "sprite": "code_armour_belt",
+      "u": 0.35,
+      "v": 0.62,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "13_A2",
+      "sprite": "code_armour_shoes",
+      "u": 0.4,
+      "v": 0.86,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "11_A3",
+      "sprite": "code_armour_breastplate",
+      "u": 0.6,
+      "v": 0.62,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "Every piece of armour is ready"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "17_A4",
+      "sprite": "code_armour_shield",
+      "u": 0.64,
+      "v": 0.88,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "08_A5",
+      "sprite": "code_armour_helmet",
+      "u": 0.66,
+      "v": 0.363,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "16_A6",
+      "sprite": "code_armour_sword",
+      "u": 0.87,
+      "v": 0.62,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "15_WB",
+      "sprite": "code_armour_bench",
+      "u": 0.92,
+      "v": 0.38,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "09_BN",
+      "sprite": "code_banner",
+      "u": 0.1,
+      "v": 0.93,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_HM",
+      "sprite": "code_armoury_home_3",
+      "u": 0.27,
+      "v": 0.26,
+      "width": 0.44,
+      "mirror": false
+    }
+  ]
+}

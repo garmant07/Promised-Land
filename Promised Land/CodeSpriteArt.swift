@@ -133,6 +133,61 @@ enum CodeSprite: String, CaseIterable {
     case shipwreck = "code_shipwreck"
     case scrollDesk = "code_scroll_desk"
 
+    case roadSide = "code_road_side"
+    case romeTown1 = "code_rome_town_1"
+    case romeTown2 = "code_rome_town_2"
+    case romeTown3 = "code_rome_town_3"
+    case romeTown4 = "code_rome_town_4"
+    case letterPost = "code_letter_post"
+    case graftedOlive = "code_grafted_olive"
+    case romanArch = "code_roman_arch"
+    case cypress = "code_cypress"
+    case pottersWheel = "code_potters_wheel"
+    case tentShop = "code_tent_shop"
+    case clothRack = "code_cloth_rack"
+    case gatheringHouse1 = "code_gathering_house_1"
+    case gatheringHouse2 = "code_gathering_house_2"
+    case gatheringHouse3 = "code_gathering_house_3"
+    case breadOven = "code_bread_oven"
+    case wreathStand = "code_wreath_stand"
+    case stoa = "code_stoa"
+    case breadCup = "code_bread_cup"
+    case gong = "code_gong"
+    case lighthouse1 = "code_lighthouse_1"
+    case lighthouse2 = "code_lighthouse_2"
+    case lighthouse3 = "code_lighthouse_3"
+    case treasureJars1 = "code_treasure_jars_1"
+    case treasureJars2 = "code_treasure_jars_2"
+    case bronzeMirror = "code_bronze_mirror"
+    case giftChest = "code_gift_chest"
+    case harbourCrane = "code_harbour_crane"
+    case amphoraRack = "code_amphora_rack"
+    case wallBasket = "code_wall_basket"
+    case thornBush = "code_thorn_bush"
+    case gardenBeds = "code_garden_beds"
+    case gardenHouse1 = "code_garden_house_1"
+    case gardenHouse2 = "code_garden_house_2"
+    case gardenHouse3 = "code_garden_house_3"
+    case sapling = "code_sapling"
+    case pomegranateTree = "code_pomegranate_tree"
+    case citronTree = "code_citron_tree"
+    case apricotTree = "code_apricot_tree"
+    case almondTree = "code_almond_tree"
+    case melonPatch = "code_melon_patch"
+    case gardenGate = "code_garden_gate"
+    case armouryHome1 = "code_armoury_home_1"
+    case armouryHome2 = "code_armoury_home_2"
+    case armouryHome3 = "code_armoury_home_3"
+    case armourStand = "code_armour_stand"
+    case armourBelt = "code_armour_belt"
+    case armourBreastplate = "code_armour_breastplate"
+    case armourShoes = "code_armour_shoes"
+    case armourShield = "code_armour_shield"
+    case armourHelmet = "code_armour_helmet"
+    case armourSword = "code_armour_sword"
+    case cornerstone = "code_cornerstone"
+    case armourBench = "code_armour_bench"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -152,6 +207,16 @@ enum CodeSprite: String, CaseIterable {
              .hillHomes, .donkey, .table, .stoneJars, .jacobsWell,
              .vineyard1, .vineyard2, .gardenTomb1, .gardenTomb2, .paulShip,
              .shipwreck, .scrollDesk: return .soft
+        case .roadSide, .letterPost, .graftedOlive, .romanArch,
+             .cypress, .pottersWheel, .tentShop, .clothRack,
+             .breadOven, .wreathStand, .stoa, .breadCup,
+             .gong, .treasureJars1, .treasureJars2, .bronzeMirror,
+             .giftChest, .harbourCrane, .amphoraRack, .wallBasket,
+             .thornBush, .gardenBeds, .sapling, .pomegranateTree,
+             .citronTree, .apricotTree, .almondTree, .melonPatch,
+             .gardenGate, .armourStand, .armourBelt, .armourBreastplate,
+             .armourShoes, .armourShield, .armourHelmet, .armourSword,
+             .cornerstone, .armourBench: return .soft
         default: return .hard
         }
     }
@@ -201,6 +266,21 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .roadSide, .romeTown1, .romeTown2, .romeTown3,
+             .romeTown4, .letterPost, .graftedOlive, .romanArch,
+             .cypress, .pottersWheel, .tentShop, .clothRack,
+             .gatheringHouse1, .gatheringHouse2, .gatheringHouse3, .breadOven,
+             .wreathStand, .stoa, .breadCup, .gong,
+             .lighthouse1, .lighthouse2, .lighthouse3, .treasureJars1,
+             .treasureJars2, .bronzeMirror, .giftChest, .harbourCrane,
+             .amphoraRack, .wallBasket, .thornBush, .gardenBeds,
+             .gardenHouse1, .gardenHouse2, .gardenHouse3, .sapling,
+             .pomegranateTree, .citronTree, .apricotTree, .almondTree,
+             .melonPatch, .gardenGate, .armouryHome1, .armouryHome2,
+             .armouryHome3, .armourStand, .armourBelt, .armourBreastplate,
+             .armourShoes, .armourShield, .armourHelmet, .armourSword,
+             .cornerstone, .armourBench:
+            BatchSevenArt(drawBox: box).draw(self)
         case .lake, .fishingHut, .fishingBoat, .netRack, .hillside,
              .shoreHomes1, .shoreHomes2, .shoreHomes3, .marketStall, .loavesFish,
              .mustardTree, .palm, .lakeSide, .lakeHut1, .lakeHut2,

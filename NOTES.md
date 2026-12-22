@@ -3050,3 +3050,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 6 — Matthew, Mark, Luke, John and Acts scenes
 - Lake, lake side, meadow and road draw as ground pieces below standing pieces and walking figures.
+
+### Sprite batch 7 — Romans, 1 Corinthians, 2 Corinthians, Galatians and Ephesians scenes
+- The side road and garden beds draw as ground pieces below standing pieces and walking figures.
