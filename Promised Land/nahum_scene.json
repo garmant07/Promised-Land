@@ -1,0 +1,170 @@
+{
+  "book": "Nahum",
+  "chapters": 3,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_RC",
+      "sprite": "code_river_channel",
+      "u": 0.5,
+      "v": 0.5,
+      "width": 0.66,
+      "mirror": false,
+      "tall": false,
+      "caption": "The river channel is cut"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_P1",
+      "sprite": "code_pebbles",
+      "u": 0.76,
+      "v": 0.8,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_G1",
+      "sprite": "code_grass",
+      "u": 0.26,
+      "v": 0.9,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_P2",
+      "sprite": "code_pebbles",
+      "u": 0.24,
+      "v": 0.12,
+      "width": 0.08,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "14_R1",
+      "sprite": "code_reeds",
+      "u": 0.7,
+      "v": 0.93,
+      "width": 0.07,
+      "mirror": false,
+      "caption": "Reeds and trees grow along the river"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_R2",
+      "sprite": "code_reeds",
+      "u": 0.3,
+      "v": 0.7,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_R3",
+      "sprite": "code_reeds",
+      "u": 0.72,
+      "v": 0.12,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "15_T1",
+      "sprite": "code_tree",
+      "u": 0.92,
+      "v": 0.8,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_T2",
+      "sprite": "code_tree",
+      "u": 0.12,
+      "v": 0.78,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_B1",
+      "sprite": "code_bush",
+      "u": 0.9,
+      "v": 0.14,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "16_F1",
+      "sprite": "code_flowers",
+      "u": 0.8,
+      "v": 0.94,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "03_F2",
+      "sprite": "code_flowers",
+      "u": 0.14,
+      "v": 0.6,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_F3",
+      "sprite": "code_flowers",
+      "u": 0.74,
+      "v": 0.66,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "12_G2",
+      "sprite": "code_grass",
+      "u": 0.94,
+      "v": 0.48,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "09_BN",
+      "sprite": "code_banner",
+      "u": 0.1,
+      "v": 0.94,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "05_RG",
+      "sprite": "code_river_gate",
+      "u": 0.5,
+      "v": 0.38,
+      "width": 0.63,
+      "mirror": false,
+      "caption": "Nineveh's river gates stand open"
+    }
+  ]
+}

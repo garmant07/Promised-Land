@@ -3036,3 +3036,8 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - **Full suite, iPhone 17.** Explicitly selected iPhone 17 (iOS 27.2) Simulator in Xcode. Build including test targets passed, then Run All Tests returned **705 total: 704 passed, 1 failed, 0 skipped, 0 not run**. The sole failure is the known `QuestionCitationTests.entireCorpus`: 8,994 parsed / 518 fallbacks versus 9,416 / 96 expected. No tests were removed or disabled. Summary: ActionArtifacts `1F43D3E6-85AD-4E44-A5D7-068D773BB8BC/RunAllTests/07779083-1B20-4504-825F-DCAF4C5D0E84.txt`.
 - **Mockups resolved.** Rome updated the mockups to the existing sand off-switch colour. The earlier colour difference is resolved; no app colour tokens were changed. All owner design/source/image edits were preserved.
 - **Cancel verification.** Debug Simulator runs with isolated `-uiTestStore`: iPhone 17 and iPad mini (A20 Pro), both iOS 27.2; iPad app window 756 pt wide. Cancel was visibly present and tapped on both; the alert dismissed, Settings remained, and seeded reading figures remained. No reset was confirmed. Alert and dismissal screenshots/hierarchies: `/tmp/stage41b-reset-cancel/`. The iPad interaction session disappeared after the successful check; closing it confirmed it was already gone. No physical-device or Release check. Staged and unstaged whitespace checks passed. No commit.
+
+### Sprite batch 4 (22 Dec 2026)
+
+- Amos, Obadiah, Jonah, Micah and Nahum use code sprite names directly in their scene files. The island and chapter cards use those names without landmark mappings.
+- Harbour water and the river channel draw first, preserving depth order within each group. Neither contributes to the front layer or its bounds, so water cannot repaint a person's feet.

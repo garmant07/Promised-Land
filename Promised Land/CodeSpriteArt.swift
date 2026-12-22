@@ -45,6 +45,25 @@ enum CodeSprite: String, CaseIterable {
     case garden = "code_garden"
     case distaff = "code_distaff"
 
+    case sheepfold = "code_sheepfold"
+    case sycamoreFig = "code_sycamore_fig"
+    case plumbLine = "code_plumb_line"
+    case fruitBasket = "code_fruit_basket"
+    case cliffFortress = "code_cliff_fortress"
+    case redRocks = "code_red_rocks"
+    case ship = "code_ship"
+    case harbourWater = "code_harbour_water"
+    case dock = "code_dock"
+    case greatFish = "code_great_fish"
+    case shadePlant = "code_shade_plant"
+    case bethlehemTown1 = "code_bethlehem_town_1"
+    case bethlehemTown2 = "code_bethlehem_town_2"
+    case bethlehemTown3 = "code_bethlehem_town_3"
+    case vine = "code_vine"
+    case figTree = "code_fig_tree"
+    case riverGate = "code_river_gate"
+    case riverChannel = "code_river_channel"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -52,7 +71,9 @@ enum CodeSprite: String, CaseIterable {
         case .grass, .flowers, .pebbles, .bush, .tree, .water, .field, .reeds,
              .animal, .tent, .campfire, .lamp, .jars, .banner,
              .wallSegment, .softGate, .cord, .harp, .bird, .plough, .yoke,
-             .beehive, .statue, .distaff: return .soft
+             .beehive, .statue, .distaff,
+             .sycamoreFig, .plumbLine, .fruitBasket, .redRocks, .harbourWater, .dock,
+             .greatFish, .shadePlant, .vine, .figTree, .riverChannel: return .soft
         default: return .hard
         }
     }
@@ -102,6 +123,10 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .sheepfold, .sycamoreFig, .plumbLine, .fruitBasket, .cliffFortress, .redRocks, .ship, .harbourWater,
+             .dock, .greatFish, .shadePlant, .bethlehemTown1, .bethlehemTown2, .bethlehemTown3,
+             .vine, .figTree, .riverGate, .riverChannel:
+            BatchFourArt(box: { box($0, $1, $2, $3, $4, $5, $6) }).draw(self)
         case .grass, .flowers, .reeds:
             for (u, v, h) in [(-45, 5, 54), (8, -32, 82), (35, 22, 42)] {
                 let x = CGFloat(u), y = CGFloat(v), height = CGFloat(h) + (self == .reeds ? 58 : 0)

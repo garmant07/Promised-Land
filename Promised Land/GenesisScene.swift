@@ -21,6 +21,11 @@ struct SceneEvent: Decodable, Equatable {
     let action: String
     let slot: String
     let sprite: String
+
+    var isGroundPiece: Bool {
+        sprite == CodeSprite.harbourWater.rawValue || sprite == CodeSprite.riverChannel.rawValue
+    }
+
     let u: CGFloat
     let v: CGFloat
     let width: CGFloat
@@ -167,7 +172,7 @@ enum SceneSystem {
             case .tall:
                 visible = tall
             case .front(let depth):
-                visible = event.u + event.v >= depth
+                visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
             guard let art = ArtAssets.image(event.sprite) else { continue }
@@ -237,6 +242,14 @@ enum SceneSystem {
         drawEvents(&context, item: item, u: u, events: activeEvents(for: item, at: stage), layer: layer)
     }
 
+    static func drawOrder(for events: [SceneEvent], bookID: String?) -> [SceneEvent] {
+        let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
+        if bookID == "psalms" { return CodeSpriteLayouts.psalmDrawOrder(sorted) }
+        guard sorted.contains(where: \.isGroundPiece) else { return sorted }
+        // Preserve depth order within both groups so only the water moves.
+        return sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }
+    }
+
     private static func drawEvents(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat,
                                    events: [SceneEvent], opacity: CGFloat = 1, scale: CGFloat = 1,
                                    layer: SceneLayer = .all) {
@@ -244,8 +257,7 @@ enum SceneSystem {
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
-        let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
-        let drawOrder = item.source.bookID == "psalms" ? CodeSpriteLayouts.psalmDrawOrder(sorted) : sorted
+        let drawOrder = drawOrder(for: events, bookID: item.source.bookID)
         for event in drawOrder {
             let tall = isTall(event, item: item)
             let visible: Bool
@@ -257,7 +269,7 @@ enum SceneSystem {
             case .tall:
                 visible = tall
             case .front(let depth):
-                visible = event.u + event.v >= depth
+                visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
             guard let art = ArtAssets.image(event.sprite) else { continue }
