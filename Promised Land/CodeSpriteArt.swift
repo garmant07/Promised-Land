@@ -240,6 +240,61 @@ enum CodeSprite: String, CaseIterable {
     case threshingOx = "code_threshing_ox"
     case scrollChest = "code_scroll_chest"
 
+    case scrollRoom1 = "code_scroll_room_1"
+    case scrollRoom2 = "code_scroll_room_2"
+    case scrollRoom3 = "code_scroll_room_3"
+    case tileFloor = "code_tile_floor"
+    case cloakPeg = "code_cloak_peg"
+    case uprightScroll = "code_upright_scroll"
+    case vesselShelf = "code_vessel_shelf"
+    case scrollJars = "code_scroll_jars"
+    case bookTable = "code_book_table"
+    case brazier = "code_brazier"
+    case creteVillage1 = "code_crete_village_1"
+    case creteVillage2 = "code_crete_village_2"
+    case creteVillage3 = "code_crete_village_3"
+    case creteBay = "code_crete_bay"
+    case stonePier = "code_stone_pier"
+    case elderChairs = "code_elder_chairs"
+    case olivePress = "code_olive_press"
+    case creteJars = "code_crete_jars"
+    case goat = "code_goat"
+    case washPool = "code_wash_pool"
+    case welcomeHouse = "code_welcome_house"
+    case welcomePath = "code_welcome_path"
+    case guestBed = "code_guest_bed"
+    case footWash = "code_foot_wash"
+    case welcomeTable = "code_welcome_table"
+    case sealedLetter = "code_sealed_letter"
+    case brotherBench = "code_brother_bench"
+    case faithHall1 = "code_faith_hall_1"
+    case faithHall2 = "code_faith_hall_2"
+    case faithHall3 = "code_faith_hall_3"
+    case faithHall4 = "code_faith_hall_4"
+    case mosaicCourt = "code_mosaic_court"
+    case anchorStand = "code_anchor_stand"
+    case arkBanner = "code_ark_banner"
+    case starBanner = "code_star_banner"
+    case seaBanner = "code_sea_banner"
+    case wallBanner = "code_wall_banner"
+    case crownStand = "code_crown_stand"
+    case restSeat = "code_rest_seat"
+    case milkTable = "code_milk_table"
+    case titheBaskets = "code_tithe_baskets"
+    case incenseAltar = "code_incense_altar"
+    case openCurtain = "code_open_curtain"
+    case finishLine = "code_finish_line"
+    case wellHouse1 = "code_well_house_1"
+    case wellHouse2 = "code_well_house_2"
+    case wellHouse3 = "code_well_house_3"
+    case gardenChannels = "code_garden_channels"
+    case herbBeds1 = "code_herb_beds_1"
+    case herbBeds2 = "code_herb_beds_2"
+    case careBaskets = "code_care_baskets"
+    case shipRudder = "code_ship_rudder"
+    case rainCistern = "code_rain_cistern"
+    case gardenArbor = "code_garden_arbor"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -278,6 +333,16 @@ enum CodeSprite: String, CaseIterable {
              .grindstone, .forge, .loom, .lumberRack,
              .handCart, .scrollTable, .scrollShelf, .readingBench,
              .prayerMats, .truthPillar, .threshingOx, .scrollChest: return .soft
+        case .tileFloor, .cloakPeg, .uprightScroll, .vesselShelf,
+             .scrollJars, .bookTable, .brazier, .creteBay,
+             .stonePier, .elderChairs, .olivePress, .creteJars,
+             .goat, .washPool, .welcomePath, .guestBed,
+             .footWash, .welcomeTable, .sealedLetter, .brotherBench,
+             .mosaicCourt, .anchorStand, .arkBanner, .starBanner,
+             .seaBanner, .wallBanner, .crownStand, .restSeat,
+             .milkTable, .titheBaskets, .incenseAltar, .openCurtain,
+             .finishLine, .gardenChannels, .herbBeds1, .herbBeds2,
+             .careBaskets, .shipRudder, .rainCistern, .gardenArbor: return .soft
         default: return .hard
         }
     }
@@ -327,6 +392,21 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .scrollRoom1, .scrollRoom2, .scrollRoom3, .tileFloor,
+             .cloakPeg, .uprightScroll, .vesselShelf, .scrollJars,
+             .bookTable, .brazier, .creteVillage1, .creteVillage2,
+             .creteVillage3, .creteBay, .stonePier, .elderChairs,
+             .olivePress, .creteJars, .goat, .washPool,
+             .welcomeHouse, .welcomePath, .guestBed, .footWash,
+             .welcomeTable, .sealedLetter, .brotherBench, .faithHall1,
+             .faithHall2, .faithHall3, .faithHall4, .mosaicCourt,
+             .anchorStand, .arkBanner, .starBanner, .seaBanner,
+             .wallBanner, .crownStand, .restSeat, .milkTable,
+             .titheBaskets, .incenseAltar, .openCurtain, .finishLine,
+             .wellHouse1, .wellHouse2, .wellHouse3, .gardenChannels,
+             .herbBeds1, .herbBeds2, .careBaskets, .shipRudder,
+             .rainCistern, .gardenArbor:
+            BatchNineArt(drawBox: box).draw(self)
         case .riverBend, .lydiaHouse1, .lydiaHouse2, .lydiaHouse3,
              .prison1, .prison2, .prayerSpot, .dyeVats,
              .purpleCloth, .footBridge, .willowTree, .hilltown1,

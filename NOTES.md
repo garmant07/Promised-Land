@@ -3056,3 +3056,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 8 — Philippians, Colossians, 1 Thessalonians, 2 Thessalonians and 1 Timothy scenes
 - The river bend and lamp street draw as ground pieces below standing pieces and walking figures.
+
+### Sprite batch 9 — 2 Timothy, Titus, Philemon, Hebrews and James scenes
+- The tiled floor, Crete bay, welcome path, mosaic court and garden channels draw below standing pieces and walking figures.

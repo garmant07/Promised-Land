@@ -1,0 +1,187 @@
+{
+  "book": "Philemon",
+  "chapters": 1,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_PA",
+      "sprite": "code_welcome_path",
+      "u": 0.28,
+      "v": 0.76,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_GB",
+      "sprite": "code_guest_bed",
+      "u": 0.82,
+      "v": 0.16,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_SL",
+      "sprite": "code_sealed_letter",
+      "u": 0.69,
+      "v": 0.4,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_WT",
+      "sprite": "code_welcome_table",
+      "u": 0.69,
+      "v": 0.72,
+      "width": 0.26,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_FW",
+      "sprite": "code_foot_wash",
+      "u": 0.44,
+      "v": 0.68,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_BB",
+      "sprite": "code_brother_bench",
+      "u": 0.91,
+      "v": 0.46,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_TP",
+      "sprite": "code_travel_pack",
+      "u": 0.11,
+      "v": 0.71,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_LM",
+      "sprite": "code_street_lamp_2",
+      "u": 0.42,
+      "v": 0.9,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_OT",
+      "sprite": "code_olive_tree",
+      "u": 0.05,
+      "v": 0.9,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.6,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_C2",
+      "sprite": "code_cypress",
+      "u": 0.63,
+      "v": 0.04,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_GG",
+      "sprite": "code_garden_gate",
+      "u": 0.25,
+      "v": 0.97,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_FT",
+      "sprite": "code_fig_tree",
+      "u": 0.97,
+      "v": 0.77,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "15_F1",
+      "sprite": "code_flowers",
+      "u": 0.6,
+      "v": 0.96,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_F2",
+      "sprite": "code_flowers",
+      "u": 0.86,
+      "v": 0.93,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_B1",
+      "sprite": "code_bush",
+      "u": 0.52,
+      "v": 0.98,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "18_P1",
+      "sprite": "code_pebbles",
+      "u": 0.97,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_WH",
+      "sprite": "code_welcome_house",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.54,
+      "mirror": false,
+      "caption": "The door stands open for a friend"
+    }
+  ]
+}
