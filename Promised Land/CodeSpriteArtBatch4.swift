@@ -383,7 +383,7 @@ struct BatchFourArt {
         box(x + 20, y, 22, 8, 8, 14, wood)
     }
 
-    private func flatHouse(_ x: CGFloat, _ y: CGFloat, _ z: CGFloat, _ a: CGFloat,
+    func flatHouse(_ x: CGFloat, _ y: CGFloat, _ z: CGFloat, _ a: CGFloat,
                            _ b: CGFloat, _ h: CGFloat, door: Bool = true) {
         box(x, y, z, a, b, h, wall)
         if door { box(x - a * 0.25, y + b, z, 6, 1, min(30, h * 0.6), hole) }

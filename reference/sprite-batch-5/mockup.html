@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch 5 tile mockups</title>
+<meta name="claude:search" content="Mockups of five isometric island tiles for the Promised Land app: Habakkuk, Zephaniah, Haggai, Zechariah and Malachi. Step through each tile chapter by chapter to see it build up, then view every new code-drawn sprite on its own.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d3e6e5,#1d3438);--ink:light-dark(#3b2a1e,#f5f1e6);--soft:light-dark(#5d4a3a,#cfdcd8);--btn:light-dark(#f5f1e6,#2c484d);--on:light-dark(#8a5a38,#f0c88c);--onink:light-dark(#fff,#2b1d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:28px 16px 60px}
+h1{font-size:36px;line-height:1.05;margin:0 0 8px}h2{font-size:28px;line-height:1.1;margin:0 0 4px}p{margin:0 0 10px;max-width:66ch;color:var(--soft)}
+section{padding:34px 0 10px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px 28px;align-items:center}
+canvas{width:100%;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:600 16px Figtree,system-ui,sans-serif;min-width:44px;height:44px;border:0;border-radius:10px;background:var(--btn);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}button:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.cap{color:var(--ink);font-weight:600;min-height:3em}
+#sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+figure{margin:0;text-align:center}figcaption{font-size:14px;line-height:1.3}figcaption b{display:block}
+@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Five new tiles</h1>
+<p>Each tile opens finished. Tap a chapter number to see what the reader has built by then.</p>
+<div id="tiles"></div>
+<h2 style="margin-top:40px">New sprites</h2>
+<p>Every piece drawn new for this batch. Everything else on the tiles is reused.</p>
+<div id="sheet"></div>
+</main>
+<script>
+// Same routine and palette as CodeSpriteArt.swift. All numbers are canvas pixels on a 256 x 384 canvas, ground point (128, 300).
+const E={wallLeft:'#F4D6AA',wallRight:'#E8C192',wallTop:'#F9E4C0',window:'#9C6E4E',roofLight:'#E39A7E',roofDark:'#C97A60',dome:'#BFA9DA',domeShine:'#D7C9EC',domeShade:'#A690C4',goldDome:'#F0C88C',goldShine:'#F8DFB2',goldShade:'#DDAA6E',leaf:'#A9B47C',leafShade:'#97A26B',bush:'#B3BE88',woodLight:'#C99466',wood:'#C08A5C',woodDark:'#A06A44',woodDeep:'#8A5A38',stone:'#E9D3AA',stoneShade:'#D9BD8E',water:'#B9D3DA',waterShine:'#D5E6EA',sea:'#BFD9DE',foam:'#F5F1E6',cloth:'#F1E6D7',clothShade:'#E2D3BF',clayL:'#EDC3A4',clayR:'#DDA987',clayT:'#F5D5BC'};
+const leaf=[E.leaf,E.leafShade,E.bush],wood=[E.wood,E.woodDark,E.woodLight],rock=[E.stone,E.stoneShade,E.wallTop],gold=[E.goldDome,E.goldShade,E.goldShine],clay=[E.roofLight,E.roofDark,E.goldDome],linen=[E.cloth,E.clothShade,E.foam],wall=[E.wallLeft,E.wallRight,E.wallTop],dark=[E.woodDark,E.woodDeep,E.wood],hole=[E.woodDeep,E.woodDark,E.wood],water=[E.water,E.sea,E.waterShine],red=[E.clayL,E.clayR,E.clayT],grape=[E.dome,E.domeShade,E.domeShine];
+let G,BB;
+function box(u,v,z,a,b,h,c,pitch=0){
+  const P=(x,y,e)=>{const p=[128+u+x-v-y,300+(u+x+v+y)/2-z-e];BB&&BB.push(p);return p};
+  const face=(col,...p)=>{G.fillStyle=col;G.beginPath();p.forEach((q,i)=>i?G.lineTo(...q):G.moveTo(...q));G.closePath();G.fill()};
+  const back=P(-a,-b,h),left=P(-a,b,h),front=P(a,b,h),right=P(a,-b,h),near=P(a,b,0);
+  face(c[0],left,front,near,P(-a,b,0));face(c[1],front,right,P(a,-b,0),near);
+  if(pitch>0){const s=P(-a,0,h+pitch),e=P(a,0,h+pitch);face(c[1],front,e,right);face(c[2],left,s,e,front)}
+  else face(c[2],back,right,front,left);
+}
+function flatHouse(x,y,z,a,b,h,door=1){
+  box(x,y,z,a,b,h,wall);
+  if(door)box(x-a*.25,y+b,z,6,1,Math.min(30,h*.6),hole);
+  box(x+a*.45,y+b,z+h*.55,4,1,10,hole);box(x+a,y,z+h*.5,1,5,12,hole);
+  box(x,y,z+h,a+3,b+3,7,clay);box(x,y,z+h+5,a-2,b-2,2,rock);
+}
+// Stone faces with a few darker blocks picked out on the two visible sides.
+function bricks(x,y,z,a,b,h,rows,n){
+  box(x,y,z,a,b,h,wall);const rh=h/rows,su=a/n,sv=b/n;
+  for(let r=0;r<rows;r++)for(let i=0;i<n;i++)if((r*2+i)%3==0){
+    box(x-a+su+i*2*su,y+b,z+r*rh,su-1,.6,rh-1.5,rock);box(x+a,y-b+sv+i*2*sv,z+r*rh,.6,sv-1,rh-1.5,rock)}
+}
+// A coursed wall whose top steps down along its length. hs: height in rows for each block.
+function rising(x,y,z,t,s,rh,along,hs){
+  const n=hs.length;hs.forEach((rows,i)=>{const o=(i-(n-1)/2)*2*s;for(let r=0;r<rows;r++){const c=(r*2+i)%3?wall:rock;
+    along=='u'?box(x+o,y,z+r*rh,s-.4,t,rh-.8,c):box(x,y+o,z+r*rh,t,s-.4,rh-.8,c)}});
+}
+function deer(x,y,z){
+  for(const i of[-20,18])for(const j of[-8,8])box(x+i,y+j,z,3,3,36,dark);
+  box(x-29,y,z+50,4,5,14,linen);box(x,y,z+34,27,13,26,wood);box(x-2,y+13,z+34,20,.6,8,linen);
+  box(x+23,y,z+54,7,7,32,wood);box(x+31,y,z+80,14,8,15,wood);box(x+43,y,z+80,3,6,8,dark);
+  for(const j of[-9,9]){box(x+22,y+j*1.2,z+90,3,5,5,wood);box(x+22,y+j*.7,z+95,2,2,36,dark);box(x+30,y+j*.7,z+108,7,2,4,dark);box(x+36,y+j*.7,z+112,2,2,12,dark);box(x+16,y+j*.7,z+119,6,2,4,dark);box(x+11,y+j*.7,z+123,2,2,9,dark)}
+}
+function horse(c,m){
+  for(const i of[-36,34])for(const j of[-14,14]){box(i,j,0,7,7,10,dark);box(i,j,10,6,6,44,c)}
+  box(-55,0,34,6,7,52,m);box(0,0,52,50,23,44,c);
+  box(40,0,84,15,13,52,c);box(26,0,92,5,7,56,m);box(62,0,118,25,13,26,c);box(83,0,116,7,12,18,m);
+  for(const j of[-8,8])box(42,j,142,4,4,13,c);box(64,13.5,130,3,.6,6,hole);
+}
+// A villager. up: arms raised in song.
+function person(x,y,s,robe,sash,hair,up){
+  const b=(i,j,z,a,c,h,f)=>box(x+i*s,y+j*s,z*s,a*s,c*s,h*s,f);
+  up?(b(-15,0,46,3.5,3.5,26,robe),b(-15,0,72,3.5,3.5,6,red)):b(-13,0,20,3.5,5,28,robe);
+  b(0,0,0,12,10,30,robe);b(0,0,30,10,8.5,5,sash);b(0,0,35,10,8.5,17,robe);
+  b(0,0,52,7.5,7.5,15,red);b(-1,-1,67,8.5,8.5,6,hair);b(-7,-2,54,2,7,14,hair);
+  if(up)b(3,7.6,55,2.4,.4,5,hole);
+  up?(b(15,0,46,3.5,3.5,26,robe),b(15,0,72,3.5,3.5,6,red)):b(13,0,20,3.5,5,28,robe);
+}
+function sack(x,y,z){box(x,y,z,12,11,22,linen);box(x,y,z+22,6,6,4,wood);box(x,y,z+26,8,8,5,linen)}
+function store(n){
+  box(0,0,0,63,47,8,rock);box(0,-40,8,60,5,86,[E.woodDark,E.woodDark,E.wood]);bricks(-56,-4,8,5,40,86,4,3);
+  if(n>1){for(const x of[-36,-10])sack(x,-14,8);box(26,-14,8,18,14,40,gold)}
+  if(n>2){for(const x of[-36,-10,16])sack(x,-14,39);sack(16,-14,8)}
+  if(n>1){for(const x of[-38,-12])sack(x,16,8)}
+  if(n>2){sack(14,16,8);sack(-25,14,39);box(38,16,8,11,11,34,clay);box(38,16,42,7,7,6,clay)}
+  bricks(57,0,8,5,45,86,4,4);
+  for(const x of[-56,0])box(x,40,8,6,5,86,wall);
+  box(0,40,82,62,6,12,wood);
+  for(let i=0;i<6;i++)box(i*22-55,47,86,4,4,6,dark);
+  box(0,0,94,68,53,9,clay);box(0,0,103,63,48,3,rock);
+  for(const[x,y,a,b]of[[0,-48,68,4],[-64,0,4,45]])box(x,y,103,a,b,10,wall);
+  if(n>2){box(-14,-6,106,30,22,7,gold);box(-14,-6,113,18,13,7,gold)}
+  for(const[x,y,a,b]of[[64,0,4,45],[0,49,68,4]])box(x,y,103,a,b,10,wall);
+}
+function smallHouse(x,y,h,a=15){box(x,y,0,a,a,h,wall);box(x-4,y+a,0,4,.8,17,hole);box(x+a,y,h*.5,.8,4,9,hole);if(h>40)box(x+5,y+a,h*.6,3,.8,8,hole);box(x,y,h,a+2,a+2,5,clay);box(x,y,h+4,a-1,a-1,2,rock)}
+function openCity(n){
+  const L=[[-42,-42,58,2],[0,-42,44,3],[42,-42,34,2],[-42,0,40,1],[0,0,76,1],[42,0,30,2],[-42,42,30,3],[0,42,26,2],[42,42,22,3]].filter(q=>q[3]<=n).sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+  for(const[x,y,h]of L){smallHouse(x,y,h,x||y?14:17);
+    if(!x&&!y&&n>2){box(0,0,h+6,13,13,9,gold);box(0,0,h+15,10,10,8,gold);box(0,0,h+23,5,5,6,gold);box(0,0,h+29,1.5,1.5,12,wood)}}
+}
+const S={
+  // --- already in the app ---
+  grass(){for(const[u,v,h]of[[-45,5,54],[8,-32,82],[35,22,42]])box(u,v,0,10,10,h,leaf)},
+  flowers(){for(const[u,v,h]of[[-45,5,54],[8,-32,82],[35,22,42]]){box(u,v,0,10,10,h,leaf);box(u,v,h,21,21,28,u==8?gold:clay)}},
+  reeds(){for(const[u,v,h]of[[-45,5,112],[8,-32,140],[35,22,100]]){box(u,v,0,10,10,h,leaf);box(u,v,h,12,12,46,wood)}},
+  pebbles(){box(-20,-18,0,42,40,36,rock);box(-16,46,0,28,28,20,rock);box(46,-6,0,28,32,25,rock)},
+  bush(){box(-20,-18,0,42,40,90,leaf);box(-16,46,0,28,28,50,leaf);box(46,-6,0,28,32,63,leaf)},
+  tree(){box(0,0,0,16,16,115,wood);box(0,0,98,55,55,70,leaf);box(0,0,168,35,35,47,leaf)},
+  animal(){for(const x of[-32,32])for(const y of[-20,20])box(x,y,0,8,8,40,wood);box(0,0,36,51,34,62,linen);box(58,0,64,22,22,42,wood);box(56,23,89,9,7,14,linen)},
+  jars(){for(const x of[-37,37]){const h=x<0?98:65;box(x,0,0,31,31,h,clay);box(x,0,h,17,17,16,clay);box(x,0,h+16,22,22,9,[E.roofLight,E.roofDark,E.woodDeep])}},
+  lamp(){box(0,0,0,32,32,20,gold);box(0,0,20,12,12,86,wood);box(0,0,106,37,37,28,gold);box(0,0,134,22,22,39,clay);box(0,0,173,12,12,38,gold)},
+  banner(){box(-44,0,0,7,7,196,wood);box(7,0,110,46,4,76,clay);box(42,0,110,8,5,76,gold)},
+  field(){for(const y of[-42,0,42])box(0,y,0,56,14,38,gold)},
+  harp(){box(0,0,0,81,21,27,wood);box(-70,0,27,9,10,171,gold);for(let i=0;i<8;i++){const x=i*18-52,h=156-i*15;box(x,0,27,2,2,h,linen);box(x,0,27+h,12,9,18,gold)}box(74,0,27,9,10,52,wood)},
+  water(){box(0,0,0,63,49,14,water);box(-14,8,14,29,5,4,[E.water,E.sea,E.foam])},
+  figTree(){
+    box(-10,0,0,10,10,66,wood);box(14,4,0,8,8,58,wood);
+    box(-22,-22,60,34,32,42,leaf);box(28,-16,54,30,32,38,leaf);box(-2,0,96,34,32,34,leaf);box(-8,28,50,38,26,42,leaf);
+    for(const[x,z]of[[-34,60],[-10,72],[16,58]])box(x,55,z,6,3,12,grape);
+    for(const[y,z]of[[-30,62],[0,70]])box(59,y,z,3,6,12,grape);box(10,33,104,6,3,12,grape);
+  },
+  // --- new: Habakkuk ---
+  watchtower1(){
+    box(0,0,0,50,50,18,rock);bricks(0,0,18,38,38,64,3,3);
+    for(const[x,y]of[[-28,-28],[0,-28],[28,-28],[-28,0]])box(x,y,82,9.5,9.5,20,(x+y)%3?wall:rock);
+    box(-12,38,18,9,1,34,hole);
+    for(const x of[-46,46])box(x,46,0,3,3,128,wood);box(46,-46,0,3,3,128,wood);
+    box(0,46,86,50,6,4,wood);box(46,0,86,6,50,4,wood);
+    box(22,60,0,11,8,14,rock);box(24,46,90,9,6,12,rock);
+  },
+  watchtower(){
+    box(0,0,0,50,50,18,rock);bricks(0,0,18,38,38,64,3,3);bricks(0,0,82,33,33,88,4,3);
+    box(-12,38,18,9,1,34,hole);box(33,0,118,1,5,22,hole);
+    for(const x of[8,28])box(x,43,18,2,2,152,wood);for(let i=0;i<9;i++)box(18,43,28+i*16,10,2,3,wood);
+    for(const i of[-24,0,24]){box(i,36,158,4,6,12,dark);box(36,i,158,6,4,12,dark)}
+    box(0,0,170,47,47,9,wood);
+    for(const[x,y,a,b]of[[0,-43,47,4],[-43,0,4,39]])box(x,y,179,a,b,18,wall);
+    for(const[x,y]of[[-38,-38],[38,-38],[-38,38]])box(x,y,179,4,4,62,wood);
+    box(0,0,179,9,9,14,gold);box(0,0,193,7,7,12,clay);box(0,0,205,4,4,10,gold);
+    for(const[x,y,a,b]of[[43,0,4,39],[0,43,47,4]])box(x,y,179,a,b,18,wall);box(38,38,179,4,4,62,wood);
+    box(0,0,241,50,50,7,clay);box(0,0,248,36,36,8,clay);box(0,0,256,20,20,8,clay);
+  },
+  tabletStand(){
+    box(0,0,0,66,26,10,wood);
+    for(const x of[-58,0,58])box(x,-8,10,5,5,92,wood);box(0,-8,84,66,4,8,wood);
+    for(const x of[-30,30]){box(x,6,20,25,6,82,rock);box(x,6,102,18,6,9,rock);box(x,6,111,10,6,5,rock);
+      for(let r=0;r<5;r++)box(x-(r%2?4:0),12.2,34+r*14,r%2?13:17,.6,4,wood)}
+    box(0,10,10,66,8,10,wood);
+  },
+  deerHeights(){
+    box(0,0,0,62,58,34,rock);box(-10,-8,34,48,46,32,rock);box(-12,-12,66,42,32,26,rock);
+    box(36,34,34,20,18,18,rock);box(-42,48,34,14,8,12,rock);box(48,-34,34,11,16,22,rock);
+    for(const[x,y,z,h]of[[-44,56,46,14],[-34,52,34,18],[50,40,52,18],[44,28,52,24]])box(x,y,z,4,4,h,leaf);
+    deer(-14,-12,92);
+  },
+  // --- new: Zephaniah ---
+  townSquare(){
+    box(0,0,0,63,63,4,[E.stoneShade,E.stoneShade,E.stone]);
+    for(let i=0;i<6;i++)for(let j=0;j<6;j++)box(i*20-50,j*20-50,4,9.3,9.3,.6,(i+j)%2?rock:wall);
+    for(const[a,c]of[[24,gold],[20,rock],[11,clay],[8,rock]])box(0,0,4.6,a,a,.5,c);
+  },
+  squareHouses(){
+    flatHouse(-40,-40,0,24,24,96);flatHouse(-44,-44,103,14,14,30,0);
+    flatHouse(8,-44,0,20,19,66);flatHouse(-44,8,0,19,20,58);
+    flatHouse(45,-43,0,16,17,80);flatHouse(-43,45,0,17,16,74);
+    for(const x of[-2,18])box(x,-15,0,2,2,34,wood);box(8,-17,34,18,10,4,clay);
+    for(const y of[-2,18])box(-15,y,0,2,2,30,wood);box(-17,8,30,10,18,4,gold);
+    for(let i=0;i<7;i++){const t=i/6,d=Math.sin(t*Math.PI)*16;box(-29+i*10,-24,74-d,3.5,1,10,[clay,gold,linen][i%3])}
+  },
+  singers1(){person(-34,-14,1.5,linen,clay,dark,0);person(30,-24,1.6,clay,gold,wood,0);person(4,34,1.5,grape,linen,dark,0)},
+  singers2(){person(-46,-30,1.45,grape,gold,dark,1);person(24,-48,1.5,linen,clay,wood,1);person(-14,22,1.5,clay,linen,dark,1);person(50,10,1.4,gold,wood,wood,1)},
+  // --- new: Haggai ---
+  templeWall1(){
+    box(0,0,0,68,56,14,rock);
+    rising(0,-44,14,8,11,17,'u',[3,3,2,2,1]);rising(-54,8,14,8,11,17,'v',[2,2,1,1]);
+    box(18,8,14,12,10,12,rock);box(-14,14,14,12,10,12,wall);
+  },
+  templeWall2(){
+    box(0,0,0,68,56,14,rock);
+    rising(0,-44,14,8,11,17,'u',[9,9,8,7,6]);rising(-54,8,14,8,11,17,'v',[8,8,7,6]);
+    box(-24,-34,14,7,7,132,gold);box(-24,-34,146,10,10,8,gold);box(16,-34,14,7,7,100,gold);box(16,-34,114,10,10,8,gold);
+    for(const x of[-14,24,60])box(x,-22,14,2.5,2.5,112,wood);
+    for(const z of[58,102])box(24,-26,z,42,8,4,wood);
+    box(44,-26,106,9,6,12,rock);box(8,-26,62,8,6,11,rock);
+    for(const x of[34,48])box(x,-14,14,2,2,92,wood);for(let i=0;i<6;i++)box(41,-14,24+i*14,7,2,3,wood);
+    rising(50,16,14,8,11,17,'v',[2,2,3]);rising(-40,48,14,8,11,17,'u',[4,3]);rising(38,48,14,8,11,17,'u',[3,2]);
+  },
+  cutStones(){
+    for(const y of[-26,26])for(const x of[-42,0,42])box(x,y,0,20,24,30,(x+y)%4?wall:rock);
+    for(const y of[-22,22])for(const x of[-22,20])box(x,y,30,20,21,30,(x+y)%4?rock:wall);
+    box(-4,-4,60,21,22,30,wall);
+  },
+  timber(){
+    for(const x of[-56,56])box(x,0,0,5,40,8,dark);
+    const log=(y,z)=>{box(0,y,z,80,10,19,wood);box(80.5,y,z+4,.6,6,11,gold)};
+    for(const y of[-24,0,24])log(y,8);for(const y of[-12,12])log(y,28);log(0,48);
+  },
+  hoist(){
+    box(0,0,0,64,46,8,wood);
+    for(const[x,y]of[[-50,-34],[-50,34]])box(x,y,8,6,6,150,wood);
+    box(-50,0,8,6,34,8,wood);box(-50,0,150,8,44,12,wood);
+    box(-50,0,60,9,42,10,dark);box(-50,46,54,4,4,22,wood);box(-50,46,54,14,3,5,wood);
+    box(6,0,162,72,7,12,wood);
+    box(-36,0,70,1.5,1.5,92,linen);box(60,0,88,1.8,1.8,74,linen);
+    box(60,0,46,22,19,30,rock);box(60,0,76,23.5,3,3,linen);box(60,0,46,3,19.6,33,linen);box(60,0,79,4,4,9,gold);
+  },
+  // --- new: Zechariah ---
+  lampstand(){
+    box(0,0,0,48,40,12,gold);box(0,0,12,34,28,10,gold);box(0,0,22,20,17,10,gold);
+    box(0,0,32,7,7,150,gold);
+    for(const k of[1,2,3]){const r=k*28,z=134-k*26;box(0,0,z,r+5,5,9,gold);for(const s of[-1,1])box(s*r,0,z,5,5,176-z,gold)}
+    for(const z of[60,86,112])box(0,0,z-2,11,10,13,gold);
+    for(let i=-3;i<=3;i++){const x=i*28,z=i?176:182;box(x,0,z,12,11,9,gold);box(x,0,z+9,6,6,14,clay);box(x,0,z+23,3.5,3.5,10,gold)}
+  },
+  oliveTree(){
+    box(0,0,0,22,20,12,wood);box(-7,3,12,13,12,40,wood);box(9,-3,12,10,10,56,wood);
+    box(-24,8,46,14,10,26,wood);box(24,-6,56,13,10,20,wood);
+    box(26,-26,78,36,32,40,leaf);box(-28,-20,86,36,34,48,leaf);box(0,-10,124,38,34,34,leaf);
+    box(26,24,68,34,32,38,leaf);box(-26,30,66,34,30,44,leaf);box(0,14,108,30,28,24,leaf);
+    for(const[x,z]of[[-48,82],[-30,74],[-12,90]])box(x,61,z,4.5,2,9,hole);
+    for(const[x,z]of[[8,78],[26,90],[46,76]])box(x,57,z,4.5,2,9,hole);
+    for(const[y,z]of[[4,82],[26,92],[42,76]])box(61,y,z,2,4.5,9,hole);
+    for(const[x,z]of[[-16,114],[10,118]])box(x,43,z,4.5,2,9,hole);
+  },
+  redHorse(){horse(clay,hole)},whiteHorse(){horse(linen,gold)},
+  openCity1(){openCity(1)},openCity2(){openCity(2)},openCity3(){openCity(3)},
+  // --- new: Malachi ---
+  storehouse1(){store(1)},storehouse2(){store(2)},storehouse3(){store(3)},
+  grainSacks(){sack(-26,-16,0);sack(4,-20,0);sack(32,-14,0);sack(-12,-18,31);sack(18,-16,31);sack(-14,16,0);sack(18,18,0);
+    box(-44,30,0,17,17,16,wood);box(-44,30,16,14,14,7,gold);box(-44,30,23,7,7,5,gold)},
+  refinersFire(){
+    box(0,0,0,56,50,14,rock);box(0,0,14,46,42,54,clay);box(0,0,68,50,46,9,rock);
+    box(-4,42,18,21,1,34,hole);box(-4,43,18,17,1,20,[E.roofLight,E.roofLight,E.roofLight]);box(-6,44,18,10,1,15,[E.goldDome,E.goldDome,E.goldDome]);box(-7,45,18,4.5,1,9,[E.goldShine,E.goldShine,E.goldShine]);
+    for(const[x,y,h]of[[-28,-24,34],[4,-30,44],[30,-22,32],[-32,6,26]]){box(x,y,77,10,10,h*.6,clay);box(x,y,77+h*.6,6,6,h*.5,gold)}
+    box(0,2,77,26,24,10,dark);box(0,2,87,31,29,22,dark);box(0,2,109,26,24,2,[E.foam,E.foam,E.foam]);box(-6,0,111,12,7,.5,[E.waterShine,E.waterShine,E.waterShine]);
+    for(const[x,y,h]of[[34,30,26],[-24,34,20]]){box(x,y,77,8,8,h*.6,clay);box(x,y,77+h*.6,5,5,h*.5,gold)}
+  },
+  sunrise(){
+    const s=6,put=(i,z,c)=>box(i*s,-i*s,z,s/2+.3,s/2+.3,s*2,c),glow=[E.goldDome,E.goldDome,E.goldDome],core=[E.goldShine,E.goldShine,E.goldShine],ray=[E.roofLight,E.roofLight,E.roofLight];
+    for(let n=0;n<9;n++){const t=Math.PI*(n/8);for(let j=0;j<9;j++){const r=6+j*.4;put(Math.cos(t)*r,34+Math.sin(t)*r*12,n%2?glow:ray)}}
+    for(let k=0;k<8;k++)for(let i=-7;i<=7;i++){const d=Math.hypot(i,k);if(d<7.4)put(i,34+k*12,d<5?core:glow)}
+    box(-22,22,0,30,34,30,leaf);box(26,-26,0,34,28,38,leaf);box(4,4,0,36,36,20,leaf);
+  }
+};
+// Flat ground pieces always draw before everything standing on them.
+const GROUND=new Set(['townSquare']);
+const NEW=[['watchtower1','Watchtower, half built','Habakkuk'],['watchtower','Watchtower','Habakkuk, finishes the tile'],['tabletStand','Tablet stand','Habakkuk'],['deerHeights','Deer on the heights','Habakkuk'],['townSquare','Town square','Zephaniah'],['squareHouses','Homes round the square','Zephaniah, finishes the tile'],['singers1','People gathering','Zephaniah'],['singers2','People singing','Zephaniah'],['templeWall1','Temple wall, started','Haggai'],['templeWall2','Temple wall, rising','Haggai, finishes the tile'],['cutStones','Stack of stone','Haggai'],['timber','Timber','Haggai'],['hoist','Builders\' hoist','Haggai'],['lampstand','Gold lampstand','Zechariah'],['oliveTree','Olive tree','Zechariah'],['redHorse','Red horse','Zechariah'],['whiteHorse','White horse','Zechariah'],['openCity1','Open city, first homes','Zechariah'],['openCity2','Open city, growing','Zechariah'],['openCity3','Open city, finished','Zechariah, finishes the tile'],['storehouse1','Storehouse, empty','Malachi'],['storehouse2','Storehouse, filling','Malachi'],['storehouse3','Storehouse, full','Malachi, finishes the tile'],['grainSacks','Grain sacks','Malachi'],['refinersFire','Refiner\'s fire','Malachi'],['sunrise','Sunrise','Malachi']];
+// [chapter, slot, sprite, u, v, width]
+const SCENES={
+ habakkuk:{book:'Habakkuk',name:'The Watchtower',what:'A watchtower, a tablet stand, and a deer on the heights.',chapters:3,land:'grass',
+  captions:['The watchtower begins to rise','Tablets stand ready for the vision','The watchtower is finished, and a deer stands on the heights'],cap:['WT','TS','WT'],
+  events:[[1,'WT','watchtower1',.40,.40,.48],[1,'P1','pebbles',.66,.60,.08],[1,'G1','grass',.92,.92,.055],[1,'B1','bush',.10,.88,.10],[2,'TS','tabletStand',.50,.86,.25],[2,'F1','flowers',.70,.90,.045],[2,'F2','flowers',.30,.92,.045],[2,'T1','tree',.10,.62,.17],[2,'G2','grass',.36,.74,.055],[3,'DH','deerHeights',.84,.43,.34],[3,'B2','bush',.76,.10,.10],[3,'P2','pebbles',.92,.70,.08],[3,'F3','flowers',.78,.74,.045],[3,'G3','grass',.10,.32,.055],[3,'J1','jars',.60,.665,.065],[3,'WT','watchtower',.40,.40,.48]]},
+ zephaniah:{book:'Zephaniah',name:'The Singing Square',what:'A town square that fills with people and song.',chapters:3,land:'sand',
+  captions:['The town square is laid','People gather in the square','The square fills with people and song'],cap:['SQ','S1','S2'],
+  events:[[1,'SQ','townSquare',.56,.56,.84],[1,'J1','jars',.93,.22,.07],[1,'P1','pebbles',.08,.93,.07],[2,'S1','singers1',.48,.66,.22],[2,'L1','lamp',.86,.335,.075],[2,'L2','lamp',.34,.86,.075],[2,'B1','bush',.95,.06,.08],[3,'S2','singers2',.72,.485,.23],[3,'S3','singers2',.76,.78,.23],[3,'S4','singers1',.46,.92,.19],[3,'HP','harp',.93,.62,.13],[3,'F1','flowers',.96,.93,.045],[3,'F2','flowers',.90,.97,.045],[3,'G1','grass',.06,.88,.055],[3,'T1','tree',.05,.70,.15],[3,'SH','squareHouses',.34,.34,.62]]},
+ haggai:{book:'Haggai',name:"The Temple Builders' Yard",what:'Stacks of stone and a temple wall rising.',chapters:2,land:'grass',
+  captions:['Stone and timber are gathered for the temple','The temple wall rises'],cap:['C1','TW'],
+  events:[[1,'TW','templeWall1',.42,.40,.60],[1,'C1','cutStones',.64,.86,.19],[1,'TM','timber',.34,.90,.22],[1,'P1','pebbles',.80,.86,.07],[1,'G1','grass',.93,.93,.055],[1,'B1','bush',.08,.88,.10],[1,'G2','grass',.95,.42,.055],[2,'C2','cutStones',.12,.66,.14],[2,'HO','hoist',.88,.625,.29],[2,'C3','cutStones',.90,.28,.13],[2,'J1','jars',.48,.80,.065],[2,'T1','tree',.92,.10,.16],[2,'P2','pebbles',.96,.82,.06],[2,'F1','flowers',.88,.94,.045],[2,'F2','flowers',.50,.96,.045],[2,'F3','flowers',.08,.58,.045],[2,'TW','templeWall2',.42,.40,.60]]},
+ zechariah:{book:'Zechariah',name:'The Lampstand Court',what:'A gold lampstand between two olive trees, horses, and a city without walls.',chapters:14,land:'grass',
+  captions:['A red horse stands among the myrtle trees','The first homes of a city without walls','A fig tree grows for neighbours to share','A gold lampstand is lit','An olive tree grows beside the lampstand','A white horse joins the red one','A second olive tree grows','More homes fill the open city','A flock grazes by the court','Rain brings fresh green to the fields','The flock grows','Flowers open around the lampstand','A pool of clear water opens','The city without walls is complete'],cap:['H1','CT','FG','LS','O1','H2','O2','CT','A1','G1','A2','F1','WA','CT'],
+  events:[[1,'H1','redHorse',.94,.56,.15],[1,'B1','bush',.98,.40,.09],[2,'CT','openCity1',.30,.30,.50],[3,'FG','figTree',.96,.07,.17],[4,'LS','lampstand',.62,.62,.27],[5,'O1','oliveTree',.33,.83,.23],[6,'H2','whiteHorse',.84,.80,.14],[7,'O2','oliveTree',.83,.335,.23],[8,'CT','openCity2',.30,.30,.50],[9,'A1','animal',.56,.92,.09],[10,'G1','grass',.92,.92,.055],[10,'G2','grass',.06,.60,.055],[11,'A2','animal',.38,.97,.09],[12,'F1','flowers',.74,.72,.045],[12,'F2','flowers',.52,.76,.045],[12,'F3','flowers',.70,.92,.045],[13,'WA','water',.08,.86,.15],[14,'P1','pebbles',.18,.95,.06],[14,'CT','openCity3',.30,.30,.58]]},
+ malachi:{book:'Malachi',name:'The Storehouse',what:"A storehouse that fills up, a refiner's fire and a sunrise.",chapters:4,land:'grass',
+  captions:['A storehouse is built','The first grain is brought in',"The refiner's fire is lit",'The storehouse is full as the sun rises'],cap:['ST','ST','RF','ST'],
+  events:[[1,'ST','storehouse1',.66,.40,.52],[1,'P1','pebbles',.90,.86,.08],[1,'G1','grass',.97,.42,.055],[1,'B1','bush',.95,.07,.09],[2,'ST','storehouse2',.66,.40,.52],[2,'FD','field',.22,.86,.17],[2,'S1','grainSacks',.50,.76,.13],[3,'RF','refinersFire',.82,.82,.19],[3,'J1','jars',.95,.64,.07],[3,'F1','flowers',.66,.94,.045],[4,'SU','sunrise',.10,.55,.44],[4,'S2','grainSacks',.62,.74,.12],[4,'F2','flowers',.40,.95,.045],[4,'F3','flowers',.05,.84,.045],[4,'G2','grass',.94,.94,.055],[4,'T1','tree',.20,.08,.16],[4,'ST','storehouse3',.66,.40,.52]]}
+};
+const HARD=new Set(['watchtower1','watchtower','squareHouses','templeWall1','templeWall2','openCity1','openCity2','openCity3','storehouse1','storehouse2','storehouse3']);
+function drawSprite(g,k){G=g;S[k]()}
+function active(s,ch){const m={};for(const e of s.events)if(e[0]<=ch)m[e[1]]=e;return Object.values(m).sort((a,b)=>(GROUND.has(b[2])-GROUND.has(a[2]))||(a[3]+a[4]-b[3]-b[4])||a[0]-b[0])}
+function drawTile(g,W,s,ch){
+  const H=W*.8,PW=W*.66,cx=W/2,cy=H*.65;g.clearRect(0,0,W,H);
+  const p=(u,v,z=0)=>[cx+(u-v)*PW/2,cy+(u+v-1)*PW/4+z];
+  const poly=(c,...q)=>{g.fillStyle=c;g.beginPath();q.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();g.fill()};
+  const lo=-.2,hi=1.2,d=PW*14/220,sand=s.land=='sand';
+  poly(sand?'#E9C793':'#D7A973',p(lo,hi),p(hi,hi),p(hi,hi,d),p(lo,hi,d));poly(sand?'#DBB37D':'#C4935E',p(hi,hi),p(hi,lo),p(hi,lo,d),p(hi,hi,d));
+  poly(sand?'#F3DFB5':'#E3DCA6',p(lo,lo),p(hi,lo),p(hi,hi),p(lo,hi));poly(sand?'#ECD8B0':'#DCD5A1',p(0,0),p(1,0),p(1,1),p(0,1));
+  for(const[,,k,u,v,w]of active(s,ch)){const q=p(u,v),f=w*PW/256;g.save();g.translate(q[0]-128*f,q[1]-300*f);g.scale(f,f);drawSprite(g,k);g.restore()}
+}
+
+</script>
+<script>{
+const T=document.getElementById('tiles');
+for(const [id,s] of Object.entries(SCENES)){
+  const el=document.createElement('section');
+  el.innerHTML=`<canvas role="img" aria-label="${s.name} tile"></canvas><div><h2>${s.book}: ${s.name}</h2><p>${s.what}</p><div class="ch" aria-label="Chapter">${Array.from({length:s.chapters},(_,i)=>`<button id="${id}-${i+1}">${i+1}</button>`).join('')}</div><p class="cap" aria-live="polite"></p></div>`;
+  T.append(el);const cv=el.querySelector('canvas');let ch=s.chapters;
+  const go=()=>{const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=w*.8*d;drawTile(cv.getContext('2d'),w*d,s,ch);
+    el.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===ch));
+    el.querySelector('.cap').textContent=(s.chapters>1?`Chapter ${ch}: `:'')+s.captions[ch-1]};
+  el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ch=i+1;go()});
+  const ro=new ResizeObserver(go);ro.observe(cv);
+}
+document.getElementById('sheet').innerHTML=NEW.map(([k,n,t])=>`<figure><canvas data-k="${k}" width="256" height="384"></canvas><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
+document.querySelectorAll('#sheet canvas').forEach(c=>drawSprite(c.getContext('2d'),c.dataset.k));
+}</script></body></html>

@@ -3041,3 +3041,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 - Amos, Obadiah, Jonah, Micah and Nahum use code sprite names directly in their scene files. The island and chapter cards use those names without landmark mappings.
 - Harbour water and the river channel draw first, preserving depth order within each group. Neither contributes to the front layer or its bounds, so water cannot repaint a person's feet.
+
+### Sprite batch 5 — Habakkuk, Zephaniah, Haggai, Zechariah and Malachi scenes
+- Zephaniah’s town square draws as a ground piece, below the singers and walking figures.

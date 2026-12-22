@@ -64,6 +64,33 @@ enum CodeSprite: String, CaseIterable {
     case riverGate = "code_river_gate"
     case riverChannel = "code_river_channel"
 
+    case watchtower1 = "code_watchtower_1"
+    case watchtower = "code_watchtower"
+    case tabletStand = "code_tablet_stand"
+    case deerHeights = "code_deer_heights"
+    case townSquare = "code_town_square"
+    case squareHouses = "code_square_houses"
+    case singers1 = "code_singers_1"
+    case singers2 = "code_singers_2"
+    case templeWall1 = "code_temple_wall_1"
+    case templeWall2 = "code_temple_wall_2"
+    case cutStones = "code_cut_stones"
+    case timber = "code_timber"
+    case hoist = "code_hoist"
+    case lampstand = "code_lampstand"
+    case oliveTree = "code_olive_tree"
+    case redHorse = "code_red_horse"
+    case whiteHorse = "code_white_horse"
+    case openCity1 = "code_open_city_1"
+    case openCity2 = "code_open_city_2"
+    case openCity3 = "code_open_city_3"
+    case storehouse1 = "code_storehouse_1"
+    case storehouse2 = "code_storehouse_2"
+    case storehouse3 = "code_storehouse_3"
+    case grainSacks = "code_grain_sacks"
+    case refinersFire = "code_refiners_fire"
+    case sunrise = "code_sunrise"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -73,7 +100,10 @@ enum CodeSprite: String, CaseIterable {
              .wallSegment, .softGate, .cord, .harp, .bird, .plough, .yoke,
              .beehive, .statue, .distaff,
              .sycamoreFig, .plumbLine, .fruitBasket, .redRocks, .harbourWater, .dock,
-             .greatFish, .shadePlant, .vine, .figTree, .riverChannel: return .soft
+             .greatFish, .shadePlant, .vine, .figTree, .riverChannel,
+             .tabletStand, .deerHeights, .townSquare, .singers1, .singers2,
+             .cutStones, .timber, .hoist, .lampstand, .oliveTree,
+             .redHorse, .whiteHorse, .grainSacks, .refinersFire, .sunrise: return .soft
         default: return .hard
         }
     }
@@ -123,6 +153,13 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .watchtower1, .watchtower, .tabletStand, .deerHeights, .townSquare,
+             .squareHouses, .singers1, .singers2, .templeWall1, .templeWall2,
+             .cutStones, .timber, .hoist, .lampstand, .oliveTree,
+             .redHorse, .whiteHorse, .openCity1, .openCity2, .openCity3,
+             .storehouse1, .storehouse2, .storehouse3, .grainSacks, .refinersFire,
+             .sunrise:
+            BatchFiveArt(box: { box($0, $1, $2, $3, $4, $5, $6) }).draw(self)
         case .sheepfold, .sycamoreFig, .plumbLine, .fruitBasket, .cliffFortress, .redRocks, .ship, .harbourWater,
              .dock, .greatFish, .shadePlant, .bethlehemTown1, .bethlehemTown2, .bethlehemTown3,
              .vine, .figTree, .riverGate, .riverChannel:

@@ -1,0 +1,170 @@
+{
+  "book": "Zephaniah",
+  "chapters": 3,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_SQ",
+      "sprite": "code_town_square",
+      "u": 0.56,
+      "v": 0.56,
+      "width": 0.84,
+      "mirror": false,
+      "tall": false,
+      "caption": "The town square is laid"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_J1",
+      "sprite": "code_jars",
+      "u": 0.93,
+      "v": 0.22,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_P1",
+      "sprite": "code_pebbles",
+      "u": 0.08,
+      "v": 0.93,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_S1",
+      "sprite": "code_singers_1",
+      "u": 0.48,
+      "v": 0.66,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "People gather in the square"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_L1",
+      "sprite": "code_lamp",
+      "u": 0.86,
+      "v": 0.335,
+      "width": 0.075,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "10_L2",
+      "sprite": "code_lamp",
+      "u": 0.34,
+      "v": 0.86,
+      "width": 0.075,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_B1",
+      "sprite": "code_bush",
+      "u": 0.95,
+      "v": 0.06,
+      "width": 0.08,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_S2",
+      "sprite": "code_singers_2",
+      "u": 0.72,
+      "v": 0.485,
+      "width": 0.23,
+      "mirror": false,
+      "caption": "The square fills with people and song"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "13_S3",
+      "sprite": "code_singers_2",
+      "u": 0.76,
+      "v": 0.78,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "12_S4",
+      "sprite": "code_singers_1",
+      "u": 0.46,
+      "v": 0.92,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "14_HP",
+      "sprite": "code_harp",
+      "u": 0.93,
+      "v": 0.62,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_F1",
+      "sprite": "code_flowers",
+      "u": 0.96,
+      "v": 0.93,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_F2",
+      "sprite": "code_flowers",
+      "u": 0.9,
+      "v": 0.97,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "04_G1",
+      "sprite": "code_grass",
+      "u": 0.06,
+      "v": 0.88,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "03_T1",
+      "sprite": "code_tree",
+      "u": 0.05,
+      "v": 0.7,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "02_SH",
+      "sprite": "code_square_houses",
+      "u": 0.34,
+      "v": 0.34,
+      "width": 0.62,
+      "mirror": false
+    }
+  ]
+}
