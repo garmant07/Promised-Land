@@ -105,3 +105,9 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Do this:** keep the app database private. Share only the widget snapshot.
 - **Guard:** the store location test and a Simulator upgrade over a populated pre-widget installation.
 - **Source:** Stage 42 B, SwiftData ModelConfiguration.GroupContainer
+
+### L16. Remove a comparison worktree when you're done
+- **What happened:** Stage 42 made `/tmp/pl-main` to compare tests on `main`. It held `main` open, so Rome's `git checkout main` failed and the merge silently didn't happen.
+- **Do this:** after comparing, run `git worktree remove --force /tmp/pl-main` and say so in the report. Never leave a worktree on `main`.
+- **Guard:** words only.
+- **Source:** Stage 42 merge, 23 Dec 2026
