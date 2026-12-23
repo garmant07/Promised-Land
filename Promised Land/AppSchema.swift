@@ -174,7 +174,7 @@ enum AppSchema {
     /// The app's on-disk store, opened through the migration plan.
     static func container(url: URL? = nil) throws -> ModelContainer {
         let schema = Schema(versionedSchema: SchemaV7.self)
-        let config = url.map { ModelConfiguration(schema: schema, url: $0, cloudKitDatabase: .none) } ?? ModelConfiguration(schema: schema)
+        let config = url.map { ModelConfiguration(schema: schema, url: $0, cloudKitDatabase: .none) } ?? ModelConfiguration(schema: schema, groupContainer: .none)
         return try ModelContainer(for: schema, migrationPlan: AppMigrationPlan.self, configurations: config)
     }
 }

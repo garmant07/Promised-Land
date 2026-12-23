@@ -52,6 +52,19 @@ final class VerseTapSelectUITests: XCTestCase {
         let app = launchReader()
         let reference = app.staticTexts["action-bar-reference"]
 
+        // XCTest can finish waiting for idle after the two-second toast is gone.
+        // Wait for dismissal and verify the actual clipboard through the DEBUG marker.
+        func copyFromMenu(_ expected: String) {
+            let menuCopy = app.buttons.matching(NSPredicate(format: "label == 'Copy' AND identifier != 'action-bar-Copy'")).firstMatch
+            XCTAssertTrue(menuCopy.wait(for: \.isHittable, toEqual: true, timeout: 5))
+            menuCopy.tap()
+            XCTAssertTrue(menuCopy.waitForNonExistence(timeout: 5))
+            let copied = app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == 'copied-verse-text' AND label CONTAINS %@", " — \(expected) ")
+            ).firstMatch
+            XCTAssertTrue(copied.waitForExistence(timeout: 5), "Copy should include \(expected)")
+        }
+
         // Hold verse 3 with nothing selected: the menu is for verse 3 alone, and nothing becomes selected.
         holdVerse(3, in: app)
         XCTAssertTrue(app.buttons["Copy"].waitForExistence(timeout: 5), "The hold should open the menu")
@@ -61,8 +74,7 @@ final class VerseTapSelectUITests: XCTestCase {
         let dive = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Deep Dive'")).firstMatch
         XCTAssertTrue(dive.exists, "The menu should end with a Deep Dive row")
         XCTAssertFalse(dive.isEnabled, "Deep Dive should be disabled where there is nothing to open")
-        app.buttons["Copy"].tap()
-        XCTAssertTrue(app.staticTexts["Copied Genesis 1:3"].waitForExistence(timeout: 5), "Copy should name the held verse")
+        copyFromMenu("Genesis 1:3")
         XCTAssertFalse(reference.exists, "Holding an unselected verse must not select it")
 
         // Select verses 1 and 3, then hold verse 3: the menu is for the whole selection.
@@ -70,11 +82,7 @@ final class VerseTapSelectUITests: XCTestCase {
         tapVerse(3, in: app)
         XCTAssertEqual(reference.label, "Genesis 1:1, 3")
         holdVerse(3, in: app)
-        // With a selection there are two Copy buttons: the action bar's and the menu's. Use the menu's.
-        let menuCopy = app.buttons.matching(NSPredicate(format: "label == 'Copy' AND identifier != 'action-bar-Copy'")).firstMatch
-        XCTAssertTrue(menuCopy.waitForExistence(timeout: 5))
-        menuCopy.tap()
-        XCTAssertTrue(app.staticTexts["Copied Genesis 1:1, 3"].waitForExistence(timeout: 5), "Copy should cover the selection")
+        copyFromMenu("Genesis 1:1, 3")
     }
 
     @MainActor

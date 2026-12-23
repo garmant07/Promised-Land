@@ -3079,3 +3079,12 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 11 — New Garden of Eden scene for Genesis, plus Jude and Revelation scenes
 - The Eden lawn, stream, four rivers, wild waves, Patmos sea, gold street and river of life draw below standing pieces and walking figures.
+
+## Stage 42 — Checkpoint B (23 Dec 2026, uncommitted)
+
+- Branch `stage-42-continue-reading`. Rome approved the iOS 26 widget extension, shared App Group, and explicit SwiftData `groupContainer: .none` on the default store. See L15. The schema and migration plan are unchanged. A Simulator upgrade over main kept both chapter reads and the journal entry.
+- Only versioned WidgetSnapshot.json is shared. Its fields are the last 400 local reading days, the Library suggestion, the theme and seven dated verses. Unit tests and -uiTestStore use temporary files and skip widget reloads.
+- The app debounces writes and flushes when backgrounded. Reset cancels pending work and deletes the file. The snapshot stays absent until a read after reset. App and widget use the same streak maths.
+- The two widgets render four families. Timelines advance at local midnight. Links use Stage 42 A's app-root routes. Lock Screen content uses system colours. Palette uses ReaderTheme's display-adjusted Clay secondary.
+- Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to ASV with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
+- Checkpoint C remains Siri and Shortcuts only. No device run, commit or merge.

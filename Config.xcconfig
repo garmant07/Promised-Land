@@ -15,3 +15,5 @@ PL_BUNDLE_ID = com.Rome.PromisedLand
 PL_TEAM = DDZ22PMRX2
 
 #include? "Local.xcconfig"
+
+PL_APP_GROUP = group.$(PL_BUNDLE_ID)
