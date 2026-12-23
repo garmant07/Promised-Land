@@ -7,28 +7,6 @@ extension SceneLayout {
 }
 
 enum CodeSpriteLayouts {
-    // F1_0 through F1_8 belong to B1, and likewise for the other beds.
-    // Only defer flowers whose bed is still ahead in this drawing pass.
-    static func psalmDrawOrder(_ sorted: [SceneEvent]) -> [SceneEvent] {
-        var remaining = Set(sorted.filter { $0.sprite == CodeSprite.field.rawValue }.map(\.slot))
-        var pending: [String: [SceneEvent]] = [:]
-        var result: [SceneEvent] = []
-        for event in sorted {
-            if event.sprite == CodeSprite.flowers.rawValue, event.slot.hasPrefix("F") {
-                let bed = "B" + event.slot.dropFirst().prefix { $0 != "_" }
-                if remaining.contains(bed) {
-                    pending[bed, default: []].append(event)
-                    continue
-                }
-            }
-            result.append(event)
-            if remaining.remove(event.slot) != nil {
-                result.append(contentsOf: pending.removeValue(forKey: event.slot) ?? [])
-            }
-        }
-        return result
-    }
-
     private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
         "numbers": ("SE", .serpent),
         "deuteronomy": ("NE", .stone), "joshua": ("AL", .altar),
@@ -41,14 +19,11 @@ enum CodeSpriteLayouts {
     ]
 
     private static let batchThree: [String: (slot: String, sprite: CodeSprite)] = [
-        "psalms": ("TR", .terrace),
         "proverbs": ("WH", .house),
         "ecclesiastes": ("WE", .well),
         "songofsongs": ("GD", .garden),
-        "isaiah": ("OS", .oasis),
         "jeremiah": ("HS", .house),
         "lamentations": ("HS", .ruinedHouse),
-        "ezekiel": ("AL", .altar),
         "daniel": ("DG", .gate),
         "hosea": ("HH", .house)
     ]

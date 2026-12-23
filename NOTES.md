@@ -3067,3 +3067,5 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - The Eden lawn, stream, four rivers, wild waves, Patmos sea, gold street and river of life draw below standing pieces and walking figures.
 ### Sprite batch 12 — Exodus, Leviticus, Ruth, Job and Joel scenes
 - The desert trail, manna ground, court floor, farm lane, dry stream, small stream and full stream draw below standing pieces and walking figures.
+### Sprite batch 13 — Psalms, Isaiah and Ezekiel scenes with eleven new ground pieces
+- Psalms now uses the shared draw order, so beds draw before flowers and small harps.

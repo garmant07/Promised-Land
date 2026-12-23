@@ -51,6 +51,17 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.dryStream.rawValue
             || sprite == CodeSprite.smallStream.rawValue
             || sprite == CodeSprite.fullStream.rawValue
+            || sprite == CodeSprite.songBed.rawValue
+            || sprite == CodeSprite.songStream.rawValue
+            || sprite == CodeSprite.highway1.rawValue
+            || sprite == CodeSprite.highway2.rawValue
+            || sprite == CodeSprite.highway3.rawValue
+            || sprite == CodeSprite.templeRiver1.rawValue
+            || sprite == CodeSprite.templeRiver2.rawValue
+            || sprite == CodeSprite.templeRiver3.rawValue
+            || sprite == CodeSprite.boneValley1.rawValue
+            || sprite == CodeSprite.boneValley2.rawValue
+            || sprite == CodeSprite.psalmSpring.rawValue
     }
 
     let u: CGFloat
@@ -271,7 +282,6 @@ enum SceneSystem {
 
     static func drawOrder(for events: [SceneEvent], bookID: String?) -> [SceneEvent] {
         let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
-        if bookID == "psalms" { return CodeSpriteLayouts.psalmDrawOrder(sorted) }
         guard sorted.contains(where: \.isGroundPiece) else { return sorted }
         // Preserve depth order within both groups so only the water moves.
         return sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }

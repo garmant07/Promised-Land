@@ -493,10 +493,83 @@ enum CodeSprite: String, CaseIterable {
     case bareFig = "code_bare_fig"
     case barePosts = "code_bare_posts"
 
+    case songHill1 = "code_song_hill_1"
+    case songHill2 = "code_song_hill_2"
+    case songHill3 = "code_song_hill_3"
+    case songHill4 = "code_song_hill_4"
+    case songHill5 = "code_song_hill_5"
+    case songHill6 = "code_song_hill_6"
+    case songHill7 = "code_song_hill_7"
+    case songHill8 = "code_song_hill_8"
+    case songHill9 = "code_song_hill_9"
+    case songHill10 = "code_song_hill_10"
+    case songBed = "code_song_bed"
+    case songStream = "code_song_stream"
+    case songShoots = "code_song_shoots"
+    case songBuds = "code_song_buds"
+    case songRed = "code_song_red"
+    case songGold = "code_song_gold"
+    case songPurple = "code_song_purple"
+    case songWhite = "code_song_white"
+    case songMixed = "code_song_mixed"
+    case smallHarp = "code_small_harp"
+    case cedarYoung = "code_cedar_young"
+    case cedarTall = "code_cedar_tall"
+
+    case lordsHill1 = "code_lords_hill_1"
+    case lordsHill2 = "code_lords_hill_2"
+    case lordsHill3 = "code_lords_hill_3"
+    case lordsHill4 = "code_lords_hill_4"
+    case lordsHill5 = "code_lords_hill_5"
+    case lordsHill6 = "code_lords_hill_6"
+    case lordsHill7 = "code_lords_hill_7"
+    case lordsHill8 = "code_lords_hill_8"
+    case lordsHill9 = "code_lords_hill_9"
+    case lordsHill10 = "code_lords_hill_10"
+    case lordsHill11 = "code_lords_hill_11"
+    case lordsHill12 = "code_lords_hill_12"
+    case highway1 = "code_highway_1"
+    case highway2 = "code_highway_2"
+    case highway3 = "code_highway_3"
+    case plainStump = "code_plain_stump"
+    case wolfLamb = "code_wolf_lamb"
+
+    case riverTemple1 = "code_river_temple_1"
+    case riverTemple2 = "code_river_temple_2"
+    case riverTemple3 = "code_river_temple_3"
+    case riverTemple4 = "code_river_temple_4"
+    case riverTemple5 = "code_river_temple_5"
+    case riverTemple6 = "code_river_temple_6"
+    case riverTemple7 = "code_river_temple_7"
+    case riverTemple8 = "code_river_temple_8"
+    case riverTemple9 = "code_river_temple_9"
+    case riverTemple10 = "code_river_temple_10"
+    case riverTemple11 = "code_river_temple_11"
+    case templeRiver1 = "code_temple_river_1"
+    case templeRiver2 = "code_temple_river_2"
+    case templeRiver3 = "code_temple_river_3"
+    case boneValley1 = "code_bone_valley_1"
+    case boneValley2 = "code_bone_valley_2"
+
+    case waterTree = "code_water_tree"
+    case psalmSpring = "code_psalm_spring"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
         switch self {
+        case .songBed, .songStream, .songShoots, .songBuds,
+             .songRed, .songGold, .songPurple, .songWhite,
+             .songMixed, .smallHarp, .cedarYoung, .cedarTall:
+            return .soft
+        case .highway1, .highway2, .highway3, .plainStump,
+             .wolfLamb:
+            return .soft
+        case .templeRiver1, .templeRiver2, .templeRiver3, .boneValley1,
+             .boneValley2:
+            return .soft
+        case .psalmSpring:
+            return .soft
         case .redSea1, .redSea2, .desertTrail, .reedBasket,
              .burningBush, .passoverLamb, .cloudPillar, .elimPalms,
              .mannaGround, .waterRock, .tentTan, .tentLinen,
@@ -624,6 +697,26 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .songHill1, .songHill2, .songHill3, .songHill4,
+             .songHill5, .songHill6, .songHill7, .songHill8,
+             .songHill9, .songHill10, .songBed, .songStream,
+             .songShoots, .songBuds, .songRed, .songGold,
+             .songPurple, .songWhite, .songMixed, .smallHarp,
+             .cedarYoung, .cedarTall:
+            BatchThirteenArt(drawBox: box).drawPsalms(self)
+        case .lordsHill1, .lordsHill2, .lordsHill3, .lordsHill4,
+             .lordsHill5, .lordsHill6, .lordsHill7, .lordsHill8,
+             .lordsHill9, .lordsHill10, .lordsHill11, .lordsHill12,
+             .highway1, .highway2, .highway3, .plainStump,
+             .wolfLamb:
+            BatchThirteenArt(drawBox: box).drawIsaiah(self)
+        case .riverTemple1, .riverTemple2, .riverTemple3, .riverTemple4,
+             .riverTemple5, .riverTemple6, .riverTemple7, .riverTemple8,
+             .riverTemple9, .riverTemple10, .riverTemple11, .templeRiver1,
+             .templeRiver2, .templeRiver3, .boneValley1, .boneValley2:
+            BatchThirteenArt(drawBox: box).drawEzekiel(self)
+        case .waterTree, .psalmSpring:
+            BatchThirteenArt(drawBox: box).drawPsalmOne(self)
         case .sinai1, .sinai2, .sinai3, .sinai4,
              .sinai5, .sinai6, .sinai7, .sinai8,
              .sinai9, .sinai10, .redSea1, .redSea2,

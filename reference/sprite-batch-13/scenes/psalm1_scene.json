@@ -1,0 +1,87 @@
+{
+  "book": "Psalm 1",
+  "chapters": 1,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_GR",
+      "sprite": "code_psalm_spring",
+      "u": 0.5,
+      "v": 0.5,
+      "width": 1,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_F1",
+      "sprite": "code_flowers",
+      "u": 0.12,
+      "v": 0.16,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_F2",
+      "sprite": "code_flowers",
+      "u": 0.88,
+      "v": 0.3,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_B1",
+      "sprite": "code_bush",
+      "u": 0.9,
+      "v": 0.09,
+      "width": 0.08,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_RE",
+      "sprite": "code_reeds",
+      "u": 0.42,
+      "v": 0.93,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_P1",
+      "sprite": "code_pebbles",
+      "u": 0.92,
+      "v": 0.66,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_F3",
+      "sprite": "code_flowers",
+      "u": 0.1,
+      "v": 0.8,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_TR",
+      "sprite": "code_water_tree",
+      "u": 0.4,
+      "v": 0.36,
+      "width": 0.62,
+      "mirror": false,
+      "caption": "A tree is planted beside the water"
+    }
+  ]
+}
