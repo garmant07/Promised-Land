@@ -295,6 +295,58 @@ enum CodeSprite: String, CaseIterable {
     case rainCistern = "code_rain_cistern"
     case gardenArbor = "code_garden_arbor"
 
+    case livingHouse1 = "code_living_house_1"
+    case livingHouse2 = "code_living_house_2"
+    case livingHouse3 = "code_living_house_3"
+    case livingHouse4 = "code_living_house_4"
+    case stoneYard = "code_stone_yard"
+    case goldFire = "code_gold_fire"
+    case stoneLift = "code_stone_lift"
+    case arkModel = "code_ark_model"
+    case flock = "code_flock"
+    case lionRock = "code_lion_rock"
+    case lampHill1 = "code_lamp_hill_1"
+    case lampHill2 = "code_lamp_hill_2"
+    case lampHill3 = "code_lamp_hill_3"
+    case nightPath = "code_night_path"
+    case pathLamp = "code_path_lamp"
+    case virtueSteps = "code_virtue_steps"
+    case brightMountain = "code_bright_mountain"
+    case morningStar = "code_morning_star"
+    case drySpring = "code_dry_spring"
+    case signpost = "code_signpost"
+    case sundial = "code_sundial"
+    case newEarth = "code_new_earth"
+    case brightHouse1 = "code_bright_house_1"
+    case brightHouse2 = "code_bright_house_2"
+    case brightHouse3 = "code_bright_house_3"
+    case brightHouse4 = "code_bright_house_4"
+    case brightHouse5 = "code_bright_house_5"
+    case glowGround = "code_glow_ground"
+    case lanternArch = "code_lantern_arch"
+    case oilStand = "code_oil_stand"
+    case childSwing = "code_child_swing"
+    case heartGarden = "code_heart_garden"
+    case threeWitnesses = "code_three_witnesses"
+    case ladyCottage = "code_lady_cottage"
+    case flowerLawn = "code_flower_lawn"
+    case roseArch = "code_rose_arch"
+    case toyYard = "code_toy_yard"
+    case inkTable = "code_ink_table"
+    case faceChairs = "code_face_chairs"
+    case doveCote = "code_dove_cote"
+    case watchGate = "code_watch_gate"
+    case flowerBarrow = "code_flower_barrow"
+    case guestHouse = "code_guest_house"
+    case guestRoad = "code_guest_road"
+    case packCamel = "code_pack_camel"
+    case stewPot = "code_stew_pot"
+    case bunkBeds = "code_bunk_beds"
+    case sendTable = "code_send_table"
+    case milestone = "code_milestone"
+    case staffRack = "code_staff_rack"
+    case hitchTrough = "code_hitch_trough"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -343,6 +395,16 @@ enum CodeSprite: String, CaseIterable {
              .milkTable, .titheBaskets, .incenseAltar, .openCurtain,
              .finishLine, .gardenChannels, .herbBeds1, .herbBeds2,
              .careBaskets, .shipRudder, .rainCistern, .gardenArbor: return .soft
+        case .stoneYard, .goldFire, .stoneLift, .arkModel,
+             .flock, .lionRock, .nightPath, .pathLamp,
+             .virtueSteps, .brightMountain, .morningStar, .drySpring,
+             .signpost, .sundial, .newEarth, .glowGround,
+             .lanternArch, .oilStand, .childSwing, .heartGarden,
+             .threeWitnesses, .flowerLawn, .roseArch, .toyYard,
+             .inkTable, .faceChairs, .doveCote, .watchGate,
+             .flowerBarrow, .guestRoad, .packCamel, .stewPot,
+             .bunkBeds, .sendTable, .milestone, .staffRack,
+             .hitchTrough: return .soft
         default: return .hard
         }
     }
@@ -392,6 +454,20 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .livingHouse1, .livingHouse2, .livingHouse3, .livingHouse4,
+             .stoneYard, .goldFire, .stoneLift, .arkModel,
+             .flock, .lionRock, .lampHill1, .lampHill2,
+             .lampHill3, .nightPath, .pathLamp, .virtueSteps,
+             .brightMountain, .morningStar, .drySpring, .signpost,
+             .sundial, .newEarth, .brightHouse1, .brightHouse2,
+             .brightHouse3, .brightHouse4, .brightHouse5, .glowGround,
+             .lanternArch, .oilStand, .childSwing, .heartGarden,
+             .threeWitnesses, .ladyCottage, .flowerLawn, .roseArch,
+             .toyYard, .inkTable, .faceChairs, .doveCote,
+             .watchGate, .flowerBarrow, .guestHouse, .guestRoad,
+             .packCamel, .stewPot, .bunkBeds, .sendTable,
+             .milestone, .staffRack, .hitchTrough:
+            BatchTenArt(drawBox: box).draw(self)
         case .scrollRoom1, .scrollRoom2, .scrollRoom3, .tileFloor,
              .cloakPeg, .uprightScroll, .vesselShelf, .scrollJars,
              .bookTable, .brazier, .creteVillage1, .creteVillage2,

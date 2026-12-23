@@ -3059,3 +3059,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 9 — 2 Timothy, Titus, Philemon, Hebrews and James scenes
 - The tiled floor, Crete bay, welcome path, mosaic court and garden channels draw below standing pieces and walking figures.
+
+### Sprite batch 10 — 1 Peter, 2 Peter, 1 John, 2 John and 3 John scenes
+- The stone yard, night path, glow ground, flower lawn and guest road draw below standing pieces and walking figures.

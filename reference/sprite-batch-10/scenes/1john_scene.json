@@ -1,0 +1,211 @@
+{
+  "book": "1 John",
+  "chapters": 5,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_GL",
+      "sprite": "code_glow_ground",
+      "u": 0.67,
+      "v": 0.67,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_BH",
+      "sprite": "code_bright_house_1",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.52,
+      "mirror": false,
+      "caption": "The first windows shine in the dark"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_FW",
+      "sprite": "code_foot_wash",
+      "u": 0.6,
+      "v": 0.07,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_O1",
+      "sprite": "code_olive_tree",
+      "u": 0.98,
+      "v": 0.04,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_F1",
+      "sprite": "code_flowers",
+      "u": 0.97,
+      "v": 0.97,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_LA",
+      "sprite": "code_lantern_arch",
+      "u": 0.62,
+      "v": 0.61,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "Lanterns light the way to walk"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_OS",
+      "sprite": "code_oil_stand",
+      "u": 0.85,
+      "v": 0.173,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_BH",
+      "sprite": "code_bright_house_2",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.52,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_G1",
+      "sprite": "code_grass",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "03_CS",
+      "sprite": "code_child_swing",
+      "u": 0.13,
+      "v": 0.7,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "The children of God have room to play"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_CB",
+      "sprite": "code_care_baskets",
+      "u": 0.95,
+      "v": 0.33,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_BH",
+      "sprite": "code_bright_house_3",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.52,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "15_HG",
+      "sprite": "code_heart_garden",
+      "u": 0.79,
+      "v": 0.8,
+      "width": 0.28,
+      "mirror": false,
+      "caption": "A garden of love comes into flower"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_BB",
+      "sprite": "code_brother_bench",
+      "u": 0.97,
+      "v": 0.6,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_BH",
+      "sprite": "code_bright_house_4",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.52,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "05_F2",
+      "sprite": "code_flowers",
+      "u": 0.4,
+      "v": 0.603,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "11_TW",
+      "sprite": "code_three_witnesses",
+      "u": 0.42,
+      "v": 0.895,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "14_L1",
+      "sprite": "code_lamp",
+      "u": 0.6,
+      "v": 0.973,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "06_AL",
+      "sprite": "code_almond_tree",
+      "u": 0.05,
+      "v": 0.96,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_BH",
+      "sprite": "code_bright_house_5",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.52,
+      "mirror": false,
+      "caption": "The whole house shines"
+    }
+  ]
+}

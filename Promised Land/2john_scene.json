@@ -1,0 +1,167 @@
+{
+  "book": "2 John",
+  "chapters": 1,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_FL",
+      "sprite": "code_flower_lawn",
+      "u": 0.67,
+      "v": 0.67,
+      "width": 0.62,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_RA",
+      "sprite": "code_rose_arch",
+      "u": 0.62,
+      "v": 0.62,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_TY",
+      "sprite": "code_toy_yard",
+      "u": 0.76,
+      "v": 0.32,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_IT",
+      "sprite": "code_ink_table",
+      "u": 0.13,
+      "v": 0.66,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_FC",
+      "sprite": "code_face_chairs",
+      "u": 0.355,
+      "v": 0.8,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_DC",
+      "sprite": "code_dove_cote",
+      "u": 0.92,
+      "v": 0.15,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "15_WG",
+      "sprite": "code_watch_gate",
+      "u": 0.8,
+      "v": 0.9,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_FB",
+      "sprite": "code_flower_barrow",
+      "u": 0.93,
+      "v": 0.5,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_AT",
+      "sprite": "code_almond_tree",
+      "u": 0.04,
+      "v": 0.95,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_A2",
+      "sprite": "code_apricot_tree",
+      "u": 0.67,
+      "v": 0.06,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_BE",
+      "sprite": "code_beehive",
+      "u": 0.3,
+      "v": 0.97,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_F1",
+      "sprite": "code_flowers",
+      "u": 0.5,
+      "v": 0.97,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_F2",
+      "sprite": "code_flowers",
+      "u": 0.96,
+      "v": 0.7,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_B1",
+      "sprite": "code_bush",
+      "u": 0.03,
+      "v": 0.55,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_G1",
+      "sprite": "code_grass",
+      "u": 0.98,
+      "v": 0.98,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_LC",
+      "sprite": "code_lady_cottage",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.48,
+      "mirror": false,
+      "caption": "Flowers bloom at the cottage door"
+    }
+  ]
+}
