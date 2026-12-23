@@ -347,10 +347,67 @@ enum CodeSprite: String, CaseIterable {
     case staffRack = "code_staff_rack"
     case hitchTrough = "code_hitch_trough"
 
+    case eden1 = "code_eden_1"
+    case eden2 = "code_eden_2"
+    case eden3 = "code_eden_3"
+    case eden4 = "code_eden_4"
+    case eden5 = "code_eden_5"
+    case eden6 = "code_eden_6"
+    case edenLawn = "code_eden_lawn"
+    case edenStream = "code_eden_stream"
+    case fourRivers = "code_four_rivers"
+    case youngTree = "code_young_tree"
+    case knowledgeTree = "code_knowledge_tree"
+    case bedBuds = "code_bed_buds"
+    case bedRose = "code_bed_rose"
+    case bedGold = "code_bed_gold"
+    case bedPurple = "code_bed_purple"
+    case edenDoves = "code_eden_doves"
+    case edenDucks = "code_eden_ducks"
+    case edenDeer = "code_eden_deer"
+    case gentleLion = "code_gentle_lion"
+    case edenButterflies = "code_eden_butterflies"
+    case edenElephant = "code_eden_elephant"
+    case edenGiraffe = "code_eden_giraffe"
+    case keepersTower = "code_keepers_tower"
+    case wildWaves = "code_wild_waves"
+    case wanderStars = "code_wander_stars"
+    case dryCloud = "code_dry_cloud"
+    case bareTrees = "code_bare_trees"
+    case fireRescue = "code_fire_rescue"
+    case gloryDoor = "code_glory_door"
+    case faithShields = "code_faith_shields"
+    case watchBell = "code_watch_bell"
+    case holyCity1 = "code_holy_city_1"
+    case holyCity2 = "code_holy_city_2"
+    case holyCity3 = "code_holy_city_3"
+    case holyCity4 = "code_holy_city_4"
+    case holyCity5 = "code_holy_city_5"
+    case holyCity6 = "code_holy_city_6"
+    case holyCity7 = "code_holy_city_7"
+    case holyCity8 = "code_holy_city_8"
+    case holyCity9 = "code_holy_city_9"
+    case holyCity10 = "code_holy_city_10"
+    case patmosSea = "code_patmos_sea"
+    case patmos = "code_patmos"
+    case sevenLamps1 = "code_seven_lamps_1"
+    case sevenLamps2 = "code_seven_lamps_2"
+    case lifeTree = "code_life_tree"
+    case goldStreet = "code_gold_street"
+    case riverOfLife = "code_river_of_life"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
         switch self {
+        case .edenLawn, .edenStream, .fourRivers, .youngTree,
+             .knowledgeTree, .bedBuds, .bedRose, .bedGold,
+             .bedPurple, .edenDoves, .edenDucks, .edenDeer,
+             .gentleLion, .edenButterflies, .edenElephant, .edenGiraffe,
+             .wildWaves, .wanderStars, .dryCloud, .bareTrees,
+             .fireRescue, .gloryDoor, .faithShields, .watchBell,
+             .patmosSea, .patmos, .sevenLamps1, .sevenLamps2,
+             .lifeTree, .goldStreet, .riverOfLife: return .soft
         case .grass, .flowers, .pebbles, .bush, .tree, .water, .field, .reeds,
              .animal, .tent, .campfire, .lamp, .jars, .banner,
              .wallSegment, .softGate, .cord, .harp, .bird, .plough, .yoke,
@@ -454,6 +511,19 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .eden1, .eden2, .eden3, .eden4,
+             .eden5, .eden6, .edenLawn, .edenStream,
+             .fourRivers, .youngTree, .knowledgeTree, .bedBuds,
+             .bedRose, .bedGold, .bedPurple, .edenDoves,
+             .edenDucks, .edenDeer, .gentleLion, .edenButterflies,
+             .edenElephant, .edenGiraffe, .keepersTower, .wildWaves,
+             .wanderStars, .dryCloud, .bareTrees, .fireRescue,
+             .gloryDoor, .faithShields, .watchBell, .holyCity1,
+             .holyCity2, .holyCity3, .holyCity4, .holyCity5,
+             .holyCity6, .holyCity7, .holyCity8, .holyCity9,
+             .holyCity10, .patmosSea, .patmos, .sevenLamps1,
+             .sevenLamps2, .lifeTree, .goldStreet, .riverOfLife:
+            BatchElevenArt(drawBox: box).draw(self)
         case .livingHouse1, .livingHouse2, .livingHouse3, .livingHouse4,
              .stoneYard, .goldFire, .stoneLift, .arkModel,
              .flock, .lionRock, .lampHill1, .lampHill2,

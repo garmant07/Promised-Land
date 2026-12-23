@@ -30,7 +30,7 @@ enum CodeSpriteLayouts {
     }
 
     private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
-        "genesis": ("L", .life), "exodus": ("T", .mountain),
+        "exodus": ("T", .mountain),
         "leviticus": ("T", .tabernacle), "numbers": ("SE", .serpent),
         "deuteronomy": ("NE", .stone), "joshua": ("AL", .altar),
         "judges": ("FM", .house), "ruth": ("SV", .sheaves),

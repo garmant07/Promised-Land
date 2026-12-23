@@ -142,8 +142,9 @@ struct PlaceGrowthTests {
 
     @Test("Books without scenes keep their existing piece layout")
     func nonGenesisPlacesRemainUnchanged() throws {
-        try #require(!SceneSystem.isSceneBook("revelation"),
-                     "Revelation now has a scene. Review the old piece layout tests.")
+        let oldScenesEnabled = SceneSystem.scenesEnabled
+        defer { SceneSystem.scenesEnabled = oldScenesEnabled }
+        SceneSystem.scenesEnabled = false
         let island = Island.single(bookID: "revelation", distinct: 22, totalReads: 22)
         let pieces = island.items.filter { item in
             if case .piece = item.kind { return true }
@@ -301,26 +302,29 @@ struct PlacementTests {
 
     @Test("Saved Place rotation is ignored while its position and pieces remain stable")
     func savedRotationIsIgnored() throws {
-        try #require(!SceneSystem.isSceneBook("revelation"),
-                     "Revelation now has a scene. Review the old piece layout tests.")
-        let chapterOne = Island.build(chapters: [("revelation", 1, start)], quizzes: [], verses: [])
-        #expect(chapterOne.items.contains { $0.kind == .piece(.goldGate) })
-        #expect(!chapterOne.items.contains { $0.kind == .piece(.wall) })
+        do {
+            let oldScenesEnabled = SceneSystem.scenesEnabled
+            defer { SceneSystem.scenesEnabled = oldScenesEnabled }
+            SceneSystem.scenesEnabled = false
+            let chapterOne = Island.build(chapters: [("revelation", 1, start)], quizzes: [], verses: [])
+            #expect(chapterOne.items.contains { $0.kind == .piece(.goldGate) })
+            #expect(!chapterOne.items.contains { $0.kind == .piece(.wall) })
 
-        let chapters = [("revelation", 1, start), ("revelation", 2, start.addingTimeInterval(86_400))]
-        let plain = Island.build(chapters: chapters, quizzes: [], verses: [],
-                                 placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 0, moved: true)])
-        let i = Island.build(chapters: chapters, quizzes: [], verses: [],
-                             placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 3, moved: true)])
-        #expect(i.signature == plain.signature)
-        #expect(i.plots.map { "\($0.x),\($0.y)" } == plain.plots.map { "\($0.x),\($0.y)" })
-        #expect(i.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" } == plain.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" })
-        let layout = IslandLayout(island: i, size: CGSize(width: 390, height: 844), zoom: 3)
-        let index = try #require(i.items.firstIndex { $0.kind == .piece(.wall) })
-        #expect(i.items[index].source == .place(book: "revelation", piece: 1))
-        let b = i.items[index]
-        let hit = IslandHitTester.hit(point: layout.point(b.gx, b.gy), layout: layout, items: i.items)
-        #expect(hit.map { i.items[$0].source.bookID } == "revelation")
+            let chapters = [("revelation", 1, start), ("revelation", 2, start.addingTimeInterval(86_400))]
+            let plain = Island.build(chapters: chapters, quizzes: [], verses: [],
+                                     placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 0, moved: true)])
+            let i = Island.build(chapters: chapters, quizzes: [], verses: [],
+                                 placements: ["revelation": IslandPlacement(x: 20, y: 20, rotation: 3, moved: true)])
+            #expect(i.signature == plain.signature)
+            #expect(i.plots.map { "\($0.x),\($0.y)" } == plain.plots.map { "\($0.x),\($0.y)" })
+            #expect(i.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" } == plain.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" })
+            let layout = IslandLayout(island: i, size: CGSize(width: 390, height: 844), zoom: 3)
+            let index = try #require(i.items.firstIndex { $0.kind == .piece(.wall) })
+            #expect(i.items[index].source == .place(book: "revelation", piece: 1))
+            let b = i.items[index]
+            let hit = IslandHitTester.hit(point: layout.point(b.gx, b.gy), layout: layout, items: i.items)
+            #expect(hit.map { i.items[$0].source.bookID } == "revelation")
+        }
 
         do {
             let chapters = [("psalms", 1, start), ("psalms", 2, start.addingTimeInterval(86_400))]

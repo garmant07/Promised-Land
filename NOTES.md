@@ -3062,3 +3062,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 10 — 1 Peter, 2 Peter, 1 John, 2 John and 3 John scenes
 - The stone yard, night path, glow ground, flower lawn and guest road draw below standing pieces and walking figures.
+
+### Sprite batch 11 — New Garden of Eden scene for Genesis, plus Jude and Revelation scenes
+- The Eden lawn, stream, four rivers, wild waves, Patmos sea, gold street and river of life draw below standing pieces and walking figures.

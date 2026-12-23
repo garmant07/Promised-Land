@@ -8,8 +8,8 @@ import SwiftUI
 struct GenesisSceneTests {
     @Test("Batch one keeps the original slots and finishes on one hard landmark")
     func batchOneLayouts() throws {
-        let counts = [39, 37, 24, 36, 31, 15, 15, 15, 23, 19, 19]
-        for (id, count) in zip(sceneBookIDs, counts) {
+        let counts = [37, 24, 36, 31, 15, 15, 15, 23, 19, 19]
+        for (id, count) in zip(sceneBookIDs.dropFirst(), counts) {
             let source = try #require(SceneLayoutLoader.load(bookID: id))
             let layout = CodeSpriteLayouts.layout(for: id, source: source)
             let final = try #require(layout.events.last)
@@ -413,6 +413,44 @@ struct GenesisSceneTests {
         }
     }
 
+    private var batchElevenIDs: [String] {
+        ["jude", "revelation"]
+    }
+
+    @Test("Batch eleven uses direct sprite names and the captioned chapter picture")
+    func batchElevenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("genesis", 50, 25, 21, "01_ED", .eden6),
+            ("jude", 1, 18, 17, "01_KT", .keepersTower),
+            ("revelation", 22, 11, 8, "01_HC", .holyCity10)
+        ]
+        #expect(books.map { $0.0 } == ["genesis"] + batchElevenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
     @Test("Water draws first and all other pieces keep their previous depth order")
     func groundDrawOrder() throws {
         let groundByBook: [String: [CodeSprite]] = [
@@ -439,7 +477,10 @@ struct GenesisSceneTests {
             "2peter": [.nightPath],
             "1john": [.glowGround],
             "2john": [.flowerLawn],
-            "3john": [.guestRoad]
+            "3john": [.guestRoad],
+            "genesis": [.edenLawn, .fourRivers],
+            "jude": [.wildWaves],
+            "revelation": [.patmosSea, .riverOfLife]
         ]
         for id in sceneBookIDs {
             let layout = try #require(SceneLayoutLoader.load(bookID: id))
@@ -468,7 +509,7 @@ struct GenesisSceneTests {
             "genesis", "exodus", "leviticus", "numbers", "deuteronomy", "joshua", "judges",
             "ruth", "1samuel", "2samuel", "1kings", "2kings", "1chronicles", "2chronicles",
             "ezra", "nehemiah", "esther", "job"
-        ] + batchThreeIDs + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs + batchEightIDs + batchNineIDs + batchTenIDs
+        ] + batchThreeIDs + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs + batchEightIDs + batchNineIDs + batchTenIDs + batchElevenIDs
     }
 
     @Test("Every bundled scene passes the generic layout checks")

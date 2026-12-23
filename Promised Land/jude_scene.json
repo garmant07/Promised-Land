@@ -1,0 +1,187 @@
+{
+  "book": "Jude",
+  "chapters": 1,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_WW",
+      "sprite": "code_wild_waves",
+      "u": 0.76,
+      "v": 0.78,
+      "width": 0.44,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "15_FB",
+      "sprite": "code_fishing_boat",
+      "u": 0.76,
+      "v": 0.78,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_GD",
+      "sprite": "code_glory_door",
+      "u": 0.8,
+      "v": 0.14,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_WS",
+      "sprite": "code_wander_stars",
+      "u": 0.93,
+      "v": 0.4,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_DC",
+      "sprite": "code_dry_cloud",
+      "u": 0.12,
+      "v": 0.72,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_BT",
+      "sprite": "code_bare_trees",
+      "u": 0.2,
+      "v": 0.95,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_FR",
+      "sprite": "code_fire_rescue",
+      "u": 0.42,
+      "v": 0.915,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_FS",
+      "sprite": "code_faith_shields",
+      "u": 0.63,
+      "v": 0.44,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_WB",
+      "sprite": "code_watch_bell",
+      "u": 0.4,
+      "v": 0.68,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_RS",
+      "sprite": "code_rest_seat",
+      "u": 0.97,
+      "v": 0.575,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_C1",
+      "sprite": "code_cypress",
+      "u": 0.6,
+      "v": 0.04,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_C2",
+      "sprite": "code_cypress",
+      "u": 0.98,
+      "v": 0.04,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_F1",
+      "sprite": "code_flowers",
+      "u": 0.97,
+      "v": 0.26,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_P1",
+      "sprite": "code_pebbles",
+      "u": 0.62,
+      "v": 0.985,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "18_R1",
+      "sprite": "code_reeds",
+      "u": 0.955,
+      "v": 0.9,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_G1",
+      "sprite": "code_grass",
+      "u": 0.03,
+      "v": 0.57,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_B1",
+      "sprite": "code_bush",
+      "u": 0.03,
+      "v": 0.985,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_KT",
+      "sprite": "code_keepers_tower",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "A tower stands safe above the waves"
+    }
+  ]
+}
