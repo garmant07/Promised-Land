@@ -82,3 +82,8 @@ gets (e.g. a cross on 1 John, a harp on Psalms), and each book's three chapter a
 - **Character art:** the 12 designs were cut out of their backgrounds automatically; check edges.
   `char_jonah` was drawn to match (source `Art/char_jonah.svg`).
 - **Avatar presets** (`AvatarParts.swift`): each character's look approximates their design.
+
+## Stage 42 B — Widgets
+
+- Verse of the day list (366): Rome to review the references. When the chosen verse is unavailable locally, the widget uses bundled BSB.
+- Licensed translations (ESV, NIV, NLT, CSB) can appear in the verse of the day widget when the chapter is already cached. Check that Crossway's and API.Bible's terms allow showing a single cached verse in a widget, before release.

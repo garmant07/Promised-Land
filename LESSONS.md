@@ -99,3 +99,9 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Do this:** test Copy, Share, Note and highlights on a verse that spans several lines (Psalm 6:1), not only on prose.
 - **Guard:** a cache test and a UI test on Psalm 6:1.
 - **Source:** NOTES, Stage 39 B
+
+### L15. Adding an App Group moves SwiftData's default store; always set groupContainer: .none.
+- **What happened:** Stage 42 caught the default automatic group selection before the widget entitlement shipped.
+- **Do this:** keep the app database private. Share only the widget snapshot.
+- **Guard:** the store location test and a Simulator upgrade over a populated pre-widget installation.
+- **Source:** Stage 42 B, SwiftData ModelConfiguration.GroupContainer

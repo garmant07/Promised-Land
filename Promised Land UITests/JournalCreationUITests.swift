@@ -110,20 +110,13 @@ final class JournalCreationUITests: XCTestCase {
         title.tap(); title.typeText("Light in the dark")
         XCTAssertTrue(save.isEnabled)
         app.buttons["Save note"].tap()
-        // The note sheet is still closing for a moment; try the reader's Back a few times.
+        XCTAssertTrue(note.waitForNonExistence(timeout: 5))
+
+        let back = app.buttons["Back to Library"]
+        XCTAssertTrue(back.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        back.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let journals = app.buttons["Your journals"]
-        for _ in 0..<4 where !journals.exists {
-            let back = app.buttons["Back to Library"]
-            if back.waitForExistence(timeout: 2) {
-                back.tap()
-            } else {
-                let window = app.windows.firstMatch
-                window.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.45))
-                    .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.45)))
-            }
-            _ = journals.waitForExistence(timeout: 3)
-        }
-        XCTAssertTrue(journals.exists)
+        XCTAssertTrue(journals.waitForExistence(timeout: 8))
         journals.tap()
         XCTAssertTrue(app.staticTexts["1 entry"].waitForExistence(timeout: 8), "The reader note was dropped")
         app.staticTexts["Light in the dark"].tap()

@@ -4,6 +4,8 @@ import UIKit
 import TipKit
 
 @main struct MyApp: App {
+    static private(set) var storeURL: URL?
+
     /// The store opens through the migration plan (AppSchema.swift), so saved progress always carries over.
     private let container: ModelContainer = {
         do {
@@ -26,6 +28,7 @@ import TipKit
             // Synchronous: no scene or journal UI exists until every entry is filed.
             try JournalStore.backfill(in: container.mainContext)
             IslandBackfill.run(container.mainContext)
+            MyApp.storeURL = container.configurations.first?.url
             return container
         } catch {
             fatalError("Could not open the saved progress: \(error)")
@@ -98,6 +101,9 @@ import TipKit
 
 /// Each window resolves from its own screen, above the scene's forced status-bar appearance.
 private struct AppThemeRoot: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(StorageKeys.bibleTranslation) private var translation = BibleTranslation.asv.rawValue
     @AppStorage(ReaderSettings.theme) private var themeRaw = AppThemeChoice.system.rawValue
     @State private var systemStyle: UIUserInterfaceStyle = .unspecified
 
@@ -121,6 +127,15 @@ private struct AppThemeRoot: View {
                 #endif
             }
         }
+        .appLinks()
+        .onAppear { WidgetSnapshotWriter.shared.schedule(context) }
+        .onChange(of: phase) { _, phase in
+            if phase == .active || phase == .background {
+                WidgetSnapshotWriter.shared.schedule(context, immediately: phase == .background)
+            }
+        }
+        .onChange(of: themeRaw) { WidgetSnapshotWriter.shared.schedule(context) }
+        .onChange(of: translation) { WidgetSnapshotWriter.shared.schedule(context) }
         .modifier(ReaderAppearanceScheme())
         .environment(\.appTheme, theme)
         // Re-locks the journal in the background, keeps Spotlight current and opens entries from it.

@@ -51,10 +51,13 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 
 ## 5. Continue reading (Stage 42, `screens/11-continue-reading/`)
 
-• Island: a glass Continue button sits just above the main bar, showing the next chapter, progress and time left. One tap opens that chapter in the reader. Hidden while editing the island.
+• Island: a glass Continue button sits just above the main bar: "Continue · John 4", then "3 of 21 chapters · about 6 min". One tap opens that chapter in the reader. Hidden while editing the island and while the first journey keeps the Library locked.
+• It uses the app's existing reading suggestion (`ReadingSuggestion.make`). With no book started it reads "Start · Genesis 1" and "A place to begin". Minutes show only when the chapter's text is on the phone (about 200 words a minute); otherwise the second line is just the chapters.
+• Basket (`IslandContinueBasket`): when produce is ready, the basket and Continue share one row: basket on the left, Continue beside it. Without the basket, Continue is centred. At large text sizes the title stays on one line and shrinks a little before the book name is shortened.
 • Widgets: small (streak + Continue), medium (verse of the day + streak + Continue), and Lock Screen (streak circle, Continue rectangle). They follow the app's theme; Match iPhone follows light/dark. Lock Screen widgets are always the system's single colour.
-• Tapping a widget opens that chapter. Verse of the day is in the reader's chosen translation.
-• Siri and Shortcuts: "Continue my reading" and "New journal entry" (no screens; they open the same places).
+• A widget's streak is worked out from the reading days, so it stays right after midnight without the app being opened.
+• Tapping a widget opens that chapter. Verse of the day is in the reader's chosen translation when that text is already on the phone, otherwise bundled BSB. The widget never goes online.
+• Siri and Shortcuts: "Continue my reading" and "New journal entry" (no screens; they open the same places). They also appear in Spotlight and can be put on the Action button. "New journal entry" respects the journal lock.
 
 ## 6. Journeys (Stages 43–45, `screens/12-journeys/`)
 
