@@ -30,16 +30,14 @@ enum CodeSpriteLayouts {
     }
 
     private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
-        "exodus": ("T", .mountain),
-        "leviticus": ("T", .tabernacle), "numbers": ("SE", .serpent),
+        "numbers": ("SE", .serpent),
         "deuteronomy": ("NE", .stone), "joshua": ("AL", .altar),
-        "judges": ("FM", .house), "ruth": ("SV", .sheaves),
+        "judges": ("FM", .house),
         "1samuel": ("SH", .shiloh), "2samuel": ("CI", .citadel),
         "1kings": ("TE", .temple),
         "2kings": ("HO", .house), "1chronicles": ("RH", .house),
         "2chronicles": ("AL", .altar), "ezra": ("TE", .temple),
-        "nehemiah": ("GA", .gate), "esther": ("KG", .gate),
-        "job": ("HO", .house)
+        "nehemiah": ("GA", .gate), "esther": ("KG", .gate)
     ]
 
     private static let batchThree: [String: (slot: String, sprite: CodeSprite)] = [
@@ -52,8 +50,7 @@ enum CodeSpriteLayouts {
         "lamentations": ("HS", .ruinedHouse),
         "ezekiel": ("AL", .altar),
         "daniel": ("DG", .gate),
-        "hosea": ("HH", .house),
-        "joel": ("TF", .sheaves)
+        "hosea": ("HH", .house)
     ]
 
     static func chapterSprite(for bookID: String, event: SceneEvent) -> String {

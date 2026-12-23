@@ -1,0 +1,333 @@
+{
+  "book": "Leviticus",
+  "chapters": 27,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_FL",
+      "sprite": "code_court_floor",
+      "u": 0.5,
+      "v": 0.5,
+      "width": 1,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_1",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_AL",
+      "sprite": "code_bronze_altar_1",
+      "u": 0.8,
+      "v": 0.42,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "The bronze altar stands in the courtyard"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "15_GR",
+      "sprite": "code_grain_offering",
+      "u": 0.72,
+      "v": 0.68,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "Grain, oil and bread are brought"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "01_B1",
+      "sprite": "code_court_wall_u",
+      "u": 0.185,
+      "v": 0.029,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The first linen wall goes up"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_B2",
+      "sprite": "code_court_wall_u",
+      "u": 0.5,
+      "v": 0.029,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The wall gets longer"
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_2",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Golden boards stand in their places"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "13_AL",
+      "sprite": "code_bronze_altar_2",
+      "u": 0.8,
+      "v": 0.42,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "The altar fire is kept burning"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "06_B3",
+      "sprite": "code_court_wall_u",
+      "u": 0.815,
+      "v": 0.029,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "One side is finished"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_3",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The tabernacle gets its pillars"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "02_L1",
+      "sprite": "code_court_wall_v",
+      "u": 0.03,
+      "v": 0.185,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "A second wall begins"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "04_L2",
+      "sprite": "code_court_wall_v",
+      "u": 0.03,
+      "v": 0.5,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The second wall gets longer"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "08_BA",
+      "sprite": "code_bronze_basin_1",
+      "u": 0.7,
+      "v": 0.185,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A bronze basin is set in place"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "07_L3",
+      "sprite": "code_court_wall_v",
+      "u": 0.03,
+      "v": 0.815,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The second side is finished"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "11_F1",
+      "sprite": "code_court_wall_u",
+      "u": 0.185,
+      "v": 0.969,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "A third wall begins"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "17_GT",
+      "sprite": "code_court_gate",
+      "u": 0.97,
+      "v": 0.5,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The colourful gate is hung"
+    },
+    {
+      "chapter": 15,
+      "action": "grow",
+      "slot": "08_BA",
+      "sprite": "code_bronze_basin_2",
+      "u": 0.7,
+      "v": 0.185,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The basin is filled for washing"
+    },
+    {
+      "chapter": 16,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_4",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The ark rests behind the veil"
+    },
+    {
+      "chapter": 17,
+      "action": "add",
+      "slot": "16_F2",
+      "sprite": "code_court_wall_u",
+      "u": 0.5,
+      "v": 0.969,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The third wall gets longer"
+    },
+    {
+      "chapter": 17,
+      "action": "add",
+      "slot": "20_F3",
+      "sprite": "code_court_wall_u",
+      "u": 0.815,
+      "v": 0.969,
+      "width": 0.315,
+      "mirror": false
+    },
+    {
+      "chapter": 18,
+      "action": "add",
+      "slot": "12_R1",
+      "sprite": "code_court_wall_v",
+      "u": 0.97,
+      "v": 0.185,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The front wall begins"
+    },
+    {
+      "chapter": 19,
+      "action": "add",
+      "slot": "19_SF",
+      "sprite": "code_first_sheaf",
+      "u": 0.87,
+      "v": 0.7,
+      "width": 0.09,
+      "mirror": false,
+      "caption": "Some of the harvest is left for the poor"
+    },
+    {
+      "chapter": 20,
+      "action": "add",
+      "slot": "10_LB",
+      "sprite": "code_passover_lamb",
+      "u": 0.3,
+      "v": 0.81,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "Lambs wait near the wall"
+    },
+    {
+      "chapter": 21,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_5",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A linen roof covers the tent"
+    },
+    {
+      "chapter": 22,
+      "action": "add",
+      "slot": "14_GO",
+      "sprite": "code_goat",
+      "u": 0.51,
+      "v": 0.81,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "An animal without blemish is chosen"
+    },
+    {
+      "chapter": 23,
+      "action": "add",
+      "slot": "18_TR",
+      "sprite": "code_trumpet_stand",
+      "u": 0.71,
+      "v": 0.85,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "A trumpet calls everyone to the feasts"
+    },
+    {
+      "chapter": 24,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_6",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The lamps are lit and the bread is set out"
+    },
+    {
+      "chapter": 25,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_7",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The outer coverings go on"
+    },
+    {
+      "chapter": 26,
+      "action": "add",
+      "slot": "21_R2",
+      "sprite": "code_court_wall_v",
+      "u": 0.97,
+      "v": 0.815,
+      "width": 0.315,
+      "mirror": false,
+      "caption": "The courtyard walls are complete"
+    },
+    {
+      "chapter": 27,
+      "action": "grow",
+      "slot": "05_TA",
+      "sprite": "code_tabernacle_8",
+      "u": 0.31,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God lives among his people"
+    }
+  ]
+}

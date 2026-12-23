@@ -396,10 +396,123 @@ enum CodeSprite: String, CaseIterable {
     case goldStreet = "code_gold_street"
     case riverOfLife = "code_river_of_life"
 
+    case sinai1 = "code_sinai_1"
+    case sinai2 = "code_sinai_2"
+    case sinai3 = "code_sinai_3"
+    case sinai4 = "code_sinai_4"
+    case sinai5 = "code_sinai_5"
+    case sinai6 = "code_sinai_6"
+    case sinai7 = "code_sinai_7"
+    case sinai8 = "code_sinai_8"
+    case sinai9 = "code_sinai_9"
+    case sinai10 = "code_sinai_10"
+    case redSea1 = "code_red_sea_1"
+    case redSea2 = "code_red_sea_2"
+    case desertTrail = "code_desert_trail"
+    case reedBasket = "code_reed_basket"
+    case burningBush = "code_burning_bush"
+    case passoverLamb = "code_passover_lamb"
+    case cloudPillar = "code_cloud_pillar"
+    case elimPalms = "code_elim_palms"
+    case mannaGround = "code_manna_ground"
+    case waterRock = "code_water_rock"
+    case tentTan = "code_tent_tan"
+    case tentLinen = "code_tent_linen"
+    case tentDark = "code_tent_dark"
+    case meetingTent = "code_meeting_tent"
+    case lawTablets1 = "code_law_tablets_1"
+    case brokenTablets = "code_broken_tablets"
+    case lawTablets2 = "code_law_tablets_2"
+    case twelvePillars = "code_twelve_pillars"
+    case goldGifts1 = "code_gold_gifts_1"
+    case goldGifts2 = "code_gold_gifts_2"
+    case acaciaYoung = "code_acacia_young"
+    case acaciaTree = "code_acacia_tree"
+    case tabernacle1 = "code_tabernacle_1"
+    case tabernacle2 = "code_tabernacle_2"
+    case tabernacle3 = "code_tabernacle_3"
+    case tabernacle4 = "code_tabernacle_4"
+    case tabernacle5 = "code_tabernacle_5"
+    case tabernacle6 = "code_tabernacle_6"
+    case tabernacle7 = "code_tabernacle_7"
+    case tabernacle8 = "code_tabernacle_8"
+    case courtFloor = "code_court_floor"
+    case courtWallU = "code_court_wall_u"
+    case courtWallV = "code_court_wall_v"
+    case courtGate = "code_court_gate"
+    case bronzeAltar1 = "code_bronze_altar_1"
+    case bronzeAltar2 = "code_bronze_altar_2"
+    case bronzeBasin1 = "code_bronze_basin_1"
+    case bronzeBasin2 = "code_bronze_basin_2"
+    case grainOffering = "code_grain_offering"
+    case firstSheaf = "code_first_sheaf"
+    case ruthFarm1 = "code_ruth_farm_1"
+    case ruthFarm2 = "code_ruth_farm_2"
+    case ruthFarm3 = "code_ruth_farm_3"
+    case ruthFarm4 = "code_ruth_farm_4"
+    case bethlehemGate1 = "code_bethlehem_gate_1"
+    case bethlehemGate2 = "code_bethlehem_gate_2"
+    case farmLane = "code_farm_lane"
+    case grainShoots = "code_grain_shoots"
+    case grainGreen = "code_grain_green"
+    case grainRipe = "code_grain_ripe"
+    case grainCut = "code_grain_cut"
+    case threshFloor = "code_thresh_floor"
+    case barleyShawl = "code_barley_shawl"
+    case jobHouse1 = "code_job_house_1"
+    case jobHouse2 = "code_job_house_2"
+    case jobHouse3 = "code_job_house_3"
+    case jobHouse4 = "code_job_house_4"
+    case jobHouse5 = "code_job_house_5"
+    case jobHouse6 = "code_job_house_6"
+    case jobHouse7 = "code_job_house_7"
+    case jobHouse8 = "code_job_house_8"
+    case jobHouse9 = "code_job_house_9"
+    case jobHouse10 = "code_job_house_10"
+    case ashHeap1 = "code_ash_heap_1"
+    case ashHeap2 = "code_ash_heap_2"
+    case ashHeap3 = "code_ash_heap_3"
+    case ashHeap4 = "code_ash_heap_4"
+    case hopeStump1 = "code_hope_stump_1"
+    case hopeStump2 = "code_hope_stump_2"
+    case bareField = "code_bare_field"
+    case jobFold1 = "code_job_fold_1"
+    case jobFold2 = "code_job_fold_2"
+    case jobFold3 = "code_job_fold_3"
+    case carvedRock = "code_carved_rock"
+    case oxPair = "code_ox_pair"
+    case dryStream = "code_dry_stream"
+    case smallStream = "code_small_stream"
+    case fullStream = "code_full_stream"
+    case joelFarm1 = "code_joel_farm_1"
+    case joelFarm2 = "code_joel_farm_2"
+    case joelFarm3 = "code_joel_farm_3"
+    case locustSwarm = "code_locust_swarm"
+    case rainCloud = "code_rain_cloud"
+    case wineVats = "code_wine_vats"
+    case bareFig = "code_bare_fig"
+    case barePosts = "code_bare_posts"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
         switch self {
+        case .redSea1, .redSea2, .desertTrail, .reedBasket,
+             .burningBush, .passoverLamb, .cloudPillar, .elimPalms,
+             .mannaGround, .waterRock, .tentTan, .tentLinen,
+             .tentDark, .meetingTent, .lawTablets1, .brokenTablets,
+             .lawTablets2, .twelvePillars, .goldGifts1, .goldGifts2,
+             .acaciaYoung, .acaciaTree, .courtFloor, .courtWallU,
+             .courtWallV, .courtGate, .bronzeAltar1, .bronzeAltar2,
+             .bronzeBasin1, .bronzeBasin2, .grainOffering, .firstSheaf,
+             .bethlehemGate1, .bethlehemGate2, .farmLane, .grainShoots,
+             .grainGreen, .grainRipe, .grainCut, .threshFloor,
+             .barleyShawl, .ashHeap1, .ashHeap2, .ashHeap3,
+             .ashHeap4, .hopeStump1, .hopeStump2, .bareField,
+             .jobFold1, .jobFold2, .jobFold3, .carvedRock,
+             .oxPair, .dryStream, .smallStream, .fullStream,
+             .locustSwarm, .rainCloud, .wineVats, .bareFig,
+             .barePosts, .wellHouse1, .wellHouse2: return .soft
         case .edenLawn, .edenStream, .fourRivers, .youngTree,
              .knowledgeTree, .bedBuds, .bedRose, .bedGold,
              .bedPurple, .edenDoves, .edenDucks, .edenDeer,
@@ -511,6 +624,37 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .sinai1, .sinai2, .sinai3, .sinai4,
+             .sinai5, .sinai6, .sinai7, .sinai8,
+             .sinai9, .sinai10, .redSea1, .redSea2,
+             .desertTrail, .reedBasket, .burningBush, .passoverLamb,
+             .cloudPillar, .elimPalms, .mannaGround, .waterRock,
+             .tentTan, .tentLinen, .tentDark, .meetingTent,
+             .lawTablets1, .brokenTablets, .lawTablets2, .twelvePillars,
+             .goldGifts1, .goldGifts2, .acaciaYoung, .acaciaTree:
+            BatchTwelveArt(drawBox: box).drawExodus(self)
+        case .tabernacle1, .tabernacle2, .tabernacle3, .tabernacle4,
+             .tabernacle5, .tabernacle6, .tabernacle7, .tabernacle8,
+             .courtFloor, .courtWallU, .courtWallV, .courtGate,
+             .bronzeAltar1, .bronzeAltar2, .bronzeBasin1, .bronzeBasin2,
+             .grainOffering, .firstSheaf:
+            BatchTwelveArt(drawBox: box).drawLeviticus(self)
+        case .ruthFarm1, .ruthFarm2, .ruthFarm3, .ruthFarm4,
+             .bethlehemGate1, .bethlehemGate2, .farmLane, .grainShoots,
+             .grainGreen, .grainRipe, .grainCut, .threshFloor,
+             .barleyShawl:
+            BatchTwelveArt(drawBox: box).drawRuth(self)
+        case .jobHouse1, .jobHouse2, .jobHouse3, .jobHouse4,
+             .jobHouse5, .jobHouse6, .jobHouse7, .jobHouse8,
+             .jobHouse9, .jobHouse10, .ashHeap1, .ashHeap2,
+             .ashHeap3, .ashHeap4, .hopeStump1, .hopeStump2,
+             .bareField, .jobFold1, .jobFold2, .jobFold3,
+             .carvedRock, .oxPair, .dryStream, .smallStream,
+             .fullStream:
+            BatchTwelveArt(drawBox: box).drawJob(self)
+        case .joelFarm1, .joelFarm2, .joelFarm3, .locustSwarm,
+             .rainCloud, .wineVats, .bareFig, .barePosts:
+            BatchTwelveArt(drawBox: box).drawJoel(self)
         case .eden1, .eden2, .eden3, .eden4,
              .eden5, .eden6, .edenLawn, .edenStream,
              .fourRivers, .youngTree, .knowledgeTree, .bedBuds,

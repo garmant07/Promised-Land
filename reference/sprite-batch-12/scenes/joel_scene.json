@@ -1,0 +1,279 @@
+{
+  "book": "Joel",
+  "chapters": 3,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_JF",
+      "sprite": "code_joel_farm_1",
+      "u": 0.31,
+      "v": 0.31,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_ST",
+      "sprite": "code_dry_stream",
+      "u": 0.735,
+      "v": 0.76,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_LC",
+      "sprite": "code_locust_swarm",
+      "u": 0.6,
+      "v": 0.62,
+      "width": 0.3,
+      "mirror": false,
+      "caption": "Locusts strip the land bare"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_VY",
+      "sprite": "code_bare_posts",
+      "u": 0.17,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_T1",
+      "sprite": "code_bare_fig",
+      "u": 0.8,
+      "v": 0.07,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_T2",
+      "sprite": "code_bare_fig",
+      "u": 0.95,
+      "v": 0.3,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_T3",
+      "sprite": "code_bare_fig",
+      "u": 0.42,
+      "v": 0.93,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_P1",
+      "sprite": "code_pebbles",
+      "u": 0.84,
+      "v": 0.43,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_JF",
+      "sprite": "code_joel_farm_2",
+      "u": 0.31,
+      "v": 0.31,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "10_ST",
+      "sprite": "code_small_stream",
+      "u": 0.735,
+      "v": 0.76,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "04_LC",
+      "sprite": "code_rain_cloud",
+      "u": 0.6,
+      "v": 0.62,
+      "width": 0.24,
+      "mirror": false,
+      "caption": "God sends rain and the land turns green"
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "03_VY",
+      "sprite": "code_vineyard_1",
+      "u": 0.17,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "02_T1",
+      "sprite": "code_young_tree",
+      "u": 0.8,
+      "v": 0.07,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "05_T2",
+      "sprite": "code_young_tree",
+      "u": 0.95,
+      "v": 0.3,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "08_T3",
+      "sprite": "code_young_tree",
+      "u": 0.42,
+      "v": 0.93,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_B1",
+      "sprite": "code_bush",
+      "u": 0.92,
+      "v": 0.52,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "12_F1",
+      "sprite": "code_bed_buds",
+      "u": 0.93,
+      "v": 0.93,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "11_LB",
+      "sprite": "code_passover_lamb",
+      "u": 0.66,
+      "v": 0.94,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "10_ST",
+      "sprite": "code_full_stream",
+      "u": 0.735,
+      "v": 0.76,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "04_LC",
+      "sprite": "code_wine_vats",
+      "u": 0.6,
+      "v": 0.62,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "03_VY",
+      "sprite": "code_vineyard_2",
+      "u": 0.17,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "02_T1",
+      "sprite": "code_fig_tree",
+      "u": 0.8,
+      "v": 0.07,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "05_T2",
+      "sprite": "code_pomegranate_tree",
+      "u": 0.95,
+      "v": 0.3,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "08_T3",
+      "sprite": "code_apricot_tree",
+      "u": 0.42,
+      "v": 0.93,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "12_F1",
+      "sprite": "code_bed_gold",
+      "u": 0.93,
+      "v": 0.93,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_OX",
+      "sprite": "code_ox_pair",
+      "u": 0.8,
+      "v": 0.53,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_JF",
+      "sprite": "code_joel_farm_3",
+      "u": 0.31,
+      "v": 0.31,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The harvest is full and the vats overflow"
+    }
+  ]
+}

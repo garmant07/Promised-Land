@@ -3065,3 +3065,5 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 11 — New Garden of Eden scene for Genesis, plus Jude and Revelation scenes
 - The Eden lawn, stream, four rivers, wild waves, Patmos sea, gold street and river of life draw below standing pieces and walking figures.
+### Sprite batch 12 — Exodus, Leviticus, Ruth, Job and Joel scenes
+- The desert trail, manna ground, court floor, farm lane, dry stream, small stream and full stream draw below standing pieces and walking figures.

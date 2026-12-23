@@ -1,0 +1,220 @@
+{
+  "book": "Ruth",
+  "chapters": 4,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_RF",
+      "sprite": "code_ruth_farm_1",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "Naomi and Ruth come home to Bethlehem"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_LN",
+      "sprite": "code_farm_lane",
+      "u": 0.66,
+      "v": 0.42,
+      "width": 0.48,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_GT",
+      "sprite": "code_bethlehem_gate_1",
+      "u": 0.82,
+      "v": 0.14,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_BF",
+      "sprite": "code_grain_ripe",
+      "u": 0.17,
+      "v": 0.8,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_WF",
+      "sprite": "code_grain_shoots",
+      "u": 0.86,
+      "v": 0.8,
+      "width": 0.29,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_OT",
+      "sprite": "code_olive_tree",
+      "u": 0.56,
+      "v": 0.035,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_ruth_farm_2",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "05_BF",
+      "sprite": "code_grain_cut",
+      "u": 0.17,
+      "v": 0.8,
+      "width": 0.31,
+      "mirror": false,
+      "caption": "Ruth gleans in Boaz's field"
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "14_WF",
+      "sprite": "code_grain_green",
+      "u": 0.86,
+      "v": 0.8,
+      "width": 0.29,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_WJ",
+      "sprite": "code_jars",
+      "u": 0.4,
+      "v": 0.7,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_DK",
+      "sprite": "code_donkey",
+      "u": 0.4,
+      "v": 0.9,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_ruth_farm_3",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "08_TF",
+      "sprite": "code_thresh_floor",
+      "u": 0.58,
+      "v": 0.62,
+      "width": 0.23,
+      "mirror": false,
+      "caption": "Boaz sleeps by the grain at the threshing floor"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "14_WF",
+      "sprite": "code_grain_ripe",
+      "u": 0.86,
+      "v": 0.8,
+      "width": 0.29,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_BS",
+      "sprite": "code_barley_shawl",
+      "u": 0.6,
+      "v": 0.83,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_BU",
+      "sprite": "code_bush",
+      "u": 0.97,
+      "v": 0.42,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "04_GT",
+      "sprite": "code_bethlehem_gate_2",
+      "u": 0.82,
+      "v": 0.14,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "12_PT",
+      "sprite": "code_pomegranate_tree",
+      "u": 0.95,
+      "v": 0.55,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_F1",
+      "sprite": "code_flowers",
+      "u": 0.6,
+      "v": 0.95,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "02_F2",
+      "sprite": "code_flowers",
+      "u": 0.035,
+      "v": 0.545,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_ruth_farm_4",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "Boaz redeems Ruth, and Obed is born"
+    }
+  ]
+}
