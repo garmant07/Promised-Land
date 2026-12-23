@@ -59,7 +59,8 @@ enum ArtAssets {
         #if DEBUG
         PerfProbe.imageLoadedOrDecoded()
         #endif
-        let art = UIImage(named: name).flatMap { ui in
+        let image = CodeSprite(rawValue: name)?.image() ?? UIImage(named: name)
+        let art = image.flatMap { ui in
             ui.cgImage.map {
                 let anchor = name == "obj_tree" || name == "obj_house"
                     ? CGPoint(x: 0.5, y: 150 / 192)

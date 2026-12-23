@@ -1,0 +1,189 @@
+{
+  "book": "Titus",
+  "chapters": 3,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_BY",
+      "sprite": "code_crete_bay",
+      "u": 0.72,
+      "v": 0.7,
+      "width": 0.64,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_CV",
+      "sprite": "code_crete_village_1",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.52,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_PR",
+      "sprite": "code_stone_pier",
+      "u": 0.6,
+      "v": 0.54,
+      "width": 0.28,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_EC",
+      "sprite": "code_elder_chairs",
+      "u": 0.8,
+      "v": 0.16,
+      "width": 0.25,
+      "mirror": false,
+      "caption": "Chairs are set for wise leaders"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_FB",
+      "sprite": "code_fishing_boat",
+      "u": 0.7,
+      "v": 0.84,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_O1",
+      "sprite": "code_olive_tree",
+      "u": 0.02,
+      "v": 0.7,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_OP",
+      "sprite": "code_olive_press",
+      "u": 0.2,
+      "v": 0.645,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "The olive press turns as the town works"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "03_CJ",
+      "sprite": "code_crete_jars",
+      "u": 0.61,
+      "v": 0.07,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_CV",
+      "sprite": "code_crete_village_2",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.52,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_GT",
+      "sprite": "code_goat",
+      "u": 0.1,
+      "v": 0.93,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "11_NR",
+      "sprite": "code_net_rack",
+      "u": 0.95,
+      "v": 0.38,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_G1",
+      "sprite": "code_grass",
+      "u": 0.03,
+      "v": 0.52,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_WP",
+      "sprite": "code_wash_pool",
+      "u": 0.32,
+      "v": 0.92,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "Clean water fills the washing pool"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_SB",
+      "sprite": "code_sail_boat",
+      "u": 0.92,
+      "v": 0.67,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_O2",
+      "sprite": "code_olive_tree",
+      "u": 0.98,
+      "v": 0.04,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "13_F1",
+      "sprite": "code_flowers",
+      "u": 0.46,
+      "v": 0.97,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_P1",
+      "sprite": "code_pebbles",
+      "u": 0.97,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_CV",
+      "sprite": "code_crete_village_3",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.52,
+      "mirror": false
+    }
+  ]
+}

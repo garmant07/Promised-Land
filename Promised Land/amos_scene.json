@@ -1,0 +1,175 @@
+{
+  "book": "Amos",
+  "chapters": 9,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_SH1",
+      "sprite": "code_animal",
+      "u": 0.56,
+      "v": 0.84,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "Sheep graze on the hills of Tekoa"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_G1",
+      "sprite": "code_grass",
+      "u": 0.93,
+      "v": 0.93,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_SY1",
+      "sprite": "code_sycamore_fig",
+      "u": 0.8,
+      "v": 0.17,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A sycamore-fig tree takes root"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_P1",
+      "sprite": "code_pebbles",
+      "u": 0.93,
+      "v": 0.36,
+      "width": 0.08,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_SH2",
+      "sprite": "code_animal",
+      "u": 0.42,
+      "v": 0.93,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "The flock grows"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_G2",
+      "sprite": "code_grass",
+      "u": 0.3,
+      "v": 0.72,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "05_SY2",
+      "sprite": "code_sycamore_fig",
+      "u": 0.14,
+      "v": 0.8,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A second sycamore-fig tree grows"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "12_F1",
+      "sprite": "code_flowers",
+      "u": 0.72,
+      "v": 0.74,
+      "width": 0.045,
+      "mirror": false,
+      "caption": "Flowers open on the hillside"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_F2",
+      "sprite": "code_flowers",
+      "u": 0.5,
+      "v": 0.74,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "03_B1",
+      "sprite": "code_bush",
+      "u": 0.55,
+      "v": 0.06,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "01_SY3",
+      "sprite": "code_sycamore_fig",
+      "u": 0.1,
+      "v": 0.1,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A third sycamore-fig tree grows"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "13_PL",
+      "sprite": "code_plumb_line",
+      "u": 0.87,
+      "v": 0.68,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "A plumb line hangs against the wall"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "14_FB",
+      "sprite": "code_fruit_basket",
+      "u": 0.76,
+      "v": 0.9,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "A basket of summer fruit is set out"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "15_F3",
+      "sprite": "code_flowers",
+      "u": 0.95,
+      "v": 0.88,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "02_G3",
+      "sprite": "code_grass",
+      "u": 0.06,
+      "v": 0.47,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "04_SF",
+      "sprite": "code_sheepfold",
+      "u": 0.44,
+      "v": 0.44,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "The sheepfold is built"
+    }
+  ]
+}

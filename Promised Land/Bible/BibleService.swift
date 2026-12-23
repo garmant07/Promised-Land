@@ -165,7 +165,7 @@ nonisolated enum BibleError: Error, Equatable, Sendable {
     case offline
     /// API.Bible said too many requests (429).
     case rateLimited(retryAfter: Int?)
-    /// The API key was missing or rejected (401).
+    /// The API key was missing or rejected (401 or a key-related 403).
     case badKey
     /// The translation isn't included in the API plan (403).
     case notOnPlan
@@ -206,8 +206,8 @@ nonisolated enum BibleError: Error, Equatable, Sendable {
             "Pick another translation in the reader or in Settings."
         case .notFound:
             "Try another translation, or choose “I read this in my own Bible” after reading the chapter in your Bible."
-        case .server(let code):
-            "The Bible text service had a problem (\(code)). Please try again."
+        case .server:
+            "The Bible text service had a problem. Please try again."
         case .unreadable:
             "The text came back in a form the app couldn't read. Please try again."
         }

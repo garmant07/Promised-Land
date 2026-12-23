@@ -3051,3 +3051,31 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - **Files:** new `Promised Land/AppLinks.swift`, `Promised Land/ContinueReadingButton.swift`, `Promised Land Tests/ContinueReadingTests.swift`, `Promised Land UITests/ContinueReadingUITests.swift`; edited `Promised Land/HomeView.swift`, `Promised Land/MyApp.swift`, root `Info.plist`, and this file. No reader, Library or journal screen code changed.
 - **NOTICED BUT NOT FIXED / limits:** the known `QuestionCitationTests.entireCorpus` mismatch (8,994 parsed / 518 fallbacks versus 9,416 / 96). The existing reader-note UI test's return-to-Library failure did not reproduce on its isolated retry; its intermittent navigation behavior remains unresolved. The existing status pill and Collect All badge grow substantially at the largest text setting; unchanged. Actual flying-produce endpoint, Reduce Motion animation, spoken VoiceOver, journal-lock authentication, first-journey UI, Release, iPad and physical devices were not exercised. The measured target is retained; before/after captures alone do not prove the flight endpoint. On iPhone, check Continue and Back to Library, collection landing and re-centring, Reduce Motion, VoiceOver, largest text, and journal/new with the lock on.
 - **Safety:** no schema, saved-data rules, reading gate, renderer, signing, entitlements, deployment target or API-key handling changes. No real store reset, no secrets exposed, and no new REVIEW.md or Remove before release items. Suggested commit: `Reading: open the next chapter from the island`.
+### Sprite batch 4 (22 Dec 2026)
+
+- Amos, Obadiah, Jonah, Micah and Nahum use code sprite names directly in their scene files. The island and chapter cards use those names without landmark mappings.
+- Harbour water and the river channel draw first, preserving depth order within each group. Neither contributes to the front layer or its bounds, so water cannot repaint a person's feet.
+
+### Sprite batch 5 — Habakkuk, Zephaniah, Haggai, Zechariah and Malachi scenes
+- Zephaniah’s town square draws as a ground piece, below the singers and walking figures.
+
+- Tests now use Revelation as the example book without a scene.
+- Of 9,512 questions, 8,994 cite a verse and 518 use the chapter fallback.
+
+### Sprite batch 6 — Matthew, Mark, Luke, John and Acts scenes
+- Lake, lake side, meadow and road draw as ground pieces below standing pieces and walking figures.
+
+### Sprite batch 7 — Romans, 1 Corinthians, 2 Corinthians, Galatians and Ephesians scenes
+- The side road and garden beds draw as ground pieces below standing pieces and walking figures.
+
+### Sprite batch 8 — Philippians, Colossians, 1 Thessalonians, 2 Thessalonians and 1 Timothy scenes
+- The river bend and lamp street draw as ground pieces below standing pieces and walking figures.
+
+### Sprite batch 9 — 2 Timothy, Titus, Philemon, Hebrews and James scenes
+- The tiled floor, Crete bay, welcome path, mosaic court and garden channels draw below standing pieces and walking figures.
+
+### Sprite batch 10 — 1 Peter, 2 Peter, 1 John, 2 John and 3 John scenes
+- The stone yard, night path, glow ground, flower lawn and guest road draw below standing pieces and walking figures.
+
+### Sprite batch 11 — New Garden of Eden scene for Genesis, plus Jude and Revelation scenes
+- The Eden lawn, stream, four rivers, wild waves, Patmos sea, gold street and river of life draw below standing pieces and walking figures.

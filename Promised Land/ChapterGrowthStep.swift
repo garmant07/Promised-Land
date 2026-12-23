@@ -14,7 +14,8 @@ struct ChapterGrowthStep: Equatable {
         self.step = step
         let spec = PlaceData.spec(for: book.id)
         let events = SceneSystem.layout(for: book.id)?.events.filter { $0.chapter == step } ?? []
-        sprite = events.first(where: { $0.caption != nil })?.sprite ?? events.first?.sprite
+        let selected = events.first(where: { $0.caption != nil }) ?? events.first
+        sprite = selected.map { CodeSpriteLayouts.chapterSprite(for: book.id, event: $0) }
         let sceneCaption = events.compactMap(\.caption).filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if !sceneCaption.isEmpty {
             caption = sceneCaption.joined(separator: ", and ")

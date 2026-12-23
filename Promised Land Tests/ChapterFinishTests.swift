@@ -108,21 +108,24 @@ struct ChapterFinishTests {
         let result = ChapterReadResult(growth: end, chapter: 1, firstRead: true, detail: "3 questions answered", streak: 1)
         let island = Island.build(chapters: [("genesis", 1, Date())], quizzes: [], verses: [])
         let reveal = RevealPlanner.plan(island: island, before: [:], chapterOrder: ["genesis": [1]]).steps
-        #expect(end.caption == "The tree of life sprouts")
+        #expect(end.caption == "The garden begins to grow")
         #expect(result.growth.caption == end.caption)
         #expect(reveal.first?.caption == "Genesis 1: \(end.caption)")
-        #expect(end.sprite == "obj_genesis_life_1")
+        #expect(end.sprite == "code_eden_1")
     }
 
     @Test("A book without scene captions keeps the current Place caption on cards and reveal")
     func placeFallback() throws {
-        let book = try #require(BibleCatalog.book(id: "psalms"))
+        let oldScenesEnabled = SceneSystem.scenesEnabled
+        defer { SceneSystem.scenesEnabled = oldScenesEnabled }
+        SceneSystem.scenesEnabled = false
+        let book = try #require(BibleCatalog.book(id: "revelation"))
         let expected = PlaceData.spec(for: book.id).pieces[0].caption
         let growth = ChapterGrowthStep.next(book: book, checkedChapters: [], chapter: 1)
         #expect(growth.caption == expected)
         let island = Island.build(chapters: [(book.id, 1, Date())], quizzes: [], verses: [])
         let reveal = RevealPlanner.plan(island: island, before: [:], chapterOrder: [book.id: [1]])
-        #expect(reveal.steps.first?.caption == "Psalms 1: \(expected)")
+        #expect(reveal.steps.first?.caption == "Revelation 1: \(expected)")
         #expect(growth.sprite == nil)
     }
 

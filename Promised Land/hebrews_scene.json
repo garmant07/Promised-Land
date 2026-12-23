@@ -1,0 +1,259 @@
+{
+  "book": "Hebrews",
+  "chapters": 13,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_MC",
+      "sprite": "code_mosaic_court",
+      "u": 0.7,
+      "v": 0.72,
+      "width": 0.54,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_FH",
+      "sprite": "code_faith_hall_1",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The hall's first stones are laid"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.66,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "21_P1",
+      "sprite": "code_pebbles",
+      "u": 0.97,
+      "v": 0.98,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "03_CR",
+      "sprite": "code_crown_stand",
+      "u": 0.66,
+      "v": 0.07,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "A crown of honour is set in place"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_FH",
+      "sprite": "code_faith_hall_2",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "Strong columns lift the hall"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "07_RS",
+      "sprite": "code_rest_seat",
+      "u": 0.86,
+      "v": 0.12,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "A quiet place is made for rest"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "05_MT",
+      "sprite": "code_milk_table",
+      "u": 0.67,
+      "v": 0.23,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "Milk and bread are set on the table"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "19_AN",
+      "sprite": "code_anchor_stand",
+      "u": 0.8,
+      "v": 0.8,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A great anchor holds firm"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "13_TB",
+      "sprite": "code_tithe_baskets",
+      "u": 0.94,
+      "v": 0.29,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "A tenth of the harvest is brought"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "04_TS",
+      "sprite": "code_tablet_stand",
+      "u": 0.13,
+      "v": 0.73,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "A new promise is written down"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "08_LS",
+      "sprite": "code_lampstand",
+      "u": 0.36,
+      "v": 0.67,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The golden lampstand gives its light"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "06_IA",
+      "sprite": "code_incense_altar",
+      "u": 0.25,
+      "v": 0.71,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "10_OC",
+      "sprite": "code_open_curtain",
+      "u": 0.13,
+      "v": 0.93,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "The curtain is drawn open"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "11_B1",
+      "sprite": "code_ark_banner",
+      "u": 0.72,
+      "v": 0.5,
+      "width": 0.165,
+      "mirror": false,
+      "caption": "Banners tell the stories of faith"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "15_B2",
+      "sprite": "code_star_banner",
+      "u": 0.85,
+      "v": 0.49,
+      "width": 0.165,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "17_B3",
+      "sprite": "code_sea_banner",
+      "u": 0.98,
+      "v": 0.485,
+      "width": 0.165,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "12_B4",
+      "sprite": "code_wall_banner",
+      "u": 0.5,
+      "v": 0.723,
+      "width": 0.165,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_FH",
+      "sprite": "code_faith_hall_3",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "14_FN",
+      "sprite": "code_finish_line",
+      "u": 0.4,
+      "v": 0.92,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "The finish line comes into view"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "18_L1",
+      "sprite": "code_lamp",
+      "u": 0.58,
+      "v": 0.94,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "20_L2",
+      "sprite": "code_lamp",
+      "u": 0.96,
+      "v": 0.72,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "09_C2",
+      "sprite": "code_cypress",
+      "u": 0.99,
+      "v": 0.06,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "01_FH",
+      "sprite": "code_faith_hall_4",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The Hall of Faith is complete"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "book": "Zechariah",
+  "chapters": 14,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_H1",
+      "sprite": "code_red_horse",
+      "u": 0.94,
+      "v": 0.56,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "A red horse stands among the myrtle trees"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_B1",
+      "sprite": "code_bush",
+      "u": 0.98,
+      "v": 0.4,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "01_CT",
+      "sprite": "code_open_city_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "The first homes of a city without walls"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "04_FG",
+      "sprite": "code_fig_tree",
+      "u": 0.96,
+      "v": 0.07,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "A fig tree grows for neighbours to share"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "08_LS",
+      "sprite": "code_lampstand",
+      "u": 0.62,
+      "v": 0.62,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "A gold lampstand is lit"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "06_O1",
+      "sprite": "code_olive_tree",
+      "u": 0.33,
+      "v": 0.83,
+      "width": 0.23,
+      "mirror": false,
+      "caption": "An olive tree grows beside the lampstand"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "16_H2",
+      "sprite": "code_white_horse",
+      "u": 0.84,
+      "v": 0.8,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A white horse joins the red one"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "07_O2",
+      "sprite": "code_olive_tree",
+      "u": 0.83,
+      "v": 0.335,
+      "width": 0.23,
+      "mirror": false,
+      "caption": "A second olive tree grows"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_CT",
+      "sprite": "code_open_city_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "More homes fill the open city"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "13_A1",
+      "sprite": "code_animal",
+      "u": 0.56,
+      "v": 0.92,
+      "width": 0.09,
+      "mirror": false,
+      "caption": "A flock grazes by the court"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "17_G1",
+      "sprite": "code_grass",
+      "u": 0.92,
+      "v": 0.92,
+      "width": 0.055,
+      "mirror": false,
+      "caption": "Rain brings fresh green to the fields"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "02_G2",
+      "sprite": "code_grass",
+      "u": 0.06,
+      "v": 0.6,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "10_A2",
+      "sprite": "code_animal",
+      "u": 0.38,
+      "v": 0.97,
+      "width": 0.09,
+      "mirror": false,
+      "caption": "The flock grows"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "12_F1",
+      "sprite": "code_flowers",
+      "u": 0.74,
+      "v": 0.72,
+      "width": 0.045,
+      "mirror": false,
+      "caption": "Flowers open around the lampstand"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "09_F2",
+      "sprite": "code_flowers",
+      "u": 0.52,
+      "v": 0.76,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "15_F3",
+      "sprite": "code_flowers",
+      "u": 0.7,
+      "v": 0.92,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "03_WA",
+      "sprite": "code_water",
+      "u": 0.08,
+      "v": 0.86,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "A pool of clear water opens"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "05_P1",
+      "sprite": "code_pebbles",
+      "u": 0.18,
+      "v": 0.95,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "01_CT",
+      "sprite": "code_open_city_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.58,
+      "mirror": false,
+      "caption": "The city without walls is complete"
+    }
+  ]
+}

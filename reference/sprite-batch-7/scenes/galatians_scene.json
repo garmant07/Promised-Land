@@ -1,0 +1,322 @@
+{
+  "book": "Galatians",
+  "chapters": 6,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_GB",
+      "sprite": "code_garden_beds",
+      "u": 0.56,
+      "v": 0.57,
+      "width": 0.86,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_HS",
+      "sprite": "code_garden_house_1",
+      "u": 0.22,
+      "v": 0.22,
+      "width": 0.36,
+      "mirror": false,
+      "caption": "A garden is laid out beside a small house"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_T3",
+      "sprite": "code_sapling",
+      "u": 0.61,
+      "v": 0.13,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_T7",
+      "sprite": "code_sapling",
+      "u": 0.13,
+      "v": 0.613,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_F1",
+      "sprite": "code_flowers",
+      "u": 0.45,
+      "v": 0.36,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_T1",
+      "sprite": "code_sapling",
+      "u": 0.38,
+      "v": 0.62,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "Young trees are planted"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_T2",
+      "sprite": "code_sapling",
+      "u": 0.62,
+      "v": 0.383,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_T4",
+      "sprite": "code_sapling",
+      "u": 0.88,
+      "v": 0.16,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_T6",
+      "sprite": "code_sapling",
+      "u": 0.16,
+      "v": 0.883,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "10_P1",
+      "sprite": "code_pebbles",
+      "u": 0.56,
+      "v": 0.52,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_GT",
+      "sprite": "code_garden_gate",
+      "u": 0.57,
+      "v": 0.91,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "The garden gate stands open to everyone"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "14_T5",
+      "sprite": "code_sapling",
+      "u": 0.8,
+      "v": 0.44,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "12_T8",
+      "sprite": "code_sapling",
+      "u": 0.36,
+      "v": 0.86,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "17_B1",
+      "sprite": "code_bush",
+      "u": 0.95,
+      "v": 0.6,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_HS",
+      "sprite": "code_garden_house_2",
+      "u": 0.22,
+      "v": 0.22,
+      "width": 0.4,
+      "mirror": false,
+      "caption": "The house becomes a family home"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "18_T9",
+      "sprite": "code_sapling",
+      "u": 0.82,
+      "v": 0.76,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "05_J1",
+      "sprite": "code_jars",
+      "u": 0.41,
+      "v": 0.42,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "15_BH",
+      "sprite": "code_beehive",
+      "u": 0.97,
+      "v": 0.36,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "06_T1",
+      "sprite": "code_pomegranate_tree",
+      "u": 0.38,
+      "v": 0.62,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "07_T2",
+      "sprite": "code_citron_tree",
+      "u": 0.62,
+      "v": 0.383,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "02_T3",
+      "sprite": "code_palm",
+      "u": 0.61,
+      "v": 0.13,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "08_T4",
+      "sprite": "code_almond_tree",
+      "u": 0.88,
+      "v": 0.16,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "14_T5",
+      "sprite": "code_apricot_tree",
+      "u": 0.8,
+      "v": 0.44,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "Nine kinds of fruit ripen together"
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "09_T6",
+      "sprite": "code_olive_tree",
+      "u": 0.16,
+      "v": 0.883,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "03_T7",
+      "sprite": "code_fig_tree",
+      "u": 0.13,
+      "v": 0.613,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "12_T8",
+      "sprite": "code_vine",
+      "u": 0.36,
+      "v": 0.86,
+      "width": 0.19,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "18_T9",
+      "sprite": "code_melon_patch",
+      "u": 0.82,
+      "v": 0.76,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "13_FB",
+      "sprite": "code_fruit_basket",
+      "u": 0.56,
+      "v": 0.663,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "19_F2",
+      "sprite": "code_flowers",
+      "u": 0.69,
+      "v": 0.95,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "20_F3",
+      "sprite": "code_flowers",
+      "u": 0.95,
+      "v": 0.93,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_HS",
+      "sprite": "code_garden_house_3",
+      "u": 0.22,
+      "v": 0.22,
+      "width": 0.42,
+      "mirror": false,
+      "caption": "The harvest is gathered in"
+    }
+  ]
+}

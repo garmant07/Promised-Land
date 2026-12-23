@@ -219,7 +219,7 @@ private struct SystemAppearanceReader: UIViewRepresentable {
 
 /// One preferences entry point for direct access and SwiftUI storage.
 /// UI automation never opens the app's persistent preferences domains.
-enum AppPreferences {
+nonisolated enum AppPreferences {
     static var isUITest: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-uiTestStore")

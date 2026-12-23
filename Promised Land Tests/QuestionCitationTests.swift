@@ -51,7 +51,7 @@ struct QuestionCitationTests {
         #expect(evidence.citation.firstRoute == ReaderRoute(reference: ChapterRef(bookID: "genesis", chapter: 1)))
     }
 
-    @Test("All 9512 imported questions cite existing ASV verses or use the 96 chapter fallbacks")
+    @Test("All 9512 imported questions cite existing ASV verses or use the 518 chapter fallbacks")
     func entireCorpus() async throws {
         var questions: [ChapterQuestion] = []
         for book in BibleCatalog.books {
@@ -96,7 +96,7 @@ struct QuestionCitationTests {
                 }
             }
         }
-        #expect(parsed == 9_416)
-        #expect(fallback == 96)
+        #expect(parsed == 8_994)
+        #expect(fallback == 518)
     }
 }

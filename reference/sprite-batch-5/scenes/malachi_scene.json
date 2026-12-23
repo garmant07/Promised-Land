@@ -1,0 +1,180 @@
+{
+  "book": "Malachi",
+  "chapters": 4,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_ST",
+      "sprite": "code_storehouse_1",
+      "u": 0.66,
+      "v": 0.4,
+      "width": 0.52,
+      "mirror": false,
+      "caption": "A storehouse is built"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_P1",
+      "sprite": "code_pebbles",
+      "u": 0.9,
+      "v": 0.86,
+      "width": 0.08,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_G1",
+      "sprite": "code_grass",
+      "u": 0.97,
+      "v": 0.42,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_B1",
+      "sprite": "code_bush",
+      "u": 0.95,
+      "v": 0.07,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "05_ST",
+      "sprite": "code_storehouse_2",
+      "u": 0.66,
+      "v": 0.4,
+      "width": 0.52,
+      "mirror": false,
+      "caption": "The first grain is brought in"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_FD",
+      "sprite": "code_field",
+      "u": 0.22,
+      "v": 0.86,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_S1",
+      "sprite": "code_grain_sacks",
+      "u": 0.5,
+      "v": 0.76,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "13_RF",
+      "sprite": "code_refiners_fire",
+      "u": 0.82,
+      "v": 0.82,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "The refiner's fire is lit"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_J1",
+      "sprite": "code_jars",
+      "u": 0.95,
+      "v": 0.64,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "12_F1",
+      "sprite": "code_flowers",
+      "u": 0.66,
+      "v": 0.94,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "02_SU",
+      "sprite": "code_sunrise",
+      "u": 0.1,
+      "v": 0.55,
+      "width": 0.44,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "09_S2",
+      "sprite": "code_grain_sacks",
+      "u": 0.62,
+      "v": 0.74,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "08_F2",
+      "sprite": "code_flowers",
+      "u": 0.4,
+      "v": 0.95,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_F3",
+      "sprite": "code_flowers",
+      "u": 0.05,
+      "v": 0.84,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "15_G2",
+      "sprite": "code_grass",
+      "u": 0.94,
+      "v": 0.94,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "01_T1",
+      "sprite": "code_tree",
+      "u": 0.2,
+      "v": 0.08,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "05_ST",
+      "sprite": "code_storehouse_3",
+      "u": 0.66,
+      "v": 0.4,
+      "width": 0.52,
+      "mirror": false,
+      "caption": "The storehouse is full as the sun rises"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "book": "Revelation",
+  "chapters": 22,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_1",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_SE",
+      "sprite": "code_patmos_sea",
+      "u": 0.17,
+      "v": 0.82,
+      "width": 0.4,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_PT",
+      "sprite": "code_patmos",
+      "u": 0.14,
+      "v": 0.79,
+      "width": 0.26,
+      "mirror": false,
+      "caption": "John sees a great light from Patmos"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_LP",
+      "sprite": "code_seven_lamps_1",
+      "u": 0.44,
+      "v": 0.79,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "The first lampstands are lit"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "06_LP",
+      "sprite": "code_seven_lamps_2",
+      "u": 0.44,
+      "v": 0.79,
+      "width": 0.21,
+      "mirror": false,
+      "caption": "All seven lampstands shine"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_2",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The city's first foundations are laid"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "04_T1",
+      "sprite": "code_young_tree",
+      "u": 0.83,
+      "v": 0.2,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "A tree is planted for the healing of the nations"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_3",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The jewelled foundations are finished"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "09_T2",
+      "sprite": "code_young_tree",
+      "u": 0.975,
+      "v": 0.42,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "Another tree takes root"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_4",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The city walls begin to rise"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "10_F1",
+      "sprite": "code_bed_gold",
+      "u": 0.66,
+      "v": 0.9,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "Golden flowers open"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "07_T3",
+      "sprite": "code_young_tree",
+      "u": 0.665,
+      "v": 0.635,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "A tree grows where the river will run"
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_5",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The walls reach their full height"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "11_T4",
+      "sprite": "code_young_tree",
+      "u": 0.855,
+      "v": 0.86,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "The last tree is planted"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "05_F2",
+      "sprite": "code_bed_purple",
+      "u": 0.97,
+      "v": 0.1,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "Purple flowers open"
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_6",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "Gates of pearl are set in the walls"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "08_RV",
+      "sprite": "code_gold_street",
+      "u": 0.783,
+      "v": 0.527,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "A street of gold is laid"
+    },
+    {
+      "chapter": 16,
+      "action": "grow",
+      "slot": "04_T1",
+      "sprite": "code_life_tree",
+      "u": 0.83,
+      "v": 0.2,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "The first tree bears its fruit"
+    },
+    {
+      "chapter": 17,
+      "action": "grow",
+      "slot": "09_T2",
+      "sprite": "code_life_tree",
+      "u": 0.975,
+      "v": 0.42,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "The second tree bears its fruit"
+    },
+    {
+      "chapter": 18,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_7",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "Golden towers rise inside"
+    },
+    {
+      "chapter": 19,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_8",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The heart of the city is built"
+    },
+    {
+      "chapter": 20,
+      "action": "grow",
+      "slot": "07_T3",
+      "sprite": "code_life_tree",
+      "u": 0.665,
+      "v": 0.635,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "The third tree bears its fruit"
+    },
+    {
+      "chapter": 21,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_9",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false,
+      "caption": "The holy city shines with God's glory"
+    },
+    {
+      "chapter": 22,
+      "action": "grow",
+      "slot": "08_RV",
+      "sprite": "code_river_of_life",
+      "u": 0.783,
+      "v": 0.527,
+      "width": 0.46,
+      "mirror": false,
+      "caption": "The river of life flows from the city"
+    },
+    {
+      "chapter": 22,
+      "action": "grow",
+      "slot": "11_T4",
+      "sprite": "code_life_tree",
+      "u": 0.855,
+      "v": 0.86,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 22,
+      "action": "grow",
+      "slot": "01_HC",
+      "sprite": "code_holy_city_10",
+      "u": 0.29,
+      "v": 0.29,
+      "width": 0.56,
+      "mirror": false
+    }
+  ]
+}

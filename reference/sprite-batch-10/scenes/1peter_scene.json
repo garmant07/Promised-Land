@@ -1,0 +1,201 @@
+{
+  "book": "1 Peter",
+  "chapters": 5,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_SY",
+      "sprite": "code_stone_yard",
+      "u": 0.68,
+      "v": 0.69,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_LH",
+      "sprite": "code_living_house_1",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.54,
+      "mirror": false,
+      "caption": "The first living stones are laid"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_GF",
+      "sprite": "code_gold_fire",
+      "u": 0.93,
+      "v": 0.2,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_C1",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.62,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_P1",
+      "sprite": "code_pebbles",
+      "u": 0.97,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_CS",
+      "sprite": "code_cornerstone",
+      "u": 0.55,
+      "v": 0.56,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_SL",
+      "sprite": "code_stone_lift",
+      "u": 0.69,
+      "v": 0.13,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "02_LH",
+      "sprite": "code_living_house_2",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.54,
+      "mirror": false,
+      "caption": "The walls rise around the cornerstone"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "13_HC",
+      "sprite": "code_hand_cart",
+      "u": 0.96,
+      "v": 0.46,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_AK",
+      "sprite": "code_ark_model",
+      "u": 0.79,
+      "v": 0.79,
+      "width": 0.33,
+      "mirror": false,
+      "caption": "The ark rides safely on the water"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_C2",
+      "sprite": "code_cypress",
+      "u": 0.99,
+      "v": 0.03,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "01_G1",
+      "sprite": "code_grass",
+      "u": 0.03,
+      "v": 0.5,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "04_WT",
+      "sprite": "code_welcome_table",
+      "u": 0.14,
+      "v": 0.66,
+      "width": 0.2,
+      "mirror": false,
+      "caption": "Beams go up and a table is set for guests"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "07_BZ",
+      "sprite": "code_brazier",
+      "u": 0.36,
+      "v": 0.68,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "02_LH",
+      "sprite": "code_living_house_3",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.54,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "11_FK",
+      "sprite": "code_flock",
+      "u": 0.24,
+      "v": 0.92,
+      "width": 0.25,
+      "mirror": false,
+      "caption": "The shepherd watches over the flock"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "10_LN",
+      "sprite": "code_lion_rock",
+      "u": 0.73,
+      "v": 0.403,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "14_CR",
+      "sprite": "code_crown_stand",
+      "u": 0.5,
+      "v": 0.95,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "02_LH",
+      "sprite": "code_living_house_4",
+      "u": 0.28,
+      "v": 0.28,
+      "width": 0.54,
+      "mirror": false
+    }
+  ]
+}

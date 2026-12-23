@@ -1,0 +1,241 @@
+{
+  "book": "1 Thessalonians",
+  "chapters": 5,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "05_RD",
+      "sprite": "code_lamp_street",
+      "u": 0.5,
+      "v": 0.52,
+      "width": 0.8,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_SH",
+      "sprite": "code_street_homes_1",
+      "u": 0.5,
+      "v": 0.2,
+      "width": 0.62,
+      "mirror": false,
+      "caption": "The first homes stand along the street"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_L1",
+      "sprite": "code_street_lamp_1",
+      "u": 0.14,
+      "v": 0.38,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.03,
+      "v": 0.64,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_CR",
+      "sprite": "code_cradle",
+      "u": 0.22,
+      "v": 0.76,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "A cradle is made with gentle care"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_L2",
+      "sprite": "code_street_lamp_1",
+      "u": 0.7,
+      "v": 0.385,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_F1",
+      "sprite": "code_flowers",
+      "u": 0.24,
+      "v": 0.9,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "16_B1",
+      "sprite": "code_bush",
+      "u": 0.985,
+      "v": 0.8,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_TP",
+      "sprite": "code_travel_pack",
+      "u": 0.57,
+      "v": 0.76,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A traveller stops with good news"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "03_SH",
+      "sprite": "code_street_homes_2",
+      "u": 0.5,
+      "v": 0.2,
+      "width": 0.62,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_L3",
+      "sprite": "code_street_lamp_1",
+      "u": 0.37,
+      "v": 0.7,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_FN",
+      "sprite": "code_fountain",
+      "u": 0.82,
+      "v": 0.88,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "12_TS",
+      "sprite": "code_trumpet_stand",
+      "u": 0.44,
+      "v": 0.9,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "A trumpet is ready to sound"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_L4",
+      "sprite": "code_street_lamp_1",
+      "u": 0.93,
+      "v": 0.67,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "14_J1",
+      "sprite": "code_jars",
+      "u": 0.7,
+      "v": 0.94,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "10_G1",
+      "sprite": "code_grass",
+      "u": 0.33,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_L1",
+      "sprite": "code_street_lamp_2",
+      "u": 0.14,
+      "v": 0.38,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "08_L2",
+      "sprite": "code_street_lamp_2",
+      "u": 0.7,
+      "v": 0.385,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "07_L3",
+      "sprite": "code_street_lamp_2",
+      "u": 0.37,
+      "v": 0.7,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "Every lamp on the street is lit"
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "13_L4",
+      "sprite": "code_street_lamp_2",
+      "u": 0.93,
+      "v": 0.67,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "06_OT",
+      "sprite": "code_olive_tree",
+      "u": 0.1,
+      "v": 0.92,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "17_F2",
+      "sprite": "code_flowers",
+      "u": 0.96,
+      "v": 0.96,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "03_SH",
+      "sprite": "code_street_homes_3",
+      "u": 0.5,
+      "v": 0.2,
+      "width": 0.62,
+      "mirror": false
+    }
+  ]
+}

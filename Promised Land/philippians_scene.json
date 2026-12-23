@@ -1,0 +1,230 @@
+{
+  "book": "Philippians",
+  "chapters": 4,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_RV",
+      "sprite": "code_river_bend",
+      "u": 0.5,
+      "v": 0.8,
+      "width": 0.76,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_PS",
+      "sprite": "code_prayer_spot",
+      "u": 0.36,
+      "v": 0.55,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "A quiet place to pray opens by the river"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_LH",
+      "sprite": "code_lydia_house_1",
+      "u": 0.25,
+      "v": 0.23,
+      "width": 0.42,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "08_PR",
+      "sprite": "code_prison_1",
+      "u": 0.82,
+      "v": 0.22,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_WT",
+      "sprite": "code_willow_tree",
+      "u": 0.07,
+      "v": 0.58,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "09_L1",
+      "sprite": "code_lamp",
+      "u": 0.5,
+      "v": 0.57,
+      "width": 0.055,
+      "mirror": false,
+      "caption": "Lamps shine like stars beside the water"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_L2",
+      "sprite": "code_lamp",
+      "u": 0.23,
+      "v": 0.6,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "17_BR",
+      "sprite": "code_foot_bridge",
+      "u": 0.68,
+      "v": 0.79,
+      "width": 0.33,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_DV",
+      "sprite": "code_dye_vats",
+      "u": 0.55,
+      "v": 0.39,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "18_F1",
+      "sprite": "code_flowers",
+      "u": 0.97,
+      "v": 0.6,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_WR",
+      "sprite": "code_wreath_stand",
+      "u": 0.94,
+      "v": 0.5,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "A winner's wreath waits at the finish"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "08_PR",
+      "sprite": "code_prison_2",
+      "u": 0.82,
+      "v": 0.22,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "02_LH",
+      "sprite": "code_lydia_house_2",
+      "u": 0.25,
+      "v": 0.23,
+      "width": 0.42,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "10_R1",
+      "sprite": "code_reeds",
+      "u": 0.1,
+      "v": 0.973,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_P1",
+      "sprite": "code_pebbles",
+      "u": 0.42,
+      "v": 0.98,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "11_PC",
+      "sprite": "code_purple_cloth",
+      "u": 0.7,
+      "v": 0.43,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "14_GC",
+      "sprite": "code_gift_chest",
+      "u": 0.8,
+      "v": 0.56,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "12_FB",
+      "sprite": "code_fishing_boat",
+      "u": 0.34,
+      "v": 0.8,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_C1",
+      "sprite": "code_cypress",
+      "u": 0.55,
+      "v": 0.04,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "19_R2",
+      "sprite": "code_reeds",
+      "u": 0.95,
+      "v": 0.97,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "01_G1",
+      "sprite": "code_grass",
+      "u": 0.05,
+      "v": 0.38,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "02_LH",
+      "sprite": "code_lydia_house_3",
+      "u": 0.25,
+      "v": 0.23,
+      "width": 0.44,
+      "mirror": false,
+      "caption": "Lydia's house is full of joy"
+    }
+  ]
+}

@@ -21,6 +21,31 @@ struct SceneEvent: Decodable, Equatable {
     let action: String
     let slot: String
     let sprite: String
+
+    var isGroundPiece: Bool {
+        sprite == CodeSprite.harbourWater.rawValue || sprite == CodeSprite.riverChannel.rawValue
+            || sprite == CodeSprite.townSquare.rawValue
+            || sprite == CodeSprite.lake.rawValue || sprite == CodeSprite.lakeSide.rawValue
+            || sprite == CodeSprite.meadow.rawValue || sprite == CodeSprite.road.rawValue
+            || sprite == CodeSprite.roadSide.rawValue || sprite == CodeSprite.gardenBeds.rawValue
+            || sprite == CodeSprite.riverBend.rawValue || sprite == CodeSprite.lampStreet.rawValue
+            || sprite == CodeSprite.tileFloor.rawValue || sprite == CodeSprite.creteBay.rawValue
+            || sprite == CodeSprite.welcomePath.rawValue || sprite == CodeSprite.mosaicCourt.rawValue
+            || sprite == CodeSprite.gardenChannels.rawValue
+            || sprite == CodeSprite.stoneYard.rawValue
+            || sprite == CodeSprite.nightPath.rawValue
+            || sprite == CodeSprite.glowGround.rawValue
+            || sprite == CodeSprite.flowerLawn.rawValue
+            || sprite == CodeSprite.guestRoad.rawValue
+            || sprite == CodeSprite.edenLawn.rawValue
+            || sprite == CodeSprite.edenStream.rawValue
+            || sprite == CodeSprite.fourRivers.rawValue
+            || sprite == CodeSprite.wildWaves.rawValue
+            || sprite == CodeSprite.patmosSea.rawValue
+            || sprite == CodeSprite.goldStreet.rawValue
+            || sprite == CodeSprite.riverOfLife.rawValue
+    }
+
     let u: CGFloat
     let v: CGFloat
     let width: CGFloat
@@ -117,7 +142,7 @@ enum SceneSystem {
         let clampedStage = max(0, min(stage, layout.chapters))
         let key = "\(bookID)|\(clampedStage)"
         if let cached = eventsCache[key] { return cached }
-        let result = layout.events(at: clampedStage)
+        let result = layout.islandEvents(bookID: bookID, at: clampedStage)
         eventsCache[key] = result
         return result
     }
@@ -167,7 +192,7 @@ enum SceneSystem {
             case .tall:
                 visible = tall
             case .front(let depth):
-                visible = event.u + event.v >= depth
+                visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
             guard let art = ArtAssets.image(event.sprite) else { continue }
@@ -237,6 +262,14 @@ enum SceneSystem {
         drawEvents(&context, item: item, u: u, events: activeEvents(for: item, at: stage), layer: layer)
     }
 
+    static func drawOrder(for events: [SceneEvent], bookID: String?) -> [SceneEvent] {
+        let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
+        if bookID == "psalms" { return CodeSpriteLayouts.psalmDrawOrder(sorted) }
+        guard sorted.contains(where: \.isGroundPiece) else { return sorted }
+        // Preserve depth order within both groups so only the water moves.
+        return sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }
+    }
+
     private static func drawEvents(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat,
                                    events: [SceneEvent], opacity: CGFloat = 1, scale: CGFloat = 1,
                                    layer: SceneLayer = .all) {
@@ -244,7 +277,8 @@ enum SceneSystem {
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
-        for event in events.sorted(by: { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }) {
+        let drawOrder = drawOrder(for: events, bookID: item.source.bookID)
+        for event in drawOrder {
             let tall = isTall(event, item: item)
             let visible: Bool
             switch layer {
@@ -255,7 +289,7 @@ enum SceneSystem {
             case .tall:
                 visible = tall
             case .front(let depth):
-                visible = event.u + event.v >= depth
+                visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
             guard let art = ArtAssets.image(event.sprite) else { continue }

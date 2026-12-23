@@ -14,6 +14,7 @@ enum Earthy {
     static let window = Color(hex: "#9C6E4E")
     static let roofLight = Color(hex: "#E39A7E"), roofDark = Color(hex: "#C97A60")
     static let dome = Color(hex: "#BFA9DA"), domeShine = Color(hex: "#D7C9EC")
+    static let domeShade = Color(hex: "#A690C4")
     static let goldDome = Color(hex: "#F0C88C"), goldShine = Color(hex: "#F8DFB2"), goldShade = Color(hex: "#DDAA6E")
     static let gold = Color(hex: "#E1B067")
     static let leaf = Color(hex: "#A9B47C"), leafShade = Color(hex: "#97A26B"), bush = Color(hex: "#B3BE88")

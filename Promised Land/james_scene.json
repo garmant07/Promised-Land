@@ -1,0 +1,221 @@
+{
+  "book": "James",
+  "chapters": 5,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "15_GC",
+      "sprite": "code_garden_channels",
+      "u": 0.67,
+      "v": 0.67,
+      "width": 0.66,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_WE",
+      "sprite": "code_well_house_1",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.44,
+      "mirror": false,
+      "caption": "A deep well is dug for the garden"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_HB",
+      "sprite": "code_herb_beds_1",
+      "u": 0.67,
+      "v": 0.67,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_BM",
+      "sprite": "code_bronze_mirror",
+      "u": 0.97,
+      "v": 0.43,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "14_F1",
+      "sprite": "code_flowers",
+      "u": 0.98,
+      "v": 0.335,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_CB",
+      "sprite": "code_care_baskets",
+      "u": 0.17,
+      "v": 0.643,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "Warm clothes and food are shared"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "18_BH",
+      "sprite": "code_beehive",
+      "u": 0.98,
+      "v": 0.98,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "01_B1",
+      "sprite": "code_bush",
+      "u": 0.03,
+      "v": 0.5,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "11_RU",
+      "sprite": "code_ship_rudder",
+      "u": 0.16,
+      "v": 0.863,
+      "width": 0.3,
+      "mirror": false,
+      "caption": "A small rudder steers a big ship"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "04_FT",
+      "sprite": "code_fig_tree",
+      "u": 0.72,
+      "v": 0.09,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "02_WE",
+      "sprite": "code_well_house_2",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.44,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "09_G1",
+      "sprite": "code_grass",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "16_HB",
+      "sprite": "code_herb_beds_2",
+      "u": 0.67,
+      "v": 0.67,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The garden beds grow full"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "06_GA",
+      "sprite": "code_garden_arbor",
+      "u": 0.6,
+      "v": 0.26,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_F2",
+      "sprite": "code_flowers",
+      "u": 0.33,
+      "v": 0.97,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_CT",
+      "sprite": "code_citron_tree",
+      "u": 0.53,
+      "v": 0.07,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "10_RC",
+      "sprite": "code_rain_cistern",
+      "u": 0.86,
+      "v": 0.16,
+      "width": 0.23,
+      "mirror": false,
+      "caption": "Rain fills the cistern at last"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "12_GS",
+      "sprite": "code_grain_sacks",
+      "u": 0.3,
+      "v": 0.76,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_J1",
+      "sprite": "code_jars",
+      "u": 0.45,
+      "v": 0.5,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "07_P1",
+      "sprite": "code_pebbles",
+      "u": 0.3,
+      "v": 0.57,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "02_WE",
+      "sprite": "code_well_house_3",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.44,
+      "mirror": false
+    }
+  ]
+}

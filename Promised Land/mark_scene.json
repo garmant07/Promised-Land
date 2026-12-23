@@ -1,0 +1,242 @@
+{
+  "book": "Mark",
+  "chapters": 16,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_LK",
+      "sprite": "code_lake_side",
+      "u": 0.825,
+      "v": 0.5,
+      "width": 0.8,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_NT",
+      "sprite": "code_net_rack",
+      "u": 0.61,
+      "v": 0.4,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_HT",
+      "sprite": "code_lake_hut_1",
+      "u": 0.47,
+      "v": 0.2,
+      "width": 0.39,
+      "mirror": false,
+      "caption": "A fisherman's hut stands by the lake"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_RF",
+      "sprite": "code_open_roof_house",
+      "u": 0.12,
+      "v": 0.36,
+      "width": 0.29,
+      "mirror": false,
+      "caption": "A roof is opened to let a friend in"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_BT",
+      "sprite": "code_sail_boat",
+      "u": 0.84,
+      "v": 0.47,
+      "width": 0.25,
+      "mirror": false,
+      "caption": "A small boat is kept ready"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "03_FD",
+      "sprite": "code_field",
+      "u": 0.09,
+      "v": 0.55,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "Seed grows in good soil"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "06_P1",
+      "sprite": "code_pebbles",
+      "u": 0.66,
+      "v": 0.07,
+      "width": 0.07,
+      "mirror": false,
+      "caption": "Rocks line the shore"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "20_P2",
+      "sprite": "code_pebbles",
+      "u": 0.65,
+      "v": 0.95,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "13_MD",
+      "sprite": "code_meadow",
+      "u": 0.36,
+      "v": 0.76,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "Green grass covers a meadow"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "05_J1",
+      "sprite": "code_jars",
+      "u": 0.29,
+      "v": 0.42,
+      "width": 0.06,
+      "mirror": false,
+      "caption": "Water jars stand by the door"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "14_LF",
+      "sprite": "code_loaves_fish",
+      "u": 0.36,
+      "v": 0.76,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "Baskets of bread are gathered up"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "01_PM",
+      "sprite": "code_palm",
+      "u": 0.06,
+      "v": 0.12,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "A palm gives shade by the path"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "09_F1",
+      "sprite": "code_flowers",
+      "u": 0.2,
+      "v": 0.8,
+      "width": 0.04,
+      "mirror": false,
+      "caption": "Flowers open in the meadow"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "18_F2",
+      "sprite": "code_flowers",
+      "u": 0.48,
+      "v": 0.9,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "08_DK",
+      "sprite": "code_donkey",
+      "u": 0.42,
+      "v": 0.47,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "A young donkey is tied in the street"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "07_VN",
+      "sprite": "code_vine",
+      "u": 0.1,
+      "v": 0.76,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "A vineyard is planted"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "12_FG",
+      "sprite": "code_fig_tree",
+      "u": 0.13,
+      "v": 0.95,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "A fig tree puts out its leaves"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "15_LM",
+      "sprite": "code_lamp",
+      "u": 0.61,
+      "v": 0.56,
+      "width": 0.065,
+      "mirror": false,
+      "caption": "A lamp is lit for the evening"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "19_G1",
+      "sprite": "code_grass",
+      "u": 0.66,
+      "v": 0.72,
+      "width": 0.05,
+      "mirror": false,
+      "caption": "Grass grows thick by the water"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "21_R1",
+      "sprite": "code_reeds",
+      "u": 0.93,
+      "v": 0.94,
+      "width": 0.065,
+      "mirror": false
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "11_R2",
+      "sprite": "code_reeds",
+      "u": 0.95,
+      "v": 0.08,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 16,
+      "action": "grow",
+      "slot": "04_HT",
+      "sprite": "code_lake_hut_2",
+      "u": 0.47,
+      "v": 0.2,
+      "width": 0.39,
+      "mirror": false,
+      "caption": "The lakeside village is complete"
+    }
+  ]
+}

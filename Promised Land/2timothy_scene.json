@@ -1,0 +1,210 @@
+{
+  "book": "2 Timothy",
+  "chapters": 4,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "12_FL",
+      "sprite": "code_tile_floor",
+      "u": 0.68,
+      "v": 0.7,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_SR",
+      "sprite": "code_scroll_room_1",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.5,
+      "mirror": false,
+      "caption": "The first scrolls are kept safe"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_SJ",
+      "sprite": "code_scroll_jars",
+      "u": 0.63,
+      "v": 0.13,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "02_C1",
+      "sprite": "code_cypress",
+      "u": 0.04,
+      "v": 0.6,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "18_P1",
+      "sprite": "code_pebbles",
+      "u": 0.96,
+      "v": 0.98,
+      "width": 0.05,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_VS",
+      "sprite": "code_vessel_shelf",
+      "u": 0.85,
+      "v": 0.2,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "Gold, silver, wood and clay share one shelf"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_AS",
+      "sprite": "code_armour_shield",
+      "u": 0.62,
+      "v": 0.423,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "10_WR",
+      "sprite": "code_wreath_stand",
+      "u": 0.79,
+      "v": 0.44,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "14_FB",
+      "sprite": "code_fruit_basket",
+      "u": 0.95,
+      "v": 0.45,
+      "width": 0.11,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_SR",
+      "sprite": "code_scroll_room_2",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.5,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_US",
+      "sprite": "code_upright_scroll",
+      "u": 0.36,
+      "v": 0.68,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "A great scroll is opened to read"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_SD",
+      "sprite": "code_scroll_desk",
+      "u": 0.54,
+      "v": 0.9,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "09_L1",
+      "sprite": "code_lamp",
+      "u": 0.52,
+      "v": 0.7,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "05_F1",
+      "sprite": "code_flowers",
+      "u": 0.04,
+      "v": 0.95,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_CP",
+      "sprite": "code_cloak_peg",
+      "u": 0.68,
+      "v": 0.7,
+      "width": 0.27,
+      "mirror": false,
+      "caption": "The cloak hangs above the books and parchments"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "16_BT",
+      "sprite": "code_book_table",
+      "u": 0.9,
+      "v": 0.74,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "17_BZ",
+      "sprite": "code_brazier",
+      "u": 0.78,
+      "v": 0.93,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "04_PT",
+      "sprite": "code_pomegranate_tree",
+      "u": 0.12,
+      "v": 0.8,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "11_SC",
+      "sprite": "code_scroll_chest",
+      "u": 0.31,
+      "v": 0.93,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_SR",
+      "sprite": "code_scroll_room_3",
+      "u": 0.27,
+      "v": 0.27,
+      "width": 0.5,
+      "mirror": false
+    }
+  ]
+}

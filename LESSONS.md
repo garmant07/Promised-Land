@@ -1,0 +1,101 @@
+# Lessons
+
+Mistakes already made in Promised Land, and how not to make them again.
+
+- **Agents:** read "Every stage" and the sections your task touches before you start.
+- **Adding one:** follow `AGENTS.md` §10. One problem per entry, up to 6 lines, plain words. Keep this file under 200 lines: merge or remove entries that a test now covers.
+- **Guard** says what stops it happening again. "Words only" means nothing does yet, so if it repeats, build a guard.
+
+## Every stage
+
+### L1. Xcode switches back to Rome's iPhone by itself
+- **What happened:** a test run started on the real phone and may have cleared its progress (it held only test data). The destination was wrong again in two later rounds.
+- **Do this:** check the destination immediately before every build and test run.
+- **Guard:** partly built. UI tests skip on real devices, and reset arguments are ignored there. Nothing stops the switch itself. **Repeated.**
+- **Source:** NOTES, Stage 40 A and B, Stage 41 B
+
+### L2. The rules file can be out of date
+- **What happened:** the Stage 41b prompt asked to keep the Kids "Strict" rules, which had been removed long before. `AGENTS.md` still described them. Fixed Bible ids were also reported as a rule break when Rome had chosen them.
+- **Do this:** check a rule against the code before building on it. If they disagree, search NOTES for the latest decision, then stop and ask.
+- **Guard:** Compound question 4 (`AGENTS.md` §10).
+- **Source:** NOTES 118, 155, Stage 41b A
+
+### L3. There are no known failing tests, so keep it that way
+- **What happened:** one question-count test (`QuestionCitationTests.entireCorpus`) failed from about Stage 30 until Tyler updated its numbers on 22 Dec 2026 to match the imported questions. Until then, every report had to explain it away.
+- **Do this:** treat any failing test as new. Older NOTES and prompts, including Stage 42, still call that one "expected"; it isn't any more.
+- **Guard:** if a test can't be fixed in its stage, list it here with a reason. Otherwise it blocks the stage.
+- **Source:** commit 205b523
+
+### L4. A flaky test is not a pass
+- **What happened:** the hold-menu Copy test and the reader-note "Back to Library" test each failed in a full run, then passed when run alone.
+- **Do this:** report both results. Wait for a sheet to finish closing before the next tap; don't add fixed delays.
+- **Guard:** words only.
+- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A
+
+## Tests
+
+### L5. Keep the ModelContainer alive for the whole test
+- **What happened:** a `ModelContext` outlived its `ModelContainer`. That crashed the test runner and took unrelated tests down with it. Written down in Stage 39, repeated in Stage 41.
+- **Do this:** hold the container with `withExtendedLifetime` until the test ends.
+- **Guard:** words only. A shared test helper that owns the container would fix it for good. **Repeated.**
+- **Source:** NOTES, Stage 39 A, Stage 41 B
+
+### L6. Old-version migration tests must use the old models
+- **What happened:** a V5 test used today's `JournalEntry` name. When that name moved to V7, the test crashed the runner.
+- **Do this:** in a migration test, write the version out: `SchemaV5.JournalEntry`, never `JournalEntry`.
+- **Guard:** the V5 test is fixed; new ones rely on this rule.
+- **Source:** NOTES, Stage 40 A
+
+### L7. Opening a link in a UI test can restart the app
+- **What happened:** `XCUIApplication.open` started a clean copy of the app, which wiped the in-memory test store. It looked like a lost draft.
+- **Do this:** use it for cold-start links. For a link into the running app, use `XCUIDevice.shared.system.open`.
+- **Guard:** the Stage 42 link tests show both.
+- **Source:** NOTES, Stage 42 A
+
+## Screens and gestures
+
+### L8. Saving layout measurements during the first layout breaks scroll jumps
+- **What happened:** hiding a heading based on its measured position stopped the reader jumping to the saved verse. The counter said verse 6 while the page sat at the top. The cause is likely, not proven.
+- **Do this:** keep measurements out of the reader view's own state, and retest opening a saved verse after any reader layout change.
+- **Guard:** words only for the jump itself.
+- **Source:** NOTES, Stage 35 B
+
+### L9. A custom drag blocks the system swipe actions
+- **What happened:** a SwiftUI `DragGesture`, added only for haptics, stopped Pin / Move / Delete from opening.
+- **Do this:** never add a `DragGesture` to a List row. Watch touches with something that can't claim them.
+- **Guard:** the journal UI test does a real swipe.
+- **Source:** NOTES, Stage 41 A
+
+### L10. System dialogs may leave out Cancel
+- **What happened:** the reset confirmation showed no Cancel button, on the one dialog that most needs it.
+- **Do this:** for anything destructive, use an `alert` with an explicit Cancel, and check it on iPhone and iPad.
+- **Guard:** words only.
+- **Source:** NOTES, Stage 41b B
+
+### L11. Opening something from outside must first close what's open
+- **What happened:** a Spotlight result couldn't open its entry while another sheet was up.
+- **Do this:** send every outside entry point (links, Spotlight, widgets, Siri) through the app-root route in `AppLinks.swift`. It closes the open sheet, waits, then opens. The journal lock still applies.
+- **Guard:** a Stage 42 UI test opens a link over the journal editor and checks the draft is kept.
+- **Source:** NOTES, Stage 41 B, Stage 42 A
+
+## Speed and the island
+
+### L12. Don't recalculate progress every time a view asks for it
+- **What happened:** the Library took 5–10 seconds to open because reading progress was rebuilt on every read.
+- **Do this:** use the shared `GameProgressCache`. Never walk all the stored reads from a view.
+- **Guard:** progress cache tests.
+- **Source:** NOTES 75
+
+### L13. Find the cause of a slow or glitchy island before changing it
+- **What happened:** one speed-up made the island vanish while zooming out, which then needed its own fix round.
+- **Do this:** reproduce, measure, change one thing, measure again. Simulator numbers are not iPhone numbers.
+- **Guard:** the zoom-out, pan and layering tests. Run all of them after any renderer change.
+- **Source:** NOTES 93, 104
+
+## Bible text
+
+### L14. Saved chapters can be incomplete even when every verse number is there
+- **What happened:** copying a Psalm verse gave only its first line. A saved chapter missing its second poetry lines reproduced it. Rome's own saved copy was never inspected.
+- **Do this:** test Copy, Share, Note and highlights on a verse that spans several lines (Psalm 6:1), not only on prose.
+- **Guard:** a cache test and a UI test on Psalm 6:1.
+- **Source:** NOTES, Stage 39 B

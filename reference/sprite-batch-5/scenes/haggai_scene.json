@@ -1,0 +1,178 @@
+{
+  "book": "Haggai",
+  "chapters": 2,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_TW",
+      "sprite": "code_temple_wall_1",
+      "u": 0.42,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_C1",
+      "sprite": "code_cut_stones",
+      "u": 0.64,
+      "v": 0.86,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "Stone and timber are gathered for the temple"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_TM",
+      "sprite": "code_timber",
+      "u": 0.34,
+      "v": 0.9,
+      "width": 0.22,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "13_P1",
+      "sprite": "code_pebbles",
+      "u": 0.8,
+      "v": 0.86,
+      "width": 0.07,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_G1",
+      "sprite": "code_grass",
+      "u": 0.93,
+      "v": 0.93,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "04_B1",
+      "sprite": "code_bush",
+      "u": 0.08,
+      "v": 0.88,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "09_G2",
+      "sprite": "code_grass",
+      "u": 0.95,
+      "v": 0.42,
+      "width": 0.055,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_C2",
+      "sprite": "code_cut_stones",
+      "u": 0.12,
+      "v": 0.66,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "12_HO",
+      "sprite": "code_hoist",
+      "u": 0.88,
+      "v": 0.625,
+      "width": 0.29,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_C3",
+      "sprite": "code_cut_stones",
+      "u": 0.9,
+      "v": 0.28,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_J1",
+      "sprite": "code_jars",
+      "u": 0.48,
+      "v": 0.8,
+      "width": 0.065,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_T1",
+      "sprite": "code_tree",
+      "u": 0.92,
+      "v": 0.1,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "14_P2",
+      "sprite": "code_pebbles",
+      "u": 0.96,
+      "v": 0.82,
+      "width": 0.06,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "15_F1",
+      "sprite": "code_flowers",
+      "u": 0.88,
+      "v": 0.94,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "10_F2",
+      "sprite": "code_flowers",
+      "u": 0.5,
+      "v": 0.96,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "01_F3",
+      "sprite": "code_flowers",
+      "u": 0.08,
+      "v": 0.58,
+      "width": 0.045,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "03_TW",
+      "sprite": "code_temple_wall_2",
+      "u": 0.42,
+      "v": 0.4,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The temple wall rises"
+    }
+  ]
+}
