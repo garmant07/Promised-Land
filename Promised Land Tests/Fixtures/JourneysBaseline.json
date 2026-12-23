@@ -1,0 +1,3799 @@
+[
+  {
+    "characterId": "ruth",
+    "id": "ruth",
+    "note": "",
+    "rarity": "common",
+    "reference": "Ruth 1–4",
+    "required": [
+      {
+        "book": "ruth",
+        "from": 1,
+        "to": 4
+      }
+    ],
+    "reviewed": false,
+    "source": "Ruth (ASV)",
+    "stops": [
+      {
+        "happened": "Naomi's husband and sons die in Moab. She sets out for home, and Ruth will not leave her.",
+        "id": "ruth-moab",
+        "lookedLike": "",
+        "place": "Moab",
+        "placeType": "A neighbouring country",
+        "reference": "Ruth 1:1–18",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "ruth",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "Moab",
+        "whyItMatters": "",
+        "chapters": [
+          "ruth#1"
+        ]
+      },
+      {
+        "happened": "Naomi and Ruth come to Bethlehem at the beginning of barley harvest.",
+        "id": "ruth-road",
+        "lookedLike": "",
+        "place": "Bethlehem-judah",
+        "placeType": "A town in Judah",
+        "reference": "Ruth 1:19–22",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "ruth",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "The road to Bethlehem",
+        "whyItMatters": "",
+        "chapters": [
+          "ruth#1"
+        ]
+      },
+      {
+        "happened": "Ruth gleans in the field of Boaz, a kinsman of Naomi's husband, and he is kind to her.",
+        "id": "ruth-field",
+        "lookedLike": "Reapers in the field, and Ruth gleaning after them.",
+        "place": "Bethlehem",
+        "placeType": "A barley field",
+        "reference": "Ruth 2:1–23",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "ruth",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "Boaz's field",
+        "whyItMatters": "",
+        "chapters": [
+          "ruth#2"
+        ]
+      },
+      {
+        "happened": "At Naomi's word, Ruth goes to Boaz at the threshing-floor and asks him to act as a near kinsman.",
+        "id": "ruth-floor",
+        "lookedLike": "Boaz winnowing barley at night on the threshing-floor.",
+        "place": "Bethlehem",
+        "placeType": "A threshing-floor",
+        "reference": "Ruth 3:1–18",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "ruth",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "The threshing floor",
+        "whyItMatters": "",
+        "chapters": [
+          "ruth#3"
+        ]
+      },
+      {
+        "happened": "Before the elders at the gate, Boaz redeems the land and takes Ruth as his wife. Their son Obed is the grandfather of David.",
+        "id": "ruth-gate",
+        "lookedLike": "Ten elders of the city sitting down at the gate.",
+        "place": "Bethlehem",
+        "placeType": "The town gate",
+        "reference": "Ruth 4:1–22",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "ruth",
+            "from": 4,
+            "to": 4
+          }
+        ],
+        "title": "The city gate",
+        "whyItMatters": "",
+        "chapters": [
+          "ruth#4"
+        ]
+      }
+    ],
+    "subtitle": "From Moab to Bethlehem",
+    "title": "Ruth's journey",
+    "unlockLine": "Whither thou goest, I will go.",
+    "unlockReference": "Ruth 1:16",
+    "order": 0,
+    "requiredChapters": [
+      "ruth#1",
+      "ruth#2",
+      "ruth#3",
+      "ruth#4"
+    ]
+  },
+  {
+    "characterId": "jonah",
+    "id": "jonah",
+    "note": "Bonus journey: Jonah was not in the 12, but his art was commissioned, so he stays (see NOTES.md).",
+    "rarity": "common",
+    "reference": "Jonah 1–4",
+    "required": [
+      {
+        "book": "jonah",
+        "from": 1,
+        "to": 4
+      }
+    ],
+    "reviewed": false,
+    "source": "Jonah (ASV)",
+    "stops": [
+      {
+        "happened": "Jonah flees from the presence of Jehovah and finds a ship going to Tarshish.",
+        "id": "jonah-joppa",
+        "lookedLike": "",
+        "place": "Joppa",
+        "placeType": "A port",
+        "reference": "Jonah 1:1–3",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "jonah",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "Joppa",
+        "whyItMatters": "",
+        "chapters": [
+          "jonah#1"
+        ]
+      },
+      {
+        "happened": "In a mighty tempest the sailors cast Jonah into the sea. A great fish swallows him, and he prays from its belly three days and three nights.",
+        "id": "jonah-fish",
+        "lookedLike": "A mighty tempest, so that the ship was like to be broken.",
+        "place": "The sea",
+        "placeType": "Open sea",
+        "reference": "Jonah 1:4–2:10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "jonah",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "title": "The great fish",
+        "whyItMatters": "",
+        "chapters": [
+          "jonah#1",
+          "jonah#2"
+        ]
+      },
+      {
+        "happened": "Jonah cries that Nineveh shall be overthrown; the people believe God and turn from their evil way.",
+        "id": "jonah-nineveh",
+        "lookedLike": "An exceeding great city, of three days' journey.",
+        "place": "Nineveh",
+        "placeType": "A great city",
+        "reference": "Jonah 3:1–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "jonah",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "Nineveh",
+        "whyItMatters": "",
+        "chapters": [
+          "jonah#3"
+        ]
+      },
+      {
+        "happened": "Jonah is angry; God prepares a gourd to shade him, then a worm, and asks whether he should not have pity on Nineveh.",
+        "id": "jonah-gourd",
+        "lookedLike": "A booth on the east side of the city, and a gourd growing over Jonah's head.",
+        "place": "East of the city",
+        "placeType": "A booth outside the city",
+        "reference": "Jonah 4:1–11",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "jonah",
+            "from": 4,
+            "to": 4
+          }
+        ],
+        "title": "The gourd",
+        "whyItMatters": "",
+        "chapters": [
+          "jonah#4"
+        ]
+      }
+    ],
+    "subtitle": "From Joppa to Nineveh",
+    "title": "Jonah's journey",
+    "unlockLine": "I cried by reason of mine affliction unto Jehovah, and he answered me.",
+    "unlockReference": "Jonah 2:2",
+    "order": 1,
+    "requiredChapters": [
+      "jonah#1",
+      "jonah#2",
+      "jonah#3",
+      "jonah#4"
+    ]
+  },
+  {
+    "characterId": "samson",
+    "id": "samson",
+    "note": "",
+    "rarity": "common",
+    "reference": "Judges 13–16",
+    "required": [
+      {
+        "book": "judges",
+        "from": 13,
+        "to": 16
+      }
+    ],
+    "reviewed": false,
+    "source": "Judges (ASV)",
+    "stops": [
+      {
+        "happened": "The angel of Jehovah tells Manoah's wife she will bear a son, a Nazirite unto God from the womb.",
+        "id": "samson-birth",
+        "lookedLike": "",
+        "place": "Zorah",
+        "placeType": "A town",
+        "reference": "Judges 13:2–25",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "judges",
+            "from": 13,
+            "to": 13
+          }
+        ],
+        "title": "His birth announced",
+        "whyItMatters": "",
+        "chapters": [
+          "judges#13"
+        ]
+      },
+      {
+        "happened": "Samson tears a young lion; later he finds honey in its body and puts a riddle at his wedding feast.",
+        "id": "samson-lion",
+        "lookedLike": "",
+        "place": "Timnah",
+        "placeType": "A town",
+        "reference": "Judges 14:1–20",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "judges",
+            "from": 14,
+            "to": 14
+          }
+        ],
+        "title": "The lion and the riddle",
+        "whyItMatters": "",
+        "chapters": [
+          "judges#14"
+        ]
+      },
+      {
+        "happened": "Bound and handed over at Lehi, Samson breaks the cords and smites the Philistines with the jawbone of an ass.",
+        "id": "samson-lehi",
+        "lookedLike": "",
+        "place": "Lehi",
+        "placeType": "A place in Judah",
+        "reference": "Judges 15:9–17",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "judges",
+            "from": 15,
+            "to": 15
+          }
+        ],
+        "title": "Against the Philistines",
+        "whyItMatters": "",
+        "chapters": [
+          "judges#15"
+        ]
+      },
+      {
+        "happened": "Delilah presses Samson until he tells her the secret of his strength; his hair is shaved and he is taken.",
+        "id": "samson-delilah",
+        "lookedLike": "",
+        "place": "The valley of Sorek",
+        "placeType": "A valley",
+        "reference": "Judges 16:4–21",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "judges",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "title": "Delilah",
+        "whyItMatters": "",
+        "chapters": [
+          "judges#16"
+        ]
+      },
+      {
+        "happened": "Blind and mocked at a feast to Dagon, Samson prays for strength once more and pulls down the house.",
+        "id": "samson-dagon",
+        "lookedLike": "A house resting on two middle pillars, with about three thousand on the roof.",
+        "place": "Gaza",
+        "placeType": "A Philistine city",
+        "reference": "Judges 16:23–30",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "judges",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "title": "The temple of Dagon",
+        "whyItMatters": "",
+        "chapters": [
+          "judges#16"
+        ]
+      }
+    ],
+    "subtitle": "Strength and its secret",
+    "title": "Samson's journey",
+    "unlockLine": "O Lord Jehovah, remember me, I pray thee, and strengthen me.",
+    "unlockReference": "Judges 16:28",
+    "order": 2,
+    "requiredChapters": [
+      "judges#13",
+      "judges#14",
+      "judges#15",
+      "judges#16"
+    ]
+  },
+  {
+    "characterId": "mary",
+    "id": "mary",
+    "note": "",
+    "rarity": "rare",
+    "reference": "Luke 1–2; Matthew 1–2; John 2, 19; Acts 1",
+    "required": [
+      {
+        "book": "luke",
+        "from": 1,
+        "to": 2
+      },
+      {
+        "book": "matthew",
+        "from": 1,
+        "to": 2
+      },
+      {
+        "book": "john",
+        "from": 2,
+        "to": 2
+      },
+      {
+        "book": "john",
+        "from": 19,
+        "to": 19
+      },
+      {
+        "book": "acts",
+        "from": 1,
+        "to": 1
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "The angel Gabriel tells Mary she will bear a son and call his name Jesus.",
+        "id": "mary-nazareth",
+        "lookedLike": "",
+        "place": "Nazareth",
+        "placeType": "A city of Galilee",
+        "reference": "Luke 1:26–38",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "luke",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "The angel's visit",
+        "whyItMatters": "",
+        "chapters": [
+          "luke#1"
+        ]
+      },
+      {
+        "happened": "Jesus is born and laid in a manger; shepherds come to see him, and later wise men from the east.",
+        "id": "mary-bethlehem",
+        "lookedLike": "A manger, because there was no room for them in the inn.",
+        "place": "Bethlehem",
+        "placeType": "The city of David",
+        "reference": "Luke 2:1–20; Matthew 2:1–12",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "luke",
+            "from": 2,
+            "to": 2
+          },
+          {
+            "book": "matthew",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "Bethlehem",
+        "whyItMatters": "",
+        "chapters": [
+          "luke#2",
+          "matthew#2"
+        ]
+      },
+      {
+        "happened": "Warned in a dream, Joseph takes the young child and his mother by night into Egypt.",
+        "id": "mary-egypt",
+        "lookedLike": "",
+        "place": "Egypt",
+        "placeType": "A country",
+        "reference": "Matthew 2:13–15",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "The flight to Egypt",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#2"
+        ]
+      },
+      {
+        "happened": "At a marriage, Mary says to the servants, “Whatsoever he saith unto you, do it.”",
+        "id": "mary-cana",
+        "lookedLike": "Six waterpots of stone, set there after the Jews' manner of purifying.",
+        "place": "Cana of Galilee",
+        "placeType": "A village",
+        "reference": "John 2:1–11",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "The wedding at Cana",
+        "whyItMatters": "",
+        "chapters": [
+          "john#2"
+        ]
+      },
+      {
+        "happened": "Mary stands by the cross; Jesus gives her into the care of the disciple whom he loved.",
+        "id": "mary-cross",
+        "lookedLike": "",
+        "place": "Golgotha",
+        "placeType": "A place outside the city",
+        "reference": "John 19:25–27",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 19,
+            "to": 19
+          }
+        ],
+        "title": "At the cross",
+        "whyItMatters": "",
+        "chapters": [
+          "john#19"
+        ]
+      },
+      {
+        "happened": "After the ascension, Mary is with the apostles in the upper chamber, continuing in prayer.",
+        "id": "mary-prayer",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "An upper chamber",
+        "reference": "Acts 1:12–14",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "Praying with the disciples",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#1"
+        ]
+      }
+    ],
+    "subtitle": "The mother of Jesus",
+    "title": "Mary's journey",
+    "unlockLine": "Behold, the handmaid of the Lord; be it unto me according to thy word.",
+    "unlockReference": "Luke 1:38",
+    "order": 5,
+    "requiredChapters": [
+      "luke#1",
+      "luke#2",
+      "matthew#1",
+      "matthew#2",
+      "john#2",
+      "john#19",
+      "acts#1"
+    ]
+  },
+  {
+    "characterId": "daniel",
+    "id": "daniel",
+    "note": "",
+    "rarity": "common",
+    "reference": "Daniel 1–12",
+    "required": [
+      {
+        "book": "daniel",
+        "from": 1,
+        "to": 12
+      }
+    ],
+    "reviewed": false,
+    "source": "Daniel (ASV)",
+    "stops": [
+      {
+        "happened": "Taken to Babylon, Daniel and his friends will not eat the king's dainties; God gives them knowledge and wisdom.",
+        "id": "daniel-court",
+        "lookedLike": "",
+        "place": "Babylon",
+        "placeType": "A royal court",
+        "reference": "Daniel 1:1–21",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "The king's court in Babylon",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#1"
+        ]
+      },
+      {
+        "happened": "Daniel tells Nebuchadnezzar his dream of a great image, and its meaning.",
+        "id": "daniel-statue",
+        "lookedLike": "An image with a head of fine gold, struck by a stone cut out without hands.",
+        "place": "Babylon",
+        "placeType": "A royal court",
+        "reference": "Daniel 2:1–49",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "The dream of the statue",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#2"
+        ]
+      },
+      {
+        "happened": "Shadrach, Meshach and Abed-nego will not worship the golden image, and are kept safe in the furnace.",
+        "id": "daniel-furnace",
+        "lookedLike": "",
+        "place": "The plain of Dura",
+        "placeType": "A plain",
+        "reference": "Daniel 3:1–30",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "The fiery furnace",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#3"
+        ]
+      },
+      {
+        "happened": "At Belshazzar's feast a hand writes upon the wall; Daniel reads it and gives its meaning.",
+        "id": "daniel-wall",
+        "lookedLike": "",
+        "place": "Babylon",
+        "placeType": "The king's palace",
+        "reference": "Daniel 5:1–31",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 5,
+            "to": 5
+          }
+        ],
+        "title": "The writing on the wall",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#5"
+        ]
+      },
+      {
+        "happened": "Daniel keeps praying three times a day, is cast into the den of lions, and God shuts the lions' mouths.",
+        "id": "daniel-den",
+        "lookedLike": "",
+        "place": "Babylon",
+        "placeType": "A den of lions",
+        "reference": "Daniel 6:1–28",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 6,
+            "to": 6
+          }
+        ],
+        "title": "The lions' den",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#6"
+        ]
+      },
+      {
+        "happened": "Daniel sees visions of four beasts, a ram and a he-goat, and of the time of the end.",
+        "id": "daniel-visions",
+        "lookedLike": "",
+        "place": "Babylon",
+        "placeType": "Visions",
+        "reference": "Daniel 7–12",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "daniel",
+            "from": 7,
+            "to": 12
+          }
+        ],
+        "title": "The visions",
+        "whyItMatters": "",
+        "chapters": [
+          "daniel#7",
+          "daniel#8",
+          "daniel#9",
+          "daniel#10",
+          "daniel#11",
+          "daniel#12"
+        ]
+      }
+    ],
+    "subtitle": "Faithful in Babylon",
+    "title": "Daniel's journey",
+    "unlockLine": "My God hath sent his angel, and hath shut the lions' mouths.",
+    "unlockReference": "Daniel 6:22",
+    "order": 3,
+    "requiredChapters": [
+      "daniel#1",
+      "daniel#2",
+      "daniel#3",
+      "daniel#4",
+      "daniel#5",
+      "daniel#6",
+      "daniel#7",
+      "daniel#8",
+      "daniel#9",
+      "daniel#10",
+      "daniel#11",
+      "daniel#12"
+    ]
+  },
+  {
+    "characterId": "sarah",
+    "id": "sarah",
+    "note": "",
+    "rarity": "common",
+    "reference": "Genesis 11–23",
+    "required": [
+      {
+        "book": "genesis",
+        "from": 11,
+        "to": 23
+      }
+    ],
+    "reviewed": false,
+    "source": "Genesis (ASV)",
+    "stops": [
+      {
+        "happened": "Sarai goes with Abram from Ur of the Chaldees to Haran, and on into the land of Canaan.",
+        "id": "sarah-ur",
+        "lookedLike": "",
+        "place": "Ur of the Chaldees",
+        "placeType": "A city",
+        "reference": "Genesis 11:31–12:5",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 11,
+            "to": 12
+          }
+        ],
+        "title": "Leaving Ur and Haran",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#11",
+          "genesis#12"
+        ]
+      },
+      {
+        "happened": "In a famine they go down into Egypt, where Abram says Sarai is his sister.",
+        "id": "sarah-egypt",
+        "lookedLike": "",
+        "place": "Egypt",
+        "placeType": "A country",
+        "reference": "Genesis 12:10–20",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 12,
+            "to": 12
+          }
+        ],
+        "title": "Egypt",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#12"
+        ]
+      },
+      {
+        "happened": "God names her Sarah and promises she will bear a son. Hearing it at the tent door, she laughs.",
+        "id": "sarah-promise",
+        "lookedLike": "Abraham sitting in the tent door in the heat of the day.",
+        "place": "The oaks of Mamre",
+        "placeType": "A camp by the oaks",
+        "reference": "Genesis 17:15–19; 18:1–15",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 17,
+            "to": 18
+          }
+        ],
+        "title": "The promise of a son",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#17",
+          "genesis#18"
+        ]
+      },
+      {
+        "happened": "Sarah bears Isaac in her old age: “God hath made me to laugh.”",
+        "id": "sarah-isaac",
+        "lookedLike": "",
+        "place": "Gerar",
+        "placeType": "Where they were sojourning",
+        "reference": "Genesis 21:1–7",
+        "reviewed": false,
+        "source": "ASV. TODO(review): Genesis 20–21 places them in Gerar; confirm.",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 21,
+            "to": 21
+          }
+        ],
+        "title": "Isaac is born",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#21"
+        ]
+      },
+      {
+        "happened": "Sarah dies in Hebron, and Abraham buries her in the cave of the field of Machpelah.",
+        "id": "sarah-hebron",
+        "lookedLike": "",
+        "place": "Hebron",
+        "placeType": "A town in Canaan",
+        "reference": "Genesis 23:1–20",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 23,
+            "to": 23
+          }
+        ],
+        "title": "Hebron",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#23"
+        ]
+      }
+    ],
+    "subtitle": "A promise kept",
+    "title": "Sarah's journey",
+    "unlockLine": "God hath made me to laugh; every one that heareth will laugh with me.",
+    "unlockReference": "Genesis 21:6",
+    "order": 4,
+    "requiredChapters": [
+      "genesis#11",
+      "genesis#12",
+      "genesis#13",
+      "genesis#14",
+      "genesis#15",
+      "genesis#16",
+      "genesis#17",
+      "genesis#18",
+      "genesis#19",
+      "genesis#20",
+      "genesis#21",
+      "genesis#22",
+      "genesis#23"
+    ]
+  },
+  {
+    "characterId": "abraham",
+    "id": "abraham",
+    "note": "",
+    "rarity": "rare",
+    "reference": "Genesis 11–25",
+    "required": [
+      {
+        "book": "genesis",
+        "from": 11,
+        "to": 25
+      }
+    ],
+    "reviewed": false,
+    "source": "Genesis (ASV)",
+    "stops": [
+      {
+        "happened": "Jehovah says, “Get thee out of thy country,” and Abram goes, as Jehovah had spoken.",
+        "id": "abraham-ur",
+        "lookedLike": "",
+        "place": "Ur of the Chaldees",
+        "placeType": "A city",
+        "reference": "Genesis 11:31–12:4",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 11,
+            "to": 12
+          }
+        ],
+        "title": "Ur and Haran",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#11",
+          "genesis#12"
+        ]
+      },
+      {
+        "happened": "Abram builds altars in the land; he and Lot part ways, and God promises him all the land he can see.",
+        "id": "abraham-canaan",
+        "lookedLike": "",
+        "place": "The land of Canaan",
+        "placeType": "The promised land",
+        "reference": "Genesis 12:6–13:18",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 12,
+            "to": 13
+          }
+        ],
+        "title": "Canaan",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#12",
+          "genesis#13"
+        ]
+      },
+      {
+        "happened": "God promises descendants as many as the stars and makes a covenant; Abram is renamed Abraham.",
+        "id": "abraham-covenant",
+        "lookedLike": "Abram brought outside to look toward heaven and number the stars.",
+        "place": "Canaan",
+        "placeType": "Under the night sky",
+        "reference": "Genesis 15:1–21; 17:1–8",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 15,
+            "to": 17
+          }
+        ],
+        "title": "The covenant",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#15",
+          "genesis#16",
+          "genesis#17"
+        ]
+      },
+      {
+        "happened": "Three men come to Abraham's tent, and he hurries to welcome them.",
+        "id": "abraham-mamre",
+        "lookedLike": "Abraham sitting in the tent door in the heat of the day.",
+        "place": "The oaks of Mamre",
+        "placeType": "A camp by the oaks",
+        "reference": "Genesis 18:1–15",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 18,
+            "to": 18
+          }
+        ],
+        "title": "The visitors at Mamre",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#18"
+        ]
+      },
+      {
+        "happened": "Isaac is born to Abraham and Sarah in their old age, at the set time God had spoken.",
+        "id": "abraham-isaac",
+        "lookedLike": "",
+        "place": "Gerar",
+        "placeType": "Where they were sojourning",
+        "reference": "Genesis 21:1–7",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 21,
+            "to": 21
+          }
+        ],
+        "title": "Isaac is born",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#21"
+        ]
+      },
+      {
+        "happened": "God tests Abraham, and provides a ram caught in a thicket by its horns.",
+        "id": "abraham-moriah",
+        "lookedLike": "",
+        "place": "The land of Moriah",
+        "placeType": "A mountain",
+        "reference": "Genesis 22:1–19",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 22,
+            "to": 22
+          }
+        ],
+        "title": "Mount Moriah",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#22"
+        ]
+      },
+      {
+        "happened": "Abraham dies in a good old age, and Isaac and Ishmael bury him in the cave of Machpelah.",
+        "id": "abraham-death",
+        "lookedLike": "",
+        "place": "Machpelah",
+        "placeType": "A family tomb",
+        "reference": "Genesis 25:7–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "genesis",
+            "from": 25,
+            "to": 25
+          }
+        ],
+        "title": "His death",
+        "whyItMatters": "",
+        "chapters": [
+          "genesis#25"
+        ]
+      }
+    ],
+    "subtitle": "The father of many nations",
+    "title": "Abraham's journey",
+    "unlockLine": "And he believed in Jehovah; and he reckoned it to him for righteousness.",
+    "unlockReference": "Genesis 15:6",
+    "order": 6,
+    "requiredChapters": [
+      "genesis#11",
+      "genesis#12",
+      "genesis#13",
+      "genesis#14",
+      "genesis#15",
+      "genesis#16",
+      "genesis#17",
+      "genesis#18",
+      "genesis#19",
+      "genesis#20",
+      "genesis#21",
+      "genesis#22",
+      "genesis#23",
+      "genesis#24",
+      "genesis#25"
+    ]
+  },
+  {
+    "characterId": "solomon",
+    "id": "solomon",
+    "note": "",
+    "rarity": "rare",
+    "reference": "1 Kings 1–11; 2 Chronicles 1–9",
+    "required": [
+      {
+        "book": "1kings",
+        "from": 1,
+        "to": 11
+      },
+      {
+        "book": "2chronicles",
+        "from": 1,
+        "to": 9
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "Solomon is anointed king at Gihon, and David charges him to walk in God's ways.",
+        "id": "solomon-king",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The city of David",
+        "reference": "1 Kings 1:32–2:4",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "title": "Becoming king",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#1",
+          "1kings#2"
+        ]
+      },
+      {
+        "happened": "In a dream God says, “Ask what I shall give thee,” and Solomon asks for an understanding heart.",
+        "id": "solomon-wisdom",
+        "lookedLike": "",
+        "place": "Gibeon",
+        "placeType": "A high place",
+        "reference": "1 Kings 3:4–15",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "The request for wisdom",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#3"
+        ]
+      },
+      {
+        "happened": "Solomon builds the house of Jehovah and dedicates it with a long prayer.",
+        "id": "solomon-temple",
+        "lookedLike": "Cedar from Lebanon, walls overlaid with gold, and two cherubim of olive-wood.",
+        "place": "Jerusalem",
+        "placeType": "The house of Jehovah",
+        "reference": "1 Kings 5–8",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 5,
+            "to": 8
+          }
+        ],
+        "title": "Building the temple",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#5",
+          "1kings#6",
+          "1kings#7",
+          "1kings#8"
+        ]
+      },
+      {
+        "happened": "The queen of Sheba comes to prove him with hard questions, and is amazed at his wisdom.",
+        "id": "solomon-sheba",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The king's court",
+        "reference": "1 Kings 10:1–13",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 10,
+            "to": 10
+          }
+        ],
+        "title": "The queen of Sheba",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#10"
+        ]
+      },
+      {
+        "happened": "In his old age Solomon's heart is turned away after other gods.",
+        "id": "solomon-decline",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The king's court",
+        "reference": "1 Kings 11:1–13",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 11,
+            "to": 11
+          }
+        ],
+        "title": "His decline",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#11"
+        ]
+      }
+    ],
+    "subtitle": "Wisdom and the temple",
+    "title": "Solomon's journey",
+    "unlockLine": "Give thy servant therefore an understanding heart.",
+    "unlockReference": "1 Kings 3:9",
+    "order": 7,
+    "requiredChapters": [
+      "1kings#1",
+      "1kings#2",
+      "1kings#3",
+      "1kings#4",
+      "1kings#5",
+      "1kings#6",
+      "1kings#7",
+      "1kings#8",
+      "1kings#9",
+      "1kings#10",
+      "1kings#11",
+      "2chronicles#1",
+      "2chronicles#2",
+      "2chronicles#3",
+      "2chronicles#4",
+      "2chronicles#5",
+      "2chronicles#6",
+      "2chronicles#7",
+      "2chronicles#8",
+      "2chronicles#9"
+    ]
+  },
+  {
+    "characterId": "david",
+    "id": "david",
+    "note": "",
+    "rarity": "rare",
+    "reference": "1 Samuel 16–31; 2 Samuel; 1 Kings 1–2",
+    "required": [
+      {
+        "book": "1samuel",
+        "from": 16,
+        "to": 31
+      },
+      {
+        "book": "2samuel",
+        "from": 1,
+        "to": 24
+      },
+      {
+        "book": "1kings",
+        "from": 1,
+        "to": 2
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "Samuel anoints David, the youngest of Jesse's sons, who was keeping the sheep.",
+        "id": "david-anointed",
+        "lookedLike": "",
+        "place": "Bethlehem",
+        "placeType": "A town in Judah",
+        "reference": "1 Samuel 16:1–13",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1samuel",
+            "from": 16,
+            "to": 16
+          }
+        ],
+        "title": "Anointed in Bethlehem",
+        "whyItMatters": "",
+        "chapters": [
+          "1samuel#16"
+        ]
+      },
+      {
+        "happened": "David goes out against Goliath with his sling and five smooth stones, in the name of Jehovah of hosts.",
+        "id": "david-elah",
+        "lookedLike": "",
+        "place": "The vale of Elah",
+        "placeType": "A valley",
+        "reference": "1 Samuel 17:1–54",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1samuel",
+            "from": 17,
+            "to": 17
+          }
+        ],
+        "title": "The valley of Elah",
+        "whyItMatters": "",
+        "chapters": [
+          "1samuel#17"
+        ]
+      },
+      {
+        "happened": "Saul turns against David, who flees, and twice spares Saul's life.",
+        "id": "david-run",
+        "lookedLike": "",
+        "place": "The wilderness",
+        "placeType": "Hills and caves",
+        "reference": "1 Samuel 18–31",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1samuel",
+            "from": 18,
+            "to": 31
+          }
+        ],
+        "title": "On the run from Saul",
+        "whyItMatters": "",
+        "chapters": [
+          "1samuel#18",
+          "1samuel#19",
+          "1samuel#20",
+          "1samuel#21",
+          "1samuel#22",
+          "1samuel#23",
+          "1samuel#24",
+          "1samuel#25",
+          "1samuel#26",
+          "1samuel#27",
+          "1samuel#28",
+          "1samuel#29",
+          "1samuel#30",
+          "1samuel#31"
+        ]
+      },
+      {
+        "happened": "The men of Judah anoint David king over the house of Judah in Hebron.",
+        "id": "david-hebron",
+        "lookedLike": "",
+        "place": "Hebron",
+        "placeType": "A city of Judah",
+        "reference": "2 Samuel 2:1–4",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "2samuel",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "King in Hebron",
+        "whyItMatters": "",
+        "chapters": [
+          "2samuel#2"
+        ]
+      },
+      {
+        "happened": "David takes the stronghold of Zion and dwells there; it is called the city of David.",
+        "id": "david-zion",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The stronghold of Zion",
+        "reference": "2 Samuel 5:6–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "2samuel",
+            "from": 5,
+            "to": 5
+          }
+        ],
+        "title": "The City of David",
+        "whyItMatters": "",
+        "chapters": [
+          "2samuel#5"
+        ]
+      },
+      {
+        "happened": "David brings up the ark, receives God's promise of a lasting house, sins and repents, and faces Absalom's rebellion.",
+        "id": "david-reign",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The king's city",
+        "reference": "2 Samuel 6–24",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "2samuel",
+            "from": 6,
+            "to": 24
+          }
+        ],
+        "title": "His later reign",
+        "whyItMatters": "",
+        "chapters": [
+          "2samuel#6",
+          "2samuel#7",
+          "2samuel#8",
+          "2samuel#9",
+          "2samuel#10",
+          "2samuel#11",
+          "2samuel#12",
+          "2samuel#13",
+          "2samuel#14",
+          "2samuel#15",
+          "2samuel#16",
+          "2samuel#17",
+          "2samuel#18",
+          "2samuel#19",
+          "2samuel#20",
+          "2samuel#21",
+          "2samuel#22",
+          "2samuel#23",
+          "2samuel#24"
+        ]
+      },
+      {
+        "happened": "David charges Solomon to keep God's ways, and sleeps with his fathers.",
+        "id": "david-death",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "The city of David",
+        "reference": "1 Kings 2:1–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1kings",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "His death",
+        "whyItMatters": "",
+        "chapters": [
+          "1kings#2"
+        ]
+      }
+    ],
+    "subtitle": "Shepherd and king",
+    "title": "David's journey",
+    "unlockLine": "I come to thee in the name of Jehovah of hosts.",
+    "unlockReference": "1 Samuel 17:45",
+    "order": 8,
+    "requiredChapters": [
+      "1samuel#16",
+      "1samuel#17",
+      "1samuel#18",
+      "1samuel#19",
+      "1samuel#20",
+      "1samuel#21",
+      "1samuel#22",
+      "1samuel#23",
+      "1samuel#24",
+      "1samuel#25",
+      "1samuel#26",
+      "1samuel#27",
+      "1samuel#28",
+      "1samuel#29",
+      "1samuel#30",
+      "1samuel#31",
+      "2samuel#1",
+      "2samuel#2",
+      "2samuel#3",
+      "2samuel#4",
+      "2samuel#5",
+      "2samuel#6",
+      "2samuel#7",
+      "2samuel#8",
+      "2samuel#9",
+      "2samuel#10",
+      "2samuel#11",
+      "2samuel#12",
+      "2samuel#13",
+      "2samuel#14",
+      "2samuel#15",
+      "2samuel#16",
+      "2samuel#17",
+      "2samuel#18",
+      "2samuel#19",
+      "2samuel#20",
+      "2samuel#21",
+      "2samuel#22",
+      "2samuel#23",
+      "2samuel#24",
+      "1kings#1",
+      "1kings#2"
+    ]
+  },
+  {
+    "characterId": "john",
+    "id": "john",
+    "note": "That the disciple whom Jesus loved, and the writer of the letters and Revelation, are John is church tradition, not stated in these texts. TODO(review): wording.",
+    "rarity": "rare",
+    "reference": "John; 1–3 John; Revelation",
+    "required": [
+      {
+        "book": "john",
+        "from": 1,
+        "to": 21
+      },
+      {
+        "book": "1john",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "2john",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "3john",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "revelation",
+        "from": 1,
+        "to": 22
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "Two disciples hear John the Baptist say “Behold, the Lamb of God,” and follow Jesus.",
+        "id": "john-follow",
+        "lookedLike": "",
+        "place": "Beyond the Jordan",
+        "placeType": "Where John was baptizing",
+        "reference": "John 1:35–39",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "Following Jesus",
+        "whyItMatters": "",
+        "chapters": [
+          "john#1"
+        ]
+      },
+      {
+        "happened": "Jesus washes the disciples' feet and speaks with them at supper.",
+        "id": "john-upper",
+        "lookedLike": "One of the disciples, whom Jesus loved, reclining in Jesus' bosom.",
+        "place": "Jerusalem",
+        "placeType": "A room for supper",
+        "reference": "John 13–17",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 13,
+            "to": 17
+          }
+        ],
+        "title": "The upper room",
+        "whyItMatters": "",
+        "chapters": [
+          "john#13",
+          "john#14",
+          "john#15",
+          "john#16",
+          "john#17"
+        ]
+      },
+      {
+        "happened": "The disciple whom Jesus loved stands by the cross, and takes Mary into his home.",
+        "id": "john-cross",
+        "lookedLike": "",
+        "place": "Golgotha",
+        "placeType": "A place outside the city",
+        "reference": "John 19:25–27",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 19,
+            "to": 19
+          }
+        ],
+        "title": "At the cross",
+        "whyItMatters": "",
+        "chapters": [
+          "john#19"
+        ]
+      },
+      {
+        "happened": "Peter and the other disciple run to the tomb and find the linen cloths lying.",
+        "id": "john-tomb",
+        "lookedLike": "",
+        "place": "A garden tomb",
+        "placeType": "A tomb in a garden",
+        "reference": "John 20:1–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "john",
+            "from": 20,
+            "to": 20
+          }
+        ],
+        "title": "The empty tomb",
+        "whyItMatters": "",
+        "chapters": [
+          "john#20"
+        ]
+      },
+      {
+        "happened": "Letters urging believers to love one another, for God is love.",
+        "id": "john-letters",
+        "lookedLike": "",
+        "place": "To the churches",
+        "placeType": "Letters",
+        "reference": "1 John 4:7–21",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "1john",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "2john",
+            "from": 1,
+            "to": 1
+          },
+          {
+            "book": "3john",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "His letters",
+        "whyItMatters": "",
+        "chapters": [
+          "1john#1",
+          "1john#2",
+          "1john#3",
+          "1john#4",
+          "1john#5",
+          "2john#1",
+          "3john#1"
+        ]
+      },
+      {
+        "happened": "On Patmos, John sees one like unto a son of man and is told to write what he sees.",
+        "id": "john-patmos",
+        "lookedLike": "",
+        "place": "The isle called Patmos",
+        "placeType": "An island",
+        "reference": "Revelation 1:9–20",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "revelation",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "Patmos",
+        "whyItMatters": "",
+        "chapters": [
+          "revelation#1"
+        ]
+      },
+      {
+        "happened": "John sees a new heaven and a new earth, and the holy city coming down out of heaven from God.",
+        "id": "john-jerusalem",
+        "lookedLike": "A city with the glory of God, and a river of water of life, bright as crystal.",
+        "place": "The holy city",
+        "placeType": "A vision",
+        "reference": "Revelation 21–22",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "revelation",
+            "from": 21,
+            "to": 22
+          }
+        ],
+        "title": "The New Jerusalem",
+        "whyItMatters": "",
+        "chapters": [
+          "revelation#21",
+          "revelation#22"
+        ]
+      }
+    ],
+    "subtitle": "The disciple whom Jesus loved",
+    "title": "John's journey",
+    "unlockLine": "Beloved, let us love one another: for love is of God.",
+    "unlockReference": "1 John 4:7",
+    "order": 9,
+    "requiredChapters": [
+      "john#1",
+      "john#2",
+      "john#3",
+      "john#4",
+      "john#5",
+      "john#6",
+      "john#7",
+      "john#8",
+      "john#9",
+      "john#10",
+      "john#11",
+      "john#12",
+      "john#13",
+      "john#14",
+      "john#15",
+      "john#16",
+      "john#17",
+      "john#18",
+      "john#19",
+      "john#20",
+      "john#21",
+      "1john#1",
+      "1john#2",
+      "1john#3",
+      "1john#4",
+      "1john#5",
+      "2john#1",
+      "3john#1",
+      "revelation#1",
+      "revelation#2",
+      "revelation#3",
+      "revelation#4",
+      "revelation#5",
+      "revelation#6",
+      "revelation#7",
+      "revelation#8",
+      "revelation#9",
+      "revelation#10",
+      "revelation#11",
+      "revelation#12",
+      "revelation#13",
+      "revelation#14",
+      "revelation#15",
+      "revelation#16",
+      "revelation#17",
+      "revelation#18",
+      "revelation#19",
+      "revelation#20",
+      "revelation#21",
+      "revelation#22"
+    ]
+  },
+  {
+    "characterId": "paul",
+    "id": "paul",
+    "note": "",
+    "rarity": "legendary",
+    "reference": "Acts 7–28; Romans–Philemon",
+    "required": [
+      {
+        "book": "acts",
+        "from": 7,
+        "to": 28
+      },
+      {
+        "book": "romans",
+        "from": 1,
+        "to": 16
+      },
+      {
+        "book": "1corinthians",
+        "from": 1,
+        "to": 16
+      },
+      {
+        "book": "2corinthians",
+        "from": 1,
+        "to": 13
+      },
+      {
+        "book": "galatians",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "ephesians",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "philippians",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "colossians",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "1thessalonians",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "2thessalonians",
+        "from": 1,
+        "to": 3
+      },
+      {
+        "book": "1timothy",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "2timothy",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "titus",
+        "from": 1,
+        "to": 3
+      },
+      {
+        "book": "philemon",
+        "from": 1,
+        "to": 1
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "The witnesses lay down their garments at the feet of a young man named Saul.",
+        "id": "paul-stephen",
+        "lookedLike": "",
+        "place": "Jerusalem",
+        "placeType": "Outside the city",
+        "reference": "Acts 7:54–8:1",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 7,
+            "to": 7
+          }
+        ],
+        "title": "Stephen's stoning",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#7"
+        ]
+      },
+      {
+        "happened": "A light from heaven shines round about Saul, and he hears the voice of Jesus.",
+        "id": "paul-damascus",
+        "lookedLike": "",
+        "place": "Near Damascus",
+        "placeType": "A road",
+        "reference": "Acts 9:1–19",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 9,
+            "to": 9
+          }
+        ],
+        "title": "The road to Damascus",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#9"
+        ]
+      },
+      {
+        "happened": "Sent out from Antioch with Barnabas, Paul preaches in Cyprus, Antioch of Pisidia, Iconium, Lystra and Derbe.",
+        "id": "paul-first",
+        "lookedLike": "",
+        "place": "Cyprus and Galatia",
+        "placeType": "Islands and cities",
+        "reference": "Acts 13–14",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 13,
+            "to": 14
+          }
+        ],
+        "title": "First journey",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#13",
+          "acts#14"
+        ]
+      },
+      {
+        "happened": "With Silas, Paul crosses into Macedonia, speaks at Athens and stays a year and six months in Corinth.",
+        "id": "paul-second",
+        "lookedLike": "",
+        "place": "Macedonia and Greece",
+        "placeType": "Cities",
+        "reference": "Acts 15:36–18:22",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 15,
+            "to": 18
+          }
+        ],
+        "title": "Second journey",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#15",
+          "acts#16",
+          "acts#17",
+          "acts#18"
+        ]
+      },
+      {
+        "happened": "Paul teaches at Ephesus for two years, then sets his face to go to Jerusalem.",
+        "id": "paul-third",
+        "lookedLike": "",
+        "place": "Ephesus",
+        "placeType": "A city",
+        "reference": "Acts 18:23–21:16",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 18,
+            "to": 21
+          }
+        ],
+        "title": "Third journey",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#18",
+          "acts#19",
+          "acts#20",
+          "acts#21"
+        ]
+      },
+      {
+        "happened": "Seized in the temple, Paul speaks before the council, Felix, Festus and King Agrippa.",
+        "id": "paul-trials",
+        "lookedLike": "",
+        "place": "Jerusalem and Caesarea",
+        "placeType": "Courts",
+        "reference": "Acts 21–26",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 21,
+            "to": 26
+          }
+        ],
+        "title": "Arrest and trials",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#21",
+          "acts#22",
+          "acts#23",
+          "acts#24",
+          "acts#25",
+          "acts#26"
+        ]
+      },
+      {
+        "happened": "After many days of storm the ship is wrecked, and all escape safe to land on Melita.",
+        "id": "paul-malta",
+        "lookedLike": "The islanders kindling a fire because of the rain and the cold.",
+        "place": "Melita",
+        "placeType": "An island",
+        "reference": "Acts 27:1–28:10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 27,
+            "to": 28
+          }
+        ],
+        "title": "The storm and shipwreck",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#27",
+          "acts#28"
+        ]
+      },
+      {
+        "happened": "Paul lives two whole years in his own hired dwelling, preaching the kingdom of God.",
+        "id": "paul-rome",
+        "lookedLike": "",
+        "place": "Rome",
+        "placeType": "The capital",
+        "reference": "Acts 28:16–31",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 28,
+            "to": 28
+          }
+        ],
+        "title": "Rome",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#28"
+        ]
+      },
+      {
+        "happened": "Letters to the churches and to friends, from Romans to Philemon.",
+        "id": "paul-letters",
+        "lookedLike": "",
+        "place": "To the churches",
+        "placeType": "Letters",
+        "reference": "Romans–Philemon",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "romans",
+            "from": 1,
+            "to": 16
+          },
+          {
+            "book": "1corinthians",
+            "from": 1,
+            "to": 16
+          },
+          {
+            "book": "2corinthians",
+            "from": 1,
+            "to": 13
+          },
+          {
+            "book": "galatians",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "ephesians",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "philippians",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "colossians",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "1thessalonians",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "2thessalonians",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "book": "1timothy",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "2timothy",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "titus",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "book": "philemon",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "His letters",
+        "whyItMatters": "",
+        "chapters": [
+          "romans#1",
+          "romans#2",
+          "romans#3",
+          "romans#4",
+          "romans#5",
+          "romans#6",
+          "romans#7",
+          "romans#8",
+          "romans#9",
+          "romans#10",
+          "romans#11",
+          "romans#12",
+          "romans#13",
+          "romans#14",
+          "romans#15",
+          "romans#16",
+          "1corinthians#1",
+          "1corinthians#2",
+          "1corinthians#3",
+          "1corinthians#4",
+          "1corinthians#5",
+          "1corinthians#6",
+          "1corinthians#7",
+          "1corinthians#8",
+          "1corinthians#9",
+          "1corinthians#10",
+          "1corinthians#11",
+          "1corinthians#12",
+          "1corinthians#13",
+          "1corinthians#14",
+          "1corinthians#15",
+          "1corinthians#16",
+          "2corinthians#1",
+          "2corinthians#2",
+          "2corinthians#3",
+          "2corinthians#4",
+          "2corinthians#5",
+          "2corinthians#6",
+          "2corinthians#7",
+          "2corinthians#8",
+          "2corinthians#9",
+          "2corinthians#10",
+          "2corinthians#11",
+          "2corinthians#12",
+          "2corinthians#13",
+          "galatians#1",
+          "galatians#2",
+          "galatians#3",
+          "galatians#4",
+          "galatians#5",
+          "galatians#6",
+          "ephesians#1",
+          "ephesians#2",
+          "ephesians#3",
+          "ephesians#4",
+          "ephesians#5",
+          "ephesians#6",
+          "philippians#1",
+          "philippians#2",
+          "philippians#3",
+          "philippians#4",
+          "colossians#1",
+          "colossians#2",
+          "colossians#3",
+          "colossians#4",
+          "1thessalonians#1",
+          "1thessalonians#2",
+          "1thessalonians#3",
+          "1thessalonians#4",
+          "1thessalonians#5",
+          "2thessalonians#1",
+          "2thessalonians#2",
+          "2thessalonians#3",
+          "1timothy#1",
+          "1timothy#2",
+          "1timothy#3",
+          "1timothy#4",
+          "1timothy#5",
+          "1timothy#6",
+          "2timothy#1",
+          "2timothy#2",
+          "2timothy#3",
+          "2timothy#4",
+          "titus#1",
+          "titus#2",
+          "titus#3",
+          "philemon#1"
+        ]
+      }
+    ],
+    "subtitle": "Apostle to the nations",
+    "title": "Paul's journey",
+    "unlockLine": "I have fought the good fight, I have finished the course, I have kept the faith.",
+    "unlockReference": "2 Timothy 4:7",
+    "order": 10,
+    "requiredChapters": [
+      "acts#7",
+      "acts#8",
+      "acts#9",
+      "acts#10",
+      "acts#11",
+      "acts#12",
+      "acts#13",
+      "acts#14",
+      "acts#15",
+      "acts#16",
+      "acts#17",
+      "acts#18",
+      "acts#19",
+      "acts#20",
+      "acts#21",
+      "acts#22",
+      "acts#23",
+      "acts#24",
+      "acts#25",
+      "acts#26",
+      "acts#27",
+      "acts#28",
+      "romans#1",
+      "romans#2",
+      "romans#3",
+      "romans#4",
+      "romans#5",
+      "romans#6",
+      "romans#7",
+      "romans#8",
+      "romans#9",
+      "romans#10",
+      "romans#11",
+      "romans#12",
+      "romans#13",
+      "romans#14",
+      "romans#15",
+      "romans#16",
+      "1corinthians#1",
+      "1corinthians#2",
+      "1corinthians#3",
+      "1corinthians#4",
+      "1corinthians#5",
+      "1corinthians#6",
+      "1corinthians#7",
+      "1corinthians#8",
+      "1corinthians#9",
+      "1corinthians#10",
+      "1corinthians#11",
+      "1corinthians#12",
+      "1corinthians#13",
+      "1corinthians#14",
+      "1corinthians#15",
+      "1corinthians#16",
+      "2corinthians#1",
+      "2corinthians#2",
+      "2corinthians#3",
+      "2corinthians#4",
+      "2corinthians#5",
+      "2corinthians#6",
+      "2corinthians#7",
+      "2corinthians#8",
+      "2corinthians#9",
+      "2corinthians#10",
+      "2corinthians#11",
+      "2corinthians#12",
+      "2corinthians#13",
+      "galatians#1",
+      "galatians#2",
+      "galatians#3",
+      "galatians#4",
+      "galatians#5",
+      "galatians#6",
+      "ephesians#1",
+      "ephesians#2",
+      "ephesians#3",
+      "ephesians#4",
+      "ephesians#5",
+      "ephesians#6",
+      "philippians#1",
+      "philippians#2",
+      "philippians#3",
+      "philippians#4",
+      "colossians#1",
+      "colossians#2",
+      "colossians#3",
+      "colossians#4",
+      "1thessalonians#1",
+      "1thessalonians#2",
+      "1thessalonians#3",
+      "1thessalonians#4",
+      "1thessalonians#5",
+      "2thessalonians#1",
+      "2thessalonians#2",
+      "2thessalonians#3",
+      "1timothy#1",
+      "1timothy#2",
+      "1timothy#3",
+      "1timothy#4",
+      "1timothy#5",
+      "1timothy#6",
+      "2timothy#1",
+      "2timothy#2",
+      "2timothy#3",
+      "2timothy#4",
+      "titus#1",
+      "titus#2",
+      "titus#3",
+      "philemon#1"
+    ]
+  },
+  {
+    "characterId": "moses",
+    "id": "moses",
+    "note": "",
+    "rarity": "legendary",
+    "reference": "Exodus–Deuteronomy",
+    "required": [
+      {
+        "book": "exodus",
+        "from": 1,
+        "to": 40
+      },
+      {
+        "book": "leviticus",
+        "from": 1,
+        "to": 27
+      },
+      {
+        "book": "numbers",
+        "from": 1,
+        "to": 36
+      },
+      {
+        "book": "deuteronomy",
+        "from": 1,
+        "to": 34
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "Hidden in an ark of bulrushes among the flags by the river, the child is found by Pharaoh's daughter.",
+        "id": "moses-nile",
+        "lookedLike": "",
+        "place": "Egypt",
+        "placeType": "By the river",
+        "reference": "Exodus 2:1–10",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 2,
+            "to": 2
+          }
+        ],
+        "title": "The basket on the Nile",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#2"
+        ]
+      },
+      {
+        "happened": "Out of a bush that burns but is not consumed, God calls Moses to bring his people out of Egypt.",
+        "id": "moses-bush",
+        "lookedLike": "A bush burning with fire, and the bush was not consumed.",
+        "place": "Horeb, the mountain of God",
+        "placeType": "A mountain",
+        "reference": "Exodus 3:1–12",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "The burning bush",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#3"
+        ]
+      },
+      {
+        "happened": "Plague after plague falls on Egypt, until the passover night.",
+        "id": "moses-plagues",
+        "lookedLike": "",
+        "place": "Egypt",
+        "placeType": "A country",
+        "reference": "Exodus 7–12",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 7,
+            "to": 12
+          }
+        ],
+        "title": "The plagues",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#7",
+          "exodus#8",
+          "exodus#9",
+          "exodus#10",
+          "exodus#11",
+          "exodus#12"
+        ]
+      },
+      {
+        "happened": "The waters are divided, and the children of Israel go through the sea on dry ground.",
+        "id": "moses-sea",
+        "lookedLike": "The waters a wall on their right hand and on their left.",
+        "place": "The Red Sea",
+        "placeType": "The sea",
+        "reference": "Exodus 14:21–31",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 14,
+            "to": 14
+          }
+        ],
+        "title": "Crossing the Red Sea",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#14"
+        ]
+      },
+      {
+        "happened": "God comes down on the mount and speaks the ten commandments.",
+        "id": "moses-sinai",
+        "lookedLike": "The mountain altogether on smoke, and the whole mount quaking greatly.",
+        "place": "Mount Sinai",
+        "placeType": "A mountain",
+        "reference": "Exodus 19–20",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 19,
+            "to": 20
+          }
+        ],
+        "title": "Mount Sinai",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#19",
+          "exodus#20"
+        ]
+      },
+      {
+        "happened": "The tabernacle is made and raised up, and the glory of Jehovah fills it.",
+        "id": "moses-tabernacle",
+        "lookedLike": "",
+        "place": "The camp",
+        "placeType": "A tent of meeting",
+        "reference": "Exodus 25–40; Leviticus",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "exodus",
+            "from": 25,
+            "to": 40
+          },
+          {
+            "book": "leviticus",
+            "from": 1,
+            "to": 27
+          }
+        ],
+        "title": "The tabernacle",
+        "whyItMatters": "",
+        "chapters": [
+          "exodus#25",
+          "exodus#26",
+          "exodus#27",
+          "exodus#28",
+          "exodus#29",
+          "exodus#30",
+          "exodus#31",
+          "exodus#32",
+          "exodus#33",
+          "exodus#34",
+          "exodus#35",
+          "exodus#36",
+          "exodus#37",
+          "exodus#38",
+          "exodus#39",
+          "exodus#40",
+          "leviticus#1",
+          "leviticus#2",
+          "leviticus#3",
+          "leviticus#4",
+          "leviticus#5",
+          "leviticus#6",
+          "leviticus#7",
+          "leviticus#8",
+          "leviticus#9",
+          "leviticus#10",
+          "leviticus#11",
+          "leviticus#12",
+          "leviticus#13",
+          "leviticus#14",
+          "leviticus#15",
+          "leviticus#16",
+          "leviticus#17",
+          "leviticus#18",
+          "leviticus#19",
+          "leviticus#20",
+          "leviticus#21",
+          "leviticus#22",
+          "leviticus#23",
+          "leviticus#24",
+          "leviticus#25",
+          "leviticus#26",
+          "leviticus#27"
+        ]
+      },
+      {
+        "happened": "Forty years of journeying, from Sinai to the plains of Moab.",
+        "id": "moses-wilderness",
+        "lookedLike": "",
+        "place": "The wilderness",
+        "placeType": "The desert",
+        "reference": "Numbers",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "numbers",
+            "from": 1,
+            "to": 36
+          }
+        ],
+        "title": "The wilderness years",
+        "whyItMatters": "",
+        "chapters": [
+          "numbers#1",
+          "numbers#2",
+          "numbers#3",
+          "numbers#4",
+          "numbers#5",
+          "numbers#6",
+          "numbers#7",
+          "numbers#8",
+          "numbers#9",
+          "numbers#10",
+          "numbers#11",
+          "numbers#12",
+          "numbers#13",
+          "numbers#14",
+          "numbers#15",
+          "numbers#16",
+          "numbers#17",
+          "numbers#18",
+          "numbers#19",
+          "numbers#20",
+          "numbers#21",
+          "numbers#22",
+          "numbers#23",
+          "numbers#24",
+          "numbers#25",
+          "numbers#26",
+          "numbers#27",
+          "numbers#28",
+          "numbers#29",
+          "numbers#30",
+          "numbers#31",
+          "numbers#32",
+          "numbers#33",
+          "numbers#34",
+          "numbers#35",
+          "numbers#36"
+        ]
+      },
+      {
+        "happened": "Moses speaks to all Israel beyond the Jordan before they go in to the land.",
+        "id": "moses-words",
+        "lookedLike": "",
+        "place": "The plains of Moab",
+        "placeType": "Plains by the Jordan",
+        "reference": "Deuteronomy 1–33",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "deuteronomy",
+            "from": 1,
+            "to": 33
+          }
+        ],
+        "title": "His final words",
+        "whyItMatters": "",
+        "chapters": [
+          "deuteronomy#1",
+          "deuteronomy#2",
+          "deuteronomy#3",
+          "deuteronomy#4",
+          "deuteronomy#5",
+          "deuteronomy#6",
+          "deuteronomy#7",
+          "deuteronomy#8",
+          "deuteronomy#9",
+          "deuteronomy#10",
+          "deuteronomy#11",
+          "deuteronomy#12",
+          "deuteronomy#13",
+          "deuteronomy#14",
+          "deuteronomy#15",
+          "deuteronomy#16",
+          "deuteronomy#17",
+          "deuteronomy#18",
+          "deuteronomy#19",
+          "deuteronomy#20",
+          "deuteronomy#21",
+          "deuteronomy#22",
+          "deuteronomy#23",
+          "deuteronomy#24",
+          "deuteronomy#25",
+          "deuteronomy#26",
+          "deuteronomy#27",
+          "deuteronomy#28",
+          "deuteronomy#29",
+          "deuteronomy#30",
+          "deuteronomy#31",
+          "deuteronomy#32",
+          "deuteronomy#33"
+        ]
+      },
+      {
+        "happened": "From the top of Pisgah, Jehovah shows Moses all the land; Moses dies there.",
+        "id": "moses-nebo",
+        "lookedLike": "",
+        "place": "Mount Nebo",
+        "placeType": "A mountain",
+        "reference": "Deuteronomy 34:1–7",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "deuteronomy",
+            "from": 34,
+            "to": 34
+          }
+        ],
+        "title": "Mount Nebo",
+        "whyItMatters": "",
+        "chapters": [
+          "deuteronomy#34"
+        ]
+      }
+    ],
+    "subtitle": "Out of Egypt",
+    "title": "Moses's journey",
+    "unlockLine": "Fear ye not, stand still, and see the salvation of Jehovah.",
+    "unlockReference": "Exodus 14:13",
+    "order": 11,
+    "requiredChapters": [
+      "exodus#1",
+      "exodus#2",
+      "exodus#3",
+      "exodus#4",
+      "exodus#5",
+      "exodus#6",
+      "exodus#7",
+      "exodus#8",
+      "exodus#9",
+      "exodus#10",
+      "exodus#11",
+      "exodus#12",
+      "exodus#13",
+      "exodus#14",
+      "exodus#15",
+      "exodus#16",
+      "exodus#17",
+      "exodus#18",
+      "exodus#19",
+      "exodus#20",
+      "exodus#21",
+      "exodus#22",
+      "exodus#23",
+      "exodus#24",
+      "exodus#25",
+      "exodus#26",
+      "exodus#27",
+      "exodus#28",
+      "exodus#29",
+      "exodus#30",
+      "exodus#31",
+      "exodus#32",
+      "exodus#33",
+      "exodus#34",
+      "exodus#35",
+      "exodus#36",
+      "exodus#37",
+      "exodus#38",
+      "exodus#39",
+      "exodus#40",
+      "leviticus#1",
+      "leviticus#2",
+      "leviticus#3",
+      "leviticus#4",
+      "leviticus#5",
+      "leviticus#6",
+      "leviticus#7",
+      "leviticus#8",
+      "leviticus#9",
+      "leviticus#10",
+      "leviticus#11",
+      "leviticus#12",
+      "leviticus#13",
+      "leviticus#14",
+      "leviticus#15",
+      "leviticus#16",
+      "leviticus#17",
+      "leviticus#18",
+      "leviticus#19",
+      "leviticus#20",
+      "leviticus#21",
+      "leviticus#22",
+      "leviticus#23",
+      "leviticus#24",
+      "leviticus#25",
+      "leviticus#26",
+      "leviticus#27",
+      "numbers#1",
+      "numbers#2",
+      "numbers#3",
+      "numbers#4",
+      "numbers#5",
+      "numbers#6",
+      "numbers#7",
+      "numbers#8",
+      "numbers#9",
+      "numbers#10",
+      "numbers#11",
+      "numbers#12",
+      "numbers#13",
+      "numbers#14",
+      "numbers#15",
+      "numbers#16",
+      "numbers#17",
+      "numbers#18",
+      "numbers#19",
+      "numbers#20",
+      "numbers#21",
+      "numbers#22",
+      "numbers#23",
+      "numbers#24",
+      "numbers#25",
+      "numbers#26",
+      "numbers#27",
+      "numbers#28",
+      "numbers#29",
+      "numbers#30",
+      "numbers#31",
+      "numbers#32",
+      "numbers#33",
+      "numbers#34",
+      "numbers#35",
+      "numbers#36",
+      "deuteronomy#1",
+      "deuteronomy#2",
+      "deuteronomy#3",
+      "deuteronomy#4",
+      "deuteronomy#5",
+      "deuteronomy#6",
+      "deuteronomy#7",
+      "deuteronomy#8",
+      "deuteronomy#9",
+      "deuteronomy#10",
+      "deuteronomy#11",
+      "deuteronomy#12",
+      "deuteronomy#13",
+      "deuteronomy#14",
+      "deuteronomy#15",
+      "deuteronomy#16",
+      "deuteronomy#17",
+      "deuteronomy#18",
+      "deuteronomy#19",
+      "deuteronomy#20",
+      "deuteronomy#21",
+      "deuteronomy#22",
+      "deuteronomy#23",
+      "deuteronomy#24",
+      "deuteronomy#25",
+      "deuteronomy#26",
+      "deuteronomy#27",
+      "deuteronomy#28",
+      "deuteronomy#29",
+      "deuteronomy#30",
+      "deuteronomy#31",
+      "deuteronomy#32",
+      "deuteronomy#33",
+      "deuteronomy#34"
+    ]
+  },
+  {
+    "characterId": "jesus",
+    "id": "jesus",
+    "note": "",
+    "rarity": "legendary",
+    "reference": "Matthew–Revelation",
+    "required": [
+      {
+        "book": "matthew",
+        "from": 1,
+        "to": 28
+      },
+      {
+        "book": "mark",
+        "from": 1,
+        "to": 16
+      },
+      {
+        "book": "luke",
+        "from": 1,
+        "to": 24
+      },
+      {
+        "book": "john",
+        "from": 1,
+        "to": 21
+      },
+      {
+        "book": "acts",
+        "from": 1,
+        "to": 28
+      },
+      {
+        "book": "romans",
+        "from": 1,
+        "to": 16
+      },
+      {
+        "book": "1corinthians",
+        "from": 1,
+        "to": 16
+      },
+      {
+        "book": "2corinthians",
+        "from": 1,
+        "to": 13
+      },
+      {
+        "book": "galatians",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "ephesians",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "philippians",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "colossians",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "1thessalonians",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "2thessalonians",
+        "from": 1,
+        "to": 3
+      },
+      {
+        "book": "1timothy",
+        "from": 1,
+        "to": 6
+      },
+      {
+        "book": "2timothy",
+        "from": 1,
+        "to": 4
+      },
+      {
+        "book": "titus",
+        "from": 1,
+        "to": 3
+      },
+      {
+        "book": "philemon",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "hebrews",
+        "from": 1,
+        "to": 13
+      },
+      {
+        "book": "james",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "1peter",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "2peter",
+        "from": 1,
+        "to": 3
+      },
+      {
+        "book": "1john",
+        "from": 1,
+        "to": 5
+      },
+      {
+        "book": "2john",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "3john",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "jude",
+        "from": 1,
+        "to": 1
+      },
+      {
+        "book": "revelation",
+        "from": 1,
+        "to": 22
+      }
+    ],
+    "reviewed": false,
+    "source": "ASV",
+    "stops": [
+      {
+        "happened": "Jesus is born in Bethlehem of Judaea.",
+        "id": "jesus-birth",
+        "lookedLike": "",
+        "place": "Bethlehem",
+        "placeType": "The city of David",
+        "reference": "Matthew 1–2; Luke 1–2",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "book": "luke",
+            "from": 1,
+            "to": 2
+          }
+        ],
+        "title": "Birth in Bethlehem",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#1",
+          "matthew#2",
+          "luke#1",
+          "luke#2"
+        ]
+      },
+      {
+        "happened": "John baptizes Jesus, and a voice from heaven says, “This is my beloved Son.”",
+        "id": "jesus-baptism",
+        "lookedLike": "",
+        "place": "The Jordan",
+        "placeType": "A river",
+        "reference": "Matthew 3:13–17",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "book": "mark",
+            "from": 1,
+            "to": 1
+          },
+          {
+            "book": "luke",
+            "from": 3,
+            "to": 3
+          }
+        ],
+        "title": "Baptism in the Jordan",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#3",
+          "mark#1",
+          "luke#3"
+        ]
+      },
+      {
+        "happened": "Jesus teaches the multitudes: “Blessed are the poor in spirit.”",
+        "id": "jesus-mount",
+        "lookedLike": "",
+        "place": "A mountain in Galilee",
+        "placeType": "A hillside",
+        "reference": "Matthew 5–7",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 5,
+            "to": 7
+          }
+        ],
+        "title": "The Sermon on the Mount",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#5",
+          "matthew#6",
+          "matthew#7"
+        ]
+      },
+      {
+        "happened": "Jesus stills the storm, and comes to his disciples walking on the sea.",
+        "id": "jesus-galilee",
+        "lookedLike": "",
+        "place": "The sea of Galilee",
+        "placeType": "A lake",
+        "reference": "Mark 4:35–41; 6:45–52",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "mark",
+            "from": 4,
+            "to": 6
+          }
+        ],
+        "title": "The Sea of Galilee",
+        "whyItMatters": "",
+        "chapters": [
+          "mark#4",
+          "mark#5",
+          "mark#6"
+        ]
+      },
+      {
+        "happened": "Jesus is crucified, and gives up his spirit.",
+        "id": "jesus-cross",
+        "lookedLike": "",
+        "place": "Golgotha",
+        "placeType": "A place outside the city",
+        "reference": "Matthew 27; Mark 15; Luke 23; John 19",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 27,
+            "to": 27
+          },
+          {
+            "book": "mark",
+            "from": 15,
+            "to": 15
+          },
+          {
+            "book": "luke",
+            "from": 23,
+            "to": 23
+          },
+          {
+            "book": "john",
+            "from": 19,
+            "to": 19
+          }
+        ],
+        "title": "The cross",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#27",
+          "mark#15",
+          "luke#23",
+          "john#19"
+        ]
+      },
+      {
+        "happened": "“He is not here; for he is risen.”",
+        "id": "jesus-tomb",
+        "lookedLike": "",
+        "place": "A garden tomb",
+        "placeType": "A tomb",
+        "reference": "Matthew 28:6",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "matthew",
+            "from": 28,
+            "to": 28
+          },
+          {
+            "book": "mark",
+            "from": 16,
+            "to": 16
+          },
+          {
+            "book": "luke",
+            "from": 24,
+            "to": 24
+          },
+          {
+            "book": "john",
+            "from": 20,
+            "to": 21
+          }
+        ],
+        "title": "The empty tomb",
+        "whyItMatters": "",
+        "chapters": [
+          "matthew#28",
+          "mark#16",
+          "luke#24",
+          "john#20",
+          "john#21"
+        ]
+      },
+      {
+        "happened": "The Spirit comes at Pentecost, and the word spreads from Jerusalem to Rome.",
+        "id": "jesus-church",
+        "lookedLike": "",
+        "place": "Jerusalem and beyond",
+        "placeType": "Cities",
+        "reference": "Acts",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "acts",
+            "from": 1,
+            "to": 28
+          }
+        ],
+        "title": "The early church",
+        "whyItMatters": "",
+        "chapters": [
+          "acts#1",
+          "acts#2",
+          "acts#3",
+          "acts#4",
+          "acts#5",
+          "acts#6",
+          "acts#7",
+          "acts#8",
+          "acts#9",
+          "acts#10",
+          "acts#11",
+          "acts#12",
+          "acts#13",
+          "acts#14",
+          "acts#15",
+          "acts#16",
+          "acts#17",
+          "acts#18",
+          "acts#19",
+          "acts#20",
+          "acts#21",
+          "acts#22",
+          "acts#23",
+          "acts#24",
+          "acts#25",
+          "acts#26",
+          "acts#27",
+          "acts#28"
+        ]
+      },
+      {
+        "happened": "Letters to the churches, from Romans to Jude.",
+        "id": "jesus-letters",
+        "lookedLike": "",
+        "place": "To the churches",
+        "placeType": "Letters",
+        "reference": "Romans–Jude",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "romans",
+            "from": 1,
+            "to": 16
+          },
+          {
+            "book": "1corinthians",
+            "from": 1,
+            "to": 16
+          },
+          {
+            "book": "2corinthians",
+            "from": 1,
+            "to": 13
+          },
+          {
+            "book": "galatians",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "ephesians",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "philippians",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "colossians",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "1thessalonians",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "2thessalonians",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "book": "1timothy",
+            "from": 1,
+            "to": 6
+          },
+          {
+            "book": "2timothy",
+            "from": 1,
+            "to": 4
+          },
+          {
+            "book": "titus",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "book": "philemon",
+            "from": 1,
+            "to": 1
+          },
+          {
+            "book": "hebrews",
+            "from": 1,
+            "to": 13
+          },
+          {
+            "book": "james",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "1peter",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "2peter",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "book": "1john",
+            "from": 1,
+            "to": 5
+          },
+          {
+            "book": "2john",
+            "from": 1,
+            "to": 1
+          },
+          {
+            "book": "3john",
+            "from": 1,
+            "to": 1
+          },
+          {
+            "book": "jude",
+            "from": 1,
+            "to": 1
+          }
+        ],
+        "title": "The letters",
+        "whyItMatters": "",
+        "chapters": [
+          "romans#1",
+          "romans#2",
+          "romans#3",
+          "romans#4",
+          "romans#5",
+          "romans#6",
+          "romans#7",
+          "romans#8",
+          "romans#9",
+          "romans#10",
+          "romans#11",
+          "romans#12",
+          "romans#13",
+          "romans#14",
+          "romans#15",
+          "romans#16",
+          "1corinthians#1",
+          "1corinthians#2",
+          "1corinthians#3",
+          "1corinthians#4",
+          "1corinthians#5",
+          "1corinthians#6",
+          "1corinthians#7",
+          "1corinthians#8",
+          "1corinthians#9",
+          "1corinthians#10",
+          "1corinthians#11",
+          "1corinthians#12",
+          "1corinthians#13",
+          "1corinthians#14",
+          "1corinthians#15",
+          "1corinthians#16",
+          "2corinthians#1",
+          "2corinthians#2",
+          "2corinthians#3",
+          "2corinthians#4",
+          "2corinthians#5",
+          "2corinthians#6",
+          "2corinthians#7",
+          "2corinthians#8",
+          "2corinthians#9",
+          "2corinthians#10",
+          "2corinthians#11",
+          "2corinthians#12",
+          "2corinthians#13",
+          "galatians#1",
+          "galatians#2",
+          "galatians#3",
+          "galatians#4",
+          "galatians#5",
+          "galatians#6",
+          "ephesians#1",
+          "ephesians#2",
+          "ephesians#3",
+          "ephesians#4",
+          "ephesians#5",
+          "ephesians#6",
+          "philippians#1",
+          "philippians#2",
+          "philippians#3",
+          "philippians#4",
+          "colossians#1",
+          "colossians#2",
+          "colossians#3",
+          "colossians#4",
+          "1thessalonians#1",
+          "1thessalonians#2",
+          "1thessalonians#3",
+          "1thessalonians#4",
+          "1thessalonians#5",
+          "2thessalonians#1",
+          "2thessalonians#2",
+          "2thessalonians#3",
+          "1timothy#1",
+          "1timothy#2",
+          "1timothy#3",
+          "1timothy#4",
+          "1timothy#5",
+          "1timothy#6",
+          "2timothy#1",
+          "2timothy#2",
+          "2timothy#3",
+          "2timothy#4",
+          "titus#1",
+          "titus#2",
+          "titus#3",
+          "philemon#1",
+          "hebrews#1",
+          "hebrews#2",
+          "hebrews#3",
+          "hebrews#4",
+          "hebrews#5",
+          "hebrews#6",
+          "hebrews#7",
+          "hebrews#8",
+          "hebrews#9",
+          "hebrews#10",
+          "hebrews#11",
+          "hebrews#12",
+          "hebrews#13",
+          "james#1",
+          "james#2",
+          "james#3",
+          "james#4",
+          "james#5",
+          "1peter#1",
+          "1peter#2",
+          "1peter#3",
+          "1peter#4",
+          "1peter#5",
+          "2peter#1",
+          "2peter#2",
+          "2peter#3",
+          "1john#1",
+          "1john#2",
+          "1john#3",
+          "1john#4",
+          "1john#5",
+          "2john#1",
+          "3john#1",
+          "jude#1"
+        ]
+      },
+      {
+        "happened": "“Behold, I make all things new.”",
+        "id": "jesus-revelation",
+        "lookedLike": "",
+        "place": "Patmos and the holy city",
+        "placeType": "A vision",
+        "reference": "Revelation 21:5",
+        "reviewed": false,
+        "source": "ASV",
+        "spans": [
+          {
+            "book": "revelation",
+            "from": 1,
+            "to": 22
+          }
+        ],
+        "title": "Revelation",
+        "whyItMatters": "",
+        "chapters": [
+          "revelation#1",
+          "revelation#2",
+          "revelation#3",
+          "revelation#4",
+          "revelation#5",
+          "revelation#6",
+          "revelation#7",
+          "revelation#8",
+          "revelation#9",
+          "revelation#10",
+          "revelation#11",
+          "revelation#12",
+          "revelation#13",
+          "revelation#14",
+          "revelation#15",
+          "revelation#16",
+          "revelation#17",
+          "revelation#18",
+          "revelation#19",
+          "revelation#20",
+          "revelation#21",
+          "revelation#22"
+        ]
+      }
+    ],
+    "subtitle": "The whole New Testament",
+    "title": "Jesus's journey",
+    "unlockLine": "I am the good shepherd.",
+    "unlockReference": "John 10:11",
+    "order": 12,
+    "requiredChapters": [
+      "matthew#1",
+      "matthew#2",
+      "matthew#3",
+      "matthew#4",
+      "matthew#5",
+      "matthew#6",
+      "matthew#7",
+      "matthew#8",
+      "matthew#9",
+      "matthew#10",
+      "matthew#11",
+      "matthew#12",
+      "matthew#13",
+      "matthew#14",
+      "matthew#15",
+      "matthew#16",
+      "matthew#17",
+      "matthew#18",
+      "matthew#19",
+      "matthew#20",
+      "matthew#21",
+      "matthew#22",
+      "matthew#23",
+      "matthew#24",
+      "matthew#25",
+      "matthew#26",
+      "matthew#27",
+      "matthew#28",
+      "mark#1",
+      "mark#2",
+      "mark#3",
+      "mark#4",
+      "mark#5",
+      "mark#6",
+      "mark#7",
+      "mark#8",
+      "mark#9",
+      "mark#10",
+      "mark#11",
+      "mark#12",
+      "mark#13",
+      "mark#14",
+      "mark#15",
+      "mark#16",
+      "luke#1",
+      "luke#2",
+      "luke#3",
+      "luke#4",
+      "luke#5",
+      "luke#6",
+      "luke#7",
+      "luke#8",
+      "luke#9",
+      "luke#10",
+      "luke#11",
+      "luke#12",
+      "luke#13",
+      "luke#14",
+      "luke#15",
+      "luke#16",
+      "luke#17",
+      "luke#18",
+      "luke#19",
+      "luke#20",
+      "luke#21",
+      "luke#22",
+      "luke#23",
+      "luke#24",
+      "john#1",
+      "john#2",
+      "john#3",
+      "john#4",
+      "john#5",
+      "john#6",
+      "john#7",
+      "john#8",
+      "john#9",
+      "john#10",
+      "john#11",
+      "john#12",
+      "john#13",
+      "john#14",
+      "john#15",
+      "john#16",
+      "john#17",
+      "john#18",
+      "john#19",
+      "john#20",
+      "john#21",
+      "acts#1",
+      "acts#2",
+      "acts#3",
+      "acts#4",
+      "acts#5",
+      "acts#6",
+      "acts#7",
+      "acts#8",
+      "acts#9",
+      "acts#10",
+      "acts#11",
+      "acts#12",
+      "acts#13",
+      "acts#14",
+      "acts#15",
+      "acts#16",
+      "acts#17",
+      "acts#18",
+      "acts#19",
+      "acts#20",
+      "acts#21",
+      "acts#22",
+      "acts#23",
+      "acts#24",
+      "acts#25",
+      "acts#26",
+      "acts#27",
+      "acts#28",
+      "romans#1",
+      "romans#2",
+      "romans#3",
+      "romans#4",
+      "romans#5",
+      "romans#6",
+      "romans#7",
+      "romans#8",
+      "romans#9",
+      "romans#10",
+      "romans#11",
+      "romans#12",
+      "romans#13",
+      "romans#14",
+      "romans#15",
+      "romans#16",
+      "1corinthians#1",
+      "1corinthians#2",
+      "1corinthians#3",
+      "1corinthians#4",
+      "1corinthians#5",
+      "1corinthians#6",
+      "1corinthians#7",
+      "1corinthians#8",
+      "1corinthians#9",
+      "1corinthians#10",
+      "1corinthians#11",
+      "1corinthians#12",
+      "1corinthians#13",
+      "1corinthians#14",
+      "1corinthians#15",
+      "1corinthians#16",
+      "2corinthians#1",
+      "2corinthians#2",
+      "2corinthians#3",
+      "2corinthians#4",
+      "2corinthians#5",
+      "2corinthians#6",
+      "2corinthians#7",
+      "2corinthians#8",
+      "2corinthians#9",
+      "2corinthians#10",
+      "2corinthians#11",
+      "2corinthians#12",
+      "2corinthians#13",
+      "galatians#1",
+      "galatians#2",
+      "galatians#3",
+      "galatians#4",
+      "galatians#5",
+      "galatians#6",
+      "ephesians#1",
+      "ephesians#2",
+      "ephesians#3",
+      "ephesians#4",
+      "ephesians#5",
+      "ephesians#6",
+      "philippians#1",
+      "philippians#2",
+      "philippians#3",
+      "philippians#4",
+      "colossians#1",
+      "colossians#2",
+      "colossians#3",
+      "colossians#4",
+      "1thessalonians#1",
+      "1thessalonians#2",
+      "1thessalonians#3",
+      "1thessalonians#4",
+      "1thessalonians#5",
+      "2thessalonians#1",
+      "2thessalonians#2",
+      "2thessalonians#3",
+      "1timothy#1",
+      "1timothy#2",
+      "1timothy#3",
+      "1timothy#4",
+      "1timothy#5",
+      "1timothy#6",
+      "2timothy#1",
+      "2timothy#2",
+      "2timothy#3",
+      "2timothy#4",
+      "titus#1",
+      "titus#2",
+      "titus#3",
+      "philemon#1",
+      "hebrews#1",
+      "hebrews#2",
+      "hebrews#3",
+      "hebrews#4",
+      "hebrews#5",
+      "hebrews#6",
+      "hebrews#7",
+      "hebrews#8",
+      "hebrews#9",
+      "hebrews#10",
+      "hebrews#11",
+      "hebrews#12",
+      "hebrews#13",
+      "james#1",
+      "james#2",
+      "james#3",
+      "james#4",
+      "james#5",
+      "1peter#1",
+      "1peter#2",
+      "1peter#3",
+      "1peter#4",
+      "1peter#5",
+      "2peter#1",
+      "2peter#2",
+      "2peter#3",
+      "1john#1",
+      "1john#2",
+      "1john#3",
+      "1john#4",
+      "1john#5",
+      "2john#1",
+      "3john#1",
+      "jude#1",
+      "revelation#1",
+      "revelation#2",
+      "revelation#3",
+      "revelation#4",
+      "revelation#5",
+      "revelation#6",
+      "revelation#7",
+      "revelation#8",
+      "revelation#9",
+      "revelation#10",
+      "revelation#11",
+      "revelation#12",
+      "revelation#13",
+      "revelation#14",
+      "revelation#15",
+      "revelation#16",
+      "revelation#17",
+      "revelation#18",
+      "revelation#19",
+      "revelation#20",
+      "revelation#21",
+      "revelation#22"
+    ]
+  }
+]
