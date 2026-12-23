@@ -3090,7 +3090,7 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Only versioned WidgetSnapshot.json is shared. Its fields are the last 400 local reading days, the Library suggestion, the theme and seven dated verses. Unit tests and -uiTestStore use temporary files and skip widget reloads.
 - The app debounces writes and flushes when backgrounded. Reset cancels pending work and deletes the file. The snapshot stays absent until a read after reset. App and widget use the same streak maths.
 - The two widgets render four families. Timelines advance at local midnight. Links use Stage 42 A's app-root routes. Lock Screen content uses system colours. Palette uses ReaderTheme's display-adjusted Clay secondary.
-- Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to ASV with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
+- Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to BSB (changed from ASV in the 42b fix, 23 Dec) with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
 - Checkpoint C remains Siri and Shortcuts only. No device run, commit or merge.
 
 ## Stage 42 — Checkpoint C (23 Dec 2026, uncommitted)

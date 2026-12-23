@@ -28,9 +28,9 @@ Mistakes already made in Promised Land, and how not to make them again.
 
 ### L4. A flaky test is not a pass
 - **What happened:** the hold-menu Copy test and the reader-note "Back to Library" test each failed in a full run, then passed when run alone.
-- **Do this:** report both results. Wait for a sheet to finish closing before the next tap; don't add fixed delays.
-- **Guard:** words only.
-- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A
+- **Do this:** report both results. Wait for a sheet to finish closing before the next tap; don't add fixed delays. To tell a branch regression from an old flake, run the test five times on `main` and on the branch (Stage 42: Copy failed 1 of 5 on `main` too, so it was timing, not the branch). The Copy test now waits on real state and checks the clipboard through the `copied-verse-text` marker.
+- **Guard:** the rewritten UI tests wait on state, not time. Otherwise words only.
+- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A, Stage 42 fix report
 
 ## Tests
 
@@ -103,11 +103,11 @@ Mistakes already made in Promised Land, and how not to make them again.
 ### L15. Adding an App Group moves SwiftData's default store; always set groupContainer: .none.
 - **What happened:** Stage 42 caught the default automatic group selection before the widget entitlement shipped.
 - **Do this:** keep the app database private. Share only the widget snapshot.
-- **Guard:** the store location test and a Simulator upgrade over a populated pre-widget installation.
+- **Guard:** `WidgetTests.actualStoreIsPrivate` asserts the live store is outside the group and inside Application Support. Also do a Simulator upgrade over a populated pre-widget install (done in Stage 42 C; kept chapters and a journal entry). Tyler's bundle ID gets its own group, so each machine must check Signing.
 - **Source:** Stage 42 B, SwiftData ModelConfiguration.GroupContainer
 
 ### L16. Remove a comparison worktree when you're done
 - **What happened:** Stage 42 made `/tmp/pl-main` to compare tests on `main`. It held `main` open, so Rome's `git checkout main` failed and the merge silently didn't happen.
 - **Do this:** after comparing, run `git worktree remove --force /tmp/pl-main` and say so in the report. Never leave a worktree on `main`.
-- **Guard:** words only.
+- **Guard:** words only. The Stage 42 review ran `git worktree list` and found it clean, so REVIEW should always run it. A hook would be the real guard.
 - **Source:** Stage 42 merge, 23 Dec 2026

@@ -24,11 +24,11 @@ Read this file before working in this project. It guides work on Promised Land; 
 
 Promised Land is an iOS app where reading the Bible grows an isometric island. Each of the 66 books founds and grows a "Place"; the Library is the reading hub; character journeys, crowns, a journal, produce, an avatar, and preview-only Friends/Groups sit around that.
 
-- **Project:** `Promised Land.xcodeproj` at the repository root. **Scheme:** `Promised Land` (shared). **Targets:** the app, `Promised Land Tests` (Swift Testing) and `Promised Land UITests` (XCTest).
+- **Project:** `Promised Land.xcodeproj` at the repository root. **Scheme:** `Promised Land` (shared). **Targets:** the app, the widget extension, `Promised Land Tests` (Swift Testing) and `Promised Land UITests` (XCTest).
 - **App source:** `Promised Land/` (flat, plus `Bible/`, `World/`, `Debug/FullBiblePreview/`). **Tests:** `Promised Land Tests/`.
 - **Platform:** iOS 26.0 minimum (lowered from 27.0 on purpose — do not raise it). **iPhone and iPad** (`TARGETED_DEVICE_FAMILY = 1,2`), all orientations on iPad and full multitasking (Split View, Slide Over, Stage Manager; no `UIRequiresFullScreen`); iPhone stays portrait. **Mac Catalyst stays off.** Layout follows the window width, never the device: under 700 pt the iPhone layout exactly, wider windows the iPad layout (`WindowLayout.swift`). Rome approved iPad in `stage-34-ipad` on 11 Dec 2026. Release archive and App Store validation are part of Stage 34's final checkpoint.
 - **Swift:** Swift 5 language mode with `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Code is main-actor by default; types used off the main actor are marked `nonisolated` (see `AppSchema.swift`).
-- **Frameworks:** SwiftUI, SwiftData, AVAudioEngine (synthesised Collect All whoosh). **No SpriteKit** — the island is a SwiftUI `Canvas`. No third-party packages.
+- **Frameworks:** SwiftUI, SwiftData, AVAudioEngine (synthesised Collect All whoosh), WidgetKit and App Intents (widgets, Siri, Shortcuts; they share only a small snapshot file through an App Group, never the database). **No SpriteKit** — the island is a SwiftUI `Canvas`. No third-party packages.
 - **Data:** everything is local and works offline. ASV, KJV and BSB Bible text is built in. NIV, NLT and CSB (API.Bible) and ESV (Crossway) are the only network-backed text (§5). Friends and Groups are mocks (`MockFriendsService`, `MockGroupsService`); nothing is sent anywhere.
 - **Bundle ID / signing:** defaults to `com.Rome.PromisedLand` and team `DDZ22PMRX2` in `Config.xcconfig`; local overrides use gitignored `Local.xcconfig`. Do not change bundle IDs, team, signing or entitlements unless asked.
 
