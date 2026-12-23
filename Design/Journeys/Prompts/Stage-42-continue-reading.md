@@ -47,8 +47,8 @@ Read other files only if you must.
 Activities; interactive widget buttons; iPad-only layouts beyond "nothing breaks".
 
 Work in **three checkpoints**. After each one:
-1. Build, then run the **full** test suite on the Simulator. The known `QuestionCitationTests.entireCorpus` failure
-   is expected. State the total; it must not drop (last total: 705).
+1. Build, then run the **full** test suite on the Simulator. There are no expected failures any more (`LESSONS.md`
+   L3). State the total; it must not drop (last total: 742).
 2. Take screenshots in Cream, Clay and Night beside the mockups.
 3. Update `NOTES.md`.
 4. **Stop and report.** Don't commit.
@@ -114,6 +114,10 @@ Work in **three checkpoints**. After each one:
 ---
 
 ## Checkpoint B — Widgets
+
+**Changed 23 Dec:** build the verse-of-the-day list and its tests (§C1) in this checkpoint, before the snapshot
+needs it. Before any project change, list the exact target, bundle ID, `Config.xcconfig` line, entitlements files,
+`Info.plist` keys and `Shared/` membership, and stop for Rome's OK. Every test must pass (`LESSONS.md` L3).
 
 ### B1. Project changes (authorised)
 - **Widget extension target** "Promised Land Widgets", iOS 26, same team setting as the app (`$(PL_TEAM)`), bundle
@@ -188,7 +192,7 @@ One `WidgetBundle` with two widgets, `StaticConfiguration`, all copied from the 
 
 ---
 
-## Checkpoint C — Verse of the day, Siri and Shortcuts
+## Checkpoint C — Siri and Shortcuts (C1 moved into Checkpoint B)
 
 ### C1. Verse of the day
 - `VerseOfTheDay.json`: **366 references**, one verse each (no ranges), as book ID, chapter, verse. Choose
