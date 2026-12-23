@@ -612,7 +612,7 @@ private struct LibraryStreakPill: View {
         HStack(spacing: 6) {
             // A fixed size, like the 44 pt pill and its text: the icon alone must not outgrow the pill.
             Image(systemName: "flame.fill").font(.system(size: 15)).foregroundStyle(Color(hex: "C9643F"))
-            Text("\(days) days").font(ReaderFonts.ui(15, weight: .black))
+            Text(days == 1 ? "\(days) day" : "\(days) days").font(ReaderFonts.ui(15, weight: .black))
         }
         .padding(.horizontal, 14)
         .frame(height: 44)

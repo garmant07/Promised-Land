@@ -324,6 +324,7 @@ extension ModelContext {
     func recordRead(_ bookID: String, _ chapter: Int, date: Date = .now, checked: Bool = true) {
         insert(ChapterRead(bookID: bookID, chapterNumber: chapter, date: date, checked: checked))
         try? save()
+        WidgetSnapshotWriter.shared.schedule(self)
     }
 
     /// Marks the most recent unchecked read of a chapter as checked (the quick check is done).
@@ -354,6 +355,7 @@ extension ModelContext {
         descriptor.fetchLimit = 1
         if let latest = try? fetch(descriptor).first { delete(latest) }
         try? save()
+        WidgetSnapshotWriter.shared.schedule(self)
     }
 
     func resetAllProgress() {
@@ -363,6 +365,7 @@ extension ModelContext {
         try? delete(model: CrownCasting.self)
         try? delete(model: BookStarted.self)
         try? save()
+        WidgetSnapshotWriter.shared.reset()
     }
 
     /// Records a quiz attempt (passed or not). Every attempt is kept; levels count passes.

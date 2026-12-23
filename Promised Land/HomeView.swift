@@ -72,6 +72,7 @@ struct HomeView: View {
     #endif
     @Environment(\.modelContext) private var context
     @Environment(\.presentationGate) private var gate
+    @Environment(\.appLinks) private var appLinks
 
     @State private var activeSheet: ActiveSheet?
     @AppStorage(FirstJourneyStore.stepKey) private var firstJourneyStepRaw = FirstJourneyStep.notStarted.rawValue
@@ -401,19 +402,44 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if let collectSummary {
                     CollectSummaryToast(text: collectSummary)
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        .transition(.opacity)
                         .allowsHitTesting(false)
                 }
-                if visible {
-                    CollectAllButton(total: shownTotal, bounce: collectBounce) { collectAll(island) }
-                        .disabled(collectHolding != nil)
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { collectTarget = $0 }
-                        .transition(.opacity.combined(with: .scale(scale: 0.6)))
+                HStack(spacing: visible ? 12 : 0) {
+                    if !visible { Spacer(minLength: 54) }
+                    if visible {
+                        CollectAllButton(total: shownTotal, bounce: collectBounce) { collectAll(island) }
+                            .disabled(collectHolding != nil)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { bounds in
+                                guard bounds.minX.isFinite, bounds.minY.isFinite,
+                                      bounds.width.isFinite, bounds.height.isFinite,
+                                      bounds.width > 0, bounds.height > 0,
+                                      abs(bounds.minX - collectTarget.minX) > 0.5 ||
+                                      abs(bounds.minY - collectTarget.minY) > 0.5 ||
+                                      abs(bounds.width - collectTarget.width) > 0.5 ||
+                                      abs(bounds.height - collectTarget.height) > 0.5 else { return }
+                                collectTarget = bounds
+                            }
+                            .transition(.opacity.animation(.easeInOut(duration: 0.2)))
+                    }
+                    // Growth captions use this same row until the reveal finishes.
+                    if !editingIsland && !firstJourneyLibraryLocked && !cloudsUp && !revealActive && revealing == nil,
+                       let suggestion = ReadingSuggestion.make(from: progress) {
+                        ContinueReadingButton(suggestion: suggestion) {
+                            appLinks?.open(.read(suggestion.ref))
+                        }
+                        .id(reduceMotion ? visible : false)
+                        .transition(.opacity.animation(.easeInOut(duration: 0.2)))
+                    }
+                    // Keep 12 pt clear of Find me (44 pt wide, 14 pt from the window edge).
+                    // Equal spacers keep Continue centred when there is no basket.
+                    Spacer(minLength: visible ? 42 : 54)
                 }
+                .frame(maxWidth: .infinity, alignment: visible ? .leading : .center)
             }
-            .padding(.leading, 16)
+            .padding(.horizontal, 16)
             .padding(.bottom, 92)
-            .animation(.spring(duration: 0.35), value: visible)
+            .animation(reduceMotion ? nil : .spring(duration: 0.35), value: visible)
             .animation(.easeInOut(duration: 0.3), value: collectSummary)
         }
         .hapticFeedback(.place, trigger: collectBounce)
@@ -514,6 +540,10 @@ struct HomeView: View {
             #if DEBUG
             debugOpen(island)
             #endif
+        }
+        .onChange(of: appLinks?.chapterRequest?.id, initial: true) { _, _ in
+            guard let request = appLinks?.chapterRequest else { return }
+            activeSheet = .chapter(request.ref)
         }
         .onChange(of: gate.avatarUpdateShowing) { _, showing in
             if !showing { showArrivals() }
