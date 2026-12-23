@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import SwiftData
 import Testing
@@ -171,6 +172,135 @@ struct ReadPlacementTests {
         #expect(items.count == 1)
         #expect(items[0].x == position.0)
         #expect(items[0].y == position.1)
+    }
+
+    private func plotSnapshot(_ context: ModelContext) throws -> [String] {
+        try context.fetch(FetchDescriptor<PlacedItem>()).map {
+            "\($0.persistentModelID) \($0.key) \($0.x) \($0.y) \($0.rotation) \($0.moved) \($0.date.timeIntervalSince1970)"
+        }.sorted()
+    }
+
+    @Test("Repair frees a decoration under a grown Library and leaves its neighbour alone")
+    func repairLibrary() throws {
+        try checkFeatureRepair(completed: false)
+    }
+
+    @Test("Repair frees a decoration under the throne after Bible completion")
+    func repairThrone() throws {
+        try checkFeatureRepair(completed: true)
+    }
+
+    private func checkFeatureRepair(completed: Bool) throws {
+        let container = try memoryContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        for book in BibleCatalog.books where completed || book.id == "john" {
+            for chapter in 1...book.chapterCount {
+                context.insert(ChapterRead(bookID: book.id, chapterNumber: chapter))
+            }
+        }
+        try context.save()
+        // Establish saved book positions before enabling the one-time repair.
+        IslandBackfill.run(context, defaults: defaults)
+        let before = try plotSnapshot(context)
+        let plots = try context.fetch(FetchDescriptor<PlacedItem>())
+        let reads = try context.fetch(FetchDescriptor<ChapterRead>())
+        let home = Island.build(chapters: reads.map { ($0.bookID, $0.chapterNumber, $0.date) },
+                                quizzes: [], verses: [], features: completed ? [.library, .throne] : [.library],
+                                placements: Dictionary(uniqueKeysWithValues: plots.map {
+                                    ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation))
+                                }))
+        let library = try #require(home.library)
+        #expect(library.size > LibraryStage.hut.size)
+        let throne = home.items.first { $0.kind == .throne }?.footprint
+        let rect = try #require(completed ? throne : library.rect)
+        let origin = CGPoint(x: floor(rect.midX) + 0.5, y: floor(rect.midY) + 0.5)
+        #expect(rect.contains(origin))
+        let open = home.tiles.map { CGPoint(x: Double($0.x) + 0.5, y: Double($0.y) + 0.5) }
+            .filter { point in
+                throne?.contains(point) != true && !home.allPlots.contains { $0.rect.contains(point) }
+            }
+        let beside = try #require(open.first { library.rect.insetBy(dx: -1, dy: -1).contains($0) })
+        let hidden = PlacedExtra(kind: .bench, x: origin.x, y: origin.y)
+        let safe = PlacedExtra(kind: .lamp, x: beside.x, y: beside.y)
+        context.insert(hidden)
+        context.insert(safe)
+        try context.save()
+        defaults.set(IslandMigration.current, forKey: IslandMigration.versionKey)
+        func distance(_ point: CGPoint) -> CGFloat {
+            hypot(point.x - origin.x, point.y - origin.y)
+        }
+        let nearest = try #require(open.filter { $0 != beside }.map(distance).min())
+        var first: CGPoint?
+        for _ in 0..<2 {
+            IslandBackfill.run(context, defaults: defaults)
+            #expect(defaults.bool(forKey: IslandBackfill.repairKey))
+            let fresh = ModelContext(container)
+            let rows = try fresh.fetch(FetchDescriptor<PlacedExtra>())
+            let bench = try #require(rows.first { $0.uid == hidden.uid })
+            let lamp = try #require(rows.first { $0.uid == safe.uid })
+            let point = CGPoint(x: bench.x, y: bench.y)
+            #expect(open.contains(point) && point != beside)
+            #expect(distance(point) == nearest)
+            #expect(CGPoint(x: lamp.x, y: lamp.y) == beside)
+            #expect(try plotSnapshot(fresh) == before)
+            if let first { #expect(point == first) }
+            first = point
+        }
+    }
+
+    @Test("Launch repairs stranded decorations once and keeps reads and saved plots")
+    func repairExtras() throws {
+        let container = try memoryContainer()
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        for chapter in 1...12 { context.insert(ChapterRead(bookID: "john", chapterNumber: chapter)) }
+        context.insert(ChapterRead(bookID: "jonah", chapterNumber: 1))
+        context.insert(PlacedItem(key: "jonah", x: 4, y: -2, rotation: 2, moved: true))
+        context.insert(PlacedItem(key: "john", x: -11, y: -4, rotation: 1))
+        let stranded = PlacedExtra(kind: .bench, x: 10.5, y: -2.5, rotation: 3)
+        let other = PlacedExtra(kind: .lamp, x: 11.5, y: -2.5)
+        let safe = PlacedExtra(kind: .tree, x: 9.5, y: -2.5)
+        // The repair assigns contested cells in saved ID order.
+        stranded.uid = "a"
+        other.uid = "b"
+        safe.uid = "c"
+        for row in [stranded, other, safe] { context.insert(row) }
+        try context.save()
+        let before = try plotSnapshot(context)
+        IslandBackfill.run(context, defaults: defaults)
+        #expect(!defaults.bool(forKey: IslandBackfill.repairKey))
+        #expect(stranded.x == 10.5)
+        defaults.set(IslandMigration.current, forKey: IslandMigration.versionKey)
+        IslandBackfill.run(context, defaults: defaults)
+        #expect(defaults.bool(forKey: IslandBackfill.repairKey))
+        #expect(safe.x == 9.5 && safe.y == -2.5)
+        #expect(stranded.x == 9.5 && stranded.y == -1.5 && stranded.rotation == 3)
+        #expect(other.x == 9.5 && other.y == -0.5)
+        let positions = [stranded, other, safe].map { CGPoint(x: $0.x, y: $0.y) }
+        #expect(Set(positions).count == 3)
+        IslandBackfill.run(context, defaults: defaults)
+        #expect([stranded, other, safe].map { CGPoint(x: $0.x, y: $0.y) } == positions)
+        let fresh = ModelContext(container)
+        let rows = try fresh.fetch(FetchDescriptor<PlacedExtra>())
+        let reads = try fresh.fetch(FetchDescriptor<ChapterRead>())
+        #expect(rows.count == 3 && reads.count == 13)
+        let plots = try fresh.fetch(FetchDescriptor<PlacedItem>())
+        let placements = Dictionary(uniqueKeysWithValues: plots.map {
+            ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved))
+        })
+        let built = Island.build(chapters: reads.map { ($0.bookID, $0.chapterNumber, $0.date) },
+                                 quizzes: [], verses: [], features: [.library], placements: placements,
+                                 extras: rows.map { PlacedExtraInfo(id: $0.uid, kind: .tree, x: $0.x, y: $0.y) })
+        #expect((built.library?.size ?? 0) > LibraryStage.hut.size)
+        #expect(built.conflicts.isEmpty)
+        #expect(try plotSnapshot(context) == before)
     }
 
     @Test("Backfill saves missing books in read order and is idempotent")

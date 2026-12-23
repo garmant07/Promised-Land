@@ -794,10 +794,7 @@ struct HomeView: View {
         guard (extrasLeft[kind] ?? 0) > 0 else { return }
         let island = island
         let taken = Set(draftExtras.map { Island.Tile(x: Int(floor($0.x)), y: Int(floor($0.y))) })
-        let inside: (Island.Tile) -> Bool = { t in island.allPlots.contains { $0.rect.contains(CGPoint(x: CGFloat(t.x) + 0.5, y: CGFloat(t.y) + 0.5)) } }
-        let spot = island.tiles.filter { !taken.contains($0) && !inside($0) }
-            .min { hypot(Double($0.x) - 1, Double($0.y) - 1) < hypot(Double($1.x) - 1, Double($1.y) - 1) }
-        guard let spot else { return }
+        guard let spot = island.openLand(near: CGPoint(x: 1.5, y: 1.5), taken: taken) else { return }
         remember()
         let extra = PlacedExtraInfo(id: UUID().uuidString, kind: kind, x: CGFloat(spot.x) + 0.5, y: CGFloat(spot.y) + 0.5)
         draftExtras.append(extra)

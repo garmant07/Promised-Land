@@ -47,7 +47,7 @@ enum PlaceArt {
     // MARK: Drawing
 
     /// - Parameters:
-    ///   - side: which way (on screen, after turning and mirroring) the Place's bay lies.
+    ///   - side: which way (on screen, after turning and mirroring) the jetty faces.
     static func draw(_ pen: IsoPen, item: Island.Item, kind: PieceKind, side: Int) {
         let k = scale(item.span)
         let r = max(1, item.level)
@@ -644,7 +644,7 @@ enum PlaceArt {
         pen.c.stroke(path, with: .color(Earthy.waterShine), style: StrokeStyle(lineWidth: 2 * k * pen.u, lineCap: .round, lineJoin: .round, dash: [6 * pen.u, 9 * pen.u]))
     }
 
-    /// A jetty out over the bay (`side`, on screen), lengthening with growth, boats moored along it.
+    /// A jetty over the water (`side`, on screen), lengthening with growth, boats moored along it.
     private static func dock(_ pen: IsoPen, length g: CGFloat, cap: Int, k: CGFloat, side: Int) {
         let dir: (CGFloat, CGFloat) = [(0, 1), (1, 0), (0, -1), (-1, 0)][((side % 4) + 4) % 4]
         let planks = 3 + Int(g.rounded(.up))

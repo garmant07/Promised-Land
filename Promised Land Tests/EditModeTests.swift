@@ -78,13 +78,9 @@ struct EditGapTests {
         return Island.build(chapters: Self.reads, quizzes: [], verses: [], features: [.library], placements: placements)
     }
 
-    /// Sea tiles in a straight gap of one to three tiles between land (a channel or a narrow inlet),
-    /// not counting a bay's mouth (gaps touching a bay stay open water).
+    /// Sea tiles in a straight gap of one to three tiles between land (a channel or a narrow inlet).
     func channels(_ i: Island) -> Int {
         let land = Set(i.tiles)
-        func byBay(_ t: Island.Tile) -> Bool {
-            [(1, 0), (0, 1), (-1, 0), (0, -1)].contains { i.water.contains(Island.Tile(x: t.x + $0.0, y: t.y + $0.1)) }
-        }
         var count = 0
         for t in land {
             for (dx, dy) in [(1, 0), (0, 1)] {
@@ -92,7 +88,7 @@ struct EditGapTests {
                     let far = Island.Tile(x: t.x + (gap + 1) * dx, y: t.y + (gap + 1) * dy)
                     guard land.contains(far) else { continue }
                     let between = (1...gap).map { Island.Tile(x: t.x + $0 * dx, y: t.y + $0 * dy) }
-                    if between.allSatisfy({ !land.contains($0) && !i.water.contains($0) && !byBay($0) }) { count += gap }
+                    if between.allSatisfy({ !land.contains($0) }) { count += gap }
                     break
                 }
             }
@@ -128,6 +124,37 @@ struct EditGapTests {
         }
     }
 
+    @Test("Saved islands have no disconnected land, straight gaps or enclosed holes")
+    func savedLand() throws {
+        let full = Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [], features: [.library, .throne])
+        let built = Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [],
+                                 features: [.library, .throne], placements: full.placements)
+        #expect(built.plots.count == 66)
+        #expect(pieces(built) == 1)
+        #expect(channels(built) == 0)
+        for plot in built.plots { #expect(!built.routeToLibrary(from: plot.bookID).isEmpty) }
+
+        let land = Set(built.tiles)
+        let xs = land.map(\.x), ys = land.map(\.y)
+        let left = try #require(xs.min()) - 1, right = try #require(xs.max()) + 1
+        let top = try #require(ys.min()) - 1, bottom = try #require(ys.max()) + 1
+        var sea = Set((left...right).flatMap { x in (top...bottom).map { Island.Tile(x: x, y: $0) } }).subtracting(land)
+        var stack = [Island.Tile(x: left, y: top)]
+        while let tile = stack.popLast() {
+            guard sea.remove(tile) != nil else { continue }
+            for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+                stack.append(Island.Tile(x: tile.x + dx, y: tile.y + dy))
+            }
+        }
+        #expect(sea.isEmpty)
+
+        let old = Island.build(chapters: [("jonah", 1, .now), ("ruth", 1, .now)], quizzes: [], verses: [],
+                               features: [.library], placements: ["jonah": IslandPlacement(x: 4, y: 0),
+                                                                  "ruth": IslandPlacement(x: 15, y: 0)])
+        #expect(old.plots.count == 2)
+        #expect(pieces(old) == 1)
+    }
+
     @Test("A Place can go right beside another, with no gap")
     func snug() {
         let key = Self.base.plots[3].bookID, other = Self.base.plots[5]
@@ -142,29 +169,5 @@ struct EditGapTests {
         let i = moved(a.bookID, to: (b.x + 1, b.y + 1))
         #expect(i.conflicts.contains(a.bookID))
         #expect(i.conflicts.contains(b.bookID))
-    }
-}
-
-@MainActor
-struct BayBorderTests {
-    @Test("A waterside Place's land runs down both sides of its bay, to the end of the water")
-    func bayFlanks() {
-        for island in [EditGapTests.base, Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [],
-                                                        features: [.library, .throne], richnessOverride: 5)] {
-            let land = Set(island.tiles)
-            let withBays = island.plots.filter { $0.bay != nil }
-            #expect(!withBays.isEmpty)
-            for plot in withBays {
-                let bay = IslandPlacer.bay(x: plot.x, y: plot.y, size: plot.size, side: plot.bay!)
-                let xs = bay.map(\.x), ys = bay.map(\.y)
-                let flanks: [Island.Tile] = plot.bay! % 2 == 0
-                    ? (ys.min()!...ys.max()!).flatMap { [Island.Tile(x: xs.min()! - 1, y: $0), Island.Tile(x: xs.max()! + 1, y: $0)] }
-                    : (xs.min()!...xs.max()!).flatMap { [Island.Tile(x: $0, y: ys.min()! - 1), Island.Tile(x: $0, y: ys.max()! + 1)] }
-                for t in flanks where !island.water.contains(t) {
-                    #expect(land.contains(t), "\(plot.bookID): \(t) beside its bay")
-                }
-                #expect(bay.allSatisfy { island.water.contains($0) && !land.contains($0) }, "\(plot.bookID)'s bay stays water")
-            }
-        }
     }
 }

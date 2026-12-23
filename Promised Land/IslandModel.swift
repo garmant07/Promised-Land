@@ -102,7 +102,7 @@ struct Island: Equatable {
         var cap = 1
         /// The Place's side in tiles (art scales with it).
         var span: CGFloat = 3
-        /// Which way the Place's bay lies (0 +y, 1 +x, 2 −y, 3 −x), for docks and boats.
+        /// Dock orientation (0 +y, 1 +x, 2 −y, 3 −x), for docks and boats.
         var facing = 1
         /// The Library: its small touches, one bit per `LibraryTouch` (in `allCases` order).
         var libraryTouches = 0
@@ -114,8 +114,6 @@ struct Island: Equatable {
         let bookID: String
         let x: Int, y: Int, size: Int
         var rotation = 0
-        /// The side its bay of water is on (see `Item.facing`), for waterside Places.
-        var bay: Int?
         var centre: CGPoint { CGPoint(x: CGFloat(x) + CGFloat(size) / 2, y: CGFloat(y) + CGFloat(size) / 2) }
         var rect: CGRect { CGRect(x: x, y: y, width: size, height: size) }
     }
@@ -123,8 +121,7 @@ struct Island: Equatable {
     let tiles: [Tile]
     let items: [Item]
     var plots: [Plot] = []
-    /// Bays of open water cut into the coast beside waterside Places.
-    var water: Set<Tile> = []
+    var boatTurns: [String: Int] = [:]
     /// The Library's spot.
     var library: Plot?
     /// The forest's spot, once a tree chapter has been read.
@@ -148,7 +145,7 @@ struct Island: Equatable {
 
     static func == (a: Island, b: Island) -> Bool {
         a.signature == b.signature && a.signature != 0 ? true
-            : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.water == b.water && a.library == b.library
+            : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.library == b.library
                 && a.forest == b.forest && a.roads == b.roads && a.conflicts == b.conflicts && a.growth == b.growth
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
     }
@@ -283,8 +280,7 @@ struct Island: Equatable {
             for key in keys where placements[key] == nil {
                 guard let size = IslandPlacer.size(of: key) else { continue }
                 let book = BibleCatalog.book(id: key)
-                let waterside = book != nil && PlaceData.spec(for: key).isWaterside
-                guard let plot = first.place(key, size: size, waterside: waterside, testament: book?.testament ?? .old) else { continue }
+                guard let plot = first.place(key, size: size, testament: book?.testament ?? .old) else { continue }
                 before[key] = (plot.x, plot.y)
             }
         }
@@ -295,13 +291,13 @@ struct Island: Equatable {
         var forestPlot: Plot?
         for key in keys {
             if key == IslandPlacement.forestKey {
-                guard let plot = placer.place(key, size: IslandPlacer.forestSize, waterside: false, testament: .old, preferred: before[key]) else { continue }
+                guard let plot = placer.place(key, size: IslandPlacer.forestSize, testament: .old, preferred: before[key]) else { continue }
                 forestPlot = plot
                 continue
             }
             guard let book = BibleCatalog.book(id: key) else { continue }
             let spec = PlaceData.spec(for: key)
-            guard let plot = placer.place(key, size: spec.size, waterside: spec.isWaterside, testament: book.testament,
+            guard let plot = placer.place(key, size: spec.size, testament: book.testament,
                                          preferred: before[key]) else { continue }
             plots.append(plot)
             let n = reads.distinct[key] ?? 0
@@ -392,8 +388,9 @@ struct Island: Equatable {
             items.append(Item(kind: .extra(extra.kind), gx: extra.x, gy: extra.y, seed: hash(extra.id), source: .extra(extra.id),
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
-        var island = Island(tiles: colouredTiles, items: items, plots: plots, water: placer.water, library: library, forest: forestPlot,
+        var island = Island(tiles: colouredTiles, items: items, plots: plots, library: library, forest: forestPlot,
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
+        island.boatTurns = VillagerData.boatTurns(plots: plots, land: land)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
         island.roadLinks = network.links
@@ -404,14 +401,12 @@ struct Island: Equatable {
     static func single(bookID: String, distinct: Int, totalReads: Int) -> Island {
         guard let book = BibleCatalog.book(id: bookID) else { return Island(tiles: [], items: []) }
         let spec = PlaceData.spec(for: bookID)
-        let plot = Plot(bookID: bookID, x: 0, y: 0, size: spec.size, bay: spec.isWaterside ? 1 : nil)
+        let plot = Plot(bookID: bookID, x: 0, y: 0, size: spec.size)
         let growth = PlaceGrowth.after(distinct, spec: spec, chapters: book.chapterCount)
         let items = placeItems(spec, plot: plot, growth: growth, progress: distinct, total: book.chapterCount,
                                richness: PlaceGrowth.richness(totalReads: totalReads, chapters: book.chapterCount))
         var tiles: [Tile] = []
-        var water: Set<Tile> = []
         for ty in -1...spec.size { for tx in -1...spec.size { tiles.append(Tile(x: tx, y: ty)) } }
-        if spec.isWaterside { for t in IslandPlacer.bay(x: 0, y: 0, size: spec.size, side: 1) { water.insert(t) } }
         let land = Set(tiles)
         let core = Set((0..<spec.size).flatMap { y in (0..<spec.size).map { x in Tile(x: x, y: y) } })
         let skirt = land.subtracting(core)
@@ -424,20 +419,13 @@ struct Island: Equatable {
             tile.colour = colours[tile] ?? .sand
             return tile
         }
-        return Island(tiles: colouredTiles, items: items, plots: [plot], water: water, growth: [bookID: growth])
+        return Island(tiles: colouredTiles, items: items, plots: [plot], boatTurns: VillagerData.boatTurns(plots: [plot], land: land), growth: [bookID: growth])
     }
 
     /// Where a piece stands, as a grid point in the fixed footprint orientation.
     static func position(_ spot: Spot, in plot: Plot) -> CGPoint {
         let s = CGFloat(plot.size)
-        var f = spot.fraction
-        if spot == .shore, let bay = plot.bay {
-            // On the edge facing the bay, half a tile out (the dock reaches into the water).
-            f = [(0.5, 1.0), (1.0, 0.5), (0.5, 0.0), (0.0, 0.5)][bay]
-            let out: [(Double, Double)] = [(0, 0.5), (0.5, 0), (0, -0.5), (-0.5, 0)]
-            return CGPoint(x: CGFloat(plot.x) + CGFloat(f.x) * s + CGFloat(out[bay].0),
-                           y: CGFloat(plot.y) + CGFloat(f.y) * s + CGFloat(out[bay].1))
-        }
+        let f = spot.fraction
         return CGPoint(x: CGFloat(plot.x) + CGFloat(f.x) * s, y: CGFloat(plot.y) + CGFloat(f.y) * s)
     }
 
@@ -452,7 +440,7 @@ struct Island: Equatable {
                          source: .place(book: spec.bookID, piece: 0),
                          footprint: plot.rect.insetBy(dx: 0.1, dy: 0.1),
                          progress: progress, total: total, level: max(1, richness), turned: 0,
-                         growth: CGFloat(progress), cap: total, span: s, facing: plot.bay ?? 1)]
+                         growth: CGFloat(progress), cap: total, span: s)]
         }
         for (i, piece) in spec.pieces.enumerated() {
             guard let g = growth.pieces[i] else { continue }
@@ -465,7 +453,6 @@ struct Island: Equatable {
             item.growth = CGFloat(g)
             item.cap = piece.cap
             item.span = s
-            item.facing = plot.bay ?? 1
             out.append(item)
         }
         if growth.flourish > 0 {

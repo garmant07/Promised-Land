@@ -95,9 +95,6 @@ struct LibraryTests {
             for plot in island.plots + (island.forest.map { [$0] } ?? []) {
                 #expect(!overlaps(lib, plot, gap: 1), "Library overlaps \(plot.bookID) with \(n) books")
             }
-            for t in island.water {
-                #expect(!overlaps(lib, Island.Plot(bookID: "bay", x: t.x, y: t.y, size: 1)))
-            }
             #expect(island.conflicts.isEmpty)
         }
     }

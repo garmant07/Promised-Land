@@ -63,7 +63,7 @@ struct VillagerTests {
         #expect(VillagerData.villagers(island: island([("ruth", 1...4, 1)])).contains { $0.id.hasPrefix("crowd") })
     }
 
-    @Test("A fisherman rows out onto the bay and comes home with the catch")
+    @Test("A fisherman rows out onto open sea and comes home with the catch")
     func fisherman() {
         let i = island([("jonah", 1...4, 1), ("john", 1...21, 1)])
         let plot = i.plots.first { $0.bookID == "john" }!
@@ -74,11 +74,36 @@ struct VillagerTests {
             #expect(p.point.x.isFinite && p.point.y.isFinite)
             if p.pose == .boat {
                 boat = true
+                #expect(!i.tiles.contains(Island.Tile(x: Int(floor(p.point.x)), y: Int(floor(p.point.y)))))
                 #expect(!plot.rect.insetBy(dx: 0.05, dy: 0.05).contains(p.point), "the boat is out on the water")
             }
             if p.carrying { carrying = true }
         }
         #expect(boat && carrying)
+    }
+
+    @Test("Boats stay off land on full and crowded islands")
+    func boatRoutes() {
+        let books = BibleCatalog.books
+        let saved = Dictionary(uniqueKeysWithValues: books.enumerated().map { index, book in
+            (book.id, IslandPlacement(x: 10 + index % 9 * 5, y: index / 9 * 5, moved: true))
+        })
+        for placements in [[:], saved] {
+            let built = Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [],
+                                     features: [.library, .throne], placements: placements, richnessOverride: 5)
+            let land = Set(built.tiles)
+            let villagers = VillagerData.villagers(island: built)
+            #expect(villagers.filter { !$0.id.hasPrefix("crowd") }.count == 66 * VillagerData.perPlace)
+            #expect(!built.boatTurns.isEmpty)
+            for v in villagers where v.routine.waypoints.contains(where: { $0.pose == .boat }) {
+                for time in stride(from: 0.0, to: v.period, by: 0.025) {
+                    let pose = v.pose(at: time)
+                    if pose.pose == .boat {
+                        #expect(!land.contains(Island.Tile(x: Int(floor(pose.point.x)), y: Int(floor(pose.point.y)))))
+                    }
+                }
+            }
+        }
     }
 
     @Test("At most six travellers walk the roads")

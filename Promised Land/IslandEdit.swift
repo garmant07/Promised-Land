@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import OSLog
 import SwiftData
@@ -77,22 +78,58 @@ extension ModelContext {
     }
 }
 
+extension Island {
+    // Capture the footprints once per search, including the Library and forest.
+    var isOpenLand: (Tile) -> Bool {
+        let land = Set(tiles)
+        let plots = allPlots
+        let throne = items.first { $0.kind == .throne }?.footprint
+        return { tile in
+            let point = CGPoint(x: CGFloat(tile.x) + 0.5, y: CGFloat(tile.y) + 0.5)
+            return land.contains(tile) && throne?.contains(point) != true
+                && !plots.contains { $0.rect.contains(point) }
+        }
+    }
+
+    func openLand(near point: CGPoint, taken: Set<Tile>) -> Tile? {
+        let isOpen = isOpenLand
+        func centre(_ tile: Tile) -> CGPoint {
+            CGPoint(x: CGFloat(tile.x) + 0.5, y: CGFloat(tile.y) + 0.5)
+        }
+        func distance(_ tile: Tile) -> CGFloat {
+            let p = centre(tile)
+            return hypot(p.x - point.x, p.y - point.y)
+        }
+        return tiles.filter { !taken.contains($0) && isOpen($0) }.min { distance($0) < distance($1) }
+    }
+}
+
 /// Files the positions that were previously computed only in memory.
 /// It is safe to run on every launch: existing rows are never recalculated.
 enum IslandBackfill {
     private static let log = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandBackfill")
 
-    static func run(_ context: ModelContext) {
-        let reads = (try? context.fetch(FetchDescriptor<ChapterRead>())) ?? []
-        let placed = (try? context.fetch(FetchDescriptor<PlacedItem>())) ?? []
-        let saved = Dictionary(placed.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved)) },
+    static let repairKey = "island.decorationsRepaired"
+
+    static func run(_ context: ModelContext, defaults: UserDefaults = AppPreferences.defaults) {
+        do {
+            try backfill(context, defaults: defaults)
+        } catch {
+            log.error("Island backfill could not finish. Will retry at next launch.")
+        }
+    }
+
+    private static func backfill(_ context: ModelContext, defaults: UserDefaults) throws {
+        let reads = try context.fetch(FetchDescriptor<ChapterRead>())
+        let placed = try context.fetch(FetchDescriptor<PlacedItem>())
+        var saved = Dictionary(placed.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved)) },
                                uniquingKeysWith: { first, _ in first })
         let chapters = reads.map { ($0.bookID, $0.chapterNumber, $0.date) }
         let unchecked = reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) }
         let tally = ReadTally(chapters: chapters, unchecked: unchecked)
         guard !tally.booksInOrder.isEmpty else { return }
 
-        let journalCount = (try? context.fetchCount(FetchDescriptor<JournalEntry>())) ?? 0
+        let journalCount = try context.fetchCount(FetchDescriptor<JournalEntry>())
         let island = Island.build(chapters: chapters,
                                   quizzes: [],
                                   verses: [],
@@ -107,9 +144,53 @@ enum IslandBackfill {
         for bookID in tally.booksInOrder where saved[bookID] == nil {
             guard let plot = island.plots.first(where: { $0.bookID == bookID }) else { continue }
             context.insert(PlacedItem(key: bookID, x: plot.x, y: plot.y, rotation: plot.rotation))
+            saved[bookID] = IslandPlacement(x: plot.x, y: plot.y, rotation: plot.rotation)
             inserted += 1
         }
-        if inserted > 0 { try? context.save() }
+        if inserted > 0 { try context.save() }
+
+        guard defaults.integer(forKey: IslandMigration.versionKey) >= IslandMigration.current,
+              !defaults.bool(forKey: repairKey), tally.booksInOrder.allSatisfy({ saved[$0] != nil }) else { return }
+        let rows = try context.fetch(FetchDescriptor<PlacedExtra>()).sorted { $0.uid < $1.uid }
+        let extras = rows.compactMap { row in
+            ExtraKind(rawValue: row.kind).map {
+                PlacedExtraInfo(id: row.uid, kind: $0, x: row.x, y: row.y, rotation: row.rotation)
+            }
+        }
+        let quizzes = try context.fetch(FetchDescriptor<QuizPass>())
+        let verses = try context.fetch(FetchDescriptor<VerseMemorised>())
+        let started = try context.fetch(FetchDescriptor<BookStarted>())
+        let castings = try context.fetch(FetchDescriptor<CrownCasting>())
+        let progress = GameProgress(reads: reads, quizzes: quizzes, memorised: verses, castings: castings, started: started)
+        let passes = Dictionary(grouping: quizzes.filter(\.passed), by: \.bookID)
+            .compactMap { $0.value.min { $0.date < $1.date } }
+        let home = Island.build(chapters: chapters, started: started.map { ($0.bookID, $0.date) },
+                                quizzes: passes.map { ($0.bookID, $0.date) }, verses: verses.map { ($0.bookID, $0.date) },
+                                features: progress.hasCompletedBible ? [.library, .throne] : [.library],
+                                placements: saved, unchecked: unchecked, extras: extras, journalNotes: journalCount)
+        // Reserve every destination before changing any row, even if the island is full.
+        func cell(_ row: PlacedExtra) -> Island.Tile {
+            Island.Tile(x: Int(floor(row.x)), y: Int(floor(row.y)))
+        }
+        let isOpen = home.isOpenLand
+        var taken = Set(rows.map(cell))
+        var moves: [(PlacedExtra, Island.Tile)] = []
+        for row in rows where !isOpen(cell(row)) {
+            guard let spot = home.openLand(near: CGPoint(x: row.x, y: row.y), taken: taken) else { return }
+            taken.insert(spot)
+            moves.append((row, spot))
+        }
+        for (row, spot) in moves {
+            row.x = Double(spot.x) + 0.5
+            row.y = Double(spot.y) + 0.5
+        }
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        defaults.set(true, forKey: repairKey)
     }
 }
 

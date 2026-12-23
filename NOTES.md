@@ -3069,3 +3069,11 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - The desert trail, manna ground, court floor, farm lane, dry stream, small stream and full stream draw below standing pieces and walking figures.
 ### Sprite batch 13 — Psalms, Isaiah and Ezekiel scenes with eleven new ground pieces
 - Psalms now uses the shared draw order, so beds draw before flowers and small harps.
+
+### Stage 26 — Remove generated bays
+- Supersedes notes 65–66 for bay reservations and flanks. All books use the same core and skirt. Scene water stays.
+- Island.make chooses independent quarter turns for fishermen and sailors by checking cells along each boat leg, including the loop back. A blocked route uses townsfolk.
+- IslandBackfill waits for layout version 2 and saved book positions. It moves decorations off water, all plots (including Library and forest) and the throne in saved ID order to distinct nearest open land cells. Only a successful save sets island.decorationsRepaired. Existing PlacedItem rows stay intact.
+- iPhone 17 Simulator, full Bible, Debug. Mean fps / slowest second fps / worst frame ms before → after.
+- Pan 48.9 / 30 / 159.1 → 49.2 / 33 / 66.6. Zoom 25.8 / 14 / 183.3 → 27.9 / 13 / 150.0.
+- Zoom-out 43.2 / 21 / 206.5 → 41.6 / 19 / 250.0, repeat 43.6 / 21 / 266.7. Longer worst frames, cause unproven. No device measurement.

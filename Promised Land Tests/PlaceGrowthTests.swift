@@ -208,16 +208,17 @@ struct PlacementTests {
         #expect(mean(.old) > mean(.new))
     }
 
-    @Test("Waterside Places sit on the coast, beside a bay of open water")
+    @Test("Each coastal book adds only its core and skirt beyond the joining strip")
     func waterside() {
-        let i = island(["genesis", "john", "ruth", "jonah", "mark", "acts"])
-        let land = Set(i.tiles)
-        #expect(i.water.allSatisfy { !land.contains($0) })
-        for id in ["john", "jonah", "mark"] {
-            let plot = i.plots.first { $0.bookID == id }!
-            #expect(plot.bay != nil, "\(id) has a bay")
-            let bay = IslandPlacer.bay(x: plot.x, y: plot.y, size: plot.size, side: plot.bay!)
-            #expect(bay.allSatisfy { i.water.contains($0) })
+        let books = BibleCatalog.books.filter {
+            [.harbour, .fishingVillage, .coastTown].contains(PlaceData.spec(for: $0.id).style)
+        }
+        #expect(books.count == 20)
+        let expected = Set((19...25).flatMap { x in (-3...3).map { Island.Tile(x: x, y: $0) } })
+        for book in books {
+            let built = island([book.id], placements: [book.id: IslandPlacement(x: 20, y: -2, moved: true)])
+            let patch = Set(built.tiles.filter { $0.x >= 19 })
+            #expect(patch == expected, "\(book.id)")
         }
     }
 

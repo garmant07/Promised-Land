@@ -188,7 +188,7 @@ final class IslandRenderCache {
         h.combine(island.tiles.count)
         for t in island.tiles { h.combine(t.x); h.combine(t.y) }
         for road in island.roads { h.combine(road.count); for t in road { h.combine(t.x); h.combine(t.y) } }
-        for p in island.allPlots { h.combine(p.bookID); h.combine(p.x); h.combine(p.y); h.combine(p.size); h.combine(p.bay) }
+        for p in island.allPlots { h.combine(p.bookID); h.combine(p.x); h.combine(p.y); h.combine(p.size) }
         let sig = h.finalize()
         if groundSignatures.count > 32 { groundSignatures.removeAll() }
         groundSignatures[island.signature] = sig
@@ -980,7 +980,7 @@ final class IslandRenderCache {
         let plots = Dictionary(island.allPlots.map { ($0.bookID, $0) }, uniquingKeysWith: { a, _ in a })
         for item in island.items {
             guard let key = item.plotKey, let plot = plots[key] else { continue }
-            var h = hashers[key] ?? { var h = Hasher(); h.combine(LandColourRules.version); h.combine(key); h.combine(plot.size); h.combine(plot.bay); return h }()
+            var h = hashers[key] ?? { var h = Hasher(); h.combine(LandColourRules.version); h.combine(key); h.combine(plot.size); return h }()
             h.combine(item.kind)
             h.combine(Int(((item.gx - CGFloat(plot.x)) * 1000).rounded()))
             h.combine(Int(((item.gy - CGFloat(plot.y)) * 1000).rounded()))

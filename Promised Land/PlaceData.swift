@@ -22,8 +22,6 @@ nonisolated enum PlaceStyle: String, Sendable, CaseIterable {
     case gatheringTown, coastTown, newJerusalem, fortress, city, palace, walledTown, watchtower
     case vineyard, oasis, mountain, shepherds, scrollHouse
 
-    /// Water Places sit on the coast, beside a bay of open water.
-    var isWaterside: Bool { [.harbour, .fishingVillage, .coastTown].contains(self) }
 
     /// What a complete Place produces on days you read.
     var produce: ProduceKind {
@@ -94,7 +92,7 @@ nonisolated enum PieceKind: String, Sendable, CaseIterable {
 /// Where a piece stands inside its Place (a fraction of the footprint; front = lower on screen).
 nonisolated enum Spot: String, Sendable, CaseIterable {
     case centre, back, front, left, right, backLeft, backRight, frontLeft, frontRight
-    /// Beside the Place's bay (the front if it has none).
+    /// At the front of the Place.
     case shore
 
     /// (x, y) as fractions of the footprint, before the Place is turned. Grid +x runs down to
@@ -159,7 +157,6 @@ struct PlaceSpec: Equatable, ReviewableContent {
     var size: Int { 5 }
 
     var produce: ProduceKind { style.produce }
-    var isWaterside: Bool { style.isWaterside }
 
     /// The art-swap image name for a piece at a richness level.
     func imageName(piece: Int, level: Int) -> String {

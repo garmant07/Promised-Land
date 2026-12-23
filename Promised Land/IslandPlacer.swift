@@ -5,8 +5,7 @@ import OSLog
 /// Each new Place goes in the nearest pleasant free spot: never overlapping, with at least one
 /// tile of breathing room, and always within two tiles of land already there, so the island stays
 /// one piece. A light bias puts Old Testament Places on the left (as you look at the island) and
-/// New Testament Places on the right. Waterside Places also need room for a bay of open water on
-/// their outer side, so they sit on the coast. Places you've moved yourself are reserved first and
+/// New Testament Places on the right. Places you've moved yourself are reserved first and
 /// never moved. Everything follows from the order books were first read, so nothing moves on its own.
 struct IslandPlacer {
     private static let placementLog = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandPlacement")
@@ -16,21 +15,17 @@ struct IslandPlacer {
     static let library = (x: -4, y: -4)
     static let forestSize = 5
 
-    /// Tiles taken by Places, the plaza and bays (nothing else may be built on them).
+    /// Tiles taken by Places and the plaza (nothing else may be built on them).
     private(set) var core: Set<Island.Tile> = []
     /// Tiles inside Places and the plaza (roads go around these).
     private(set) var blocked: Set<Island.Tile> = []
     private var regions: [(x: Int, y: Int, size: Int)] = []
-    private(set) var water: Set<Island.Tile> = []
-    /// Each waterside Place's bay and the side it's on (its land runs down both sides of it).
-    private(set) var bays: [(tiles: [Island.Tile], side: Int)] = []
     private let placements: [String: IslandPlacement]
     /// Saved places that overlap another (only possible mid-drag in edit mode).
     private(set) var conflicts: Set<String> = []
     /// The hut's spot (the Library's anchor) and its footprint now (it grows from the hut).
     private(set) var libraryHut: (x: Int, y: Int)
     private(set) var libraryRect: (x: Int, y: Int, size: Int)
-    private var reservedBays: [String: Int] = [:]
     /// Saved spots that aren't kept (auto-placed ones the Library grew over): laid out again,
     /// as near their old spot as they fit.
     private var nudged: [String: (x: Int, y: Int)] = [:]
@@ -48,8 +43,7 @@ struct IslandPlacer {
         let lib = placements[IslandPlacement.libraryKey]
         let hut = lib.map { ($0.x, $0.y) } ?? (Self.library.x, Self.library.y)
         libraryHut = hut
-        // What the Library must grow around: the plaza, and everything you moved yourself
-        // (with its bay), except anything sitting on the hut itself (that's a conflict instead).
+        // What the Library must grow around: the plaza, and everything you moved yourself, except anything sitting on the hut itself (that's a conflict instead).
         var avoid: [(x: Int, y: Int, size: Int)] = [(Self.start.x, Self.start.y, Self.start.size)]
         let hutRect = (x: hut.0, y: hut.1, size: LibraryStage.hut.size)
         for (key, p) in libraryAvoid ?? placements where key != IslandPlacement.libraryKey && p.moved {
@@ -57,35 +51,26 @@ struct IslandPlacer {
             let square = (x: p.x, y: p.y, size: size)
             guard !Self.overlaps(square, hutRect, gap: 1) else { continue }
             avoid.append(square)
-            if BibleCatalog.book(id: key) != nil, PlaceData.spec(for: key).isWaterside {
-                for t in Self.bay(x: p.x, y: p.y, size: size, side: Self.outwardSide(x: p.x, y: p.y, size: size)) {
-                    avoid.append((t.x, t.y, 1))
-                }
-            }
         }
         libraryRect = library == .hut ? (hut.0, hut.1, LibraryStage.hut.size)
             : LibraryFootprint.place(hutX: hut.0, hutY: hut.1, stage: library, avoid: avoid)
         mark(Self.start.x, Self.start.y, Self.start.size)
-        var reserved: [(key: String, x: Int, y: Int, size: Int, bay: [Island.Tile], side: Int?)] = [
-            (IslandPlacement.libraryKey, libraryRect.x, libraryRect.y, libraryRect.size, [], nil)
+        var reserved: [(key: String, x: Int, y: Int, size: Int)] = [
+            (IslandPlacement.libraryKey, libraryRect.x, libraryRect.y, libraryRect.size)
         ]
         for key in keys {
             guard let p = placements[key], let size = Self.size(of: key) else { continue }
-            let waterside = BibleCatalog.book(id: key) != nil && PlaceData.spec(for: key).isWaterside
-            let side = waterside ? Self.outwardSide(x: p.x, y: p.y, size: size) : nil
-            let bay = side.map { Self.bay(x: p.x, y: p.y, size: size, side: $0) } ?? []
             // An auto-placed spot the Library has grown over is nudged out of the way.
-            if !p.moved, Self.overlaps((p.x, p.y, size), libraryRect, gap: 1)
-                || bay.contains(where: { Self.overlaps(($0.x, $0.y, 1), libraryRect, gap: 1) }) {
+            if !p.moved, Self.overlaps((p.x, p.y, size), libraryRect, gap: 1) {
                 nudged[key] = (p.x, p.y)
                 continue
             }
-            reserved.append((key, p.x, p.y, size, bay, side))
+            reserved.append((key, p.x, p.y, size))
         }
         // Saved spots may sit right beside each other (you can build snugly); only overlapping
-        // another, or a bay landing on one, is a conflict, and both of the pair are flagged, so
+        // another is a conflict, and both of the pair are flagged, so
         // whichever you dropped springs back.
-        func tiles(_ r: (key: String, x: Int, y: Int, size: Int, bay: [Island.Tile], side: Int?)) -> Set<Island.Tile> {
+        func tiles(_ r: (key: String, x: Int, y: Int, size: Int)) -> Set<Island.Tile> {
             Set((r.y..<(r.y + r.size)).flatMap { ty in (r.x..<(r.x + r.size)).map { Island.Tile(x: $0, y: ty) } })
         }
         let start = Set((Self.start.y..<(Self.start.y + Self.start.size)).flatMap { ty in
@@ -93,11 +78,10 @@ struct IslandPlacer {
         })
         let footprints = reserved.map(tiles)
         for (i, a) in reserved.enumerated() {
-            if !footprints[i].isDisjoint(with: start) || a.bay.contains(where: start.contains) { conflicts.insert(a.key) }
+            if !footprints[i].isDisjoint(with: start) { conflicts.insert(a.key) }
             for j in reserved.indices where j > i {
                 let b = reserved[j]
-                if !footprints[i].isDisjoint(with: footprints[j]) || a.bay.contains(where: footprints[j].contains)
-                    || b.bay.contains(where: footprints[i].contains) {
+                if !footprints[i].isDisjoint(with: footprints[j]) {
                     conflicts.insert(a.key)
                     conflicts.insert(b.key)
                 }
@@ -105,8 +89,6 @@ struct IslandPlacer {
         }
         for r in reserved {
             mark(r.x, r.y, r.size)
-            for t in r.bay { core.insert(t); water.insert(t) }
-            if let side = r.side { reservedBays[r.key] = side; bays.append((r.bay, side)) }
         }
     }
 
@@ -256,66 +238,44 @@ struct IslandPlacer {
     /// Places a Place (or the forest), or returns its saved spot.
     /// - Parameter preferred: where it stood before the Library grew (kept if it still fits,
     ///   otherwise the nearest free spot, a little further out).
-    mutating func place(_ key: String, size: Int, waterside: Bool, testament: Testament,
+    mutating func place(_ key: String, size: Int, testament: Testament,
                         preferred: (x: Int, y: Int)? = nil) -> Island.Plot? {
         if let p = placements[key], nudged[key] == nil {
             regions.append((p.x, p.y, size))
             blockInside(p.x, p.y, size)
             let rotation = p.rotation
-            return Island.Plot(bookID: key, x: p.x, y: p.y, size: size, rotation: rotation, bay: reservedBays[key])
+            return Island.Plot(bookID: key, x: p.x, y: p.y, size: size, rotation: rotation)
         }
         let rotation = placements[key]?.rotation ?? 0
         if let start = nudged[key] ?? preferred {
             // Away from the Library's middle counts as a little nearer, so things move outward.
             let lc = (x: Double(libraryRect.x) + Double(libraryRect.size) / 2, y: Double(libraryRect.y) + Double(libraryRect.size) / 2)
             let from = hypot(Double(start.x) + Double(size) / 2 - lc.x, Double(start.y) + Double(size) / 2 - lc.y)
-            var best: (cost: Double, plot: Island.Plot, bay: [Island.Tile])?
+            var best: (cost: Double, plot: Island.Plot)?
             for o in Self.nearby {
                 let d = hypot(Double(o.dx), Double(o.dy))
                 if let best, d - 1 > best.cost { break }
                 let x = start.x + o.dx, y = start.y + o.dy
-                guard fits(x, y, size, gap: 1), touchesLand(x, y, size, landOnly: true) else { continue }
-                var bay: [Island.Tile] = []
-                var side: Int?
-                if waterside {
-                    let s = Self.outwardSide(x: x, y: y, size: size)
-                    bay = Self.bay(x: x, y: y, size: size, side: s)
-                    guard bay.allSatisfy({ !core.contains($0) && !near($0, distance: 1) }) else { continue }
-                    side = s
-                }
+                guard fits(x, y, size, gap: 1), touchesLand(x, y, size) else { continue }
                 let to = hypot(Double(x) + Double(size) / 2 - lc.x, Double(y) + Double(size) / 2 - lc.y)
                 let cost = d - (to > from ? 0.5 : 0)
                 if best == nil || cost < best!.cost {
-                    best = (cost, Island.Plot(bookID: key, x: x, y: y, size: size, rotation: rotation, bay: side), bay)
+                    best = (cost, Island.Plot(bookID: key, x: x, y: y, size: size, rotation: rotation))
                 }
             }
             if let best {
                 let p = best.plot
                 mark(p.x, p.y, size)
-                for t in best.bay { core.insert(t); water.insert(t) }
-                if let side = p.bay { bays.append((best.bay, side)) }
                 regions.append((p.x, p.y, size))
                 blockInside(p.x, p.y, size)
                 return p
             }
         }
         let candidates = testament == .old ? Self.candidatesOld : Self.candidatesNew
-        // Waterside Places look a little further out first, so their bay faces open sea.
         var fallback: Island.Plot?
         for c in candidates {
             let x = 1 + c.dx - size / 2, y = 1 + c.dy - size / 2
             guard fits(x, y, size, gap: 1), touchesLand(x, y, size) else { continue }
-            if waterside {
-                let side = Self.outwardSide(x: x, y: y, size: size)
-                let bay = Self.bay(x: x, y: y, size: size, side: side)
-                guard bay.allSatisfy({ !core.contains($0) && !near($0, distance: 1) }) else { continue }
-                mark(x, y, size)
-                for t in bay { core.insert(t); water.insert(t) }
-                bays.append((bay, side))
-                regions.append((x, y, size))
-                blockInside(x, y, size)
-                return Island.Plot(bookID: key, x: x, y: y, size: size, bay: side)
-            }
             fallback = Island.Plot(bookID: key, x: x, y: y, size: size)
             break
         }
@@ -329,26 +289,9 @@ struct IslandPlacer {
         return plot
     }
 
-    /// The side of a plot that faces away from the plaza (0 +y, 1 +x, 2 −y, 3 −x).
-    static func outwardSide(x: Int, y: Int, size: Int) -> Int {
-        let cx = Double(x) + Double(size) / 2 - 1, cy = Double(y) + Double(size) / 2 - 1
-        if abs(cx) > abs(cy) { return cx >= 0 ? 1 : 3 }
-        return cy >= 0 ? 0 : 2
-    }
-
-    /// A bay: two tiles of water beyond a plot's side (one tile of shore in between).
-    static func bay(x: Int, y: Int, size: Int, side: Int) -> [Island.Tile] {
-        switch side {
-        case 0: (x..<(x + size)).flatMap { tx in [Island.Tile(x: tx, y: y + size + 1), Island.Tile(x: tx, y: y + size + 2)] }
-        case 1: (y..<(y + size)).flatMap { ty in [Island.Tile(x: x + size + 1, y: ty), Island.Tile(x: x + size + 2, y: ty)] }
-        case 2: (x..<(x + size)).flatMap { tx in [Island.Tile(x: tx, y: y - 2), Island.Tile(x: tx, y: y - 3)] }
-        default: (y..<(y + size)).flatMap { ty in [Island.Tile(x: x - 2, y: ty), Island.Tile(x: x - 3, y: ty)] }
-        }
-    }
-
     /// Joins every separate piece of land to the piece with the starting square, by the shortest
-    /// strip (three tiles wide) over tiles that aren't water.
-    private static func joinPieces(_ out: inout [Island.Tile], _ seen: inout Set<Island.Tile>, water: Set<Island.Tile>) {
+    /// strip (three tiles wide).
+    private static func joinPieces(_ out: inout [Island.Tile], _ seen: inout Set<Island.Tile>) {
         let steps = [(1, 0), (0, 1), (-1, 0), (0, -1)]
         for _ in 0..<20 {
             // The main piece: everything connected to the starting square.
@@ -362,7 +305,7 @@ struct IslandPlacer {
                 }
             }
             guard let stray = out.first(where: { !main.contains($0) }) else { return }
-            // Shortest walk from the stray piece to the main piece, over anything but water.
+            // Shortest walk from the stray piece to the main piece.
             var piece: Set<Island.Tile> = [stray]
             stack = [stray]
             while let t = stack.popLast() {
@@ -381,7 +324,7 @@ struct IslandPlacer {
                 head += 1
                 for (dx, dy) in steps {
                     let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                    guard !water.contains(n), visited.insert(n).inserted, visited.count < 20_000 else { continue }
+                    guard visited.insert(n).inserted, visited.count < 20_000 else { continue }
                     came[n] = t
                     if main.contains(n) { reached = n; break }
                     queue.append(n)
@@ -391,7 +334,7 @@ struct IslandPlacer {
             while let prev = came[t], !piece.contains(prev) {
                 for (dx, dy) in [(0, 0)] + steps {
                     let w = Island.Tile(x: prev.x + dx, y: prev.y + dy)
-                    if !water.contains(w), seen.insert(w).inserted { out.append(w) }
+                    if seen.insert(w).inserted { out.append(w) }
                 }
                 t = prev
             }
@@ -406,23 +349,8 @@ struct IslandPlacer {
     }
 
     /// Within two tiles of something already built (so the land joins up).
-    /// - Parameter landOnly: count only land (not bays) as something to join.
-    private func touchesLand(_ x: Int, _ y: Int, _ size: Int, landOnly: Bool = false) -> Bool {
-        guard landOnly else { return !fits(x, y, size, gap: 3) }
-        for ty in (y - 3)..<(y + size + 3) {
-            for tx in (x - 3)..<(x + size + 3) {
-                let t = Island.Tile(x: tx, y: ty)
-                if core.contains(t), !water.contains(t) { return true }
-            }
-        }
-        return false
-    }
-
-    private func near(_ t: Island.Tile, distance d: Int) -> Bool {
-        for ty in (t.y - d)...(t.y + d) {
-            for tx in (t.x - d)...(t.x + d) where blocked.contains(Island.Tile(x: tx, y: ty)) { return true }
-        }
-        return false
+    private func touchesLand(_ x: Int, _ y: Int, _ size: Int) -> Bool {
+        !fits(x, y, size, gap: 3)
     }
 
     private mutating func mark(_ x: Int, _ y: Int, _ size: Int) {
@@ -452,29 +380,15 @@ struct IslandPlacer {
             for ty in (r.y - 1)...(r.y + r.size) {
                 for tx in (r.x - 1)...(r.x + r.size) {
                     let t = Island.Tile(x: tx, y: ty)
-                    if !water.contains(t), seen.insert(t).inserted { out.append(t) }
+                    if seen.insert(t).inserted { out.append(t) }
                 }
             }
         }
-        // A waterside Place's land runs down both sides of its bay to the end of the water, so the
-        // bay reads as its own small body of water (open to the sea only at its far end).
-        for bay in bays where !bay.tiles.isEmpty {
-            let xs = bay.tiles.map(\.x), ys = bay.tiles.map(\.y)
-            let x0 = xs.min()!, x1 = xs.max()!, y0 = ys.min()!, y1 = ys.max()!
-            let flanks: [Island.Tile] = bay.side % 2 == 0
-                ? (y0...y1).flatMap { [Island.Tile(x: x0 - 1, y: $0), Island.Tile(x: x1 + 1, y: $0)] }
-                : (x0...x1).flatMap { [Island.Tile(x: $0, y: y0 - 1), Island.Tile(x: $0, y: y1 + 1)] }
-            for t in flanks where !water.contains(t) && seen.insert(t).inserted { out.append(t) }
-        }
         // Close the gaps between neighbouring Places: any straight gap of up to three tiles between
         // two pieces of land, and any notch (a sea tile with land on three sides), is land too, so
-        // moving a Place never leaves a channel or an inlet cutting into the island. Bays stay water.
+        // moving a Place never leaves a channel or an inlet cutting into the island.
         func add(_ t: Island.Tile) {
-            if !water.contains(t), seen.insert(t).inserted { out.append(t) }
-        }
-        /// Beside a bay: left as sea, so the bay keeps its mouth onto open water.
-        func byBay(_ t: Island.Tile) -> Bool {
-            [(1, 0), (0, 1), (-1, 0), (0, -1)].contains { water.contains(Island.Tile(x: t.x + $0.0, y: t.y + $0.1)) }
+            if seen.insert(t).inserted { out.append(t) }
         }
         func closeGaps() {
             for _ in 0..<2 {
@@ -484,7 +398,7 @@ struct IslandPlacer {
                             let far = Island.Tile(x: t.x + (gap + 1) * dx, y: t.y + (gap + 1) * dy)
                             guard seen.contains(far) else { continue }
                             let between = (1...gap).map { Island.Tile(x: t.x + $0 * dx, y: t.y + $0 * dy) }
-                            if between.allSatisfy({ !seen.contains($0) && !water.contains($0) && !byBay($0) }) { between.forEach(add) }
+                            if between.allSatisfy({ !seen.contains($0) }) { between.forEach(add) }
                             break
                         }
                     }
@@ -495,7 +409,7 @@ struct IslandPlacer {
                 for t in out {
                     for (dx, dy) in [(1, 0), (0, 1), (-1, 0), (0, -1)] {
                         let n = Island.Tile(x: t.x + dx, y: t.y + dy)
-                        guard !seen.contains(n), !water.contains(n), !byBay(n) else { continue }
+                        guard !seen.contains(n) else { continue }
                         let sides = [(1, 0), (0, 1), (-1, 0), (0, -1)].filter { seen.contains(Island.Tile(x: n.x + $0.0, y: n.y + $0.1)) }.count
                         if sides >= 3 { notches.append(n) }
                     }
@@ -507,9 +421,9 @@ struct IslandPlacer {
         closeGaps()
         // A Place dragged out on its own is joined to the island by a strip of land (then any gaps
         // beside the strip are closed too).
-        Self.joinPieces(&out, &seen, water: water)
+        Self.joinPieces(&out, &seen)
         closeGaps()
-        // Fill any gaps enclosed by land (but not the bays), so there are no holes.
+        // Fill any gaps enclosed by land, so there are no holes.
         let xs = out.map(\.x), ys = out.map(\.y)
         guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return out }
         var outside: Set<Island.Tile> = []
@@ -523,7 +437,7 @@ struct IslandPlacer {
         for ty in y0...y1 {
             for tx in x0...x1 {
                 let t = Island.Tile(x: tx, y: ty)
-                if !seen.contains(t), !outside.contains(t), !water.contains(t) { out.append(t) }
+                if !seen.contains(t), !outside.contains(t) { out.append(t) }
             }
         }
         return out

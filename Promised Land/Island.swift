@@ -538,7 +538,7 @@ enum WaveSpots {
     private static func compute(_ island: Island) -> [Spot] {
         let xs = island.tiles.map(\.x), ys = island.tiles.map(\.y)
         guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return [] }
-        var h = Hasher(); h.combine(x0); h.combine(x1); h.combine(y0); h.combine(y1); h.combine(island.tiles.count); h.combine(island.water.count)
+        var h = Hasher(); h.combine(x0); h.combine(x1); h.combine(y0); h.combine(y1); h.combine(island.tiles.count)
         let key = h.finalize()
         if memo.key == key { return memo.spots }
         let land = Set(island.tiles)
