@@ -92,7 +92,7 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** the zoom-out, pan and layering tests. Run all of them after any renderer change.
 - **Source:** NOTES 93, 104
 
-### L15. Check saved decorations with the same rule used to place them
+### L17. Check saved decorations with the same rule used to place them
 - **What happened:** review caught decorations hidden under the Library and throne. The repair trusted a conflict list that omitted both, and the original tests missed them too.
 - **Do this:** use `isOpenLand` both to decide which decorations must move and to choose their new tiles.
 - **Guard:** `ReadPlacementTests.repairLibrary` and `repairThrone` failed before the fix and passed afterward.

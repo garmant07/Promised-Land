@@ -3091,6 +3091,7 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - iPhone 17 Simulator, full Bible, Debug. Mean fps / slowest second fps / worst frame ms before → after.
 - Pan 48.9 / 30 / 159.1 → 49.2 / 33 / 66.6. Zoom 25.8 / 14 / 183.3 → 27.9 / 13 / 150.0.
 - Zoom-out 43.2 / 21 / 206.5 → 41.6 / 19 / 250.0, repeat 43.6 / 21 / 266.7. Longer worst frames, cause unproven. No device measurement.
+
 ## Stage 42 — Checkpoint B (23 Dec 2026, uncommitted)
 
 - Branch `stage-42-continue-reading`. Rome approved the iOS 26 widget extension, shared App Group, and explicit SwiftData `groupContainer: .none` on the default store. See L15. The schema and migration plan are unchanged. A Simulator upgrade over main kept both chapter reads and the journal entry.
