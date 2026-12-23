@@ -3088,3 +3088,11 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - The two widgets render four families. Timelines advance at local midnight. Links use Stage 42 A's app-root routes. Lock Screen content uses system colours. Palette uses ReaderTheme's display-adjusted Clay secondary.
 - Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to ASV with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
 - Checkpoint C remains Siri and Shortcuts only. No device run, commit or merge.
+
+## Stage 42 — Checkpoint C (23 Dec 2026, uncommitted)
+
+- Siri and Shortcuts only. `AppIntents.swift` adds `ContinueReadingIntent`, `NewJournalEntryIntent` (both `supportedModes = .foreground`) and `PromisedLandShortcuts` (two phrases each, `book.fill` and `square.and.pencil`). No new UI, no Info.plist, entitlement or project setting changes.
+- Intents only leave a route in `AppLinkInbox.shared`. The app root (`AppLinksModifier`) takes it on appear and on change and calls the same `router.open` as links and widgets, so open sheets close first, onboarding and the journal lock apply, and Continue resolves from current progress. The inbox is needed because Siri can run the intent before any window exists.
+- Intents never read or speak journal or verse text. Before onboarding, a Siri route is dropped, like a link.
+- Tests: `AppIntentsTests` (5). Full suite 756 passed, 0 failed (Stage 42 B: 751 cases).
+- Not exercised: real Siri phrases, Action button, Shortcuts app, physical device.

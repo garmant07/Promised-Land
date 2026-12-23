@@ -124,6 +124,11 @@ private struct AppLinksModifier: ViewModifier {
         }
     }
 
+    private func takeFromInbox() {
+        guard let link = AppLinkInbox.shared.take(), hasOnboarded else { return }
+        router.open(link)
+    }
+
     func body(content: Content) -> some View {
         content
             .environment(\.appLinks, router)
@@ -135,6 +140,9 @@ private struct AppLinksModifier: ViewModifier {
             .onChange(of: router.request?.id) { _, _ in
                 if let request = router.request { open(request) }
             }
+            // Siri and Shortcuts leave their route in the inbox; take it the same way as a link.
+            .onChange(of: AppLinkInbox.shared.pending) { _, _ in takeFromInbox() }
+            .onAppear { takeFromInbox() }
             .sheet(item: $journal, onDismiss: {
                 guard let request = afterJournalDismissal else { return }
                 afterJournalDismissal = nil
