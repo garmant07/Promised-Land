@@ -877,13 +877,18 @@ final class IslandRenderCache {
     private func itemPicture(_ item: Island.Item, layout: IslandLayout,
                              sceneLayer: SceneLayer) -> (image: CGImage, frame: CGRect, ub: CGFloat)? {
         let ub = Self.sizeBucket(layout.u)
-        let shape: CGRect
-        if sceneLayer == .tall, item.source.bookID.map(SceneSystem.isSceneBook) == true {
-            shape = SceneSystem.localBounds(item: item, u: ub, layer: .tall)
+        let frame: CGRect
+        if case .library = item.kind {
+            frame = LibraryArt.pictureFrame(item, u: ub)
         } else {
-            shape = IslandHitTester.shape(of: item, base: .zero, u: ub)
+            let shape: CGRect
+            if sceneLayer == .tall, item.source.bookID.map(SceneSystem.isSceneBook) == true {
+                shape = SceneSystem.localBounds(item: item, u: ub, layer: .tall)
+            } else {
+                shape = IslandHitTester.shape(of: item, base: .zero, u: ub)
+            }
+            frame = shape.insetBy(dx: -shape.width * 0.3 - 4 * ub, dy: -shape.height * 0.2 - 4 * ub).integral
         }
-        let frame = shape.insetBy(dx: -shape.width * 0.3 - 4 * ub, dy: -shape.height * 0.2 - 4 * ub).integral
         guard frame.width > 0, frame.height > 0, frame.width * frame.height < 4_000_000 else { return nil }
         let key = itemKey(item, layout: layout, sceneLayer: sceneLayer)
         guard let image = images.object(forKey: key)?.image ?? render(key: key, size: frame.size, draw: { g in

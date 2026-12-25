@@ -31,11 +31,14 @@ struct FirstJourneyBubble: View {
 
 struct FirstJourneySpotlight: View {
     let libraryBounds: CGRect
+    let radius: CGFloat
+
+    static func radius(for size: CGSize) -> CGFloat {
+        hypot(size.width, size.height) / 2 + 28
+    }
 
     var body: some View {
         GeometryReader { geometry in
-            let margin: CGFloat = 28
-            let radius = max(libraryBounds.width, libraryBounds.height) / 2 + margin
             let diameter = radius * 2
             let centre = CGPoint(x: libraryBounds.midX, y: libraryBounds.midY)
 
@@ -99,13 +102,13 @@ struct FirstJourneyOverlay: View {
         GeometryReader { geometry in
             ZStack {
                 if step == .library, !libraryBounds.isEmpty {
-                    let radius = max(libraryBounds.width, libraryBounds.height) / 2 + 28
-                    FirstJourneySpotlight(libraryBounds: libraryBounds)
+                    let radius = FirstJourneySpotlight.radius(for: libraryBounds.size)
+                    FirstJourneySpotlight(libraryBounds: libraryBounds, radius: radius)
                         .transition(.opacity)
                     FirstJourneyBubble(text: "This is your Library. Tap it to open your first chapter.")
                         .position(
                             x: libraryBounds.midX,
-                            y: min(geometry.size.height - 90, libraryBounds.maxY + radius + 54)
+                            y: min(geometry.size.height - 90, libraryBounds.midY + radius + 54)
                         )
                         .allowsHitTesting(false)
                         .transition(.opacity)

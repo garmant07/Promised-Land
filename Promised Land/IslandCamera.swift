@@ -124,6 +124,11 @@ enum IslandCamera {
     static func isBehind(feet: CGPoint, item: Island.Item, layout: IslandLayout) -> Bool {
         let r = turned(feet, layout: layout)
         let f = front(of: item, layout: layout)
+        if case .library = item.kind {
+            // The paved yard extends beyond the wall and must never cover people.
+            let wall = item.gy + LibraryArt.shift(of: item) + LibraryArt.front(LibraryArt.stage(of: item)) / 25.6
+            return r.x < f.x && r.y < wall
+        }
         return r.x < f.x && r.y < f.y
     }
 

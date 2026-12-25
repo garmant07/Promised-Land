@@ -1,8 +1,18 @@
 import Testing
+import CoreGraphics
 import Foundation
 @testable import Promised_Land
 
 struct FirstJourneyTests {
+    @Test("The Library spotlight clears the corners and keeps its margin")
+    func spotlightRadius() {
+        let hut = CGSize(width: 89, height: 81)
+        #expect(abs(FirstJourneySpotlight.radius(for: hut) - 88.2) < 0.1)
+        for size in [hut, .zero, CGSize(width: 1, height: 200), CGSize(width: 200, height: 1)] {
+            #expect(FirstJourneySpotlight.radius(for: size) >= max(size.width, size.height) / 2 + 28)
+        }
+    }
+
     @Test("Names trim whitespace, stop at twenty characters, and reject empty input")
     func nameRules() {
         #expect(FirstJourneyName.normalized("  Sarah  ") == "Sarah")

@@ -37,6 +37,13 @@ enum IslandWorld {
         // its picture (some shapes don't take a position).
         let u = layout.u
         let base = layout.point(item.gx, item.gy)
+        if case .library = item.kind {
+            let bucket = IslandRenderCache.sizeBucket(u)
+            let k = u / bucket
+            return LibraryArt.pictureFrame(item, u: bucket)
+                .applying(CGAffineTransform(scaleX: k, y: k))
+                .offsetBy(dx: base.x, dy: base.y)
+        }
         let shape = IslandHitTester.shape(of: item, base: .zero, u: u)
         return shape.insetBy(dx: -shape.width * 0.3 - 4 * u, dy: -shape.height * 0.2 - 4 * u).offsetBy(dx: base.x, dy: base.y)
     }

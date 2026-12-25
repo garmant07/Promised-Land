@@ -182,7 +182,7 @@ enum IslandHitTester {
         case .extra(let kind):
             return rect(PlaceArt.extraSize(kind), base: base, u: u)
         case .library:
-            return rect(LibraryArt.size(LibraryArt.stage(of: item)), base: base, u: u)
+            return LibraryArt.shape(item, u: u).offsetBy(dx: base.x, dy: base.y)
         case .throne:
             return rect(CGSize(width: 46, height: 66), base: base, u: u)
         }

@@ -3111,3 +3111,14 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Books and the Library keep their saved rows. The obsolete forest key is ignored until edit mode cleans up leftovers. The Library can use its earned size and the throne follows the remaining land.
 - IslandBackfill uses island.decorationsRepaired.forestRemoved to check decorations once more. No migration, schema, cache version or placement rule changed.
 - If every open cell is taken, the decoration stays saved where it is and the repair tries again at the next launch.
+
+## Stage 28 — Growing Library
+- The Library stands behind an open yard. Its footprint includes paving, so using the whole footprint for occlusion hid people on the path.
+- Only isBehind uses the Library wall for the y edge, sharing the art’s front and reveal shift. The x edge and sorting depth stay unchanged.
+- The ring test compares identical redraws with and without the highlight. Redrawing over baked ground alone changed pixels under the building.
+- iPhone 17 Simulator Debug, isolated full Bible, PERF 3–8. Five alternating pairs per motion, HEAD → Stage 28 medians (mean fps / slowest fps / worst ms).
+- Zoom out from 8× 38.3/16/210.8 → 35.8/18/212.3, cycle 30.7/11/216.7 → 31.7/12/183.3, pan 59.2/56/66.7 → 59.5/57/50.0.
+- All passed the 3 fps and 20% limits. Library drawing unchanged. First-journey circle and bubble share half the diagonal plus 28 pt. Pre-glide zoom with final pan darkened the roof. Reporting settled zoom centred the light and limited dimming to 2.32%.
+- Reset preserves placements. A saved hut at (−1, 2) touches the plaza, so no larger plot covering it can leave the required gap.
+- Clean layout showed all six stages. The room appeared through opening clouds before reverting to the hut and growing again.
+- Edit Cancel restored the original plot. Yard and behind-building checks remain incomplete.
