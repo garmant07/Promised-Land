@@ -29,7 +29,6 @@ final class PlacedItem {
 /// A plot's place on the island, as used when laying it out.
 nonisolated struct IslandPlacement: Equatable, Hashable {
     static let libraryKey = "feature:library"
-    static let forestKey = "feature:forest"
 
     var x: Int
     var y: Int
@@ -79,7 +78,7 @@ extension ModelContext {
 }
 
 extension Island {
-    // Capture the footprints once per search, including the Library and forest.
+    // Capture the footprints once per search, including the Library.
     var isOpenLand: (Tile) -> Bool {
         let land = Set(tiles)
         let plots = allPlots
@@ -109,7 +108,7 @@ extension Island {
 enum IslandBackfill {
     private static let log = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandBackfill")
 
-    static let repairKey = "island.decorationsRepaired"
+    static let repairKey = "island.decorationsRepaired.forestRemoved"
 
     static func run(_ context: ModelContext, defaults: UserDefaults = AppPreferences.defaults) {
         do {
@@ -207,11 +206,10 @@ struct IslandEditing {
 }
 
 extension Island.Item {
-    /// The plot this item belongs to (a book id, or the Library's or forest's key).
+    /// The plot this item belongs to (a book id, or the Library's key).
     var plotKey: String? {
         switch source {
         case .feature(.library): IslandPlacement.libraryKey
-        case .forest: IslandPlacement.forestKey
         case .quiz(let b), .verse(let b), .place(let b, _), .flourish(let b): b
         case .extra(let id): "extra:\(id)"
         default: nil

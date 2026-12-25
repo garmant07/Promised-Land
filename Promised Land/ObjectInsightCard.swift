@@ -264,7 +264,7 @@ struct DepthDots: View {
 }
 
 #Preview {
-    ObjectInsightCard(subject: InsightSubject(id: "preview", title: "Forest tree", region: "", description: "Grew when you read John 15.",
+    ObjectInsightCard(subject: InsightSubject(id: "preview", title: "Fruit tree", region: "", description: "Grew when you memorised a verse from John 15.",
                                               bookID: "john", chapters: [15]))
         .modelContainer(PreviewData.container)
 }

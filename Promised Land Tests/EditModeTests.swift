@@ -156,10 +156,19 @@ struct EditGapTests {
     }
 
     @Test("A Place can go right beside another, with no gap")
-    func snug() {
-        let key = Self.base.plots[3].bookID, other = Self.base.plots[5]
-        let i = moved(key, to: (other.x + other.size, other.y))
-        #expect(!i.conflicts.contains(key))
+    func snug() throws {
+        let i = Island.build(
+            chapters: [("jonah", 1, .now), ("ruth", 1, .now)], quizzes: [], verses: [],
+            features: [.library], placements: [
+                "jonah": IslandPlacement(x: 8, y: 0, moved: true),
+                "ruth": IslandPlacement(x: 13, y: 0, moved: true)
+            ]
+        )
+        let jonah = try #require(i.plots.first { $0.bookID == "jonah" })
+        let ruth = try #require(i.plots.first { $0.bookID == "ruth" })
+        #expect(jonah.x == 8 && jonah.y == 0 && ruth.x == 13 && ruth.y == 0)
+        #expect(ruth.x == jonah.x + jonah.size)
+        #expect(!i.conflicts.contains("ruth"))
         #expect(i.conflicts.isEmpty)
     }
 

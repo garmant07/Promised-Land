@@ -53,9 +53,7 @@ option was chosen and noted here.
     growing Place per book. The world map still uses `ChapterLandmarks`, and `BuildingData` is
     kept for the world map; the island no longer draws `BuildingArt`/`ArtifactArt`/`StoryArt`.
 17. **Richness** = checked reads of the book ÷ its chapters (1–5), so a reread counts as it goes.
-18. **The forest is its own Place.** Tree chapters (ForestData, unreviewed) found a forest that
-    is placed like a Place (so it never shifts as the coast changes) and fills with trees.
-    It can be moved in edit mode like any Place.
+18. **Shared forest** removed in Stage 27.
 19. **Sections 1 and 2 were committed together**: the new Place builder needs the new placer.
 20. **Layout migration.** `IslandMigration` (version 2, run once at launch) drops the old
     auto-pinned plot positions, keeps positions the reader chose if they still fit, and resets
@@ -3108,3 +3106,8 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Intents never read or speak journal or verse text. Before onboarding, a Siri route is dropped, like a link.
 - Tests: `AppIntentsTests` (5). Full suite 756 passed, 0 failed (Stage 42 B: 751 cases).
 - Not exercised: real Siri phrases, Action button, Shortcuts app, physical device.
+
+## Stage 27 — Remove the shared forest
+- Books and the Library keep their saved rows. The obsolete forest key is ignored until edit mode cleans up leftovers. The Library can use its earned size and the throne follows the remaining land.
+- IslandBackfill uses island.decorationsRepaired.forestRemoved to check decorations once more. No migration, schema, cache version or placement rule changed.
+- If every open cell is taken, the decoration stays saved where it is and the repair tries again at the next launch.

@@ -92,7 +92,7 @@ struct LibraryTests {
             let island = Island.build(chapters: reads(books: n), quizzes: [], verses: [], features: [.library])
             guard let lib = island.library else { Issue.record("no library"); continue }
             #expect(!overlaps(lib, plaza, gap: 1))
-            for plot in island.plots + (island.forest.map { [$0] } ?? []) {
+            for plot in island.plots {
                 #expect(!overlaps(lib, plot, gap: 1), "Library overlaps \(plot.bookID) with \(n) books")
             }
             #expect(island.conflicts.isEmpty)

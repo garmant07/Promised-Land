@@ -179,8 +179,6 @@ enum IslandHitTester {
             return .zero
         case .reward(let kind):
             return rect(RewardArt.size(kind), base: base, u: u)
-        case .tree:
-            return rect(CGSize(width: 18, height: 30), base: base, u: u)
         case .extra(let kind):
             return rect(PlaceArt.extraSize(kind), base: base, u: u)
         case .library:
@@ -343,8 +341,6 @@ enum IslandPainter {
             PlaceArt.flourish(pen, count: Int(item.growth), span: item.span, seed: item.seed)
         case .reward(let kind):
             RewardArt.draw(pen, kind, seed: item.seed)
-        case .tree:
-            PlaceArt.forestTree(pen, seed: item.seed)
         case .extra(let kind):
             PlaceArt.extra(pen, kind, seed: item.seed)
         case .library:

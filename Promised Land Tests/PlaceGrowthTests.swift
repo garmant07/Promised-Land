@@ -1,4 +1,5 @@
 import Testing
+import SwiftData
 import Foundation
 import CoreGraphics
 @testable import Promised_Land
@@ -82,19 +83,6 @@ struct PlaceGrowthTests {
         let kinds = island.items.map(\.kind)
         #expect(kinds.contains(.reward(.banner)))
         #expect(kinds.contains(.reward(RewardData.verse(for: "ruth"))))
-    }
-
-    @Test("Tree chapters grow the shared forest")
-    func forest() {
-        let none = Island.build(chapters: reads("ruth", 1...4), quizzes: [], verses: [])
-        #expect(none.forest == nil)
-        let some = Island.build(chapters: reads("genesis", 1...3) + reads("psalms", 1...1, from: 10), quizzes: [], verses: [])
-        #expect(some.forest != nil)
-        #expect(some.items.filter { $0.kind == .tree }.count == 2 * ForestData.treesPerChapter)
-        for entry in ForestData.chapters {
-            #expect(!entry.reviewed)
-            #expect(BibleCatalog.book(id: entry.bookID).map { (1...$0.chapterCount).contains(entry.chapter) } == true)
-        }
     }
 
     @Test("A Place's card says how far it has grown")
@@ -225,7 +213,7 @@ struct PlacementTests {
     @Test("Roads join every Place to the island, over land")
     func roads() {
         let i = island(["genesis", "john", "ruth", "jonah", "acts", "psalms", "romans"])
-        #expect(i.roads.count == i.allPlots.count) // each Place and the forest, plus the Library to the start
+        #expect(i.roads.count == i.allPlots.count) // each Place, plus the Library to the start
         let land = Set(i.tiles)
         for road in i.roads {
             #expect(road.count >= 2)
@@ -336,6 +324,120 @@ struct PlacementTests {
             #expect(i.signature == plain.signature)
             #expect(i.plots.map { "\($0.x),\($0.y)" } == plain.plots.map { "\($0.x),\($0.y)" })
             #expect(i.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" } == plain.items.map { "\($0.gx)|\($0.gy)|\($0.turned)" })
+        }
+    }
+}
+
+extension PlacementTests {
+    @Test func formerFringe() throws {
+        try checkLaunch(moved: true, checkExtra: true)
+    }
+
+    @Test(arguments: [false, true])
+    func savedRows(moved: Bool) throws {
+        try checkLaunch(moved: moved, checkExtra: false)
+    }
+
+    private func checkLaunch(moved: Bool, checkExtra: Bool) throws {
+        let container = try ModelContainer(for: Schema(AppSchema.models),
+                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        defer { withExtendedLifetime(container) {} }
+        let context = container.mainContext
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(true, forKey: "island.decorationsRepaired")
+        defaults.set(IslandMigration.current, forKey: IslandMigration.versionKey)
+        let saved = ["feature:forest": IslandPlacement(x: 18, y: 0, moved: moved),
+                     "genesis": IslandPlacement(x: -10, y: 0, rotation: 2, moved: true),
+                     IslandPlacement.libraryKey: IslandPlacement(x: 4, y: -4)]
+        for (key, spot) in saved {
+            context.insert(PlacedItem(key: key, x: spot.x, y: spot.y, rotation: spot.rotation, moved: spot.moved))
+        }
+        context.insert(ChapterRead(bookID: "genesis", chapterNumber: 2, date: start))
+        // East border of the old five-cell forest.
+        let tree = PlacedExtra(kind: .tree, x: 23.5, y: 2.5)
+        context.insert(tree)
+        try context.save()
+        func snapshot() throws -> [String] {
+            let fresh = ModelContext(container)
+            let plots = try fresh.fetch(FetchDescriptor<PlacedItem>()).map {
+                "\($0.persistentModelID) \($0.key) \($0.x) \($0.y) \($0.rotation) \($0.moved) \($0.date.timeIntervalSince1970)"
+            }
+            let reads = try fresh.fetch(FetchDescriptor<ChapterRead>()).map {
+                "\($0.persistentModelID) \($0.bookID) \($0.chapterNumber) \($0.checked) \($0.date.timeIntervalSince1970)"
+            }
+            return (plots + reads).sorted()
+        }
+        let before = try snapshot()
+        IslandBackfill.run(context, defaults: defaults)
+        let after = try snapshot()
+        #expect(before == after)
+        guard checkExtra else { return }
+        let home = Island.build(chapters: [("genesis", 2, start)], quizzes: [], verses: [], features: [.library], placements: saved)
+        let point = CGPoint(x: tree.x, y: tree.y)
+        #expect(point != CGPoint(x: 23.5, y: 2.5))
+        #expect(home.isOpenLand(.init(x: Int(floor(point.x)), y: Int(floor(point.y)))))
+        #expect(defaults.bool(forKey: "island.decorationsRepaired.forestRemoved"))
+        let fresh = ModelContext(container)
+        IslandBackfill.run(fresh, defaults: defaults)
+        let rows = try fresh.fetch(FetchDescriptor<PlacedExtra>())
+        #expect(rows.count == 1)
+        let again = try #require(rows.first)
+        #expect(again.uid == tree.uid && CGPoint(x: again.x, y: again.y) == point)
+    }
+
+    @Test func ordinaryLand() {
+        func home(_ genesis: Int, _ psalm: Int) -> Island {
+            Island.build(chapters: [("genesis", genesis, start), ("psalms", psalm, start.addingTimeInterval(1))],
+                         quizzes: [], verses: [], features: [.library])
+        }
+        let trees = home(2, 1)
+        let ordinary = home(4, 2)
+        #expect(trees.allPlots.count == 3)
+        #expect(Set(trees.tiles) == Set(ordinary.tiles))
+        #expect(trees.roads.count == ordinary.roads.count)
+        #expect(!UnlockNotices.all(island: trees).contains { $0.id == "forest" })
+    }
+
+    @Test func manyForestGaps() {
+        checkForestGap([3] + Array(stride(from: 23, through: 323, by: 15)))
+    }
+
+    @Test func singleForestGap() {
+        checkForestGap([3, 23])
+    }
+
+    private func checkForestGap(_ positions: [Int]) {
+        let ids = BibleCatalog.books.prefix(positions.count).map(\.id)
+        var saved = ["feature:forest": IslandPlacement(x: 13, y: 0, moved: true)]
+        for (id, x) in zip(ids, positions) {
+            saved[id] = IslandPlacement(x: x, y: 0, moved: true)
+        }
+        let result = island(ids, placements: saved)
+        #expect(connected(result))
+        let placements = result.placements
+        for (id, x) in zip(ids, positions) {
+            #expect(placements[id]?.x == x, "\(id)")
+            #expect(placements[id]?.y == 0, "\(id)")
+            #expect(!result.routeToLibrary(from: id).isEmpty, "\(id)")
+        }
+    }
+
+    @Test func legacyRoads() {
+        let chapters = BibleCatalog.books.flatMap { book in
+            (1...book.chapterCount).map { (book.id, $0, start.addingTimeInterval(Double($0))) }
+        }
+        func home(_ saved: [String: IslandPlacement]) -> Island {
+            Island.build(chapters: chapters, quizzes: [], verses: [], features: [.library, .throne], placements: saved)
+        }
+        var saved = home(["feature:forest": IslandPlacement(x: 18, y: 0, moved: true)]).placements
+        saved["feature:forest"] = IslandPlacement(x: 18, y: 0, moved: true)
+        let result = home(saved)
+        #expect(connected(result))
+        #expect(result.plots.count == 66)
+        for book in BibleCatalog.books {
+            #expect(!result.routeToLibrary(from: book.id).isEmpty, "\(book.id)")
         }
     }
 }

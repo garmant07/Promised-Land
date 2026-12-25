@@ -117,7 +117,6 @@ struct FriendItemCard: View {
 
     private func detail(_ book: Book) -> String {
         switch subject.item.source {
-        case .forest(_, let ch): "Grown by reading \(book.name) \(ch)."
         case .place: subject.item.progress >= subject.item.total ? "Built by reading all of \(book.name)." : "\(subject.item.progress) of \(book.name)'s \(subject.item.total) chapters read."
         default: "From reading \(book.name)."
         }

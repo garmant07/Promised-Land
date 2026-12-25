@@ -13,7 +13,6 @@ struct IslandPlacer {
     static let start = (x: 0, y: 0, size: 2)
     /// The Library's default spot, beside the starting square: together they are the plaza.
     static let library = (x: -4, y: -4)
-    static let forestSize = 5
 
     /// Tiles taken by Places and the plaza (nothing else may be built on them).
     private(set) var core: Set<Island.Tile> = []
@@ -98,7 +97,6 @@ struct IslandPlacer {
     }
 
     static func size(of key: String) -> Int? {
-        if key == IslandPlacement.forestKey { return forestSize }
         return BibleCatalog.book(id: key).map { _ in PlaceData.spec(for: key).size }
     }
 
@@ -235,7 +233,7 @@ struct IslandPlacer {
         return all.sorted { (hypot(Double($0.dx), Double($0.dy)), $0.dy, $0.dx) < (hypot(Double($1.dx), Double($1.dy)), $1.dy, $1.dx) }
     }()
 
-    /// Places a Place (or the forest), or returns its saved spot.
+    /// Places a Place, or returns its saved spot.
     /// - Parameter preferred: where it stood before the Library grew (kept if it still fits,
     ///   otherwise the nearest free spot, a little further out).
     mutating func place(_ key: String, size: Int, testament: Testament,
@@ -291,9 +289,9 @@ struct IslandPlacer {
 
     /// Joins every separate piece of land to the piece with the starting square, by the shortest
     /// strip (three tiles wide).
-    private static func joinPieces(_ out: inout [Island.Tile], _ seen: inout Set<Island.Tile>) {
+    private static func joinPieces(_ out: inout [Island.Tile], _ seen: inout Set<Island.Tile>, squareCount: Int) {
         let steps = [(1, 0), (0, 1), (-1, 0), (0, -1)]
-        for _ in 0..<20 {
+        for _ in 0..<squareCount {
             // The main piece: everything connected to the starting square.
             guard let first = out.first else { return }
             var main: Set<Island.Tile> = [first]
@@ -421,7 +419,7 @@ struct IslandPlacer {
         closeGaps()
         // A Place dragged out on its own is joined to the island by a strip of land (then any gaps
         // beside the strip are closed too).
-        Self.joinPieces(&out, &seen)
+        Self.joinPieces(&out, &seen, squareCount: shown.count)
         closeGaps()
         // Fill any gaps enclosed by land, so there are no holes.
         let xs = out.map(\.x), ys = out.map(\.y)

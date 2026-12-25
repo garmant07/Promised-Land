@@ -52,6 +52,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** the Stage 42 link tests show both.
 - **Source:** NOTES, Stage 42 A
 
+### L18. Set fixed positions when a test needs a free or exact spot
+- **What happened:** after forest removal, Ezra occupied the spot that `EditGapTests.snug()` assumed was free on a generated 40-book island.
+- **Do this:** place only the books the test needs at fixed coordinates and check their positions.
+- **Guard:** `snug()` now fixes Jonah and Ruth side by side and checks both positions and conflicts.
+- **Source:** Stage 27 build and 13:29 fix reports
+
 ## Screens and gestures
 
 ### L8. Saving layout measurements during the first layout breaks scroll jumps

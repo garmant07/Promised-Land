@@ -1060,14 +1060,13 @@ struct HomeView: View {
                 debugReflection = ChapterRef(bookID: book.id, chapter: ch)
             }
         }
-        // "-tapKind place|tree|banner|lantern|library" taps the first island item of that kind.
+        // "-tapKind place|banner|lantern|library" taps the first island item of that kind.
         if let i = args.firstIndex(of: "-tapKind"), i + 1 < args.count {
             let wanted = args[i + 1]
             let index = island.items.firstIndex { item in
                 switch item.source {
                 case .place: wanted == "place"
                 case .flourish: wanted == "flourish"
-                case .forest: wanted == "tree"
                 case .quiz: wanted == "banner"
                 case .verse: wanted == "lantern"
                 case .feature: wanted == "library"
