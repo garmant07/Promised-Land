@@ -1,0 +1,307 @@
+{
+  "book": "Judges",
+  "chapters": 21,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A green hill rises in the new land"
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Stone terraces are built on the hill"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "03_WP",
+      "sprite": "code_winepress_1",
+      "u": 0.8,
+      "v": 0.2,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A small palm takes root at the top"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "13_TF",
+      "sprite": "code_fleece_floor_1",
+      "u": 0.79,
+      "v": 0.78,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Deborah sits under her palm tree"
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Deborah and Barak sing, and the palm grows tall"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_F1",
+      "sprite": "code_flowers",
+      "u": 0.65,
+      "v": 0.62,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "03_WP",
+      "sprite": "code_winepress_2",
+      "u": 0.8,
+      "v": 0.2,
+      "width": 0.24,
+      "mirror": false,
+      "caption": "Gideon hides his wheat in the winepress"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "13_TF",
+      "sprite": "code_fleece_floor_2",
+      "u": 0.79,
+      "v": 0.78,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "07_TJ",
+      "sprite": "code_torch_jars",
+      "u": 0.4,
+      "v": 0.76,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "Torches, jars and horns for three hundred men"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "04_T1",
+      "sprite": "code_sapling",
+      "u": 0.05,
+      "v": 0.955,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "An olive tree takes root"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "06_BR",
+      "sprite": "code_thorn_bush",
+      "u": 0.7,
+      "v": 0.4,
+      "width": 0.08,
+      "mirror": false,
+      "caption": "Jotham tells a story about a thorn bush"
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A watchtower is started"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "09_F2",
+      "sprite": "code_flowers",
+      "u": 0.95,
+      "v": 0.33,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "05_T2",
+      "sprite": "code_sapling",
+      "u": 0.98,
+      "v": 0.03,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "A fig tree takes root"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "12_VY",
+      "sprite": "code_vineyard_1",
+      "u": 0.96,
+      "v": 0.49,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "A vineyard is planted"
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "04_T1",
+      "sprite": "code_young_tree",
+      "u": 0.05,
+      "v": 0.955,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "An olive tree grows taller"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "02_HR",
+      "sprite": "code_honey_rock",
+      "u": 0.19,
+      "v": 0.79,
+      "width": 0.18,
+      "mirror": false,
+      "caption": "Samson finds wild honey"
+    },
+    {
+      "chapter": 15,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Two watchtowers guard the hill"
+    },
+    {
+      "chapter": 15,
+      "action": "add",
+      "slot": "11_P1",
+      "sprite": "code_pebbles",
+      "u": 0.57,
+      "v": 0.8,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 16,
+      "action": "add",
+      "slot": "10_PI",
+      "sprite": "code_two_pillars",
+      "u": 0.4,
+      "v": 0.965,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "The great pillars come down"
+    },
+    {
+      "chapter": 17,
+      "action": "grow",
+      "slot": "05_T2",
+      "sprite": "code_fig_tree",
+      "u": 0.98,
+      "v": 0.03,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "The fig tree is full of fruit"
+    },
+    {
+      "chapter": 18,
+      "action": "grow",
+      "slot": "04_T1",
+      "sprite": "code_olive_tree",
+      "u": 0.05,
+      "v": 0.955,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "The olive tree is full grown"
+    },
+    {
+      "chapter": 19,
+      "action": "add",
+      "slot": "14_S1",
+      "sprite": "code_passover_lamb",
+      "u": 0.61,
+      "v": 0.98,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "Sheep graze on the hillside"
+    },
+    {
+      "chapter": 20,
+      "action": "grow",
+      "slot": "12_VY",
+      "sprite": "code_vineyard_2",
+      "u": 0.96,
+      "v": 0.49,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "The vineyard is ready for the harvest dance"
+    },
+    {
+      "chapter": 21,
+      "action": "add",
+      "slot": "15_F3",
+      "sprite": "code_flowers",
+      "u": 0.98,
+      "v": 0.97,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 21,
+      "action": "grow",
+      "slot": "01_HI",
+      "sprite": "code_judges_hill_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Lamps are lit on the hilltop"
+    }
+  ]
+}

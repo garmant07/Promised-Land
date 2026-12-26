@@ -554,10 +554,106 @@ enum CodeSprite: String, CaseIterable {
     case waterTree = "code_water_tree"
     case psalmSpring = "code_psalm_spring"
 
+    case tribeCamp1 = "code_tribe_camp_1"
+    case tribeCamp2 = "code_tribe_camp_2"
+    case tribeCamp3 = "code_tribe_camp_3"
+    case tribeCamp4 = "code_tribe_camp_4"
+    case tribeCamp5 = "code_tribe_camp_5"
+    case tribeCamp6 = "code_tribe_camp_6"
+    case tribeCamp7 = "code_tribe_camp_7"
+    case tribeCamp8 = "code_tribe_camp_8"
+    case tribeCamp9 = "code_tribe_camp_9"
+    case tribeCamp10 = "code_tribe_camp_10"
+    case snakePole1 = "code_snake_pole_1"
+    case snakePole2 = "code_snake_pole_2"
+    case spyGrapes = "code_spy_grapes"
+    case buddingStaff = "code_budding_staff"
+    case silverTrumpets = "code_silver_trumpets"
+    case quailFlock = "code_quail_flock"
+
+    case nebo1 = "code_nebo_1"
+    case nebo2 = "code_nebo_2"
+    case nebo3 = "code_nebo_3"
+    case nebo4 = "code_nebo_4"
+    case nebo5 = "code_nebo_5"
+    case nebo6 = "code_nebo_6"
+    case nebo7 = "code_nebo_7"
+    case nebo8 = "code_nebo_8"
+    case nebo9 = "code_nebo_9"
+    case nebo10 = "code_nebo_10"
+    case jordanLow = "code_jordan_low"
+    case jordanFull = "code_jordan_full"
+    case lawStones1 = "code_law_stones_1"
+    case lawStones2 = "code_law_stones_2"
+
+    case jericho1 = "code_jericho_1"
+    case jericho2 = "code_jericho_2"
+    case jericho3 = "code_jericho_3"
+    case jericho4 = "code_jericho_4"
+    case jericho5 = "code_jericho_5"
+    case jericho6 = "code_jericho_6"
+    case jericho7 = "code_jericho_7"
+    case jericho8 = "code_jericho_8"
+    case jericho9 = "code_jericho_9"
+    case jordanPath = "code_jordan_path"
+    case twelveStones = "code_twelve_stones"
+    case twelveStonesGreen = "code_twelve_stones_green"
+    case hornRow = "code_horn_row"
+    case tribeFields1 = "code_tribe_fields_1"
+    case tribeFields2 = "code_tribe_fields_2"
+    case tribeFields3 = "code_tribe_fields_3"
+    case covenantOak = "code_covenant_oak"
+
+    case judgesHill1 = "code_judges_hill_1"
+    case judgesHill2 = "code_judges_hill_2"
+    case judgesHill3 = "code_judges_hill_3"
+    case judgesHill4 = "code_judges_hill_4"
+    case judgesHill5 = "code_judges_hill_5"
+    case judgesHill6 = "code_judges_hill_6"
+    case judgesHill7 = "code_judges_hill_7"
+    case judgesHill8 = "code_judges_hill_8"
+    case winepress1 = "code_winepress_1"
+    case winepress2 = "code_winepress_2"
+    case fleeceFloor1 = "code_fleece_floor_1"
+    case fleeceFloor2 = "code_fleece_floor_2"
+    case torchJars = "code_torch_jars"
+    case honeyRock = "code_honey_rock"
+    case twoPillars = "code_two_pillars"
+
+    case shiloh1 = "code_shiloh_1"
+    case shiloh2 = "code_shiloh_2"
+    case shiloh3 = "code_shiloh_3"
+    case shiloh4 = "code_shiloh_4"
+    case shiloh5 = "code_shiloh_5"
+    case shiloh6 = "code_shiloh_6"
+    case shiloh7 = "code_shiloh_7"
+    case shiloh8 = "code_shiloh_8"
+    case shiloh9 = "code_shiloh_9"
+    case elahBrook1 = "code_elah_brook_1"
+    case elahBrook2 = "code_elah_brook_2"
+    case arkCart = "code_ark_cart"
+    case ebenezer = "code_ebenezer"
+    case slingStand = "code_sling_stand"
+    case giantArmour = "code_giant_armour"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
         switch self {
+        case .snakePole1, .snakePole2, .spyGrapes, .buddingStaff,
+             .silverTrumpets, .quailFlock:
+            return .soft
+        case .jordanLow, .jordanFull, .lawStones1, .lawStones2:
+            return .soft
+        case .jordanPath, .twelveStones, .twelveStonesGreen, .hornRow,
+             .tribeFields1, .tribeFields2, .tribeFields3, .covenantOak:
+            return .soft
+        case .winepress1, .winepress2, .fleeceFloor1, .fleeceFloor2,
+             .torchJars, .honeyRock, .twoPillars:
+            return .soft
+        case .elahBrook1, .elahBrook2, .arkCart, .ebenezer,
+             .slingStand, .giantArmour:
+            return .soft
         case .songBed, .songStream, .songShoots, .songBuds,
              .songRed, .songGold, .songPurple, .songWhite,
              .songMixed, .smallHarp, .cedarYoung, .cedarTall:
@@ -697,6 +793,32 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .tribeCamp1, .tribeCamp2, .tribeCamp3, .tribeCamp4,
+             .tribeCamp5, .tribeCamp6, .tribeCamp7, .tribeCamp8,
+             .tribeCamp9, .tribeCamp10, .snakePole1, .snakePole2,
+             .spyGrapes, .buddingStaff, .silverTrumpets, .quailFlock:
+            BatchFourteenArt(drawBox: box).drawNumbers(self)
+        case .nebo1, .nebo2, .nebo3, .nebo4,
+             .nebo5, .nebo6, .nebo7, .nebo8,
+             .nebo9, .nebo10, .jordanLow, .jordanFull,
+             .lawStones1, .lawStones2:
+            BatchFourteenArt(drawBox: box).drawDeuteronomy(self)
+        case .jericho1, .jericho2, .jericho3, .jericho4,
+             .jericho5, .jericho6, .jericho7, .jericho8,
+             .jericho9, .jordanPath, .twelveStones, .twelveStonesGreen,
+             .hornRow, .tribeFields1, .tribeFields2, .tribeFields3,
+             .covenantOak:
+            BatchFourteenArt(drawBox: box).drawJoshua(self)
+        case .judgesHill1, .judgesHill2, .judgesHill3, .judgesHill4,
+             .judgesHill5, .judgesHill6, .judgesHill7, .judgesHill8,
+             .winepress1, .winepress2, .fleeceFloor1, .fleeceFloor2,
+             .torchJars, .honeyRock, .twoPillars:
+            BatchFourteenArt(drawBox: box).drawJudges(self)
+        case .shiloh1, .shiloh2, .shiloh3, .shiloh4,
+             .shiloh5, .shiloh6, .shiloh7, .shiloh8,
+             .shiloh9, .elahBrook1, .elahBrook2, .arkCart,
+             .ebenezer, .slingStand, .giantArmour:
+            BatchFourteenArt(drawBox: box).drawFirstSamuel(self)
         case .songHill1, .songHill2, .songHill3, .songHill4,
              .songHill5, .songHill6, .songHill7, .songHill8,
              .songHill9, .songHill10, .songBed, .songStream,

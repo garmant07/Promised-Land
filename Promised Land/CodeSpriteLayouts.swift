@@ -8,10 +8,7 @@ extension SceneLayout {
 
 enum CodeSpriteLayouts {
     private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
-        "numbers": ("SE", .serpent),
-        "deuteronomy": ("NE", .stone), "joshua": ("AL", .altar),
-        "judges": ("FM", .house),
-        "1samuel": ("SH", .shiloh), "2samuel": ("CI", .citadel),
+        "2samuel": ("CI", .citadel),
         "1kings": ("TE", .temple),
         "2kings": ("HO", .house), "1chronicles": ("RH", .house),
         "2chronicles": ("AL", .altar), "ezra": ("TE", .temple),
@@ -120,9 +117,6 @@ enum CodeSpriteLayouts {
             decorate(.pebbles, 0.64, 0.74)
             decorate(.grass, 0.95, 0.46)
             decorate(.flowers, 0.46, 0.14)
-        case "judges":
-            decorate(.bush, 0.60, 0.55)
-            decorate(.flowers, 0.94, 0.65)
         default: break
         }
         // Some books finish on a different slot. Grow the landmark

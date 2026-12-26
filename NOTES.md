@@ -3081,6 +3081,8 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - The desert trail, manna ground, court floor, farm lane, dry stream, small stream and full stream draw below standing pieces and walking figures.
 ### Sprite batch 13 — Psalms, Isaiah and Ezekiel scenes with eleven new ground pieces
 - Psalms now uses the shared draw order, so beds draw before flowers and small harps.
+### Sprite batch 14 — Numbers, Deuteronomy, Joshua, Judges and 1 Samuel use five new scenes with eight ground pieces.
+- These books no longer use the landmark swap. Judges also uses the scene without extra decorations.
 
 ### Stage 26 — Remove generated bays
 - Supersedes notes 65–66 for bay reservations and flanks. All books use the same core and skirt. Scene water stays.

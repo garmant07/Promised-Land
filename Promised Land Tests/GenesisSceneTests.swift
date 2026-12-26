@@ -8,8 +8,8 @@ import SwiftUI
 struct GenesisSceneTests {
     @Test("Batch one keeps the original slots and finishes on one hard landmark")
     func batchOneLayouts() throws {
-        let books = ["numbers", "deuteronomy", "joshua", "judges", "1samuel", "2samuel", "1kings"]
-        let counts = [36, 31, 15, 15, 23, 19, 19]
+        let books = ["2samuel", "1kings"]
+        let counts = [19, 19]
         for (id, count) in zip(books, counts) {
             let source = try #require(SceneLayoutLoader.load(bookID: id))
             let layout = CodeSpriteLayouts.layout(for: id, source: source)
@@ -521,6 +521,46 @@ struct GenesisSceneTests {
         }
     }
 
+    private var batchFourteenIDs: [String] {
+        ["numbers", "deuteronomy", "joshua", "judges", "1samuel"]
+    }
+
+    @Test("Batch fourteen uses direct sprite names and the captioned chapter picture")
+    func batchFourteenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("numbers", 36, 20, 18, "01_CP", .tribeCamp10),
+            ("deuteronomy", 34, 15, 14, "01_NE", .nebo10),
+            ("joshua", 24, 15, 13, "01_JE", .jericho9),
+            ("judges", 21, 15, 13, "01_HI", .judgesHill8),
+            ("1samuel", 31, 16, 14, "01_SH", .shiloh9)
+        ]
+        #expect(books.map { $0.0 } == batchFourteenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
     @Test("Psalm 1 sprites have their intended tags and canvas size")
     func psalmOneSprites() {
         #expect(CodeSprite.waterTree.tag == .hard)
@@ -567,7 +607,11 @@ struct GenesisSceneTests {
             "joel": [.fullStream],
             "psalms": [.songBed, .songBed, .songStream, .songBed, .songBed, .songBed],
             "isaiah": [.fullStream, .highway3],
-            "ezekiel": [.boneValley2, .templeRiver3]
+            "ezekiel": [.boneValley2, .templeRiver3],
+            "numbers": [.desertTrail],
+            "deuteronomy": [.jordanFull],
+            "joshua": [.jordanFull, .tribeFields3],
+            "1samuel": [.elahBrook2]
         ]
         for id in sceneBookIDs {
             let layout = try #require(SceneLayoutLoader.load(bookID: id))
@@ -690,9 +734,9 @@ struct GenesisSceneTests {
 
     @Test("Automatic tall rule keeps grass low and raises temple or house art")
     func automaticTallRule() {
-        let numbers = Island.single(bookID: "numbers", distinct: 36, totalReads: 36).items[0]
-        let grass = SceneLayoutLoader.load(bookID: "numbers")!.events.first { $0.sprite == "obj_grass" }!
-        #expect(SceneSystem.isTall(grass, item: numbers) == false)
+        let secondSamuel = Island.single(bookID: "2samuel", distinct: 24, totalReads: 24).items[0]
+        let grass = SceneLayoutLoader.load(bookID: "2samuel")!.events.first { $0.sprite == "obj_grass" }!
+        #expect(SceneSystem.isTall(grass, item: secondSamuel) == false)
 
         let kings = Island.single(bookID: "1kings", distinct: 22, totalReads: 22).items[0]
         let temple = SceneLayoutLoader.load(bookID: "1kings")!.events.first { $0.sprite == "obj_1kings_temple_1" }!
@@ -743,8 +787,8 @@ struct GenesisSceneTests {
         let visibleGenesis = genesis.events(at: genesis.chapters).filter { $0.sprite != "obj_butterflies" }
         #expect(visibleGenesis.allSatisfy { $0.shadowWidth == nil })
 
-        let numbers = SceneLayoutLoader.load(bookID: "numbers")!
-        #expect(numbers.events.contains { $0.shadowWidth != nil })
+        let secondSamuel = SceneLayoutLoader.load(bookID: "2samuel")!
+        #expect(secondSamuel.events.contains { $0.shadowWidth != nil })
     }
 
     @Test("Scene picture keys ignore camera pan and use a scale bucket")
