@@ -1,0 +1,370 @@
+{
+  "book": "2 Samuel",
+  "chapters": 24,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_CI",
+      "sprite": "code_david_city_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A rocky hill waits for a king"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_HA",
+      "sprite": "code_small_harp",
+      "u": 0.42,
+      "v": 0.735,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Stone terraces are cut into the hill"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_T1",
+      "sprite": "code_sapling",
+      "u": 1,
+      "v": 0.53,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "An olive tree takes root"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Walls rise around the hill"
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "David takes the city and builds a house of cedar"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "06_RD",
+      "sprite": "code_gate_road",
+      "u": 0.255,
+      "v": 0.8,
+      "width": 0.4,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The ark comes home to its tent"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "04_T3",
+      "sprite": "code_sapling",
+      "u": 0.04,
+      "v": 0.99,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "02_CE",
+      "sprite": "code_cedar_young",
+      "u": 0.71,
+      "v": 0.05,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "God promises that David's family line will last"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "David's house grows taller"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "09_SH",
+      "sprite": "code_gold_shields",
+      "u": 0.7,
+      "v": 0.41,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "11_KT",
+      "sprite": "code_kings_table",
+      "u": 0.7,
+      "v": 0.575,
+      "width": 0.16,
+      "mirror": false,
+      "caption": "Mephibosheth is given a place at the king's table"
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "16_T1",
+      "sprite": "code_young_tree",
+      "u": 1,
+      "v": 0.53,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "An olive tree grows taller"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "05_T2",
+      "sprite": "code_sapling",
+      "u": 0.99,
+      "v": 0.04,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Homes are built on the terraces"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "03_LA",
+      "sprite": "code_passover_lamb",
+      "u": 0.1,
+      "v": 0.82,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "Nathan tells a story about one little lamb"
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "04_T3",
+      "sprite": "code_young_tree",
+      "u": 0.04,
+      "v": 0.99,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "17_AF",
+      "sprite": "code_araunah_floor_1",
+      "u": 0.83,
+      "v": 0.86,
+      "width": 0.28,
+      "mirror": false,
+      "caption": "Araunah's threshing floor lies outside the city"
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "More families move into the city"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "13_F2",
+      "sprite": "code_flowers",
+      "u": 0.98,
+      "v": 0.36,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 15,
+      "action": "grow",
+      "slot": "16_T1",
+      "sprite": "code_olive_tree",
+      "u": 1,
+      "v": 0.53,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "David climbs the Mount of Olives"
+    },
+    {
+      "chapter": 16,
+      "action": "add",
+      "slot": "12_DO",
+      "sprite": "code_donkey",
+      "u": 0.54,
+      "v": 0.79,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "Donkeys carry bread and fruit to David"
+    },
+    {
+      "chapter": 17,
+      "action": "add",
+      "slot": "15_WE",
+      "sprite": "code_jacobs_well",
+      "u": 0.47,
+      "v": 0.98,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "Two messengers hide in a well"
+    },
+    {
+      "chapter": 18,
+      "action": "grow",
+      "slot": "05_T2",
+      "sprite": "code_young_tree",
+      "u": 0.99,
+      "v": 0.04,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A fig tree grows taller"
+    },
+    {
+      "chapter": 19,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_9",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The king comes home, and the banners go up"
+    },
+    {
+      "chapter": 19,
+      "action": "add",
+      "slot": "08_F3",
+      "sprite": "code_flowers",
+      "u": 0.13,
+      "v": 0.97,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 20,
+      "action": "grow",
+      "slot": "04_T3",
+      "sprite": "code_pomegranate_tree",
+      "u": 0.04,
+      "v": 0.99,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The pomegranates are ripe"
+    },
+    {
+      "chapter": 20,
+      "action": "grow",
+      "slot": "02_CE",
+      "sprite": "code_cedar_tall",
+      "u": 0.71,
+      "v": 0.05,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 21,
+      "action": "add",
+      "slot": "14_F1",
+      "sprite": "code_flowers",
+      "u": 0.66,
+      "v": 0.75,
+      "width": 0.036,
+      "mirror": false,
+      "caption": "Rain falls and the land blooms again"
+    },
+    {
+      "chapter": 22,
+      "action": "add",
+      "slot": "07_RO",
+      "sprite": "code_carved_rock",
+      "u": 0.86,
+      "v": 0.2,
+      "width": 0.19,
+      "mirror": false,
+      "caption": "David sings that the Lord is his rock"
+    },
+    {
+      "chapter": 23,
+      "action": "grow",
+      "slot": "05_T2",
+      "sprite": "code_sycamore_fig",
+      "u": 0.99,
+      "v": 0.04,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The fig tree is full grown"
+    },
+    {
+      "chapter": 24,
+      "action": "grow",
+      "slot": "17_AF",
+      "sprite": "code_araunah_floor_2",
+      "u": 0.83,
+      "v": 0.86,
+      "width": 0.28,
+      "mirror": false
+    },
+    {
+      "chapter": 24,
+      "action": "grow",
+      "slot": "01_CI",
+      "sprite": "code_david_city_10",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The City of David is finished"
+    }
+  ]
+}

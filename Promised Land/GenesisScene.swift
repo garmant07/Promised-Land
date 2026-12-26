@@ -70,6 +70,11 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.tribeFields3.rawValue
             || sprite == CodeSprite.elahBrook1.rawValue
             || sprite == CodeSprite.elahBrook2.rawValue
+            || sprite == CodeSprite.gateRoad.rawValue
+            || sprite == CodeSprite.kingsRoad1.rawValue
+            || sprite == CodeSprite.kingsRoad2.rawValue
+            || sprite == CodeSprite.kingsRoad3.rawValue
+            || sprite == CodeSprite.gatherSquare.rawValue
     }
 
     let u: CGFloat

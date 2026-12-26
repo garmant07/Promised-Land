@@ -636,10 +636,122 @@ enum CodeSprite: String, CaseIterable {
     case slingStand = "code_sling_stand"
     case giantArmour = "code_giant_armour"
 
+    case davidCity1 = "code_david_city_1"
+    case davidCity2 = "code_david_city_2"
+    case davidCity3 = "code_david_city_3"
+    case davidCity4 = "code_david_city_4"
+    case davidCity5 = "code_david_city_5"
+    case davidCity6 = "code_david_city_6"
+    case davidCity7 = "code_david_city_7"
+    case davidCity8 = "code_david_city_8"
+    case davidCity9 = "code_david_city_9"
+    case davidCity10 = "code_david_city_10"
+    case gateRoad = "code_gate_road"
+    case araunahFloor1 = "code_araunah_floor_1"
+    case araunahFloor2 = "code_araunah_floor_2"
+    case goldShields = "code_gold_shields"
+    case kingsTable = "code_kings_table"
+
+    case solTemple1 = "code_sol_temple_1"
+    case solTemple2 = "code_sol_temple_2"
+    case solTemple3 = "code_sol_temple_3"
+    case solTemple4 = "code_sol_temple_4"
+    case solTemple5 = "code_sol_temple_5"
+    case solTemple6 = "code_sol_temple_6"
+    case solTemple7 = "code_sol_temple_7"
+    case solTemple8 = "code_sol_temple_8"
+    case solTemple9 = "code_sol_temple_9"
+    case cedarLogs = "code_cedar_logs"
+    case cedarPalace1 = "code_cedar_palace_1"
+    case cedarPalace2 = "code_cedar_palace_2"
+    case cedarPalace3 = "code_cedar_palace_3"
+    case ivoryThrone = "code_ivory_throne"
+    case carmel1 = "code_carmel_1"
+    case carmel2 = "code_carmel_2"
+    case carmel3 = "code_carmel_3"
+    case ravenBrook = "code_raven_brook"
+
+    case shunemHouse1 = "code_shunem_house_1"
+    case shunemHouse2 = "code_shunem_house_2"
+    case shunemHouse3 = "code_shunem_house_3"
+    case shunemHouse4 = "code_shunem_house_4"
+    case shunemHouse5 = "code_shunem_house_5"
+    case shunemHouse6 = "code_shunem_house_6"
+    case shunemHouse7 = "code_shunem_house_7"
+    case shunemHouse8 = "code_shunem_house_8"
+    case shunemHouse9 = "code_shunem_house_9"
+    case shunemHouse10 = "code_shunem_house_10"
+    case kingsRoad1 = "code_kings_road_1"
+    case kingsRoad2 = "code_kings_road_2"
+    case kingsRoad3 = "code_kings_road_3"
+    case kingsGate1 = "code_kings_gate_1"
+    case kingsGate2 = "code_kings_gate_2"
+    case kingsGate3 = "code_kings_gate_3"
+    case fireChariot = "code_fire_chariot"
+    case oilJars = "code_oil_jars"
+    case naamanRiver1 = "code_naaman_river_1"
+    case naamanRiver2 = "code_naaman_river_2"
+    case shadowSteps = "code_shadow_steps"
+    case repairChest = "code_repair_chest"
+
+    case recordHouse1 = "code_record_house_1"
+    case recordHouse2 = "code_record_house_2"
+    case recordHouse3 = "code_record_house_3"
+    case recordHouse4 = "code_record_house_4"
+    case recordHouse5 = "code_record_house_5"
+    case recordHouse6 = "code_record_house_6"
+    case recordHouse7 = "code_record_house_7"
+    case recordHouse8 = "code_record_house_8"
+    case recordHouse9 = "code_record_house_9"
+    case recordHouse10 = "code_record_house_10"
+    case lineBanners1 = "code_line_banners_1"
+    case lineBanners2 = "code_line_banners_2"
+    case arkTent1 = "code_ark_tent_1"
+    case arkTent2 = "code_ark_tent_2"
+    case singersStand1 = "code_singers_stand_1"
+    case singersStand2 = "code_singers_stand_2"
+    case templeStores1 = "code_temple_stores_1"
+    case templeStores2 = "code_temple_stores_2"
+    case templeStores3 = "code_temple_stores_3"
+
+    case templeCourt1 = "code_temple_court_1"
+    case templeCourt2 = "code_temple_court_2"
+    case templeCourt3 = "code_temple_court_3"
+    case templeCourt4 = "code_temple_court_4"
+    case templeCourt5 = "code_temple_court_5"
+    case templeCourt6 = "code_temple_court_6"
+    case templeCourt7 = "code_temple_court_7"
+    case templeCourt8 = "code_temple_court_8"
+    case templeCourt9 = "code_temple_court_9"
+    case templeCourt10 = "code_temple_court_10"
+    case bronzePlatform = "code_bronze_platform"
+    case gatherSquare = "code_gather_square"
+    case farmTower1 = "code_farm_tower_1"
+    case farmTower2 = "code_farm_tower_2"
+    case titheHeaps = "code_tithe_heaps"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
         switch self {
+        case .gateRoad, .araunahFloor1, .araunahFloor2, .goldShields,
+             .kingsTable:
+            return .soft
+        case .cedarLogs, .cedarPalace1, .cedarPalace2, .cedarPalace3,
+             .ivoryThrone, .carmel1, .carmel2, .carmel3,
+             .ravenBrook:
+            return .soft
+        case .kingsRoad1, .kingsRoad2, .kingsRoad3, .kingsGate1,
+             .kingsGate2, .kingsGate3, .fireChariot, .oilJars,
+             .naamanRiver1, .naamanRiver2, .shadowSteps, .repairChest:
+            return .soft
+        case .lineBanners1, .lineBanners2, .arkTent1, .arkTent2,
+             .singersStand1, .singersStand2, .templeStores1, .templeStores2,
+             .templeStores3:
+            return .soft
+        case .bronzePlatform, .gatherSquare, .farmTower1, .farmTower2,
+             .titheHeaps:
+            return .soft
         case .snakePole1, .snakePole2, .spyGrapes, .buddingStaff,
              .silverTrumpets, .quailFlock:
             return .soft
@@ -793,6 +905,35 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .davidCity1, .davidCity2, .davidCity3, .davidCity4,
+             .davidCity5, .davidCity6, .davidCity7, .davidCity8,
+             .davidCity9, .davidCity10, .gateRoad, .araunahFloor1,
+             .araunahFloor2, .goldShields, .kingsTable:
+            BatchFifteenArt(drawBox: box).drawSecondSamuel(self)
+        case .solTemple1, .solTemple2, .solTemple3, .solTemple4,
+             .solTemple5, .solTemple6, .solTemple7, .solTemple8,
+             .solTemple9, .cedarLogs, .cedarPalace1, .cedarPalace2,
+             .cedarPalace3, .ivoryThrone, .carmel1, .carmel2,
+             .carmel3, .ravenBrook:
+            BatchFifteenArt(drawBox: box).drawFirstKings(self)
+        case .shunemHouse1, .shunemHouse2, .shunemHouse3, .shunemHouse4,
+             .shunemHouse5, .shunemHouse6, .shunemHouse7, .shunemHouse8,
+             .shunemHouse9, .shunemHouse10, .kingsRoad1, .kingsRoad2,
+             .kingsRoad3, .kingsGate1, .kingsGate2, .kingsGate3,
+             .fireChariot, .oilJars, .naamanRiver1, .naamanRiver2,
+             .shadowSteps, .repairChest:
+            BatchFifteenArt(drawBox: box).drawSecondKings(self)
+        case .recordHouse1, .recordHouse2, .recordHouse3, .recordHouse4,
+             .recordHouse5, .recordHouse6, .recordHouse7, .recordHouse8,
+             .recordHouse9, .recordHouse10, .lineBanners1, .lineBanners2,
+             .arkTent1, .arkTent2, .singersStand1, .singersStand2,
+             .templeStores1, .templeStores2, .templeStores3:
+            BatchFifteenArt(drawBox: box).drawFirstChronicles(self)
+        case .templeCourt1, .templeCourt2, .templeCourt3, .templeCourt4,
+             .templeCourt5, .templeCourt6, .templeCourt7, .templeCourt8,
+             .templeCourt9, .templeCourt10, .bronzePlatform, .gatherSquare,
+             .farmTower1, .farmTower2, .titheHeaps:
+            BatchFifteenArt(drawBox: box).drawSecondChronicles(self)
         case .tribeCamp1, .tribeCamp2, .tribeCamp3, .tribeCamp4,
              .tribeCamp5, .tribeCamp6, .tribeCamp7, .tribeCamp8,
              .tribeCamp9, .tribeCamp10, .snakePole1, .snakePole2,

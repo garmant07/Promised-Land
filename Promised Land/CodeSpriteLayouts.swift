@@ -8,10 +8,7 @@ extension SceneLayout {
 
 enum CodeSpriteLayouts {
     private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
-        "2samuel": ("CI", .citadel),
-        "1kings": ("TE", .temple),
-        "2kings": ("HO", .house), "1chronicles": ("RH", .house),
-        "2chronicles": ("AL", .altar), "ezra": ("TE", .temple),
+        "ezra": ("TE", .temple),
         "nehemiah": ("GA", .gate), "esther": ("KG", .gate)
     ]
 

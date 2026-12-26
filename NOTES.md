@@ -3124,3 +3124,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Reset preserves placements. A saved hut at (−1, 2) touches the plaza, so no larger plot covering it can leave the required gap.
 - Clean layout showed all six stages. The room appeared through opening clouds before reverting to the hut and growing again.
 - Edit Cancel restored the original plot. Yard and behind-building checks remain incomplete.
+
+### Sprite batch 15 — 2 Samuel, 1 Kings, 2 Kings, 1 Chronicles and 2 Chronicles use new scenes with gateRoad, kingsRoad1, kingsRoad2, kingsRoad3 and gatherSquare as ground pieces.
+These five books no longer use the landmark swap. Ezra, Nehemiah and Esther still do.
