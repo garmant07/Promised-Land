@@ -2803,8 +2803,10 @@ extension ReaderVerseLocation {
         }
         return order.compactMap { verse in
             guard let range = first[verse] else { return nil }
-            let rect = measured.view.boundingRect(characters: range, width: measured.textWidth)
-            guard rect != .zero else { return nil }
+            // The first line only: if the first words wrap, a box around both lines centres on the line
+            // break, and a tap there can land on the verse before.
+            guard let rect = measured.view.lineRects(characters: range, width: measured.textWidth).first,
+                  rect != .zero else { return nil }
             return (verse, CGPoint(x: rect.midX + measured.origin.x, y: rect.midY + measured.origin.y))
         }
     }

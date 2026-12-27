@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
+import UIKit
 @testable import Promised_Land
 
 @MainActor
@@ -129,6 +130,44 @@ struct VerseSelectionTests {
                     #expect(VerseHoldPreview.text(target: hold.target, chapter: text).split(whereSeparator: \.isWhitespace).joined(separator: " ") == VerseQuote.clean(verse.text))
                 }
             }
+        }
+    }
+
+    @Test("The UI test marker for Genesis 1:3 lands on verse 3 when its first words wrap")
+    func wrappedVerseMarkerHitsItsVerse() async throws {
+        let text = try await LocalBibleService.shared.chapter(bookID: "genesis", chapter: 1, translation: .asv)
+        let blocks = PassageLayout.blocks(for: text, layout: .paragraphs, showHeadings: true)
+        let row = try #require(PassageLayout.rows(for: blocks).first { $0.shownVerses.contains(3) })
+        let dropCap = row.id == PassageLayout.dropCapIndex(in: blocks)
+        // The reader's defaults on an iPhone 17e: a 390 pt window less 28 pt margins each side.
+        let style = PassageStyle(theme: .cream, size: 19, fontChoice: .serif, showNumbers: true, showItalics: true)
+        let width: CGFloat = 334
+
+        // Lay the paragraph out as the reader does, and check that verse 3's first 5 characters cover two lines.
+        var pieces = PassagePiece.pieces(for: row.block.runs, showNumbers: style.showNumbers, showItalics: style.showItalics,
+                                         hiding: dropCap ? row.block.firstVerse : nil, startingVerse: row.inheritedVerse)
+        var letter: String?
+        if dropCap, let drop = PassagePiece.removingDropLetter(from: pieces) {
+            letter = drop.letter
+            pieces = drop.rest
+        }
+        let first = try #require(pieces.firstIndex { piece in
+            guard piece.verse == 3, case .text = piece.kind else { return false }
+            return true
+        })
+        let start = pieces.prefix(first).reduce(0) { $0 + $1.string.utf16.count }
+        let view = DropCapTextView(frame: .zero)
+        view.configure(letter: letter, text: PassageText.attributed(pieces, style: style, highlightedVerse: nil),
+                       letterColor: .clear, bodyFont: style.bodyFont)
+        let lines = view.lineRects(characters: NSRange(location: start, length: min(5, pieces[first].string.utf16.count)), width: width)
+        try #require(lines.count == 2, "Verse 3's first 5 characters should wrap at \(width) pt")
+
+        let marker = try #require(ReaderVerseLocation.debugTapPoints(row: row, style: style, dropCap: dropCap, width: width)
+            .first { $0.verse == 3 }?.point)
+        for dy: CGFloat in [0, -4, 4] {
+            let point = CGPoint(x: marker.x, y: marker.y + dy)
+            let hit = ReaderVerseLocation.hit(row: row, style: style, dropCap: dropCap, width: width, point: point)
+            #expect(hit?.verse == 3, "Marker \(marker) moved by \(dy) pt")
         }
     }
 
