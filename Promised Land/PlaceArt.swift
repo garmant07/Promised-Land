@@ -47,7 +47,7 @@ enum PlaceArt {
     // MARK: Drawing
 
     /// - Parameters:
-    ///   - side: which way (on screen, after turning and mirroring) the Place's bay lies.
+    ///   - side: which way (on screen, after turning and mirroring) the jetty faces.
     static func draw(_ pen: IsoPen, item: Island.Item, kind: PieceKind, side: Int) {
         let k = scale(item.span)
         let r = max(1, item.level)
@@ -644,7 +644,7 @@ enum PlaceArt {
         pen.c.stroke(path, with: .color(Earthy.waterShine), style: StrokeStyle(lineWidth: 2 * k * pen.u, lineCap: .round, lineJoin: .round, dash: [6 * pen.u, 9 * pen.u]))
     }
 
-    /// A jetty out over the bay (`side`, on screen), lengthening with growth, boats moored along it.
+    /// A jetty over the water (`side`, on screen), lengthening with growth, boats moored along it.
     private static func dock(_ pen: IsoPen, length g: CGFloat, cap: Int, k: CGFloat, side: Int) {
         let dir: (CGFloat, CGFloat) = [(0, 1), (1, 0), (0, -1), (-1, 0)][((side % 4) + 4) % 4]
         let planks = 3 + Int(g.rounded(.up))
@@ -708,25 +708,12 @@ enum PlaceArt {
                   CGPoint(x: o.x + 0.4 * k * pen.u, y: o.y - 6 * k * pen.u)], colour, soft: 0.5)
     }
 
-    // MARK: Flourish, forest and extras
+    // MARK: Flourish and extras
 
     /// Extra flowers and grass tufts scattered across a Place.
     static func flourish(_ pen: IsoPen, count: Int, span: CGFloat, seed: Int) {
         let pts = spiral(count, cap: PlaceGrowth.flourishCap, radius: span * 0.45, seed: seed + 3)
         for (i, p) in ordered(pts) { flower(pen, p.x, p.y, s: 0.8 * scale(span), seed: seed + i) }
-    }
-
-    static func forestTree(_ pen: IsoPen, seed: Int) {
-        switch seed % 4 {
-        case 0: cedar(pen, 0, 0, s: 0.9)
-        case 1: palm(pen, 0, 0, s: 0.85)
-        default:
-            if let art = ArtAssets.image("obj_tree") {
-                drawSprite(art, pen: pen, x: 0, y: 0)
-            } else {
-                pen.tree(0, 0, size: 0.6 + CGFloat(seed % 3) * 0.08, fruit: seed % 5 == 0, seed: seed)
-            }
-        }
     }
 
     static func extra(_ pen: IsoPen, _ kind: ExtraKind, seed: Int) {

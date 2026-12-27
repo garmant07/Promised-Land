@@ -1,0 +1,419 @@
+{
+  "book": "Nehemiah",
+  "chapters": 13,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Jerusalem's wall is broken and its gates are burned"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_CU",
+      "sprite": "code_kings_cup",
+      "u": 0.69,
+      "v": 0.4,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Nehemiah rides around the broken wall at night"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "11_DO",
+      "sprite": "code_donkey",
+      "u": 0.4,
+      "v": 0.71,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "15_LO",
+      "sprite": "code_cedar_logs",
+      "u": 0.69,
+      "v": 0.55,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "06_T1",
+      "sprite": "code_sapling",
+      "u": 0.98,
+      "v": 0.005,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Every family repairs its own part of the wall"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "08_PO",
+      "sprite": "code_shelah_pool",
+      "u": 0.84,
+      "v": 0.17,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_T3",
+      "sprite": "code_sapling",
+      "u": 0,
+      "v": 1,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Half the people build while half stand guard"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "04_BP",
+      "sprite": "code_builders_post",
+      "u": 0.13,
+      "v": 0.72,
+      "width": 0.18,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "13_P1",
+      "sprite": "code_pebbles",
+      "u": 0.52,
+      "v": 0.66,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "09_FI",
+      "sprite": "code_grain_ripe",
+      "u": 0.13,
+      "v": 0.91,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "Fields are given back to the poor"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "12_GS",
+      "sprite": "code_grain_sacks",
+      "u": 0.33,
+      "v": 0.8,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "02_T2",
+      "sprite": "code_sapling",
+      "u": 0.71,
+      "v": 0,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The wall is finished in fifty-two days"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "23_SQ",
+      "sprite": "code_gather_square",
+      "u": 0.82,
+      "v": 0.83,
+      "width": 0.38,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "06_T1",
+      "sprite": "code_young_tree",
+      "u": 0.98,
+      "v": 0.005,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The doors are hung in the gates"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "22_PF",
+      "sprite": "code_read_platform_1",
+      "u": 0.82,
+      "v": 0.8,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "05_F1",
+      "sprite": "code_flowers",
+      "u": 0.68,
+      "v": 0.28,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "07_T3",
+      "sprite": "code_young_tree",
+      "u": 0,
+      "v": 1,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "22_PF",
+      "sprite": "code_read_platform_2",
+      "u": 0.82,
+      "v": 0.8,
+      "width": 0.24,
+      "mirror": false,
+      "caption": "Ezra reads the law from a wooden platform"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "20_BO",
+      "sprite": "code_leafy_booths",
+      "u": 0.51,
+      "v": 0.9,
+      "width": 0.2,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "02_T2",
+      "sprite": "code_young_tree",
+      "u": 0.71,
+      "v": 0,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "14_MS",
+      "sprite": "code_morning_star",
+      "u": 0.5,
+      "v": 0.71,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "The people thank God, who made the sky and all its stars"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "03_F2",
+      "sprite": "code_flowers",
+      "u": 0.02,
+      "v": 0.81,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "06_T1",
+      "sprite": "code_palm",
+      "u": 0.98,
+      "v": 0.005,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Homes are rebuilt inside the walls"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "16_SL",
+      "sprite": "code_sealed_letter",
+      "u": 0.6,
+      "v": 0.69,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "19_ST",
+      "sprite": "code_store_rooms_1",
+      "u": 0.9,
+      "v": 0.48,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "More families move into the city"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "21_F3",
+      "sprite": "code_flowers",
+      "u": 0.62,
+      "v": 0.985,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "02_T2",
+      "sprite": "code_olive_tree",
+      "u": 0.71,
+      "v": 0,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "07_T3",
+      "sprite": "code_acacia_tree",
+      "u": 0,
+      "v": 1,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_9",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Singers and banners fill the top of the wall"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "17_SI",
+      "sprite": "code_singers_stand_2",
+      "u": 0.335,
+      "v": 0.965,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "18_TI",
+      "sprite": "code_tithe_baskets",
+      "u": 0.755,
+      "v": 0.61,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "19_ST",
+      "sprite": "code_store_rooms_2",
+      "u": 0.9,
+      "v": 0.48,
+      "width": 0.24,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "01_WA",
+      "sprite": "code_city_wall_10",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The lamps are lit and the city is safe"
+    }
+  ]
+}

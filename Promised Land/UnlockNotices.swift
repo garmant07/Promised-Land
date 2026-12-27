@@ -63,10 +63,6 @@ enum UnlockNotices {
                 continue // growth itself is shown by the "see it built" moment
             }
         }
-        if let forest = island.index(of: .forest) ?? island.items.firstIndex(where: { $0.kind == .tree }) {
-            out.append(UnlockNotice(id: "forest", title: "A forest begins", detail: "Chapters with trees in them grow a forest at the island's edge.",
-                                    symbol: "tree.fill", itemIndex: forest))
-        }
         return out
     }
 }

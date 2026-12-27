@@ -22,8 +22,6 @@ nonisolated enum PlaceStyle: String, Sendable, CaseIterable {
     case gatheringTown, coastTown, newJerusalem, fortress, city, palace, walledTown, watchtower
     case vineyard, oasis, mountain, shepherds, scrollHouse
 
-    /// Water Places sit on the coast, beside a bay of open water.
-    var isWaterside: Bool { [.harbour, .fishingVillage, .coastTown].contains(self) }
 
     /// What a complete Place produces on days you read.
     var produce: ProduceKind {
@@ -94,7 +92,7 @@ nonisolated enum PieceKind: String, Sendable, CaseIterable {
 /// Where a piece stands inside its Place (a fraction of the footprint; front = lower on screen).
 nonisolated enum Spot: String, Sendable, CaseIterable {
     case centre, back, front, left, right, backLeft, backRight, frontLeft, frontRight
-    /// Beside the Place's bay (the front if it has none).
+    /// At the front of the Place.
     case shore
 
     /// (x, y) as fractions of the footprint, before the Place is turned. Grid +x runs down to
@@ -159,7 +157,6 @@ struct PlaceSpec: Equatable, ReviewableContent {
     var size: Int { 5 }
 
     var produce: ProduceKind { style.produce }
-    var isWaterside: Bool { style.isWaterside }
 
     /// The art-swap image name for a piece at a richness level.
     func imageName(piece: Int, level: Int) -> String {
@@ -666,52 +663,4 @@ enum PlaceData {
             g(.lamps, .frontRight, 0.85, "the city glows with light", "the light grows", cap: 4),
         ]),
     ]
-}
-
-// MARK: - The shared forest
-
-/// A chapter where trees are part of the story. Reading any of them adds trees to the forest
-/// that spreads around the island's edge. Content: unreviewed (see REVIEW.md).
-struct ForestChapter: ReviewableContent, Equatable {
-    let bookID: String
-    let chapter: Int
-    /// The tree in the text, e.g. "the tree of life".
-    let tree: String
-    let reference: String
-    var source: String { "\(reference) (ASV)" }
-    var reviewed = false
-}
-
-enum ForestData {
-    static let chapters: [ForestChapter] = [
-        ForestChapter(bookID: "genesis", chapter: 2, tree: "every tree pleasant to the sight, and the tree of life", reference: "Genesis 2:9"),
-        ForestChapter(bookID: "genesis", chapter: 18, tree: "the oaks of Mamre", reference: "Genesis 18:1"),
-        ForestChapter(bookID: "judges", chapter: 9, tree: "the trees that went forth to anoint a king", reference: "Judges 9:8"),
-        ForestChapter(bookID: "1kings", chapter: 19, tree: "a juniper-tree", reference: "1 Kings 19:4"),
-        ForestChapter(bookID: "psalms", chapter: 1, tree: "a tree planted by the streams of water", reference: "Psalm 1:3"),
-        ForestChapter(bookID: "psalms", chapter: 52, tree: "a green olive-tree", reference: "Psalm 52:8"),
-        ForestChapter(bookID: "psalms", chapter: 92, tree: "the palm-tree and the cedar in Lebanon", reference: "Psalm 92:12"),
-        ForestChapter(bookID: "isaiah", chapter: 55, tree: "the trees of the field shall clap their hands", reference: "Isaiah 55:12"),
-        ForestChapter(bookID: "isaiah", chapter: 61, tree: "trees of righteousness", reference: "Isaiah 61:3"),
-        ForestChapter(bookID: "jeremiah", chapter: 17, tree: "a tree planted by the waters", reference: "Jeremiah 17:8"),
-        ForestChapter(bookID: "ezekiel", chapter: 31, tree: "a cedar in Lebanon", reference: "Ezekiel 31:3"),
-        ForestChapter(bookID: "ezekiel", chapter: 47, tree: "trees for food on the river's banks", reference: "Ezekiel 47:12"),
-        ForestChapter(bookID: "daniel", chapter: 4, tree: "a tree in the midst of the earth", reference: "Daniel 4:10"),
-        ForestChapter(bookID: "hosea", chapter: 14, tree: "his beauty shall be as the olive-tree", reference: "Hosea 14:6"),
-        ForestChapter(bookID: "zechariah", chapter: 4, tree: "two olive-trees", reference: "Zechariah 4:3"),
-        ForestChapter(bookID: "matthew", chapter: 7, tree: "every good tree bringeth forth good fruit", reference: "Matthew 7:17"),
-        ForestChapter(bookID: "matthew", chapter: 13, tree: "a grain of mustard seed that becometh a tree", reference: "Matthew 13:31–32"),
-        ForestChapter(bookID: "mark", chapter: 11, tree: "a fig tree afar off having leaves", reference: "Mark 11:13"),
-        ForestChapter(bookID: "luke", chapter: 13, tree: "a fig tree planted in his vineyard", reference: "Luke 13:6"),
-        ForestChapter(bookID: "luke", chapter: 19, tree: "a sycomore tree", reference: "Luke 19:4"),
-        ForestChapter(bookID: "romans", chapter: 11, tree: "the olive tree", reference: "Romans 11:17"),
-        ForestChapter(bookID: "revelation", chapter: 22, tree: "the tree of life", reference: "Revelation 22:2"),
-    ]
-
-    static func entry(_ bookID: String, _ chapter: Int) -> ForestChapter? {
-        chapters.first { $0.bookID == bookID && $0.chapter == chapter }
-    }
-
-    /// Trees each forest chapter adds (a small cluster, so the forest visibly spreads).
-    static let treesPerChapter = 3
 }

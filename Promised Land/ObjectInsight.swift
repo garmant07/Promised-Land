@@ -33,12 +33,6 @@ struct InsightSubject: Identifiable, Equatable {
             return InsightSubject(id: id, title: PlaceData.spec(for: bookID).name, region: region,
                                   description: placeText(bookID: bookID, read: item.progress, total: item.total, richness: item.level),
                                   bookID: bookID, chapters: [])
-        case .forest(_, let chapter):
-            let entry = ForestData.entry(bookID, chapter)
-            let tree = entry.flatMap { ContentGate.isVisible($0) ? "\u{201C}\($0.tree)\u{201D} (\($0.reference)). " : nil } ?? ""
-            return InsightSubject(id: id, title: "Forest tree", region: region,
-                                  description: "\(tree)Grew when you read \(book.name) \(chapter). Every chapter with trees in it adds to the forest.",
-                                  bookID: bookID, chapters: [chapter])
         case .quiz:
             return InsightSubject(id: id, title: "Banner", region: region,
                                   description: "Raised when you passed the \(book.name) quiz.",
@@ -74,7 +68,6 @@ struct InsightSubject: Identifiable, Equatable {
         case .reward(.banner): "Banner"
         case .reward(.lantern): "Lantern"
         case .reward(.fruitTree): "Fruit tree"
-        case .tree: "Forest tree"
         case .extra(let k): k.name
         case .library: "Library"
         case .throne: "Throne room"

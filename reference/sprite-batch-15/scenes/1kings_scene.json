@@ -1,0 +1,348 @@
+{
+  "book": "1 Kings",
+  "chapters": 22,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A quiet hilltop waits for God's house"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_CE",
+      "sprite": "code_cedar_young",
+      "u": 0.02,
+      "v": 0.71,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "A cedar of Lebanon takes root"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_SD",
+      "sprite": "code_scroll_desk",
+      "u": 0.4,
+      "v": 0.72,
+      "width": 0.1,
+      "mirror": false,
+      "caption": "Solomon asks God for a wise heart"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The ground is made level"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "10_F1",
+      "sprite": "code_flowers",
+      "u": 0.64,
+      "v": 0.62,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Great stones are laid for the foundation"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "08_LO",
+      "sprite": "code_cedar_logs",
+      "u": 0.67,
+      "v": 0.515,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The temple walls and side rooms go up"
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "05_T1",
+      "sprite": "code_sapling",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Two bronze pillars stand at the door"
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "06_PA",
+      "sprite": "code_cedar_palace_1",
+      "u": 0.83,
+      "v": 0.2,
+      "width": 0.33,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The cloud of God's glory fills the temple"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "12_T2",
+      "sprite": "code_sapling",
+      "u": 1,
+      "v": 0.41,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A wall goes up around the court"
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "06_PA",
+      "sprite": "code_cedar_palace_2",
+      "u": 0.83,
+      "v": 0.2,
+      "width": 0.33,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "06_PA",
+      "sprite": "code_cedar_palace_3",
+      "u": 0.83,
+      "v": 0.2,
+      "width": 0.33,
+      "mirror": false,
+      "caption": "The Queen of Sheba visits Solomon's palace"
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "11_TH",
+      "sprite": "code_ivory_throne",
+      "u": 0.9,
+      "v": 0.5,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "09_CA",
+      "sprite": "code_pack_camel",
+      "u": 0.76,
+      "v": 0.45,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "05_T1",
+      "sprite": "code_young_tree",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "A fig tree grows taller"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "14_CM",
+      "sprite": "code_carmel_1",
+      "u": 0.81,
+      "v": 0.84,
+      "width": 0.33,
+      "mirror": false,
+      "caption": "Mount Carmel rises over the fields"
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "02_CE",
+      "sprite": "code_cedar_tall",
+      "u": 0.02,
+      "v": 0.71,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "The cedar grows tall"
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "13_VY",
+      "sprite": "code_vineyard_1",
+      "u": 0.47,
+      "v": 0.95,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "A vineyard is planted"
+    },
+    {
+      "chapter": 15,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Silver and gold are brought into the temple"
+    },
+    {
+      "chapter": 15,
+      "action": "grow",
+      "slot": "12_T2",
+      "sprite": "code_young_tree",
+      "u": 1,
+      "v": 0.41,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 16,
+      "action": "grow",
+      "slot": "14_CM",
+      "sprite": "code_carmel_2",
+      "u": 0.81,
+      "v": 0.84,
+      "width": 0.33,
+      "mirror": false,
+      "caption": "An altar on Carmel lies in pieces"
+    },
+    {
+      "chapter": 16,
+      "action": "add",
+      "slot": "04_F2",
+      "sprite": "code_flowers",
+      "u": 0.3,
+      "v": 0.7,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 17,
+      "action": "add",
+      "slot": "03_RB",
+      "sprite": "code_raven_brook",
+      "u": 0.17,
+      "v": 0.8,
+      "width": 0.22,
+      "mirror": false,
+      "caption": "Ravens bring Elijah bread by the brook"
+    },
+    {
+      "chapter": 18,
+      "action": "grow",
+      "slot": "14_CM",
+      "sprite": "code_carmel_3",
+      "u": 0.81,
+      "v": 0.84,
+      "width": 0.33,
+      "mirror": false,
+      "caption": "God answers Elijah with fire"
+    },
+    {
+      "chapter": 19,
+      "action": "grow",
+      "slot": "12_T2",
+      "sprite": "code_acacia_tree",
+      "u": 1,
+      "v": 0.41,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "Elijah rests in the shade of a tree"
+    },
+    {
+      "chapter": 20,
+      "action": "grow",
+      "slot": "05_T1",
+      "sprite": "code_fig_tree",
+      "u": 0.03,
+      "v": 0.97,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The fig tree is full of fruit"
+    },
+    {
+      "chapter": 21,
+      "action": "grow",
+      "slot": "13_VY",
+      "sprite": "code_vineyard_2",
+      "u": 0.47,
+      "v": 0.95,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "Naboth's vineyard is full of grapes"
+    },
+    {
+      "chapter": 22,
+      "action": "grow",
+      "slot": "01_TE",
+      "sprite": "code_sol_temple_9",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Solomon's temple is finished"
+    }
+  ]
+}

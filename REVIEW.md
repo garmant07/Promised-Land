@@ -24,10 +24,6 @@ those that point at the text, e.g.:
   Revelation's gate of pearl, river of water of life and trees of life (Rev 21–22);
   2 Timothy "books and parchments are kept safe" (2 Tim 4:13); 2 Peter "a lamp shines in a dark place" (2 Pet 1:19).
 - Place names such as "The Lakeside Village" (Matthew) are design choices.
-- **The forest** — `ForestData` in `PlaceData.swift`: 22 tree chapters with a quoted phrase and
-  reference each (Gen 2:9, 18:1; Judg 9:8; 1 Kgs 19:4; Ps 1:3, 52:8, 92:12; Isa 55:12, 61:3;
-  Jer 17:8; Ezek 31:3, 47:12; Dan 4:10; Hos 14:6; Zech 4:3; Matt 7:17, 13:31–32; Mark 11:13;
-  Luke 13:6, 19:4; Rom 11:17; Rev 22:2). Check the ASV wording.
 
 - **Psalms' first Place piece** — `place_psalms_streamtree_1`: "a tree is planted beside the
   stream" (Psalm 1:3). Check the caption and the code-drawn tree-and-stream illustration.

@@ -4,14 +4,14 @@ import Foundation
 // Villagers: once a Place is complete, a few simple chibi villagers move in, each walking a
 // short looping routine tied to the Place's story (a fisherman rows out and brings the catch
 // home; someone harvests wheat and carries it to the mill). Routines are waypoint loops with
-// idle pauses, written in Place-local coordinates (fractions of the footprint, with its bay
-// on the +x side). Positions are a pure function of time, so
+// idle pauses in fractions of the footprint. Boat routes start facing +x and turn toward
+// open sea when the island is built. Positions are a pure function of time, so
 // nothing needs updating: what's off screen simply isn't drawn.
 
 nonisolated enum VillagerPose: Sendable { case walk, boat, work, idle }
 
 nonisolated struct Waypoint: Sendable, Equatable {
-    /// Place-local position (0…1 across the footprint; beyond 1 on +x is out on the bay).
+    /// Place-local position (0…1 across the footprint; beyond 1 on +x is out at sea).
     let x: Double
     let y: Double
     /// Seconds spent here before moving on.
@@ -114,11 +114,11 @@ enum VillagerData {
 
     static let fisherman = Routine(name: "Rows out, casts a net and carries the catch home", waypoints: [
         Waypoint(0.5, 0.5, pause: 1.5, .idle),
-        Waypoint(1.04, 0.5), // the end of the jetty
+        Waypoint(1.2, 0.5), // outer edge of the skirt
         Waypoint(1.45, 0.45, pause: 0.5, .boat),
         Waypoint(1.75, 0.75, pause: 3, .boat),
         Waypoint(1.45, 0.5, .boat),
-        Waypoint(1.04, 0.5, carry: true),
+        Waypoint(1.2, 0.5, carry: true),
         Waypoint(0.3, 0.72, pause: 2.5, .idle, carry: true),
     ])
     static let family = Routine(name: "Waits by the house", waypoints: [
@@ -168,6 +168,59 @@ enum VillagerData {
         }
     }
 
+    static func boatTurns(plots: [Island.Plot], land: Set<Island.Tile>) -> [String: Int] {
+        var turns: [String: Int] = [:]
+        for plot in plots {
+            let routines = routines(for: PlaceData.spec(for: plot.bookID).style)
+            for (index, routine) in routines.enumerated() where routine.waypoints.contains(where: { $0.pose == .boat }) {
+                turns["\(plot.bookID)-\(index)"] = (0..<4).first { turn in
+                    let points = rotated(routine, by: turn).waypoints
+                    for i in points.indices {
+                        let next = points[(i + 1) % points.count]
+                        if next.pose == .boat && !clear(points[i], next, plot: plot, land: land) { return false }
+                    }
+                    return true
+                }
+            }
+        }
+        return turns
+    }
+
+    private static func rotated(_ routine: Routine, by turns: Int) -> Routine {
+        guard turns > 0 else { return routine }
+        let points = routine.waypoints.map { point in
+            var (x, y) = (point.x, point.y)
+            for _ in 0..<turns { (x, y) = (1 - y, x) }
+            // At a negative-facing shore the exact boundary belongs to the skirt under floor().
+            if point.pose == .walk && point.x == 1.2 {
+                if turns == 2 { x = -0.200000001 }
+                if turns == 3 { y = -0.200000001 }
+            }
+            return Waypoint(x, y, pause: point.pause, point.pose, carry: point.carry)
+        }
+        return Routine(name: routine.name, waypoints: points, speed: routine.speed)
+    }
+
+    private static func clear(_ a: Waypoint, _ b: Waypoint, plot: Island.Plot, land: Set<Island.Tile>) -> Bool {
+        let size = Double(plot.size)
+        let x = Double(plot.x) + a.x * size, y = Double(plot.y) + a.y * size
+        let dx = (b.x - a.x) * size, dy = (b.y - a.y) * size
+        // Between consecutive grid crossings the entire segment occupies one cell.
+        var cuts = [0.0, 1.0]
+        for (start, delta) in [(x, dx), (y, dy)] where delta != 0 {
+            let end = start + delta
+            for line in Int(floor(min(start, end)))...Int(ceil(max(start, end))) {
+                let t = (Double(line) - start) / delta
+                if t > 0 && t < 1 { cuts.append(t) }
+            }
+        }
+        cuts.sort()
+        func open(_ t: Double) -> Bool {
+            !land.contains(Island.Tile(x: Int(floor(x + t * dx)), y: Int(floor(y + t * dy))))
+        }
+        return cuts.allSatisfy(open) && zip(cuts, cuts.dropFirst()).allSatisfy { open(($0 + $1) / 2) }
+    }
+
     /// Villagers for every complete Place (1 + richness, up to 4 each), and the plaza crowd.
     static func villagers(island: Island) -> [Villager] {
         var out: [Villager] = []
@@ -178,7 +231,11 @@ enum VillagerData {
             let spec = PlaceData.spec(for: plot.bookID)
             let count = min(perPlace, 1 + max(1, item.level))
             for (i, routine) in routines(for: spec.style).prefix(count).enumerated() {
-                out.append(Villager(id: "\(plot.bookID)-\(i)", routine: routine, origin: CGPoint(x: plot.x, y: plot.y),
+                let id = "\(plot.bookID)-\(i)"
+                let chosen = routine.waypoints.contains { $0.pose == .boat }
+                    ? island.boatTurns[id].map { rotated(routine, by: $0) } ?? townsfolk
+                    : routine
+                out.append(Villager(id: id, routine: chosen, origin: CGPoint(x: plot.x, y: plot.y),
                                     size: CGFloat(plot.size), phase: Double(Island.hash("\(plot.bookID)\(i)") % 97),
                                     robe: Island.hash(plot.bookID) + i, produce: spec.produce))
             }

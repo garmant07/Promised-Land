@@ -5,7 +5,7 @@ import SwiftUI
 /// The home island. Every book you read founds ONE Place (see PlaceData.swift) that grows with
 /// every chapter: new buildings, wider fields, more homes. Rereads make Places richer. Passing a
 /// book's quiz raises a banner, and memorising its verse lights a lantern or grows a fruit tree.
-/// Tree chapters across the Bible grow a shared forest. Places sit loosely around a central
+/// Places sit loosely around a central
 /// plaza (the starting square and the Library), joined by dirt roads (see IslandPlacer).
 /// Everything is worked out from the reading history, so the island never changes on its own.
 struct Island: Equatable {
@@ -29,8 +29,6 @@ struct Island: Equatable {
         case flourish
         /// A quiz banner, or a verse's lantern or fruit tree.
         case reward(RewardKind)
-        /// A tree in the shared forest.
-        case tree
         /// The Library: the reading hub, always on the island.
         case library
         /// The throne room: appears at the far edge once the whole Bible is read.
@@ -56,15 +54,13 @@ struct Island: Equatable {
         case flourish(book: String)
         case quiz(book: String)
         case verse(book: String)
-        /// A forest tree, grown by a tree chapter.
-        case forest(book: String, chapter: Int)
         case feature(Feature)
         /// A placed extra (its stored id).
         case extra(String)
 
         var bookID: String? {
             switch self {
-            case .place(let b, _), .flourish(let b), .quiz(let b), .verse(let b), .forest(let b, _): b
+            case .place(let b, _), .flourish(let b), .quiz(let b), .verse(let b): b
             case .feature, .extra: nil
             }
         }
@@ -79,7 +75,7 @@ struct Island: Equatable {
 
     /// Feature buildings: features unlock as buildings on the island.
     enum Feature: String, CaseIterable {
-        case library, throne, forest
+        case library, throne
     }
 
     struct Item: Equatable {
@@ -102,7 +98,7 @@ struct Island: Equatable {
         var cap = 1
         /// The Place's side in tiles (art scales with it).
         var span: CGFloat = 3
-        /// Which way the Place's bay lies (0 +y, 1 +x, 2 −y, 3 −x), for docks and boats.
+        /// Dock orientation (0 +y, 1 +x, 2 −y, 3 −x), for docks and boats.
         var facing = 1
         /// The Library: its small touches, one bit per `LibraryTouch` (in `allCases` order).
         var libraryTouches = 0
@@ -110,12 +106,10 @@ struct Island: Equatable {
 
     /// A Place's square of land (size × size tiles from x, y).
     struct Plot: Equatable {
-        /// A book id, or a feature key (`IslandPlacement.libraryKey`, `forestKey`).
+        /// A book id, or `IslandPlacement.libraryKey`.
         let bookID: String
         let x: Int, y: Int, size: Int
         var rotation = 0
-        /// The side its bay of water is on (see `Item.facing`), for waterside Places.
-        var bay: Int?
         var centre: CGPoint { CGPoint(x: CGFloat(x) + CGFloat(size) / 2, y: CGFloat(y) + CGFloat(size) / 2) }
         var rect: CGRect { CGRect(x: x, y: y, width: size, height: size) }
     }
@@ -123,12 +117,9 @@ struct Island: Equatable {
     let tiles: [Tile]
     let items: [Item]
     var plots: [Plot] = []
-    /// Bays of open water cut into the coast beside waterside Places.
-    var water: Set<Tile> = []
+    var boatTurns: [String: Int] = [:]
     /// The Library's spot.
     var library: Plot?
-    /// The forest's spot, once a tree chapter has been read.
-    var forest: Plot?
     /// Dirt roads joining every Place, as runs of tiles.
     var roads: [[Tile]] = []
     /// Plots placed on top of (or too close to) another: only while editing.
@@ -148,8 +139,8 @@ struct Island: Equatable {
 
     static func == (a: Island, b: Island) -> Bool {
         a.signature == b.signature && a.signature != 0 ? true
-            : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.water == b.water && a.library == b.library
-                && a.forest == b.forest && a.roads == b.roads && a.conflicts == b.conflicts && a.growth == b.growth
+            : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.library == b.library
+                && a.roads == b.roads && a.conflicts == b.conflicts && a.growth == b.growth
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
     }
 
@@ -158,7 +149,7 @@ struct Island: Equatable {
         IslandRoads.toLibrary(from: key, roads: roads, links: roadLinks)
     }
 
-    /// Every plot's current place (books, the Library and the forest), for edit mode.
+    /// Every plot's current place (books and the Library), for edit mode.
     var placements: [String: IslandPlacement] {
         var out: [String: IslandPlacement] = [:]
         for p in allPlots { out[p.bookID] = IslandPlacement(x: p.x, y: p.y, rotation: p.rotation) }
@@ -169,8 +160,8 @@ struct Island: Equatable {
         return out
     }
 
-    /// Book Places plus the Library and forest.
-    var allPlots: [Plot] { plots + [library, forest].compactMap { $0 } }
+    /// Book Places plus the Library.
+    var allPlots: [Plot] { plots + [library].compactMap { $0 } }
 
     static let empty = Island.build(chapters: [], quizzes: [], verses: [])
 
@@ -254,13 +245,7 @@ struct Island: Equatable {
         let reads = ReadTally(chapters: chapters, unchecked: unchecked)
         let quizDate = Dictionary(quizzes.map { ($0.book, $0.date) }, uniquingKeysWith: min)
         let verseDate = Dictionary(verses.map { ($0.book, $0.date) }, uniquingKeysWith: min)
-        let forestReads = reads.forestChapters
-        var keys = reads.booksInOrder
-        // The forest is founded (and placed) when its first tree chapter is read.
-        if let first = forestReads.first {
-            let index = keys.firstIndex(of: first.bookID).map { $0 + 1 } ?? keys.count
-            keys.insert(IslandPlacement.forestKey, at: min(index, keys.count))
-        }
+        let keys = reads.booksInOrder
 
         let libraryGrowth = LibraryGrowth(volumes: reads.distinct.values.reduce(0, +), notes: journalNotes)
         let earnedStage = features.contains(.library) ? libraryGrowth.stage : .hut
@@ -283,8 +268,7 @@ struct Island: Equatable {
             for key in keys where placements[key] == nil {
                 guard let size = IslandPlacer.size(of: key) else { continue }
                 let book = BibleCatalog.book(id: key)
-                let waterside = book != nil && PlaceData.spec(for: key).isWaterside
-                guard let plot = first.place(key, size: size, waterside: waterside, testament: book?.testament ?? .old) else { continue }
+                guard let plot = first.place(key, size: size, testament: book?.testament ?? .old) else { continue }
                 before[key] = (plot.x, plot.y)
             }
         }
@@ -292,16 +276,10 @@ struct Island: Equatable {
         var plots: [Plot] = []
         var items: [Item] = []
         var growths: [String: PlaceGrowth] = [:]
-        var forestPlot: Plot?
         for key in keys {
-            if key == IslandPlacement.forestKey {
-                guard let plot = placer.place(key, size: IslandPlacer.forestSize, waterside: false, testament: .old, preferred: before[key]) else { continue }
-                forestPlot = plot
-                continue
-            }
             guard let book = BibleCatalog.book(id: key) else { continue }
             let spec = PlaceData.spec(for: key)
-            guard let plot = placer.place(key, size: spec.size, waterside: spec.isWaterside, testament: book.testament,
+            guard let plot = placer.place(key, size: spec.size, testament: book.testament,
                                          preferred: before[key]) else { continue }
             plots.append(plot)
             let n = reads.distinct[key] ?? 0
@@ -318,9 +296,6 @@ struct Island: Equatable {
                 items.append(rewardItem(.reward(RewardData.verse(for: key)), at: CGPoint(x: 0.92, y: 0.1), plot: plot, span: s,
                                         source: .verse(book: key)))
             }
-        }
-        if let forestPlot {
-            items += forestItems(forestReads, plot: forestPlot)
         }
         var library: Plot?
         if features.contains(.library) {
@@ -381,7 +356,7 @@ struct Island: Equatable {
             tile.colour = resolvedColours[tile] ?? .sand
             return tile
         }
-        let network = IslandRoads.network(plots: plots + (forestPlot.map { [$0] } ?? []), library: library, land: land,
+        let network = IslandRoads.network(plots: plots, library: library, land: land,
                                           blocked: placer.blocked)
         let roads = network.roads
         var conflicts = placer.conflicts
@@ -392,8 +367,9 @@ struct Island: Equatable {
             items.append(Item(kind: .extra(extra.kind), gx: extra.x, gy: extra.y, seed: hash(extra.id), source: .extra(extra.id),
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
-        var island = Island(tiles: colouredTiles, items: items, plots: plots, water: placer.water, library: library, forest: forestPlot,
+        var island = Island(tiles: colouredTiles, items: items, plots: plots, library: library,
                             roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
+        island.boatTurns = VillagerData.boatTurns(plots: plots, land: land)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
         island.roadLinks = network.links
@@ -404,14 +380,12 @@ struct Island: Equatable {
     static func single(bookID: String, distinct: Int, totalReads: Int) -> Island {
         guard let book = BibleCatalog.book(id: bookID) else { return Island(tiles: [], items: []) }
         let spec = PlaceData.spec(for: bookID)
-        let plot = Plot(bookID: bookID, x: 0, y: 0, size: spec.size, bay: spec.isWaterside ? 1 : nil)
+        let plot = Plot(bookID: bookID, x: 0, y: 0, size: spec.size)
         let growth = PlaceGrowth.after(distinct, spec: spec, chapters: book.chapterCount)
         let items = placeItems(spec, plot: plot, growth: growth, progress: distinct, total: book.chapterCount,
                                richness: PlaceGrowth.richness(totalReads: totalReads, chapters: book.chapterCount))
         var tiles: [Tile] = []
-        var water: Set<Tile> = []
         for ty in -1...spec.size { for tx in -1...spec.size { tiles.append(Tile(x: tx, y: ty)) } }
-        if spec.isWaterside { for t in IslandPlacer.bay(x: 0, y: 0, size: spec.size, side: 1) { water.insert(t) } }
         let land = Set(tiles)
         let core = Set((0..<spec.size).flatMap { y in (0..<spec.size).map { x in Tile(x: x, y: y) } })
         let skirt = land.subtracting(core)
@@ -424,20 +398,13 @@ struct Island: Equatable {
             tile.colour = colours[tile] ?? .sand
             return tile
         }
-        return Island(tiles: colouredTiles, items: items, plots: [plot], water: water, growth: [bookID: growth])
+        return Island(tiles: colouredTiles, items: items, plots: [plot], boatTurns: VillagerData.boatTurns(plots: [plot], land: land), growth: [bookID: growth])
     }
 
     /// Where a piece stands, as a grid point in the fixed footprint orientation.
     static func position(_ spot: Spot, in plot: Plot) -> CGPoint {
         let s = CGFloat(plot.size)
-        var f = spot.fraction
-        if spot == .shore, let bay = plot.bay {
-            // On the edge facing the bay, half a tile out (the dock reaches into the water).
-            f = [(0.5, 1.0), (1.0, 0.5), (0.5, 0.0), (0.0, 0.5)][bay]
-            let out: [(Double, Double)] = [(0, 0.5), (0.5, 0), (0, -0.5), (-0.5, 0)]
-            return CGPoint(x: CGFloat(plot.x) + CGFloat(f.x) * s + CGFloat(out[bay].0),
-                           y: CGFloat(plot.y) + CGFloat(f.y) * s + CGFloat(out[bay].1))
-        }
+        let f = spot.fraction
         return CGPoint(x: CGFloat(plot.x) + CGFloat(f.x) * s, y: CGFloat(plot.y) + CGFloat(f.y) * s)
     }
 
@@ -452,7 +419,7 @@ struct Island: Equatable {
                          source: .place(book: spec.bookID, piece: 0),
                          footprint: plot.rect.insetBy(dx: 0.1, dy: 0.1),
                          progress: progress, total: total, level: max(1, richness), turned: 0,
-                         growth: CGFloat(progress), cap: total, span: s, facing: plot.bay ?? 1)]
+                         growth: CGFloat(progress), cap: total, span: s)]
         }
         for (i, piece) in spec.pieces.enumerated() {
             guard let g = growth.pieces[i] else { continue }
@@ -465,7 +432,6 @@ struct Island: Equatable {
             item.growth = CGFloat(g)
             item.cap = piece.cap
             item.span = s
-            item.facing = plot.bay ?? 1
             out.append(item)
         }
         if growth.flourish > 0 {
@@ -483,26 +449,6 @@ struct Island: Equatable {
         let p = CGPoint(x: CGFloat(plot.x) + f.x * span, y: CGFloat(plot.y) + f.y * span)
         return Item(kind: kind, gx: p.x, gy: p.y, seed: hash("\(source)"), source: source,
                     footprint: CGRect(x: p.x - 0.2, y: p.y - 0.2, width: 0.4, height: 0.4), turned: 0)
-    }
-
-    /// Forest trees, spiralling out from the forest's middle as tree chapters are read.
-    private static func forestItems(_ reads: [(bookID: String, chapter: Int)], plot: Plot) -> [Item] {
-        var out: [Item] = []
-        let c = plot.centre
-        let radius = CGFloat(plot.size) / 2 - 0.35
-        let capacity = ForestData.chapters.count * ForestData.treesPerChapter
-        for (k, read) in reads.enumerated() {
-            for j in 0..<ForestData.treesPerChapter {
-                let n = k * ForestData.treesPerChapter + j
-                let r = radius * sqrt((CGFloat(n) + 0.5) / CGFloat(capacity))
-                let a = CGFloat(n) * 2.39996
-                let p = CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
-                out.append(Item(kind: .tree, gx: p.x, gy: p.y, seed: hash("tree-\(n)"),
-                                source: .forest(book: read.bookID, chapter: read.chapter),
-                                footprint: CGRect(x: p.x - 0.2, y: p.y - 0.2, width: 0.4, height: 0.4)))
-            }
-        }
-        return out
     }
 
     static func featureItem(_ feature: Feature, at plot: Plot) -> Item {
@@ -529,8 +475,6 @@ struct ReadTally {
     var total: [String: Int] = [:]
     /// Books in the order their Place was founded (first checked read), canon order breaking ties.
     var booksInOrder: [String] = []
-    /// Forest chapters read, in the order first read.
-    var forestChapters: [(bookID: String, chapter: Int)] = []
     /// The date each Place was founded and the date it was completed (if it has been).
     var founded: [String: Date] = [:]
     var completed: [String: Date] = [:]
@@ -540,7 +484,6 @@ struct ReadTally {
         var waiting: [String: Int] = [:]
         for u in unchecked { waiting["\(u.book)#\(u.chapter)", default: 0] += 1 }
         var seen: [String: Set<Int>] = [:]
-        var forestSeen: Set<String> = []
         let order = Dictionary(uniqueKeysWithValues: BibleCatalog.books.enumerated().map { ($1.id, $0) })
         var eligible: [(book: String, chapter: Int, date: Date)] = []
         for read in chapters.sorted(by: { ($0.date, order[$0.book] ?? 0, $0.chapter) < ($1.date, order[$1.book] ?? 0, $1.chapter) }) {
@@ -552,9 +495,6 @@ struct ReadTally {
             if seen[read.book, default: []].insert(read.chapter).inserted {
                 if founded[read.book] == nil { founded[read.book] = read.date; booksInOrder.append(read.book) }
                 if seen[read.book]!.count == book.chapterCount { completed[read.book] = read.date }
-            }
-            if ForestData.entry(read.book, read.chapter) != nil, forestSeen.insert(key).inserted {
-                forestChapters.append((read.book, read.chapter))
             }
         }
         for read in DailyReadRule.counted(eligible, since: dailyRuleStart, book: { $0.book },

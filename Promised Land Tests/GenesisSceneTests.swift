@@ -6,125 +6,6 @@ import SwiftUI
 
 @MainActor
 struct GenesisSceneTests {
-    @Test("Batch one keeps the original slots and finishes on one hard landmark")
-    func batchOneLayouts() throws {
-        let books = ["numbers", "deuteronomy", "joshua", "judges", "1samuel", "2samuel", "1kings"]
-        let counts = [36, 31, 15, 15, 23, 19, 19]
-        for (id, count) in zip(books, counts) {
-            let source = try #require(SceneLayoutLoader.load(bookID: id))
-            let layout = CodeSpriteLayouts.layout(for: id, source: source)
-            let final = try #require(layout.events.last)
-            #expect(final.chapter == source.chapters)
-            #expect(CodeSprite(rawValue: final.sprite)?.tag == .hard)
-            for stage in 1...source.chapters {
-                let events = layout.events(at: stage)
-                let slots = Set(events.map(\.slot))
-                #expect(slots.isSuperset(of: source.events(at: stage).map(\.slot)))
-                #expect(events.filter { CodeSprite(rawValue: $0.sprite)?.tag == .hard }.count <= 1)
-            }
-            let visible = SceneSystem.activeEvents(for: id, at: source.chapters)
-            #expect(visible.count == count)
-            #expect((6...20).contains(Set(visible.map(\.sprite)).count))
-            #expect(visible.contains(final))
-        }
-    }
-
-    @Test("Batch two preserves every chapter's slots and finishes on the expected landmark")
-    func batchTwoLayouts() throws {
-        let books: [(String, Int, Int, Int, String, CodeSprite, Bool)] = [
-            ("2kings", 25, 21, 8, "HO", .house, false),
-            ("1chronicles", 29, 27, 10, "RH", .house, false),
-            ("2chronicles", 36, 33, 11, "AL", .altar, false),
-            ("ezra", 10, 19, 9, "TE", .temple, true),
-            ("nehemiah", 13, 23, 9, "GA", .gate, true),
-            ("esther", 10, 19, 9, "KG", .gate, true)
-        ]
-        for (id, chapters, count, distinct, slot, landmark, grows) in books {
-            let source = try #require(SceneLayoutLoader.load(bookID: id))
-            let layout = CodeSpriteLayouts.layout(for: id, source: source)
-            #expect(layout.chapters == chapters)
-            #expect(layout.events.count == source.events.count + (grows ? 1 : 0))
-            for (event, original) in zip(layout.events, source.events) {
-                #expect(event.chapter == original.chapter && event.slot == original.slot)
-                #expect(event.action == original.action && event.width == original.width)
-                #expect(event.u == original.u && event.v == original.v)
-            }
-            let final = try #require(layout.events.last)
-            #expect(final.chapter == chapters && final.slot == slot)
-            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
-            if grows {
-                let prior = try #require(source.events.last { $0.slot == slot })
-                #expect(final.action == "grow" && final.width == prior.width * 1.08)
-                #expect(final.u == prior.u && final.v == prior.v)
-            }
-            for stage in 1...chapters {
-                let events = SceneSystem.activeEvents(for: id, at: stage)
-                #expect(Set(events.map(\.slot)) == Set(source.events(at: stage).map(\.slot)))
-                let sprites = events.compactMap { CodeSprite(rawValue: $0.sprite) }
-                #expect(sprites.count == events.count)
-                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
-            }
-            let visible = SceneSystem.activeEvents(for: id, at: chapters)
-            #expect(visible.count == count && count >= 15)
-            #expect(Set(visible.map(\.sprite)).count == distinct, "\(id)")
-            #expect((6...20).contains(distinct))
-            #expect(visible.contains(final))
-        }
-    }
-
-    @Test("Batch three draws every card and finishes with one hard landmark")
-    func batchThreeLayouts() throws {
-        let books: [(String, Int, Int, Int, String, CodeSprite, Int)] = [
-            ("proverbs", 31, 16, 10, "WH", .house, 0),
-            ("ecclesiastes", 12, 15, 9, "WE", .well, 1),
-            ("songofsongs", 8, 15, 8, "GD", .garden, 1),
-            ("jeremiah", 52, 28, 12, "HS", .house, 0),
-            ("lamentations", 5, 15, 8, "HS", .ruinedHouse, 1),
-            ("daniel", 12, 18, 7, "DG", .gate, 0),
-            ("hosea", 14, 18, 6, "HH", .house, 0)
-        ]
-        #expect(books.map { $0.0 } == batchThreeIDs)
-        for (id, chapters, count, distinct, slot, landmark, extras) in books {
-            let book = try #require(BibleCatalog.book(id: id))
-            let source = try #require(SceneLayoutLoader.load(bookID: id))
-            let layout = CodeSpriteLayouts.layout(for: id, source: source)
-            let final = try #require(layout.events.last)
-            let grows = source.events.last?.slot != slot
-            #expect(layout.chapters == chapters)
-            #expect(layout.events.count == source.events.count + extras + (grows ? 1 : 0))
-            #expect(final.chapter == chapters && final.slot == slot)
-            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
-            if grows {
-                let prior = try #require(source.events.last { $0.slot == slot })
-                #expect(final.action == "grow" && final.width == prior.width * 1.08)
-                #expect(final.u == prior.u && final.v == prior.v)
-            }
-            for stage in 1...chapters {
-                let events = SceneSystem.activeEvents(for: id, at: stage)
-                let slots = Set(events.map(\.slot))
-                #expect(slots.isSuperset(of: source.events(at: stage).map(\.slot)))
-                let sprites = events.compactMap { CodeSprite(rawValue: $0.sprite) }
-                #expect(sprites.count == events.count)
-                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
-                let card = try #require(ChapterGrowthStep(book: book, step: stage).sprite)
-                let originals = source.events.filter { $0.chapter == stage }
-                let selected = try #require(originals.first { $0.caption != nil } ?? originals.first)
-                #expect(events.contains { $0.slot == selected.slot && $0.sprite == card })
-                let art = try #require(ArtAssets.image(card))
-                #expect(art.image.width == 256 && art.image.height == 384)
-            }
-            let visible = SceneSystem.activeEvents(for: id, at: chapters)
-            #expect(visible.count == count && count >= 15)
-            #expect(Set(visible.map(\.sprite)).count == distinct && (6...20).contains(distinct))
-            #expect(visible.contains(final))
-        }
-    }
-
-    private var batchThreeIDs: [String] {
-        ["proverbs", "ecclesiastes", "songofsongs", "jeremiah",
-         "lamentations", "daniel", "hosea"]
-    }
-
     private var batchFourIDs: [String] {
         ["amos", "obadiah", "jonah", "micah", "nahum"]
     }
@@ -521,6 +402,166 @@ struct GenesisSceneTests {
         }
     }
 
+    private var batchFourteenIDs: [String] {
+        ["numbers", "deuteronomy", "joshua", "judges", "1samuel"]
+    }
+
+    @Test("Batch fourteen uses direct sprite names and the captioned chapter picture")
+    func batchFourteenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("numbers", 36, 20, 18, "01_CP", .tribeCamp10),
+            ("deuteronomy", 34, 15, 14, "01_NE", .nebo10),
+            ("joshua", 24, 15, 13, "01_JE", .jericho9),
+            ("judges", 21, 15, 13, "01_HI", .judgesHill8),
+            ("1samuel", 31, 16, 14, "01_SH", .shiloh9)
+        ]
+        #expect(books.map { $0.0 } == batchFourteenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
+    private var batchFifteenIDs: [String] {
+        ["2samuel", "1kings", "2kings", "1chronicles", "2chronicles"]
+    }
+
+    @Test("Batch fifteen uses direct sprite names and the captioned chapter picture")
+    func batchFifteenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("2samuel", 24, 17, 15, "01_CI", .davidCity10),
+            ("1kings", 22, 14, 13, "01_TE", .solTemple9),
+            ("2kings", 25, 15, 13, "01_SH", .shunemHouse10),
+            ("1chronicles", 29, 13, 12, "01_RH", .recordHouse10),
+            ("2chronicles", 36, 23, 22, "01_CO", .templeCourt10)
+        ]
+        #expect(books.map { $0.0 } == batchFifteenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
+    private var batchSixteenIDs: [String] {
+        ["ezra", "nehemiah", "esther", "proverbs", "ecclesiastes"]
+    }
+
+    @Test("Batch sixteen uses direct sprite names and the captioned chapter picture")
+    func batchSixteenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("ezra", 10, 23, 21, "01_TE", .secondTemple9),
+            ("nehemiah", 13, 23, 21, "01_WA", .cityWall10),
+            ("esther", 10, 20, 16, "01_PA", .susaPalace10),
+            ("proverbs", 31, 22, 20, "01_WH", .wisdomHouse10),
+            ("ecclesiastes", 12, 21, 19, "02_SU", .sundialGarden12)
+        ]
+        #expect(books.map { $0.0 } == batchSixteenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
+    private var batchSeventeenIDs: [String] {
+        ["songofsongs", "jeremiah", "lamentations", "daniel", "hosea"]
+    }
+
+    @Test("Batch seventeen uses direct sprite names and the captioned chapter picture")
+    func batchSeventeenLayouts() throws {
+        let books: [(String, Int, Int, Int, String, CodeSprite)] = [
+            ("songofsongs", 8, 21, 19, "01_GA", .lockedGarden8),
+            ("jeremiah", 52, 40, 38, "01_PH", .pottersHouse12),
+            ("lamentations", 5, 22, 20, "01_MW", .mourningWall5),
+            ("daniel", 12, 20, 17, "01_EC", .exileCourt10),
+            ("hosea", 14, 22, 20, "01_RF", .restoredFarm10)
+        ]
+        #expect(books.map { $0.0 } == batchSeventeenIDs)
+        for (id, chapters, count, distinct, slot, landmark) in books {
+            let book = try #require(BibleCatalog.book(id: id))
+            let layout = try #require(SceneLayoutLoader.load(bookID: id))
+            #expect(CodeSpriteLayouts.layout(for: id, source: layout) == layout)
+            #expect(layout.chapters == chapters)
+            let final = try #require(layout.events.last)
+            #expect(final.chapter == chapters && final.slot == slot)
+            #expect(final.sprite == landmark.rawValue && landmark.tag == .hard)
+            let pieces = layout.events(at: chapters)
+            #expect(pieces.count == count)
+            #expect(Set(pieces.map(\.sprite)).count == distinct)
+            for chapter in 1...chapters {
+                let active = layout.events(at: chapter)
+                let sprites = active.compactMap { CodeSprite(rawValue: $0.sprite) }
+                #expect(sprites.count == active.count)
+                #expect(sprites.filter { $0.tag == .hard }.count <= 1)
+                let captions = layout.events.filter { $0.chapter == chapter && $0.caption != nil }
+                #expect(captions.count == 1)
+                let event = try #require(captions.first)
+                let card = ChapterGrowthStep(book: book, step: chapter)
+                #expect(card.sprite == event.sprite)
+                #expect(card.caption == event.caption)
+            }
+        }
+    }
+
     @Test("Psalm 1 sprites have their intended tags and canvas size")
     func psalmOneSprites() {
         #expect(CodeSprite.waterTree.tag == .hard)
@@ -567,7 +608,24 @@ struct GenesisSceneTests {
             "joel": [.fullStream],
             "psalms": [.songBed, .songBed, .songStream, .songBed, .songBed, .songBed],
             "isaiah": [.fullStream, .highway3],
-            "ezekiel": [.boneValley2, .templeRiver3]
+            "ezekiel": [.boneValley2, .templeRiver3],
+            "numbers": [.desertTrail],
+            "deuteronomy": [.jordanFull],
+            "joshua": [.jordanFull, .tribeFields3],
+            "1samuel": [.elahBrook2],
+            "2samuel": [.gateRoad],
+            "2kings": [.kingsRoad3],
+            "2chronicles": [.gatherSquare],
+            "ezra": [.homeRoad2],
+            "nehemiah": [.gatherSquare],
+            "esther": [.royalGarden3],
+            "proverbs": [.brightPath3],
+            "ecclesiastes": [.seaStreams2],
+            "songofsongs": [.lilyMeadow3],
+            "jeremiah": [.welcomePath, .anathothField3],
+            "lamentations": [.zionRoad2],
+            "daniel": [.tigrisRiver2],
+            "hosea": [.hopeValley3]
         ]
         for id in sceneBookIDs {
             let layout = try #require(SceneLayoutLoader.load(bookID: id))
@@ -595,8 +653,9 @@ struct GenesisSceneTests {
         [
             "genesis", "exodus", "leviticus", "numbers", "deuteronomy", "joshua", "judges",
             "ruth", "1samuel", "2samuel", "1kings", "2kings", "1chronicles", "2chronicles",
-            "ezra", "nehemiah", "esther", "job", "joel"
-        ] + batchThreeIDs + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs + batchEightIDs + batchNineIDs + batchTenIDs + batchElevenIDs + batchThirteenIDs
+            "ezra", "nehemiah", "esther", "proverbs", "ecclesiastes", "job", "joel",
+            "songofsongs", "jeremiah", "lamentations", "daniel", "hosea"
+        ] + batchFourIDs + batchFiveIDs + batchSixIDs + batchSevenIDs + batchEightIDs + batchNineIDs + batchTenIDs + batchElevenIDs + batchThirteenIDs
     }
 
     @Test("Every bundled scene passes the generic layout checks")
@@ -624,7 +683,6 @@ struct GenesisSceneTests {
                         $0.slot == event.slot && $0.chapter <= event.chapter && $0 != event
                     })
                 }
-                if batchThreeIDs.contains(bookID) { continue }
                 let art = ArtAssets.image(event.sprite)
                 #expect(art != nil)
                 #expect(art?.image.width == 256)
@@ -632,6 +690,23 @@ struct GenesisSceneTests {
             }
             #expect(layout.events(at: book.chapterCount + 1) == layout.events(at: book.chapterCount))
         }
+    }
+
+    @Test("Pieces at the same depth always draw in slot order")
+    func tiedPiecesKeepSlotOrder() throws {
+        var ties = 0
+        for bookID in sceneBookIDs {
+            let layout = try #require(SceneLayoutLoader.load(bookID: bookID))
+            for chapter in 0...layout.chapters {
+                let events = layout.events(at: chapter)
+                for (first, second) in zip(events, events.dropFirst())
+                where first.u + first.v == second.u + second.v && first.chapter == second.chapter {
+                    ties += 1
+                    #expect(first.slot < second.slot, "\(bookID) chapter \(chapter): \(first.slot) before \(second.slot)")
+                }
+            }
+        }
+        #expect(ties > 0)
     }
 
     @Test("Several events in one chapter are allowed without reusing a slot")
@@ -690,13 +765,12 @@ struct GenesisSceneTests {
 
     @Test("Automatic tall rule keeps grass low and raises temple or house art")
     func automaticTallRule() {
-        let numbers = Island.single(bookID: "numbers", distinct: 36, totalReads: 36).items[0]
-        let grass = SceneLayoutLoader.load(bookID: "numbers")!.events.first { $0.sprite == "obj_grass" }!
-        #expect(SceneSystem.isTall(grass, item: numbers) == false)
+        let ezra = Island.single(bookID: "ezra", distinct: 10, totalReads: 10).items[0]
+        let grass = SceneLayoutLoader.load(bookID: "ezra")!.events.first { $0.sprite == "code_grass" }!
+        #expect(SceneSystem.isTall(grass, item: ezra) == false)
 
-        let kings = Island.single(bookID: "1kings", distinct: 22, totalReads: 22).items[0]
-        let temple = SceneLayoutLoader.load(bookID: "1kings")!.events.first { $0.sprite == "obj_1kings_temple_1" }!
-        #expect(SceneSystem.isTall(temple, item: kings))
+        let temple = SceneLayoutLoader.load(bookID: "ezra")!.events.first { $0.sprite == "code_second_temple_9" }!
+        #expect(SceneSystem.isTall(temple, item: ezra))
     }
 
     @Test("Genesis authored tall events remain tall at their largest drawn width")
@@ -737,14 +811,11 @@ struct GenesisSceneTests {
         #expect(region?.parts.contains { $0.alpha?.contains(0) == true } == true)
     }
 
-    @Test("Scene shadow metadata remains decoded without rendering shadows")
-    func sceneShadowMetadataRemainsDecoded() {
+    @Test("Genesis has no scene shadow metadata")
+    func genesisHasNoShadowMetadata() {
         let genesis = SceneLayoutLoader.load(bookID: "genesis")!
         let visibleGenesis = genesis.events(at: genesis.chapters).filter { $0.sprite != "obj_butterflies" }
         #expect(visibleGenesis.allSatisfy { $0.shadowWidth == nil })
-
-        let numbers = SceneLayoutLoader.load(bookID: "numbers")!
-        #expect(numbers.events.contains { $0.shadowWidth != nil })
     }
 
     @Test("Scene picture keys ignore camera pan and use a scale bucket")

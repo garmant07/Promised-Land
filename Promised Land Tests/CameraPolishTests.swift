@@ -102,13 +102,17 @@ struct CameraPolishTests {
         }
         // The island with the ring drawn the way the ground layer draws it, and without.
         let ground: (inout GraphicsContext) -> Void = { c in for g in frame.ground { c.draw(Image(decorative: g.image, scale: 1), in: g.rect) } }
-        let with = pixels { c in
-            ground(&c)
-            PlatformScene.drawHighlight(&c, building, layout: layout)
-            var g = c
-            g.clip(to: Path(ellipseIn: PlatformScene.highlightRect(building, layout: layout)))
-            for over in PlatformScene.itemsOverRing(building, ordered: ordered, layout: layout) { IslandRenderCache.shared.drawItem(&g, over, layout: layout) }
+        func composite(highlight: Bool) -> [UInt8] {
+            pixels { c in
+                ground(&c)
+                if highlight { PlatformScene.drawHighlight(&c, building, layout: layout) }
+                var g = c
+                g.clip(to: Path(ellipseIn: PlatformScene.highlightRect(building, layout: layout)))
+                for over in PlatformScene.itemsOverRing(building, ordered: ordered, layout: layout) { IslandRenderCache.shared.drawItem(&g, over, layout: layout) }
+            }
         }
+        let with = composite(highlight: true)
+        let control = composite(highlight: false)
         let without = pixels { c in ground(&c) }
         let alone = pixels { c in IslandRenderCache.shared.drawItem(&c, building, layout: layout) }
         let ring = PlatformScene.highlightRect(building, layout: layout)
@@ -120,12 +124,13 @@ struct CameraPolishTests {
                 let d = abs(Int(with[i]) - Int(without[i])) + abs(Int(with[i + 1]) - Int(without[i + 1])) + abs(Int(with[i + 2]) - Int(without[i + 2]))
                 if alone[i + 3] > 250 {
                     covered += 1
-                    if d > 45 { changedUnder += 1 }    // the ring showing through the building
+                    let delta = abs(Int(with[i]) - Int(control[i])) + abs(Int(with[i + 1]) - Int(control[i + 1])) + abs(Int(with[i + 2]) - Int(control[i + 2]))
+                    if delta > 45 { changedUnder += 1 }    // the ring showing through the building
                 } else if d > 12 { showing += 1 }      // the ring visible around its base
             }
         }
         #expect(covered > 20)
-        #expect(Double(changedUnder) / Double(covered) < 0.05, "\(changedUnder) of \(covered) building pixels show the ring")
+        #expect(Double(changedUnder) / Double(covered) < 0.01, "\(changedUnder) of \(covered) building pixels show the ring")
         #expect(showing > 0)
     }
 

@@ -54,7 +54,7 @@ enum SpriteBaseExporter {
             }
             let upFailures = upCheckFailures(exports)
             if upFailures.isEmpty {
-                print("SPRITE_BASES_UP_CHECK: PASS (base_forest_round.png, base_house.png)")
+                print("SPRITE_BASES_UP_CHECK: PASS (base_house.png)")
             } else {
                 for name in upFailures { print("SPRITE_BASES_UP_FAIL: \(name)") }
                 print("SPRITE_BASES_UP_CHECK: FAIL (\(upFailures.count) files)")
@@ -97,13 +97,6 @@ enum SpriteBaseExporter {
                                           usedBy: usedBy, growth: "n/a"))
             }
         }
-        for seed in 0..<3 {
-            let name = ["round", "cedar", "palm"][seed]
-            if let image = renderTree(seed: seed) {
-                output.append(imageRecord(image, name: "base_forest_\(name).png", kind: "forest_\(name)",
-                                          usedBy: "Forest", growth: "n/a"))
-            }
-        }
         for kind in ExtraKind.allCases {
             if let image = renderExtra(kind) {
                 output.append(imageRecord(image, name: "base_extra_\(kind.rawValue).png", kind: "extra_\(kind.rawValue)", usedBy: "Edit mode", growth: "n/a"))
@@ -135,10 +128,6 @@ enum SpriteBaseExporter {
         return render { context, u in
             PlaceArt.draw(IsoPen(c: context, u: u), item: item, kind: kind, side: 1)
         }
-    }
-
-    private static func renderTree(seed: Int) -> (image: CGImage, scale: CGFloat, placement: String)? {
-        render { context, u in PlaceArt.forestTree(IsoPen(c: context, u: u), seed: seed) }
     }
 
     private static func renderExtra(_ kind: ExtraKind) -> (image: CGImage, scale: CGFloat, placement: String)? {
@@ -251,7 +240,7 @@ enum SpriteBaseExporter {
     }
 
     private static func upCheckFailures(_ exports: [Exported]) -> [String] {
-        ["base_forest_round.png", "base_house.png"].compactMap { name in
+        ["base_house.png"].compactMap { name in
             guard let item = exports.first(where: { $0.name == name }),
                   let data = item.image.dataProvider?.data,
                   let bytes = CFDataGetBytePtr(data) else { return name }

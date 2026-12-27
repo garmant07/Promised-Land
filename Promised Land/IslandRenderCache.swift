@@ -188,7 +188,7 @@ final class IslandRenderCache {
         h.combine(island.tiles.count)
         for t in island.tiles { h.combine(t.x); h.combine(t.y) }
         for road in island.roads { h.combine(road.count); for t in road { h.combine(t.x); h.combine(t.y) } }
-        for p in island.allPlots { h.combine(p.bookID); h.combine(p.x); h.combine(p.y); h.combine(p.size); h.combine(p.bay) }
+        for p in island.allPlots { h.combine(p.bookID); h.combine(p.x); h.combine(p.y); h.combine(p.size) }
         let sig = h.finalize()
         if groundSignatures.count > 32 { groundSignatures.removeAll() }
         groundSignatures[island.signature] = sig
@@ -877,13 +877,18 @@ final class IslandRenderCache {
     private func itemPicture(_ item: Island.Item, layout: IslandLayout,
                              sceneLayer: SceneLayer) -> (image: CGImage, frame: CGRect, ub: CGFloat)? {
         let ub = Self.sizeBucket(layout.u)
-        let shape: CGRect
-        if sceneLayer == .tall, item.source.bookID.map(SceneSystem.isSceneBook) == true {
-            shape = SceneSystem.localBounds(item: item, u: ub, layer: .tall)
+        let frame: CGRect
+        if case .library = item.kind {
+            frame = LibraryArt.pictureFrame(item, u: ub)
         } else {
-            shape = IslandHitTester.shape(of: item, base: .zero, u: ub)
+            let shape: CGRect
+            if sceneLayer == .tall, item.source.bookID.map(SceneSystem.isSceneBook) == true {
+                shape = SceneSystem.localBounds(item: item, u: ub, layer: .tall)
+            } else {
+                shape = IslandHitTester.shape(of: item, base: .zero, u: ub)
+            }
+            frame = shape.insetBy(dx: -shape.width * 0.3 - 4 * ub, dy: -shape.height * 0.2 - 4 * ub).integral
         }
-        let frame = shape.insetBy(dx: -shape.width * 0.3 - 4 * ub, dy: -shape.height * 0.2 - 4 * ub).integral
         guard frame.width > 0, frame.height > 0, frame.width * frame.height < 4_000_000 else { return nil }
         let key = itemKey(item, layout: layout, sceneLayer: sceneLayer)
         guard let image = images.object(forKey: key)?.image ?? render(key: key, size: frame.size, draw: { g in
@@ -980,7 +985,7 @@ final class IslandRenderCache {
         let plots = Dictionary(island.allPlots.map { ($0.bookID, $0) }, uniquingKeysWith: { a, _ in a })
         for item in island.items {
             guard let key = item.plotKey, let plot = plots[key] else { continue }
-            var h = hashers[key] ?? { var h = Hasher(); h.combine(LandColourRules.version); h.combine(key); h.combine(plot.size); h.combine(plot.bay); return h }()
+            var h = hashers[key] ?? { var h = Hasher(); h.combine(LandColourRules.version); h.combine(key); h.combine(plot.size); return h }()
             h.combine(item.kind)
             h.combine(Int(((item.gx - CGFloat(plot.x)) * 1000).rounded()))
             h.combine(Int(((item.gy - CGFloat(plot.y)) * 1000).rounded()))

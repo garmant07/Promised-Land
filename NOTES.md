@@ -53,9 +53,7 @@ option was chosen and noted here.
     growing Place per book. The world map still uses `ChapterLandmarks`, and `BuildingData` is
     kept for the world map; the island no longer draws `BuildingArt`/`ArtifactArt`/`StoryArt`.
 17. **Richness** = checked reads of the book ÷ its chapters (1–5), so a reread counts as it goes.
-18. **The forest is its own Place.** Tree chapters (ForestData, unreviewed) found a forest that
-    is placed like a Place (so it never shifts as the coast changes) and fills with trees.
-    It can be moved in edit mode like any Place.
+18. **Shared forest** removed in Stage 27.
 19. **Sections 1 and 2 were committed together**: the new Place builder needs the new placer.
 20. **Layout migration.** `IslandMigration` (version 2, run once at launch) drops the old
     auto-pinned plot positions, keeps positions the reader chose if they still fit, and resets
@@ -3083,6 +3081,16 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - The desert trail, manna ground, court floor, farm lane, dry stream, small stream and full stream draw below standing pieces and walking figures.
 ### Sprite batch 13 — Psalms, Isaiah and Ezekiel scenes with eleven new ground pieces
 - Psalms now uses the shared draw order, so beds draw before flowers and small harps.
+### Sprite batch 14 — Numbers, Deuteronomy, Joshua, Judges and 1 Samuel use five new scenes with eight ground pieces.
+- These books no longer use the landmark swap. Judges also uses the scene without extra decorations.
+
+### Stage 26 — Remove generated bays
+- Supersedes notes 65–66 for bay reservations and flanks. All books use the same core and skirt. Scene water stays.
+- Island.make chooses independent quarter turns for fishermen and sailors by checking cells along each boat leg, including the loop back. A blocked route uses townsfolk.
+- IslandBackfill waits for layout version 2 and saved book positions. It moves decorations off water, all plots (including Library and forest) and the throne in saved ID order to distinct nearest open land cells. Only a successful save sets island.decorationsRepaired. Existing PlacedItem rows stay intact.
+- iPhone 17 Simulator, full Bible, Debug. Mean fps / slowest second fps / worst frame ms before → after.
+- Pan 48.9 / 30 / 159.1 → 49.2 / 33 / 66.6. Zoom 25.8 / 14 / 183.3 → 27.9 / 13 / 150.0.
+- Zoom-out 43.2 / 21 / 206.5 → 41.6 / 19 / 250.0, repeat 43.6 / 21 / 266.7. Longer worst frames, cause unproven. No device measurement.
 
 ## Stage 42 — Checkpoint B (23 Dec 2026, uncommitted)
 
@@ -3100,3 +3108,29 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Intents never read or speak journal or verse text. Before onboarding, a Siri route is dropped, like a link.
 - Tests: `AppIntentsTests` (5). Full suite 756 passed, 0 failed (Stage 42 B: 751 cases).
 - Not exercised: real Siri phrases, Action button, Shortcuts app, physical device.
+
+## Stage 27 — Remove the shared forest
+- Books and the Library keep their saved rows. The obsolete forest key is ignored until edit mode cleans up leftovers. The Library can use its earned size and the throne follows the remaining land.
+- IslandBackfill uses island.decorationsRepaired.forestRemoved to check decorations once more. No migration, schema, cache version or placement rule changed.
+- If every open cell is taken, the decoration stays saved where it is and the repair tries again at the next launch.
+
+## Stage 28 — Growing Library
+- The Library stands behind an open yard. Its footprint includes paving, so using the whole footprint for occlusion hid people on the path.
+- Only isBehind uses the Library wall for the y edge, sharing the art’s front and reveal shift. The x edge and sorting depth stay unchanged.
+- The ring test compares identical redraws with and without the highlight. Redrawing over baked ground alone changed pixels under the building.
+- iPhone 17 Simulator Debug, isolated full Bible, PERF 3–8. Five alternating pairs per motion, HEAD → Stage 28 medians (mean fps / slowest fps / worst ms).
+- Zoom out from 8× 38.3/16/210.8 → 35.8/18/212.3, cycle 30.7/11/216.7 → 31.7/12/183.3, pan 59.2/56/66.7 → 59.5/57/50.0.
+- All passed the 3 fps and 20% limits. Library drawing unchanged. First-journey circle and bubble share half the diagonal plus 28 pt. Pre-glide zoom with final pan darkened the roof. Reporting settled zoom centred the light and limited dimming to 2.32%.
+- Reset preserves placements. A saved hut at (−1, 2) touches the plaza, so no larger plot covering it can leave the required gap.
+- Clean layout showed all six stages. The room appeared through opening clouds before reverting to the hut and growing again.
+- Edit Cancel restored the original plot. Yard and behind-building checks remain incomplete.
+
+### Sprite batch 15 — 2 Samuel, 1 Kings, 2 Kings, 1 Chronicles and 2 Chronicles use new scenes with gateRoad, kingsRoad1, kingsRoad2, kingsRoad3 and gatherSquare as ground pieces.
+These five books no longer use the landmark swap. Ezra, Nehemiah and Esther still do.
+
+### Sprite batch 16 — Ezra, Nehemiah, Esther, Proverbs and Ecclesiastes use new scenes with homeRoad1/2, royalGarden1-3, brightPath1-3 and seaStreams1/2 as ground pieces (Nehemiah reuses gatherSquare).
+The first landmark swap table is gone. Only songofsongs, jeremiah, lamentations, daniel and hosea are left on the old swap (batchThree).
+
+### Sprite batch 17 — Song of Songs, Jeremiah, Lamentations, Daniel and Hosea use new scenes.
+The batchThree landmark swap is no longer used by any book. SceneLayout.events(at:) now breaks depth ties by slot (u + v, then chapter, then slot), so tied pieces keep one order between calls; before, Dictionary order could swap them and fail the generic layout test at random. No other piece moves.
+iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms); zoom 22–51 fps per second, worst frame 166.6 ms, in line with Stage 26. No device measurement.

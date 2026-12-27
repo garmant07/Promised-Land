@@ -4,27 +4,27 @@ import SwiftUI
 
 /// A small island with known items, so taps can be checked precisely.
 ///
-/// Screen layout (around one tile): a flower and a rock sit at the back of the tile; an olive
-/// tree stands in front of the flower, so its canopy covers the flower; another flower sits
-/// in the left quarter, clear of the tree.
+/// Screen layout (around one tile): a flower and a rock sit at the back of the tile; a tall
+/// lamp stands in front of the flower, so its top covers the flower; another flower sits
+/// in the left quarter, clear of the lamp.
 @MainActor
 enum Fixture {
     static let size = CGSize(width: 390, height: 844)
     static let insets = EdgeInsets(top: 70, leading: 8, bottom: 118, trailing: 8)
 
     static func item(_ kind: Island.Kind, _ gx: CGFloat, _ gy: CGFloat, chapter: Int) -> Island.Item {
-        Island.Item(kind: kind, gx: gx, gy: gy, seed: chapter, source: .forest(book: "john", chapter: chapter),
+        Island.Item(kind: kind, gx: gx, gy: gy, seed: chapter, source: .extra(String(chapter)),
                     footprint: CGRect(x: gx - 0.18, y: gy - 0.18, width: 0.36, height: 0.36))
     }
 
     static let behindFlower = item(.extra(.path), 12.28, 12.28, chapter: 1) // index 0
-    static let tree = item(.tree, 12.72, 12.72, chapter: 2)          // index 1 (in front of the flowers)
+    static let lamp = item(.extra(.lamp), 12.72, 12.72, chapter: 2)          // index 1 (in front of the flowers)
     static let rock = item(.extra(.bench), 12.72, 12.28, chapter: 3)            // index 2 (adjacent spot)
     static let leftFlower = item(.extra(.path), 12.28, 12.72, chapter: 4)  // index 3 (adjacent spot)
 
     static let island = Island(
         tiles: (11...13).flatMap { y in (11...13).map { x in Island.Tile(x: x, y: y) } },
-        items: [behindFlower, tree, rock, leftFlower]
+        items: [behindFlower, lamp, rock, leftFlower]
     )
 
     static func layout(zoom: CGFloat) -> IslandLayout {
@@ -43,16 +43,16 @@ struct HitTestingTests {
     nonisolated static let zooms: [CGFloat] = [1, 4] // IslandLayout.minZoom, IslandLayout.baseMaxZoom
     nonisolated static let pans: [CGSize] = [.zero, CGSize(width: 63, height: -41)]
 
-    @Test("Tapping a tree's canopy picks the tree, even where it covers a flower behind it",
+    @Test("Tapping a lamp's top picks the lamp, even where it covers a flower behind it",
           arguments: zooms, pans)
     func overlappingPicksFrontMost(zoom: CGFloat, pan: CGSize) {
         let layout = Fixture.layout(zoom: zoom)
-        // Exactly on the hidden flower's base, which the tree's canopy is drawn over.
+        // Exactly on the hidden flower's base, which the lamp's top is drawn over.
         let onFlower = Fixture.screenPoint(Fixture.behindFlower, layout: layout, pan: pan)
         #expect(IslandHitTester.hit(point: onFlower, layout: layout, pan: pan, items: Fixture.island.items) == 1)
-        // High on the canopy.
-        let canopy = Fixture.screenPoint(Fixture.tree, layout: layout, pan: pan, lift: 16 * layout.u)
-        #expect(IslandHitTester.hit(point: canopy, layout: layout, pan: pan, items: Fixture.island.items) == 1)
+        // Near the top.
+        let top = Fixture.screenPoint(Fixture.lamp, layout: layout, pan: pan, lift: 16 * layout.u)
+        #expect(IslandHitTester.hit(point: top, layout: layout, pan: pan, items: Fixture.island.items) == 1)
     }
 
     @Test("Adjacent items each get their own taps", arguments: zooms, pans)

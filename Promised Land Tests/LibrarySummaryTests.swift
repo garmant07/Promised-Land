@@ -55,8 +55,6 @@ struct LibrarySummaryTests {
         #expect(actual.booksInOrder == expected.booksInOrder)
         #expect(actual.founded == expected.founded)
         #expect(actual.completed == expected.completed)
-        #expect(actual.forestChapters.map { "\($0.bookID)#\($0.chapter)" }
-                == expected.forestChapters.map { "\($0.bookID)#\($0.chapter)" })
     }
 
     @Test("Journal groups preserve order and refresh membership without rebuilding for text edits")

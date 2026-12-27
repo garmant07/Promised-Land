@@ -52,6 +52,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** the Stage 42 link tests show both.
 - **Source:** NOTES, Stage 42 A
 
+### L18. Set fixed positions when a test needs a free or exact spot
+- **What happened:** after forest removal, Ezra occupied the spot that `EditGapTests.snug()` assumed was free on a generated 40-book island.
+- **Do this:** place only the books the test needs at fixed coordinates and check their positions.
+- **Guard:** `snug()` now fixes Jonah and Ruth side by side and checks both positions and conflicts.
+- **Source:** Stage 27 build and 13:29 fix reports
+
 ## Screens and gestures
 
 ### L8. Saving layout measurements during the first layout breaks scroll jumps
@@ -91,6 +97,18 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Do this:** reproduce, measure, change one thing, measure again. Simulator numbers are not iPhone numbers.
 - **Guard:** the zoom-out, pan and layering tests. Run all of them after any renderer change.
 - **Source:** NOTES 93, 104
+
+### L17. Check saved decorations with the same rule used to place them
+- **What happened:** review caught decorations hidden under the Library and throne. The repair trusted a conflict list that omitted both, and the original tests missed them too.
+- **Do this:** use `isOpenLand` both to decide which decorations must move and to choose their new tiles.
+- **Guard:** `ReadPlacementTests.repairLibrary` and `repairThrone` failed before the fix and passed afterward.
+- **Source:** Stage 26 bay generation review and fix reports
+
+### L19. Sorting values from a Dictionary needs a full tie-break
+- **What happened:** `SceneLayout.events(at:)` sorted Dictionary values by depth and chapter only. Pieces at the same depth came out in a different order between runs, and the generic layout test failed at random. It passed 3 reruns, which hid the cause (L4).
+- **Do this:** when sorting Dictionary or Set values, end the sort key with something unique (here, the slot).
+- **Guard:** `tiedPiecesKeepSlotOrder`. `drawReveal` still reads a Dictionary; that is planned for the growth animation stage.
+- **Source:** Stage 33 build, fix and review reports
 
 ## Bible text
 

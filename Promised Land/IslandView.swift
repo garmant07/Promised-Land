@@ -471,7 +471,7 @@ struct PlatformScene: View {
                 centre(on: island.items[index], size: geo.size,
                        duration: guidedLibrary ? 1.7 : 0.45,
                        lock: guidedLibrary) {
-                    reportLibraryBounds(layout: base.panned(pan))
+                    reportLibraryBounds(layout: IslandLayout(island: island, size: geo.size, insets: insets, zoom: zoom).panned(pan))
                     onFocusConsumed?()
                 }
             }

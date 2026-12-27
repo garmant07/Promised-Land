@@ -179,12 +179,10 @@ enum IslandHitTester {
             return .zero
         case .reward(let kind):
             return rect(RewardArt.size(kind), base: base, u: u)
-        case .tree:
-            return rect(CGSize(width: 18, height: 30), base: base, u: u)
         case .extra(let kind):
             return rect(PlaceArt.extraSize(kind), base: base, u: u)
         case .library:
-            return rect(LibraryArt.size(LibraryArt.stage(of: item)), base: base, u: u)
+            return LibraryArt.shape(item, u: u).offsetBy(dx: base.x, dy: base.y)
         case .throne:
             return rect(CGSize(width: 46, height: 66), base: base, u: u)
         }
@@ -343,8 +341,6 @@ enum IslandPainter {
             PlaceArt.flourish(pen, count: Int(item.growth), span: item.span, seed: item.seed)
         case .reward(let kind):
             RewardArt.draw(pen, kind, seed: item.seed)
-        case .tree:
-            PlaceArt.forestTree(pen, seed: item.seed)
         case .extra(let kind):
             PlaceArt.extra(pen, kind, seed: item.seed)
         case .library:
@@ -538,7 +534,7 @@ enum WaveSpots {
     private static func compute(_ island: Island) -> [Spot] {
         let xs = island.tiles.map(\.x), ys = island.tiles.map(\.y)
         guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return [] }
-        var h = Hasher(); h.combine(x0); h.combine(x1); h.combine(y0); h.combine(y1); h.combine(island.tiles.count); h.combine(island.water.count)
+        var h = Hasher(); h.combine(x0); h.combine(x1); h.combine(y0); h.combine(y1); h.combine(island.tiles.count)
         let key = h.finalize()
         if memo.key == key { return memo.spots }
         let land = Set(island.tiles)
