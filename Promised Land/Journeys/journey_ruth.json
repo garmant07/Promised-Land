@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "ruth",
+  "characterId": "ruth",
+  "order": 0,
+  "title": "Ruth's journey",
+  "subtitle": "From Moab to Bethlehem",
+  "rarity": "common",
+  "reference": "Ruth 1–4",
+  "source": "Ruth (ASV)",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "Whither thou goest, I will go.",
+  "unlockReference": "Ruth 1:16",
+  "required": [
+    {
+      "book": "ruth",
+      "from": 1,
+      "to": 4
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "ruth-moab",
+      "title": "Moab",
+      "place": "Moab",
+      "placeType": "A neighbouring country",
+      "date": null,
+      "reference": "Ruth 1:1–18",
+      "spans": [
+        {
+          "book": "ruth",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Naomi's husband and sons die in Moab. She sets out for home, and Ruth will not leave her.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "ruth-road",
+      "title": "The road to Bethlehem",
+      "place": "Bethlehem-judah",
+      "placeType": "A town in Judah",
+      "date": null,
+      "reference": "Ruth 1:19–22",
+      "spans": [
+        {
+          "book": "ruth",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Naomi and Ruth come to Bethlehem at the beginning of barley harvest.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "ruth-field",
+      "title": "Boaz's field",
+      "place": "Bethlehem",
+      "placeType": "A barley field",
+      "date": null,
+      "reference": "Ruth 2:1–23",
+      "spans": [
+        {
+          "book": "ruth",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "Ruth gleans in the field of Boaz, a kinsman of Naomi's husband, and he is kind to her.",
+      "lookedLike": "Reapers in the field, and Ruth gleaning after them.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "ruth-floor",
+      "title": "The threshing floor",
+      "place": "Bethlehem",
+      "placeType": "A threshing-floor",
+      "date": null,
+      "reference": "Ruth 3:1–18",
+      "spans": [
+        {
+          "book": "ruth",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "At Naomi's word, Ruth goes to Boaz at the threshing-floor and asks him to act as a near kinsman.",
+      "lookedLike": "Boaz winnowing barley at night on the threshing-floor.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "ruth-gate",
+      "title": "The city gate",
+      "place": "Bethlehem",
+      "placeType": "The town gate",
+      "date": null,
+      "reference": "Ruth 4:1–22",
+      "spans": [
+        {
+          "book": "ruth",
+          "from": 4,
+          "to": 4
+        }
+      ],
+      "happened": "Before the elders at the gate, Boaz redeems the land and takes Ruth as his wife. Their son Obed is the grandfather of David.",
+      "lookedLike": "Ten elders of the city sitting down at the gate.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "id": "paul",
+  "characterId": "paul",
+  "order": 10,
+  "title": "Paul's journey",
+  "subtitle": "Apostle to the nations",
+  "rarity": "legendary",
+  "reference": "Acts 7–28; Romans–Philemon",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "I have fought the good fight, I have finished the course, I have kept the faith.",
+  "unlockReference": "2 Timothy 4:7",
+  "required": [
+    {
+      "book": "acts",
+      "from": 7,
+      "to": 28
+    },
+    {
+      "book": "romans",
+      "from": 1,
+      "to": 16
+    },
+    {
+      "book": "1corinthians",
+      "from": 1,
+      "to": 16
+    },
+    {
+      "book": "2corinthians",
+      "from": 1,
+      "to": 13
+    },
+    {
+      "book": "galatians",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "ephesians",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "philippians",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "colossians",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "1thessalonians",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "2thessalonians",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "book": "1timothy",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "2timothy",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "titus",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "book": "philemon",
+      "from": 1,
+      "to": 1
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "paul-stephen",
+      "title": "Stephen's stoning",
+      "place": "Jerusalem",
+      "placeType": "Outside the city",
+      "date": null,
+      "reference": "Acts 7:54–8:1",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 7,
+          "to": 7
+        }
+      ],
+      "happened": "The witnesses lay down their garments at the feet of a young man named Saul.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-damascus",
+      "title": "The road to Damascus",
+      "place": "Near Damascus",
+      "placeType": "A road",
+      "date": null,
+      "reference": "Acts 9:1–19",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 9,
+          "to": 9
+        }
+      ],
+      "happened": "A light from heaven shines round about Saul, and he hears the voice of Jesus.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-first",
+      "title": "First journey",
+      "place": "Cyprus and Galatia",
+      "placeType": "Islands and cities",
+      "date": null,
+      "reference": "Acts 13–14",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 13,
+          "to": 14
+        }
+      ],
+      "happened": "Sent out from Antioch with Barnabas, Paul preaches in Cyprus, Antioch of Pisidia, Iconium, Lystra and Derbe.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-second",
+      "title": "Second journey",
+      "place": "Macedonia and Greece",
+      "placeType": "Cities",
+      "date": null,
+      "reference": "Acts 15:36–18:22",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 15,
+          "to": 18
+        }
+      ],
+      "happened": "With Silas, Paul crosses into Macedonia, speaks at Athens and stays a year and six months in Corinth.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-third",
+      "title": "Third journey",
+      "place": "Ephesus",
+      "placeType": "A city",
+      "date": null,
+      "reference": "Acts 18:23–21:16",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 18,
+          "to": 21
+        }
+      ],
+      "happened": "Paul teaches at Ephesus for two years, then sets his face to go to Jerusalem.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-trials",
+      "title": "Arrest and trials",
+      "place": "Jerusalem and Caesarea",
+      "placeType": "Courts",
+      "date": null,
+      "reference": "Acts 21–26",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 21,
+          "to": 26
+        }
+      ],
+      "happened": "Seized in the temple, Paul speaks before the council, Felix, Festus and King Agrippa.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-malta",
+      "title": "The storm and shipwreck",
+      "place": "Melita",
+      "placeType": "An island",
+      "date": null,
+      "reference": "Acts 27:1–28:10",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 27,
+          "to": 28
+        }
+      ],
+      "happened": "After many days of storm the ship is wrecked, and all escape safe to land on Melita.",
+      "lookedLike": "The islanders kindling a fire because of the rain and the cold.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-rome",
+      "title": "Rome",
+      "place": "Rome",
+      "placeType": "The capital",
+      "date": null,
+      "reference": "Acts 28:16–31",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 28,
+          "to": 28
+        }
+      ],
+      "happened": "Paul lives two whole years in his own hired dwelling, preaching the kingdom of God.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "paul-letters",
+      "title": "His letters",
+      "place": "To the churches",
+      "placeType": "Letters",
+      "date": null,
+      "reference": "Romans–Philemon",
+      "spans": [
+        {
+          "book": "romans",
+          "from": 1,
+          "to": 16
+        },
+        {
+          "book": "1corinthians",
+          "from": 1,
+          "to": 16
+        },
+        {
+          "book": "2corinthians",
+          "from": 1,
+          "to": 13
+        },
+        {
+          "book": "galatians",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "ephesians",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "philippians",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "colossians",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "1thessalonians",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "2thessalonians",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "book": "1timothy",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "2timothy",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "titus",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "book": "philemon",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Letters to the churches and to friends, from Romans to Philemon.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}
