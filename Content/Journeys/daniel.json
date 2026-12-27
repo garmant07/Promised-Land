@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "daniel",
+  "characterId": "daniel",
+  "order": 3,
+  "title": "Daniel's journey",
+  "subtitle": "Faithful in Babylon",
+  "rarity": "common",
+  "reference": "Daniel 1–12",
+  "source": "Daniel (ASV)",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "My God hath sent his angel, and hath shut the lions' mouths.",
+  "unlockReference": "Daniel 6:22",
+  "required": [
+    {
+      "book": "daniel",
+      "from": 1,
+      "to": 12
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "daniel-court",
+      "title": "The king's court in Babylon",
+      "place": "Babylon",
+      "placeType": "A royal court",
+      "date": null,
+      "reference": "Daniel 1:1–21",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Taken to Babylon, Daniel and his friends will not eat the king's dainties; God gives them knowledge and wisdom.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "daniel-statue",
+      "title": "The dream of the statue",
+      "place": "Babylon",
+      "placeType": "A royal court",
+      "date": null,
+      "reference": "Daniel 2:1–49",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "Daniel tells Nebuchadnezzar his dream of a great image, and its meaning.",
+      "lookedLike": "An image with a head of fine gold, struck by a stone cut out without hands.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "daniel-furnace",
+      "title": "The fiery furnace",
+      "place": "The plain of Dura",
+      "placeType": "A plain",
+      "date": null,
+      "reference": "Daniel 3:1–30",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "Shadrach, Meshach and Abed-nego will not worship the golden image, and are kept safe in the furnace.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "daniel-wall",
+      "title": "The writing on the wall",
+      "place": "Babylon",
+      "placeType": "The king's palace",
+      "date": null,
+      "reference": "Daniel 5:1–31",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 5,
+          "to": 5
+        }
+      ],
+      "happened": "At Belshazzar's feast a hand writes upon the wall; Daniel reads it and gives its meaning.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "daniel-den",
+      "title": "The lions' den",
+      "place": "Babylon",
+      "placeType": "A den of lions",
+      "date": null,
+      "reference": "Daniel 6:1–28",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 6,
+          "to": 6
+        }
+      ],
+      "happened": "Daniel keeps praying three times a day, is cast into the den of lions, and God shuts the lions' mouths.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "daniel-visions",
+      "title": "The visions",
+      "place": "Babylon",
+      "placeType": "Visions",
+      "date": null,
+      "reference": "Daniel 7–12",
+      "spans": [
+        {
+          "book": "daniel",
+          "from": 7,
+          "to": 12
+        }
+      ],
+      "happened": "Daniel sees visions of four beasts, a ram and a he-goat, and of the time of the end.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

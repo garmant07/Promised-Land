@@ -3134,3 +3134,10 @@ The first landmark swap table is gone. Only songofsongs, jeremiah, lamentations,
 ### Sprite batch 17 — Song of Songs, Jeremiah, Lamentations, Daniel and Hosea use new scenes.
 The batchThree landmark swap is no longer used by any book. SceneLayout.events(at:) now breaks depth ties by slot (u + v, then chapter, then slot), so tied pieces keep one order between calls; before, Dictionary order could swap them and fail the generic layout test at random. No other piece moves.
 iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms); zoom 22–51 fps per second, worst frame 166.6 ms, in line with Stage 26. No device measurement.
+
+## Stage 43 B — Journeys moved into JSON
+- The 13 journeys now load from `Content/Journeys/<id>.json`, with byte-identical copies in the app as `Promised Land/Journeys/journey_<id>.json` (a plain `<id>.json` would clash with `Questions/ruth.json` in the flat bundle).
+- `JourneyStore` (in CharacterJourneys.swift) decodes them once and uses `assertionFailure` if a file is missing, as `BookOverviewStore` does. `CharacterJourney`, `JourneyStopData`, `CharacterJourneys.all` and `journey(id:)` keep their names and shape.
+- Sort rule stays in code (fewest chapters, then the file's `order`). Files were generated from `JourneysBaseline.json`, not retyped.
+- New optional fields (biography, sources, stop date/context/scholarsDiffer/letter/sourceIDs) are empty and not shown yet.
+- Tests: permanent `JourneyBaselineTests` (IDs, characterId, rarity, required set, celebrated safety); Stage 43 only `JourneyMoveStage43Tests` (stop IDs/order, ordered required list, exact text; Stages 45–46 may update these on purpose); `JourneyFileTests` (validation, byte-identical copies, gating).

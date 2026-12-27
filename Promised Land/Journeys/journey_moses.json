@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "moses",
+  "characterId": "moses",
+  "order": 11,
+  "title": "Moses's journey",
+  "subtitle": "Out of Egypt",
+  "rarity": "legendary",
+  "reference": "Exodus–Deuteronomy",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "Fear ye not, stand still, and see the salvation of Jehovah.",
+  "unlockReference": "Exodus 14:13",
+  "required": [
+    {
+      "book": "exodus",
+      "from": 1,
+      "to": 40
+    },
+    {
+      "book": "leviticus",
+      "from": 1,
+      "to": 27
+    },
+    {
+      "book": "numbers",
+      "from": 1,
+      "to": 36
+    },
+    {
+      "book": "deuteronomy",
+      "from": 1,
+      "to": 34
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "moses-nile",
+      "title": "The basket on the Nile",
+      "place": "Egypt",
+      "placeType": "By the river",
+      "date": null,
+      "reference": "Exodus 2:1–10",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "Hidden in an ark of bulrushes among the flags by the river, the child is found by Pharaoh's daughter.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-bush",
+      "title": "The burning bush",
+      "place": "Horeb, the mountain of God",
+      "placeType": "A mountain",
+      "date": null,
+      "reference": "Exodus 3:1–12",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "Out of a bush that burns but is not consumed, God calls Moses to bring his people out of Egypt.",
+      "lookedLike": "A bush burning with fire, and the bush was not consumed.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-plagues",
+      "title": "The plagues",
+      "place": "Egypt",
+      "placeType": "A country",
+      "date": null,
+      "reference": "Exodus 7–12",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 7,
+          "to": 12
+        }
+      ],
+      "happened": "Plague after plague falls on Egypt, until the passover night.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-sea",
+      "title": "Crossing the Red Sea",
+      "place": "The Red Sea",
+      "placeType": "The sea",
+      "date": null,
+      "reference": "Exodus 14:21–31",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 14,
+          "to": 14
+        }
+      ],
+      "happened": "The waters are divided, and the children of Israel go through the sea on dry ground.",
+      "lookedLike": "The waters a wall on their right hand and on their left.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-sinai",
+      "title": "Mount Sinai",
+      "place": "Mount Sinai",
+      "placeType": "A mountain",
+      "date": null,
+      "reference": "Exodus 19–20",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 19,
+          "to": 20
+        }
+      ],
+      "happened": "God comes down on the mount and speaks the ten commandments.",
+      "lookedLike": "The mountain altogether on smoke, and the whole mount quaking greatly.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-tabernacle",
+      "title": "The tabernacle",
+      "place": "The camp",
+      "placeType": "A tent of meeting",
+      "date": null,
+      "reference": "Exodus 25–40; Leviticus",
+      "spans": [
+        {
+          "book": "exodus",
+          "from": 25,
+          "to": 40
+        },
+        {
+          "book": "leviticus",
+          "from": 1,
+          "to": 27
+        }
+      ],
+      "happened": "The tabernacle is made and raised up, and the glory of Jehovah fills it.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-wilderness",
+      "title": "The wilderness years",
+      "place": "The wilderness",
+      "placeType": "The desert",
+      "date": null,
+      "reference": "Numbers",
+      "spans": [
+        {
+          "book": "numbers",
+          "from": 1,
+          "to": 36
+        }
+      ],
+      "happened": "Forty years of journeying, from Sinai to the plains of Moab.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-words",
+      "title": "His final words",
+      "place": "The plains of Moab",
+      "placeType": "Plains by the Jordan",
+      "date": null,
+      "reference": "Deuteronomy 1–33",
+      "spans": [
+        {
+          "book": "deuteronomy",
+          "from": 1,
+          "to": 33
+        }
+      ],
+      "happened": "Moses speaks to all Israel beyond the Jordan before they go in to the land.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "moses-nebo",
+      "title": "Mount Nebo",
+      "place": "Mount Nebo",
+      "placeType": "A mountain",
+      "date": null,
+      "reference": "Deuteronomy 34:1–7",
+      "spans": [
+        {
+          "book": "deuteronomy",
+          "from": 34,
+          "to": 34
+        }
+      ],
+      "happened": "From the top of Pisgah, Jehovah shows Moses all the land; Moses dies there.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

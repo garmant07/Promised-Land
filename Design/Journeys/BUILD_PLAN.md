@@ -175,6 +175,17 @@ the primary books above.
 
 Hebrews stays out, as it does now.
 
+**From the Stage 43 review (for Stages 45–46):**
+- A stop is done when **every chapter** in its spans is read, so a stop that covers part of a chapter (Acts 9:26–30,
+  Acts 20:1–2, Acts 28:16–31) finishes together with the stop that shares that chapter. Show the verse range in the
+  reference, but expect both markers to complete together.
+- A stop with no chapters counts as done at once. Letter stops must list their letter's chapters as spans
+  (for example stop 6 spans Galatians 1–6).
+- Acts 10 isn't in the pilot table but must stay in Paul's required chapters: the set of required chapters may not
+  change (permanent test). Put it in a stop (stop 4) or leave it required with no stop.
+- A stop holds **one** Encouragement. Stop 16 (four letters) and stop 17 (two letters) get one Encouragement each,
+  rooted in one letter, unless we split them into separate stops.
+
 ## Content rounds
 
 1. **Paul (pilot):** Meet screen, context-at-stop cards, the 18 stops above, sources. Rome or Tyler reviews it,

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "samson",
+  "characterId": "samson",
+  "order": 2,
+  "title": "Samson's journey",
+  "subtitle": "Strength and its secret",
+  "rarity": "common",
+  "reference": "Judges 13–16",
+  "source": "Judges (ASV)",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "O Lord Jehovah, remember me, I pray thee, and strengthen me.",
+  "unlockReference": "Judges 16:28",
+  "required": [
+    {
+      "book": "judges",
+      "from": 13,
+      "to": 16
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "samson-birth",
+      "title": "His birth announced",
+      "place": "Zorah",
+      "placeType": "A town",
+      "date": null,
+      "reference": "Judges 13:2–25",
+      "spans": [
+        {
+          "book": "judges",
+          "from": 13,
+          "to": 13
+        }
+      ],
+      "happened": "The angel of Jehovah tells Manoah's wife she will bear a son, a Nazirite unto God from the womb.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "samson-lion",
+      "title": "The lion and the riddle",
+      "place": "Timnah",
+      "placeType": "A town",
+      "date": null,
+      "reference": "Judges 14:1–20",
+      "spans": [
+        {
+          "book": "judges",
+          "from": 14,
+          "to": 14
+        }
+      ],
+      "happened": "Samson tears a young lion; later he finds honey in its body and puts a riddle at his wedding feast.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "samson-lehi",
+      "title": "Against the Philistines",
+      "place": "Lehi",
+      "placeType": "A place in Judah",
+      "date": null,
+      "reference": "Judges 15:9–17",
+      "spans": [
+        {
+          "book": "judges",
+          "from": 15,
+          "to": 15
+        }
+      ],
+      "happened": "Bound and handed over at Lehi, Samson breaks the cords and smites the Philistines with the jawbone of an ass.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "samson-delilah",
+      "title": "Delilah",
+      "place": "The valley of Sorek",
+      "placeType": "A valley",
+      "date": null,
+      "reference": "Judges 16:4–21",
+      "spans": [
+        {
+          "book": "judges",
+          "from": 16,
+          "to": 16
+        }
+      ],
+      "happened": "Delilah presses Samson until he tells her the secret of his strength; his hair is shaved and he is taken.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "samson-dagon",
+      "title": "The temple of Dagon",
+      "place": "Gaza",
+      "placeType": "A Philistine city",
+      "date": null,
+      "reference": "Judges 16:23–30",
+      "spans": [
+        {
+          "book": "judges",
+          "from": 16,
+          "to": 16
+        }
+      ],
+      "happened": "Blind and mocked at a feast to Dagon, Samson prays for strength once more and pulls down the house.",
+      "lookedLike": "A house resting on two middle pillars, with about three thousand on the roof.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "id": "jesus",
+  "characterId": "jesus",
+  "order": 12,
+  "title": "Jesus's journey",
+  "subtitle": "The whole New Testament",
+  "rarity": "legendary",
+  "reference": "Matthew–Revelation",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "I am the good shepherd.",
+  "unlockReference": "John 10:11",
+  "required": [
+    {
+      "book": "matthew",
+      "from": 1,
+      "to": 28
+    },
+    {
+      "book": "mark",
+      "from": 1,
+      "to": 16
+    },
+    {
+      "book": "luke",
+      "from": 1,
+      "to": 24
+    },
+    {
+      "book": "john",
+      "from": 1,
+      "to": 21
+    },
+    {
+      "book": "acts",
+      "from": 1,
+      "to": 28
+    },
+    {
+      "book": "romans",
+      "from": 1,
+      "to": 16
+    },
+    {
+      "book": "1corinthians",
+      "from": 1,
+      "to": 16
+    },
+    {
+      "book": "2corinthians",
+      "from": 1,
+      "to": 13
+    },
+    {
+      "book": "galatians",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "ephesians",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "philippians",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "colossians",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "1thessalonians",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "2thessalonians",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "book": "1timothy",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "book": "2timothy",
+      "from": 1,
+      "to": 4
+    },
+    {
+      "book": "titus",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "book": "philemon",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "hebrews",
+      "from": 1,
+      "to": 13
+    },
+    {
+      "book": "james",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "1peter",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "2peter",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "book": "1john",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "2john",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "3john",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "jude",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "revelation",
+      "from": 1,
+      "to": 22
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "jesus-birth",
+      "title": "Birth in Bethlehem",
+      "place": "Bethlehem",
+      "placeType": "The city of David",
+      "date": null,
+      "reference": "Matthew 1–2; Luke 1–2",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "book": "luke",
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "happened": "Jesus is born in Bethlehem of Judaea.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-baptism",
+      "title": "Baptism in the Jordan",
+      "place": "The Jordan",
+      "placeType": "A river",
+      "date": null,
+      "reference": "Matthew 3:13–17",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 3,
+          "to": 3
+        },
+        {
+          "book": "mark",
+          "from": 1,
+          "to": 1
+        },
+        {
+          "book": "luke",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "John baptizes Jesus, and a voice from heaven says, “This is my beloved Son.”",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-mount",
+      "title": "The Sermon on the Mount",
+      "place": "A mountain in Galilee",
+      "placeType": "A hillside",
+      "date": null,
+      "reference": "Matthew 5–7",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 5,
+          "to": 7
+        }
+      ],
+      "happened": "Jesus teaches the multitudes: “Blessed are the poor in spirit.”",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-galilee",
+      "title": "The Sea of Galilee",
+      "place": "The sea of Galilee",
+      "placeType": "A lake",
+      "date": null,
+      "reference": "Mark 4:35–41; 6:45–52",
+      "spans": [
+        {
+          "book": "mark",
+          "from": 4,
+          "to": 6
+        }
+      ],
+      "happened": "Jesus stills the storm, and comes to his disciples walking on the sea.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-cross",
+      "title": "The cross",
+      "place": "Golgotha",
+      "placeType": "A place outside the city",
+      "date": null,
+      "reference": "Matthew 27; Mark 15; Luke 23; John 19",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 27,
+          "to": 27
+        },
+        {
+          "book": "mark",
+          "from": 15,
+          "to": 15
+        },
+        {
+          "book": "luke",
+          "from": 23,
+          "to": 23
+        },
+        {
+          "book": "john",
+          "from": 19,
+          "to": 19
+        }
+      ],
+      "happened": "Jesus is crucified, and gives up his spirit.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-tomb",
+      "title": "The empty tomb",
+      "place": "A garden tomb",
+      "placeType": "A tomb",
+      "date": null,
+      "reference": "Matthew 28:6",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 28,
+          "to": 28
+        },
+        {
+          "book": "mark",
+          "from": 16,
+          "to": 16
+        },
+        {
+          "book": "luke",
+          "from": 24,
+          "to": 24
+        },
+        {
+          "book": "john",
+          "from": 20,
+          "to": 21
+        }
+      ],
+      "happened": "“He is not here; for he is risen.”",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-church",
+      "title": "The early church",
+      "place": "Jerusalem and beyond",
+      "placeType": "Cities",
+      "date": null,
+      "reference": "Acts",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 1,
+          "to": 28
+        }
+      ],
+      "happened": "The Spirit comes at Pentecost, and the word spreads from Jerusalem to Rome.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-letters",
+      "title": "The letters",
+      "place": "To the churches",
+      "placeType": "Letters",
+      "date": null,
+      "reference": "Romans–Jude",
+      "spans": [
+        {
+          "book": "romans",
+          "from": 1,
+          "to": 16
+        },
+        {
+          "book": "1corinthians",
+          "from": 1,
+          "to": 16
+        },
+        {
+          "book": "2corinthians",
+          "from": 1,
+          "to": 13
+        },
+        {
+          "book": "galatians",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "ephesians",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "philippians",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "colossians",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "1thessalonians",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "2thessalonians",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "book": "1timothy",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "book": "2timothy",
+          "from": 1,
+          "to": 4
+        },
+        {
+          "book": "titus",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "book": "philemon",
+          "from": 1,
+          "to": 1
+        },
+        {
+          "book": "hebrews",
+          "from": 1,
+          "to": 13
+        },
+        {
+          "book": "james",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "1peter",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "2peter",
+          "from": 1,
+          "to": 3
+        },
+        {
+          "book": "1john",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "2john",
+          "from": 1,
+          "to": 1
+        },
+        {
+          "book": "3john",
+          "from": 1,
+          "to": 1
+        },
+        {
+          "book": "jude",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Letters to the churches, from Romans to Jude.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jesus-revelation",
+      "title": "Revelation",
+      "place": "Patmos and the holy city",
+      "placeType": "A vision",
+      "date": null,
+      "reference": "Revelation 21:5",
+      "spans": [
+        {
+          "book": "revelation",
+          "from": 1,
+          "to": 22
+        }
+      ],
+      "happened": "“Behold, I make all things new.”",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}
