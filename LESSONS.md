@@ -104,6 +104,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** `ReadPlacementTests.repairLibrary` and `repairThrone` failed before the fix and passed afterward.
 - **Source:** Stage 26 bay generation review and fix reports
 
+### L19. Sorting values from a Dictionary needs a full tie-break
+- **What happened:** `SceneLayout.events(at:)` sorted Dictionary values by depth and chapter only. Pieces at the same depth came out in a different order between runs, and the generic layout test failed at random. It passed 3 reruns, which hid the cause (L4).
+- **Do this:** when sorting Dictionary or Set values, end the sort key with something unique (here, the slot).
+- **Guard:** `tiedPiecesKeepSlotOrder`. `drawReveal` still reads a Dictionary; that is planned for the growth animation stage.
+- **Source:** Stage 33 build, fix and review reports
+
 ## Bible text
 
 ### L14. Saved chapters can be incomplete even when every verse number is there

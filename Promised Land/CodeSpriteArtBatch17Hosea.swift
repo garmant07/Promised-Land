@@ -176,10 +176,10 @@ extension BatchSeventeenArt {
         for (x, y) in HV as [(G, G)] {
             rd(x, y, 2, 9.4, 0.2, flat(((k != 0) ? E.water : E.goldDome)))
         }
-        for (x, y) in HV.enumerated().filter { index, q in
+        for (x, y) in HV.enumerated().filter({ index, _ in
             let i = G(index)
             return ((i).truncatingRemainder(dividingBy: 2) != 0)
-        }.map { $0.element } as [(G, G)] {
+        }).map({ $0.element }) as [(G, G)] {
             if (k != 0) {
                 box(x, y, 2.3, 5, 1, 0.2, pearl)
             } else {

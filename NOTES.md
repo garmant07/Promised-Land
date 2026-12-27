@@ -3130,3 +3130,7 @@ These five books no longer use the landmark swap. Ezra, Nehemiah and Esther stil
 
 ### Sprite batch 16 — Ezra, Nehemiah, Esther, Proverbs and Ecclesiastes use new scenes with homeRoad1/2, royalGarden1-3, brightPath1-3 and seaStreams1/2 as ground pieces (Nehemiah reuses gatherSquare).
 The first landmark swap table is gone. Only songofsongs, jeremiah, lamentations, daniel and hosea are left on the old swap (batchThree).
+
+### Sprite batch 17 — Song of Songs, Jeremiah, Lamentations, Daniel and Hosea use new scenes.
+The batchThree landmark swap is no longer used by any book. SceneLayout.events(at:) now breaks depth ties by slot (u + v, then chapter, then slot), so tied pieces keep one order between calls; before, Dictionary order could swap them and fail the generic layout test at random. No other piece moves.
+iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms); zoom 22–51 fps per second, worst frame 166.6 ms, in line with Stage 26. No device measurement.

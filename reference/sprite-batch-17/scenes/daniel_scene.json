@@ -1,0 +1,408 @@
+{
+  "book": "Daniel",
+  "chapters": 12,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Daniel and his friends choose vegetables and water"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "17_TR",
+      "sprite": "code_tigris_river_1",
+      "u": 0.81,
+      "v": 0.775,
+      "width": 0.4,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "07_GP",
+      "sprite": "code_garden_plate",
+      "u": 0.7,
+      "v": 0.41,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_SS",
+      "sprite": "code_scroll_shelf",
+      "u": 0.66,
+      "v": 0.24,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God shows Daniel what the king's dream means"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "08_DS",
+      "sprite": "code_dream_statue_1",
+      "u": 0.36,
+      "v": 0.755,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_FF",
+      "sprite": "code_fiery_furnace_1",
+      "u": 0.12,
+      "v": 0.77,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_F1",
+      "sprite": "code_flowers",
+      "u": 0.67,
+      "v": 0.31,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God keeps three friends safe in the fiery furnace"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "02_FF",
+      "sprite": "code_fiery_furnace_2",
+      "u": 0.12,
+      "v": 0.77,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "14_GT",
+      "sprite": "code_great_tree_1",
+      "u": 0.93,
+      "v": 0.44,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_T1",
+      "sprite": "code_sapling",
+      "u": 0.03,
+      "v": 0.985,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The great tree in the king's dream is cut down"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "14_GT",
+      "sprite": "code_great_tree_2",
+      "u": 0.93,
+      "v": 0.44,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "05_LD",
+      "sprite": "code_lions_den_1",
+      "u": 0.855,
+      "v": 0.155,
+      "width": 0.235,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "09_T2",
+      "sprite": "code_sapling",
+      "u": 0.14,
+      "v": 1,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "A hand writes on the palace wall"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "11_WW",
+      "sprite": "code_wall_writing",
+      "u": 0.515,
+      "v": 0.695,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "10_F2",
+      "sprite": "code_flowers",
+      "u": 0.24,
+      "v": 0.94,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Daniel prays at his open window, and God shuts the lions' mouths"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "05_LD",
+      "sprite": "code_lions_den_2",
+      "u": 0.855,
+      "v": 0.155,
+      "width": 0.235,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "06_T1",
+      "sprite": "code_young_tree",
+      "u": 0.03,
+      "v": 0.985,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "08_DS",
+      "sprite": "code_dream_statue_2",
+      "u": 0.36,
+      "v": 0.755,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "14_GT",
+      "sprite": "code_great_tree_3",
+      "u": 0.93,
+      "v": 0.44,
+      "width": 0.21,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "15_CT",
+      "sprite": "code_cloud_throne",
+      "u": 0.485,
+      "v": 0.93,
+      "width": 0.17,
+      "mirror": false,
+      "caption": "Daniel sees a kingdom that will never end"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Daniel sees a ram and a goat beside the water"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "13_RG",
+      "sprite": "code_ram_goat",
+      "u": 0.73,
+      "v": 0.565,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "09_T2",
+      "sprite": "code_young_tree",
+      "u": 0.14,
+      "v": 1,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "12_TP",
+      "sprite": "code_three_prayers",
+      "u": 0.33,
+      "v": 0.95,
+      "width": 0.15,
+      "mirror": false,
+      "caption": "Daniel prays for his people"
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "20_F3",
+      "sprite": "code_flowers",
+      "u": 0.99,
+      "v": 0.9,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "06_T1",
+      "sprite": "code_palm",
+      "u": 0.03,
+      "v": 0.985,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Daniel sees a shining messenger by the great river"
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "17_TR",
+      "sprite": "code_tigris_river_2",
+      "u": 0.81,
+      "v": 0.775,
+      "width": 0.4,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_9",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Kings rise in the north and in the south"
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "16_TK",
+      "sprite": "code_two_kings",
+      "u": 0.92,
+      "v": 0.62,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "09_T2",
+      "sprite": "code_palm",
+      "u": 0.14,
+      "v": 1,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "18_SH",
+      "sprite": "code_shining_stars",
+      "u": 0.65,
+      "v": 0.975,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "19_SL",
+      "sprite": "code_sealed_letter",
+      "u": 0.81,
+      "v": 0.95,
+      "width": 0.1,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "01_EC",
+      "sprite": "code_exile_court_10",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The wise will shine like stars, and the palace is finished"
+    }
+  ]
+}

@@ -12,7 +12,8 @@ struct SceneLayout: Decodable, Equatable {
         for event in events where event.chapter <= max(0, min(stage, chapters)) {
             slots[event.slot] = event
         }
-        return slots.values.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
+        // Slot is the last key so pieces at the same depth keep one fixed order between calls.
+        return slots.values.sorted { ($0.u + $0.v, $0.chapter, $0.slot) < ($1.u + $1.v, $1.chapter, $1.slot) }
     }
 }
 
@@ -85,6 +86,19 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.brightPath3.rawValue
             || sprite == CodeSprite.seaStreams1.rawValue
             || sprite == CodeSprite.seaStreams2.rawValue
+            || sprite == CodeSprite.lilyMeadow1.rawValue
+            || sprite == CodeSprite.lilyMeadow2.rawValue
+            || sprite == CodeSprite.lilyMeadow3.rawValue
+            || sprite == CodeSprite.anathothField1.rawValue
+            || sprite == CodeSprite.anathothField2.rawValue
+            || sprite == CodeSprite.anathothField3.rawValue
+            || sprite == CodeSprite.zionRoad1.rawValue
+            || sprite == CodeSprite.zionRoad2.rawValue
+            || sprite == CodeSprite.tigrisRiver1.rawValue
+            || sprite == CodeSprite.tigrisRiver2.rawValue
+            || sprite == CodeSprite.hopeValley1.rawValue
+            || sprite == CodeSprite.hopeValley2.rawValue
+            || sprite == CodeSprite.hopeValley3.rawValue
     }
 
     let u: CGFloat

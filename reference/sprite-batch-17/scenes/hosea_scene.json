@@ -1,0 +1,440 @@
+{
+  "book": "Hosea",
+  "chapters": 14,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Hosea's family lives on a dry farm"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "22_HV",
+      "sprite": "code_hope_valley_1",
+      "u": 0.84,
+      "v": 0.84,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "16_BT",
+      "sprite": "code_bare_trees",
+      "u": 0.93,
+      "v": 0.44,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "06_FI",
+      "sprite": "code_bare_field",
+      "u": 0.16,
+      "v": 0.85,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God turns the Valley of Trouble into a door of hope"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_HD",
+      "sprite": "code_hope_door_1",
+      "u": 0.84,
+      "v": 0.12,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Hosea brings his wife home again"
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "07_SB",
+      "sprite": "code_silver_barley",
+      "u": 0.7,
+      "v": 0.4,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "03_F1",
+      "sprite": "code_flowers",
+      "u": 0.66,
+      "v": 0.28,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "09_DS",
+      "sprite": "code_dry_spring",
+      "u": 0.4,
+      "v": 0.72,
+      "width": 0.14,
+      "mirror": false,
+      "caption": "The land is dry because the people forgot God"
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "08_P1",
+      "sprite": "code_pebbles",
+      "u": 0.45,
+      "v": 0.65,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The hard ground is turned over"
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "05_T1",
+      "sprite": "code_sapling",
+      "u": 0.01,
+      "v": 1,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God comes to his people like the spring rain"
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "22_HV",
+      "sprite": "code_hope_valley_2",
+      "u": 0.84,
+      "v": 0.84,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "add",
+      "slot": "02_RC",
+      "sprite": "code_rain_cloud",
+      "u": 0.13,
+      "v": 0.72,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 6,
+      "action": "grow",
+      "slot": "06_FI",
+      "sprite": "code_grain_shoots",
+      "u": 0.16,
+      "v": 0.85,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "grow",
+      "slot": "04_HD",
+      "sprite": "code_hope_door_2",
+      "u": 0.84,
+      "v": 0.12,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 7,
+      "action": "add",
+      "slot": "10_HL",
+      "sprite": "code_half_loaf",
+      "u": 0.7,
+      "v": 0.545,
+      "width": 0.13,
+      "mirror": false,
+      "caption": "A flat loaf is baked on only one side"
+    },
+    {
+      "chapter": 8,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_6",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The farm turns green"
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "11_WW",
+      "sprite": "code_whirl_wind",
+      "u": 0.53,
+      "v": 0.72,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "12_F2",
+      "sprite": "code_flowers",
+      "u": 0.62,
+      "v": 0.635,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 8,
+      "action": "add",
+      "slot": "14_T2",
+      "sprite": "code_sapling",
+      "u": 0.29,
+      "v": 1,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "16_BT",
+      "sprite": "code_life_tree",
+      "u": 0.93,
+      "v": 0.44,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 9,
+      "action": "add",
+      "slot": "17_FF",
+      "sprite": "code_first_figs",
+      "u": 0.82,
+      "v": 0.55,
+      "width": 0.11,
+      "mirror": false,
+      "caption": "Israel was like the first ripe figs"
+    },
+    {
+      "chapter": 9,
+      "action": "grow",
+      "slot": "05_T1",
+      "sprite": "code_young_tree",
+      "u": 0.01,
+      "v": 1,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_7",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Sow what is right, and gather love"
+    },
+    {
+      "chapter": 10,
+      "action": "grow",
+      "slot": "06_FI",
+      "sprite": "code_grain_green",
+      "u": 0.16,
+      "v": 0.85,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 10,
+      "action": "add",
+      "slot": "13_PO",
+      "sprite": "code_plough_ox",
+      "u": 0.37,
+      "v": 0.89,
+      "width": 0.17,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_8",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God leads his people with cords of kindness"
+    },
+    {
+      "chapter": 11,
+      "action": "grow",
+      "slot": "04_HD",
+      "sprite": "code_hope_door_3",
+      "u": 0.84,
+      "v": 0.12,
+      "width": 0.31,
+      "mirror": false
+    },
+    {
+      "chapter": 11,
+      "action": "add",
+      "slot": "18_KC",
+      "sprite": "code_kind_cords",
+      "u": 0.53,
+      "v": 0.86,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "21_PS",
+      "sprite": "code_prayer_spot",
+      "u": 0.575,
+      "v": 0.985,
+      "width": 0.12,
+      "mirror": false,
+      "caption": "Come back to God, and wait for him"
+    },
+    {
+      "chapter": 12,
+      "action": "add",
+      "slot": "15_F3",
+      "sprite": "code_flowers",
+      "u": 0.99,
+      "v": 0.3,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 12,
+      "action": "grow",
+      "slot": "14_T2",
+      "sprite": "code_cypress",
+      "u": 0.29,
+      "v": 1,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_9",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The grain is ripe"
+    },
+    {
+      "chapter": 13,
+      "action": "add",
+      "slot": "20_FL",
+      "sprite": "code_flock",
+      "u": 0.96,
+      "v": 0.585,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 13,
+      "action": "grow",
+      "slot": "05_T1",
+      "sprite": "code_olive_tree",
+      "u": 0.01,
+      "v": 1,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "22_HV",
+      "sprite": "code_hope_valley_3",
+      "u": 0.84,
+      "v": 0.84,
+      "width": 0.32,
+      "mirror": false
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "06_FI",
+      "sprite": "code_grain_ripe",
+      "u": 0.16,
+      "v": 0.85,
+      "width": 0.23,
+      "mirror": false
+    },
+    {
+      "chapter": 14,
+      "action": "add",
+      "slot": "19_MD",
+      "sprite": "code_morning_dew",
+      "u": 0.44,
+      "v": 1,
+      "width": 0.13,
+      "mirror": false
+    },
+    {
+      "chapter": 14,
+      "action": "grow",
+      "slot": "01_RF",
+      "sprite": "code_restored_farm_10",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "They will grow like grain and blossom like the vine"
+    }
+  ]
+}

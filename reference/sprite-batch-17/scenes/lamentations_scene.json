@@ -1,0 +1,381 @@
+{
+  "book": "Lamentations",
+  "chapters": 5,
+  "events": [
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "01_MW",
+      "sprite": "code_mourning_wall_1",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The city sits quiet and alone"
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "11_ZR",
+      "sprite": "code_zion_road_1",
+      "u": 0.45,
+      "v": 0.765,
+      "width": 0.54,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "03_QH",
+      "sprite": "code_quiet_house_1",
+      "u": 0.13,
+      "v": 0.83,
+      "width": 0.27,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "21_HL",
+      "sprite": "code_hope_lamps_1",
+      "u": 0.86,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 1,
+      "action": "add",
+      "slot": "10_P1",
+      "sprite": "code_pebbles",
+      "u": 0.67,
+      "v": 0.52,
+      "width": 0.04,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "grow",
+      "slot": "01_MW",
+      "sprite": "code_mourning_wall_2",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The gates have sunk into the ground"
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "04_SG",
+      "sprite": "code_sunk_gate_1",
+      "u": 0.84,
+      "v": 0.12,
+      "width": 0.3,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "07_TB",
+      "sprite": "code_tear_bowl",
+      "u": 0.7,
+      "v": 0.41,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "13_DS",
+      "sprite": "code_dry_spring",
+      "u": 0.36,
+      "v": 0.93,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "05_G1",
+      "sprite": "code_grass",
+      "u": 0.66,
+      "v": 0.3,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 2,
+      "action": "add",
+      "slot": "02_T1",
+      "sprite": "code_sapling",
+      "u": 0.02,
+      "v": 0.655,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "01_MW",
+      "sprite": "code_mourning_wall_3",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "God's mercies are new every morning"
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "21_HL",
+      "sprite": "code_hope_lamps_2",
+      "u": 0.86,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "09_MD",
+      "sprite": "code_morning_dew",
+      "u": 0.85,
+      "v": 0.33,
+      "width": 0.16,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "16_PS",
+      "sprite": "code_prayer_spot",
+      "u": 0.8,
+      "v": 0.56,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "08_F1",
+      "sprite": "code_flowers",
+      "u": 0.45,
+      "v": 0.69,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "grow",
+      "slot": "02_T1",
+      "sprite": "code_young_tree",
+      "u": 0.02,
+      "v": 0.655,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "15_T2",
+      "sprite": "code_sapling",
+      "u": 1,
+      "v": 0.33,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 3,
+      "action": "add",
+      "slot": "06_T3",
+      "sprite": "code_sapling",
+      "u": 0.04,
+      "v": 0.995,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "01_MW",
+      "sprite": "code_mourning_wall_4",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "Green leaves climb over the broken stones"
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "11_ZR",
+      "sprite": "code_zion_road_2",
+      "u": 0.45,
+      "v": 0.765,
+      "width": 0.54,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "03_QH",
+      "sprite": "code_quiet_house_2",
+      "u": 0.13,
+      "v": 0.83,
+      "width": 0.27,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "04_SG",
+      "sprite": "code_sunk_gate_2",
+      "u": 0.84,
+      "v": 0.12,
+      "width": 0.3,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "17_DG",
+      "sprite": "code_dim_gold",
+      "u": 0.955,
+      "v": 0.45,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "18_BJ",
+      "sprite": "code_broken_jar",
+      "u": 0.52,
+      "v": 0.95,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "add",
+      "slot": "14_HS",
+      "sprite": "code_hope_stump_1",
+      "u": 0.66,
+      "v": 0.635,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 4,
+      "action": "grow",
+      "slot": "15_T2",
+      "sprite": "code_young_tree",
+      "u": 1,
+      "v": 0.33,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "21_HL",
+      "sprite": "code_hope_lamps_3",
+      "u": 0.86,
+      "v": 0.84,
+      "width": 0.25,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "14_HS",
+      "sprite": "code_hope_stump_2",
+      "u": 0.66,
+      "v": 0.635,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "20_QP",
+      "sprite": "code_quiet_harps",
+      "u": 0.66,
+      "v": 0.96,
+      "width": 0.15,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "19_FC",
+      "sprite": "code_fallen_crown",
+      "u": 0.965,
+      "v": 0.62,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "22_F2",
+      "sprite": "code_flowers",
+      "u": 0.99,
+      "v": 0.74,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "add",
+      "slot": "12_F3",
+      "sprite": "code_flowers",
+      "u": 0.25,
+      "v": 0.99,
+      "width": 0.036,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "02_T1",
+      "sprite": "code_olive_tree",
+      "u": 0.02,
+      "v": 0.655,
+      "width": 0.14,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "15_T2",
+      "sprite": "code_almond_tree",
+      "u": 1,
+      "v": 0.33,
+      "width": 0.12,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "06_T3",
+      "sprite": "code_cypress",
+      "u": 0.04,
+      "v": 0.995,
+      "width": 0.09,
+      "mirror": false
+    },
+    {
+      "chapter": 5,
+      "action": "grow",
+      "slot": "01_MW",
+      "sprite": "code_mourning_wall_5",
+      "u": 0.3,
+      "v": 0.3,
+      "width": 0.6,
+      "mirror": false,
+      "caption": "The people ask God to bring them back, and hope grows"
+    }
+  ]
+}

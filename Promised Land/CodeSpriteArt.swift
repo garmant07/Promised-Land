@@ -2,6 +2,130 @@ import SwiftUI
 import UIKit
 
 enum CodeSprite: String, CaseIterable {
+    case lockedGarden1 = "code_locked_garden_1"
+    case lockedGarden2 = "code_locked_garden_2"
+    case lockedGarden3 = "code_locked_garden_3"
+    case lockedGarden4 = "code_locked_garden_4"
+    case lockedGarden5 = "code_locked_garden_5"
+    case lockedGarden6 = "code_locked_garden_6"
+    case lockedGarden7 = "code_locked_garden_7"
+    case lockedGarden8 = "code_locked_garden_8"
+    case songVineyard1 = "code_song_vineyard_1"
+    case songVineyard2 = "code_song_vineyard_2"
+    case songVineyard3 = "code_song_vineyard_3"
+    case lilyMeadow1 = "code_lily_meadow_1"
+    case lilyMeadow2 = "code_lily_meadow_2"
+    case lilyMeadow3 = "code_lily_meadow_3"
+    case spiceHill1 = "code_spice_hill_1"
+    case spiceHill2 = "code_spice_hill_2"
+    case spiceTable = "code_spice_table"
+    case littleFoxes = "code_little_foxes"
+    case doveRock = "code_dove_rock"
+    case weddingCarriage = "code_wedding_carriage"
+    case shieldTower = "code_shield_tower"
+    case nutOrchard = "code_nut_orchard"
+    case loveSeal = "code_love_seal"
+    case pottersHouse1 = "code_potters_house_1"
+    case pottersHouse2 = "code_potters_house_2"
+    case pottersHouse3 = "code_potters_house_3"
+    case pottersHouse4 = "code_potters_house_4"
+    case pottersHouse5 = "code_potters_house_5"
+    case pottersHouse6 = "code_potters_house_6"
+    case pottersHouse7 = "code_potters_house_7"
+    case pottersHouse8 = "code_potters_house_8"
+    case pottersHouse9 = "code_potters_house_9"
+    case pottersHouse10 = "code_potters_house_10"
+    case pottersHouse11 = "code_potters_house_11"
+    case pottersHouse12 = "code_potters_house_12"
+    case anathothField1 = "code_anathoth_field_1"
+    case anathothField2 = "code_anathoth_field_2"
+    case anathothField3 = "code_anathoth_field_3"
+    case gardenHomes1 = "code_garden_homes_1"
+    case gardenHomes2 = "code_garden_homes_2"
+    case gardenHomes3 = "code_garden_homes_3"
+    case muddyCistern1 = "code_muddy_cistern_1"
+    case muddyCistern2 = "code_muddy_cistern_2"
+    case livingSpring = "code_living_spring"
+    case storkNest = "code_stork_nest"
+    case linenBelt = "code_linen_belt"
+    case brokenJar = "code_broken_jar"
+    case twoFigs = "code_two_figs"
+    case balmJars = "code_balm_jars"
+    case heartLaw = "code_heart_law"
+    case deedJar = "code_deed_jar"
+    case winterScroll = "code_winter_scroll"
+    case hiddenStones = "code_hidden_stones"
+    case sunkScroll = "code_sunk_scroll"
+    case mourningWall1 = "code_mourning_wall_1"
+    case mourningWall2 = "code_mourning_wall_2"
+    case mourningWall3 = "code_mourning_wall_3"
+    case mourningWall4 = "code_mourning_wall_4"
+    case mourningWall5 = "code_mourning_wall_5"
+    case zionRoad1 = "code_zion_road_1"
+    case zionRoad2 = "code_zion_road_2"
+    case quietHouse1 = "code_quiet_house_1"
+    case quietHouse2 = "code_quiet_house_2"
+    case sunkGate1 = "code_sunk_gate_1"
+    case sunkGate2 = "code_sunk_gate_2"
+    case hopeLamps1 = "code_hope_lamps_1"
+    case hopeLamps2 = "code_hope_lamps_2"
+    case hopeLamps3 = "code_hope_lamps_3"
+    case tearBowl = "code_tear_bowl"
+    case dimGold = "code_dim_gold"
+    case quietHarps = "code_quiet_harps"
+    case fallenCrown = "code_fallen_crown"
+    case exileCourt1 = "code_exile_court_1"
+    case exileCourt2 = "code_exile_court_2"
+    case exileCourt3 = "code_exile_court_3"
+    case exileCourt4 = "code_exile_court_4"
+    case exileCourt5 = "code_exile_court_5"
+    case exileCourt6 = "code_exile_court_6"
+    case exileCourt7 = "code_exile_court_7"
+    case exileCourt8 = "code_exile_court_8"
+    case exileCourt9 = "code_exile_court_9"
+    case exileCourt10 = "code_exile_court_10"
+    case tigrisRiver1 = "code_tigris_river_1"
+    case tigrisRiver2 = "code_tigris_river_2"
+    case gardenPlate = "code_garden_plate"
+    case dreamStatue1 = "code_dream_statue_1"
+    case dreamStatue2 = "code_dream_statue_2"
+    case fieryFurnace1 = "code_fiery_furnace_1"
+    case fieryFurnace2 = "code_fiery_furnace_2"
+    case greatTree1 = "code_great_tree_1"
+    case greatTree2 = "code_great_tree_2"
+    case greatTree3 = "code_great_tree_3"
+    case wallWriting = "code_wall_writing"
+    case lionsDen1 = "code_lions_den_1"
+    case lionsDen2 = "code_lions_den_2"
+    case cloudThrone = "code_cloud_throne"
+    case ramGoat = "code_ram_goat"
+    case threePrayers = "code_three_prayers"
+    case twoKings = "code_two_kings"
+    case shiningStars = "code_shining_stars"
+    case restoredFarm1 = "code_restored_farm_1"
+    case restoredFarm2 = "code_restored_farm_2"
+    case restoredFarm3 = "code_restored_farm_3"
+    case restoredFarm4 = "code_restored_farm_4"
+    case restoredFarm5 = "code_restored_farm_5"
+    case restoredFarm6 = "code_restored_farm_6"
+    case restoredFarm7 = "code_restored_farm_7"
+    case restoredFarm8 = "code_restored_farm_8"
+    case restoredFarm9 = "code_restored_farm_9"
+    case restoredFarm10 = "code_restored_farm_10"
+    case hopeValley1 = "code_hope_valley_1"
+    case hopeValley2 = "code_hope_valley_2"
+    case hopeValley3 = "code_hope_valley_3"
+    case hopeDoor1 = "code_hope_door_1"
+    case hopeDoor2 = "code_hope_door_2"
+    case hopeDoor3 = "code_hope_door_3"
+    case silverBarley = "code_silver_barley"
+    case halfLoaf = "code_half_loaf"
+    case whirlWind = "code_whirl_wind"
+    case firstFigs = "code_first_figs"
+    case ploughOx = "code_plough_ox"
+    case kindCords = "code_kind_cords"
+    case morningDew = "code_morning_dew"
+
     case grass = "code_grass"
     case flowers = "code_flowers"
     case pebbles = "code_pebbles"
@@ -846,6 +970,27 @@ enum CodeSprite: String, CaseIterable {
 
     var tag: Tag {
         switch self {
+        case .songVineyard1, .songVineyard2, .songVineyard3, .lilyMeadow1,
+             .lilyMeadow2, .lilyMeadow3, .spiceHill1, .spiceHill2,
+             .spiceTable, .littleFoxes, .doveRock, .weddingCarriage,
+             .shieldTower, .nutOrchard, .loveSeal, .anathothField1,
+             .anathothField2, .anathothField3, .gardenHomes1, .gardenHomes2,
+             .gardenHomes3, .muddyCistern1, .muddyCistern2, .livingSpring,
+             .storkNest, .linenBelt, .brokenJar, .twoFigs,
+             .balmJars, .heartLaw, .deedJar, .winterScroll,
+             .hiddenStones, .sunkScroll, .zionRoad1, .zionRoad2,
+             .quietHouse1, .quietHouse2, .sunkGate1, .sunkGate2,
+             .hopeLamps1, .hopeLamps2, .hopeLamps3, .tearBowl,
+             .dimGold, .quietHarps, .fallenCrown, .tigrisRiver1,
+             .tigrisRiver2, .gardenPlate, .dreamStatue1, .dreamStatue2,
+             .fieryFurnace1, .fieryFurnace2, .greatTree1, .greatTree2,
+             .greatTree3, .wallWriting, .lionsDen1, .lionsDen2,
+             .cloudThrone, .ramGoat, .threePrayers, .twoKings,
+             .shiningStars, .hopeValley1, .hopeValley2, .hopeValley3,
+             .hopeDoor1, .hopeDoor2, .hopeDoor3, .silverBarley,
+             .halfLoaf, .whirlWind, .firstFigs, .ploughOx,
+             .kindCords, .morningDew:
+            return .soft
         case .gateRoad, .araunahFloor1, .araunahFloor2, .goldShields,
              .kingsTable:
             return .soft
@@ -1034,6 +1179,44 @@ enum CodeSprite: String, CaseIterable {
         }
 
         switch self {
+        case .lockedGarden1, .lockedGarden2, .lockedGarden3, .lockedGarden4,
+             .lockedGarden5, .lockedGarden6, .lockedGarden7, .lockedGarden8,
+             .songVineyard1, .songVineyard2, .songVineyard3, .lilyMeadow1,
+             .lilyMeadow2, .lilyMeadow3, .spiceHill1, .spiceHill2,
+             .spiceTable, .littleFoxes, .doveRock, .weddingCarriage,
+             .shieldTower, .nutOrchard, .loveSeal:
+            BatchSeventeenArt(drawBox: box).drawSongOfSongs(self)
+        case .pottersHouse1, .pottersHouse2, .pottersHouse3, .pottersHouse4,
+             .pottersHouse5, .pottersHouse6, .pottersHouse7, .pottersHouse8,
+             .pottersHouse9, .pottersHouse10, .pottersHouse11, .pottersHouse12,
+             .anathothField1, .anathothField2, .anathothField3, .gardenHomes1,
+             .gardenHomes2, .gardenHomes3, .muddyCistern1, .muddyCistern2,
+             .livingSpring, .storkNest, .linenBelt, .brokenJar,
+             .twoFigs, .balmJars, .heartLaw, .deedJar,
+             .winterScroll, .hiddenStones, .sunkScroll:
+            BatchSeventeenArt(drawBox: box).drawJeremiah(self)
+        case .mourningWall1, .mourningWall2, .mourningWall3, .mourningWall4,
+             .mourningWall5, .zionRoad1, .zionRoad2, .quietHouse1,
+             .quietHouse2, .sunkGate1, .sunkGate2, .hopeLamps1,
+             .hopeLamps2, .hopeLamps3, .tearBowl, .dimGold,
+             .quietHarps, .fallenCrown:
+            BatchSeventeenArt(drawBox: box).drawLamentations(self)
+        case .exileCourt1, .exileCourt2, .exileCourt3, .exileCourt4,
+             .exileCourt5, .exileCourt6, .exileCourt7, .exileCourt8,
+             .exileCourt9, .exileCourt10, .tigrisRiver1, .tigrisRiver2,
+             .gardenPlate, .dreamStatue1, .dreamStatue2, .fieryFurnace1,
+             .fieryFurnace2, .greatTree1, .greatTree2, .greatTree3,
+             .wallWriting, .lionsDen1, .lionsDen2, .cloudThrone,
+             .ramGoat, .threePrayers, .twoKings, .shiningStars:
+            BatchSeventeenArt(drawBox: box).drawDaniel(self)
+        case .restoredFarm1, .restoredFarm2, .restoredFarm3, .restoredFarm4,
+             .restoredFarm5, .restoredFarm6, .restoredFarm7, .restoredFarm8,
+             .restoredFarm9, .restoredFarm10, .hopeValley1, .hopeValley2,
+             .hopeValley3, .hopeDoor1, .hopeDoor2, .hopeDoor3,
+             .silverBarley, .halfLoaf, .whirlWind, .firstFigs,
+             .ploughOx, .kindCords, .morningDew:
+            BatchSeventeenArt(drawBox: box).drawHosea(self)
+
         case .davidCity1, .davidCity2, .davidCity3, .davidCity4,
              .davidCity5, .davidCity6, .davidCity7, .davidCity8,
              .davidCity9, .davidCity10, .gateRoad, .araunahFloor1,
