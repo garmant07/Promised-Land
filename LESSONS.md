@@ -28,9 +28,9 @@ Mistakes already made in Promised Land, and how not to make them again.
 
 ### L4. A flaky test is not a pass
 - **What happened:** the hold-menu Copy test and the reader-note "Back to Library" test each failed in a full run, then passed when run alone.
-- **Do this:** report both results. Wait for a sheet to finish closing before the next tap; don't add fixed delays.
-- **Guard:** words only.
-- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A
+- **Do this:** report both results. Wait for a sheet or card to stop moving before the next tap; don't add fixed delays.
+- **Guard:** for the reader's opening cards, `passReaderCards()` (`ReaderCards.swift`) waits until each card settles, then checks it closed. A card that never appears is still skipped silently. Other sheets: words only.
+- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A, Stage 34
 
 ## Tests
 
@@ -83,6 +83,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Do this:** send every outside entry point (links, Spotlight, widgets, Siri) through the app-root route in `AppLinks.swift`. It closes the open sheet, waits, then opens. The journal lock still applies.
 - **Guard:** a Stage 42 UI test opens a link over the journal editor and checks the draft is kept.
 - **Source:** NOTES, Stage 41 B, Stage 42 A
+
+### L20. A cancelled drag never calls onEnded
+- **What happened:** when the system cancels a SwiftUI drag (Control Centre, a call), `onEnded` doesn't run. Stage 34 needed three rounds: the next building jumped to the first one's spot (HomeView's `dragBase`), then a tap after a cancelled pan was ignored (`isPanning`).
+- **Do this:** anything a touch sets, in this view or its parent, must also be cleared on cancel. In the island, add it to `dragCancelled()`, which a `@GestureState` reset calls straight away.
+- **Guard:** words only. The Simulator can't cancel a held touch; check on an iPhone with Control Centre.
+- **Source:** Stage 34 review and fix reports
 
 ## Speed and the island
 

@@ -37,11 +37,8 @@ final class VerseTapSelectUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "genesis:1", "-exposeVerseTargets"]
         app.launch()
-        let start = app.buttons["Start reading"]
-        if start.waitForExistence(timeout: 5) { start.tap() }
         // The first-time tip sits over the first lines (as in the mockup); close it like a reader would.
-        let close = app.buttons["Close tip"]
-        if close.waitForExistence(timeout: 5) { close.tap() }
+        app.passReaderCards()
         return app
     }
 
@@ -91,10 +88,7 @@ final class VerseTapSelectUITests: XCTestCase {
         app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "psalms:6",
                                "-exposeVerseTargets", "-bible.translation", "ASV", "-reader.layout", "paragraphs"]
         app.launch()
-        let start = app.buttons["Start reading"]
-        if start.waitForExistence(timeout: 5) { start.tap() }
-        let close = app.buttons["Close tip"]
-        if close.waitForExistence(timeout: 5) { close.tap() }
+        app.passReaderCards()
         let continuation = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'verse-1-continuation-'")).firstMatch
         XCTAssertTrue(continuation.waitForExistence(timeout: 10))

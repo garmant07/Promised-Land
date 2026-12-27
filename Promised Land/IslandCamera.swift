@@ -209,3 +209,57 @@ struct DragPan: Equatable {
         CGSize(width: pan.width + velocity.width * duration / 3, height: pan.height + velocity.height * duration / 3)
     }
 }
+
+/// One pinch's camera: zoom and pan together. The spot of island under the fingers when they went
+/// down stays under the point between them as they move and spread (`panKeeping` about where they
+/// started, plus how far that point has moved). Whenever the number of fingers changes, the sums
+/// restart from the camera, the point and the recogniser's scale as they are then, so nothing jumps;
+/// a finger left down pans at a fixed zoom until it lifts.
+struct PinchPan: Equatable {
+    /// The camera, the point between the fingers and the recogniser's scale when the current
+    /// fingers went down.
+    private var fromZoom: CGFloat
+    private var fromPan: CGSize
+    private var anchor: CGPoint
+    private var startScale: CGFloat
+    private var touches: Int
+    /// The fingers' own zoom before the rubber band (it carries on across a restart, so a restart
+    /// past a limit doesn't spring back), when the current fingers went down and now.
+    private var rawFrom: CGFloat
+    private var raw: CGFloat
+    /// The latest point between the fingers (the release settles about it).
+    private(set) var latest: CGPoint
+
+    init(zoom: CGFloat, pan: CGSize, at point: CGPoint, scale: CGFloat = 1, touches: Int = 2) {
+        fromZoom = zoom; fromPan = pan; anchor = point; latest = point
+        startScale = scale; self.touches = touches
+        rawFrom = zoom; raw = zoom
+    }
+
+    /// The camera for this moment of the pinch. `zoom` and `pan` are the camera now.
+    mutating func update(scale: CGFloat, at point: CGPoint, touches: Int, zoom: CGFloat, pan: CGSize,
+                         maxZoom: CGFloat, centre: CGPoint) -> (zoom: CGFloat, pan: CGSize) {
+        if touches != self.touches {
+            fromZoom = zoom; fromPan = pan; anchor = point
+            startScale = scale; rawFrom = raw; self.touches = touches
+        }
+        latest = point
+        let z: CGFloat
+        if touches >= 2, startScale > 0, scale > 0 {
+            raw = rawFrom * scale / startScale
+            let target = IslandLayout.clampedZoom(PlatformScene.rubberBand(raw, min: IslandLayout.minZoom, max: maxZoom), maxZoom: maxZoom)
+            z = PinchSmoothing.next(current: zoom, target: target)
+        } else {
+            // One finger: the zoom holds; it only pans.
+            raw = rawFrom
+            z = fromZoom
+        }
+        let kept = PlatformScene.panKeeping(anchor, from: (fromZoom, fromPan), toZoom: z, centre: centre)
+        return (z, CGSize(width: kept.width + point.x - anchor.x, height: kept.height + point.y - anchor.y))
+    }
+
+    /// The pan, at the `settled` zoom, that keeps the island spot under the latest point where it is.
+    func released(zoom: CGFloat, pan: CGSize, settled: CGFloat, centre: CGPoint) -> CGSize {
+        PlatformScene.panKeeping(latest, from: (zoom, pan), toZoom: settled, centre: centre)
+    }
+}

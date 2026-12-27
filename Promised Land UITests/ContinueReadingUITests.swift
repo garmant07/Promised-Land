@@ -21,8 +21,7 @@ final class ContinueReadingUITests: XCTestCase {
 
     @MainActor
     private func expectChapter(_ chapter: Int, in app: XCUIApplication) {
-        let start = app.buttons["Start reading"]
-        if start.waitForExistence(timeout: 3) { start.tap() }
+        app.tapStartReading(timeout: 3)
         XCTAssertTrue(app.buttons["John \(chapter). Switch chapter"].waitForExistence(timeout: 8))
     }
 

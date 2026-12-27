@@ -92,10 +92,7 @@ final class JournalCreationUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "genesis:1", "-exposeVerseTargets"]
         app.launch()
-        let start = app.buttons["Start reading"]
-        if start.waitForExistence(timeout: 5) { start.tap() }
-        let close = app.buttons["Close tip"]
-        if close.waitForExistence(timeout: 5) { close.tap() }
+        app.passReaderCards()
         let marker = app.descendants(matching: .any)["verse-1"]
         XCTAssertTrue(marker.waitForExistence(timeout: 8))
         marker.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()

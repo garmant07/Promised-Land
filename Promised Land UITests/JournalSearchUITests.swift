@@ -18,10 +18,7 @@ final class JournalSearchUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-skipOnboarding", "-uiTestStore", "-resetTips", "-openChapter", "genesis:1", "-exposeVerseTargets"]
         app.launch()
-        let start = app.buttons["Start reading"]
-        if start.waitForExistence(timeout: 5) { start.tap() }
-        let close = app.buttons["Close tip"]
-        if close.waitForExistence(timeout: 5) { close.tap() }
+        app.passReaderCards()
 
         writeNote("Beginning words", onVerse: 1, in: app)
         writeNote("Formless words", onVerse: 2, in: app)

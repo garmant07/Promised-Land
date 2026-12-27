@@ -116,7 +116,7 @@ The island is the most delicate part of the app. Most recent rounds have been pe
 - It is a SwiftUI `Canvas`, not SpriteKit. Briefs written in SpriteKit terms (`SKCameraNode`, `zPosition`, node counts) must be mapped onto this renderer, not implemented literally. "Node count" means draw calls (`RenderStats`).
 - Key files: `IslandView.swift` (gestures, `PlatformScene`), `IslandCamera.swift`, `IslandRenderCache.swift` (ground chunks and per-Place pictures in a memory-capped `NSCache`), `IslandLayers.swift` (still layers slide while panning), `IslandLOD.swift`, `IslandWorld.swift`, `IslandLife.swift`, `HitPicking.swift`, `RevealPlan.swift`, `CloudCover.swift`.
 - Invariants established by past fixes:
-  - The camera is written by exactly one of drag, pinch or glide per frame; each cancels the others. The pan follows the finger exactly.
+  - The camera is written by exactly one of drag, pinch or glide per frame; each cancels the others. A drag follows the finger exactly. A pinch zooms and pans together, keeping the spot under the fingers between them (zoom lags at most 2%, `PinchSmoothing`); a drag waits until every finger has lifted. Known gap: a focus glide started mid-pinch can still write alongside it (Stage 34 review, P3).
   - Land, Places and figures are drawn from the same camera, in the same update, in one world offset — people move with the island.
   - Each part of the island has exactly one picture at a time (no blurry stand-in behind a sharp one).
   - People are never drawn on top of a building in front of them; birds are on top.

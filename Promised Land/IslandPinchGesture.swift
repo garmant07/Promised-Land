@@ -17,7 +17,6 @@ struct IslandPinchGesture: UIGestureRecognizerRepresentable {
     func makeUIGestureRecognizer(context: Context) -> UIPinchGestureRecognizer {
         let recognizer = UIPinchGestureRecognizer()
         recognizer.cancelsTouchesInView = false
-        recognizer.delaysTouchesEnded = false
         recognizer.delegate = context.coordinator
         recognizer.isEnabled = isEnabled
         return recognizer

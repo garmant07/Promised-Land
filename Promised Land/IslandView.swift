@@ -115,9 +115,14 @@ struct PlatformScene: View {
     @State private var lastLibraryBounds: CGRect = .null
     /// Items in drawing order, sorted only when something changes (see IslandLayers.swift).
     @State private var depthOrder = IslandDepthOrder()
-    // Pinch: the point it started at, and the camera then.
-    @State private var pinchAnchor: CGPoint?
-    @State private var pinchFrom: (zoom: CGFloat, pan: CGSize)?
+    /// The pinch under way (see `PinchPan`); nil when there isn't one.
+    @State private var pinch: PinchPan?
+    /// Where the current drag started: a new start while `touchDown` is still set means the last drag
+    /// was cancelled by the system (SwiftUI doesn't call `onEnded` then), so what it left is cleared.
+    @State private var dragStart: CGPoint?
+    /// True while the drag gesture is live. It resets after `onEnded` on a normal lift, so a reset
+    /// while `touchDown` is still set means the system cancelled the drag.
+    @GestureState private var dragLive = false
     // Collect All in flight.
     @State private var flight: (sprites: [CollectFlightPlan.Sprite], start: Date)?
     /// The view's frame in global coordinates (to aim the flight at the button).
@@ -164,7 +169,7 @@ struct PlatformScene: View {
             let drawPan = PanStep.drawPan(pan)
             let slide = PanStep.offset(pan)
             // Mid-zoom (a pinch, or a glide to a new zoom), detail level stays at the settled zoom.
-            let zooming = pinchAnchor != nil || zoom != zoomStart
+            let zooming = pinch != nil || zoom != zoomStart
             let settledU = layout.u * zoomStart / max(0.001, zoom)
 
             ZStack(alignment: .topLeading) {
@@ -428,7 +433,10 @@ struct PlatformScene: View {
                 if let collectFlight { startFlight(collectFlight, layout: layout, size: geo.size) }
             }
             .gesture(interactive ? dragGesture(layout: base, size: geo.size) : nil)
-            .simultaneousGesture(interactive && !gesturesLocked ? zoomGesture(size: geo.size) : nil)
+            .onChange(of: dragLive) { _, live in
+                if !live, touchDown { dragCancelled() }
+            }
+            .gesture(zoomGesture(enabled: interactive && !gesturesLocked, size: geo.size))
             .highPriorityGesture(interactive && !gesturesLocked && WindowLayout.isWide(width: geo.size.width)
                                  ? TapGesture(count: 2).onEnded { resetWideCamera() } : nil)
             #if DEBUG
@@ -608,7 +616,7 @@ struct PlatformScene: View {
     }
 
     /// The camera is moving: a finger down, a pinch, or a glide.
-    private var cameraMoving: Bool { touchDown || pinchAnchor != nil || gliding }
+    private var cameraMoving: Bool { touchDown || pinch != nil || gliding }
 
     /// Makes the whole-island overviews (the ground alone: a handful of pictures, the stand-in close in;
     /// then the ground with the buildings baked in, made in slices, the stand-in far out), then the
@@ -764,13 +772,13 @@ struct PlatformScene: View {
     }
 
     private func cancelCameraGestures() {
+        endPlotDrag()
         cameraGlide += 1
         cameraLocked = false
         gliding = false
         isPanning = false
         touchDown = false
-        pinchAnchor = nil
-        pinchFrom = nil
+        pinch = nil
         pinched = false
         dragPan = DragPan()
         lastGroundTap = nil
@@ -784,10 +792,14 @@ struct PlatformScene: View {
     /// One drag gesture tells taps from pans: under 10pt of movement is a tap.
     private func dragGesture(layout: IslandLayout, size: CGSize) -> some Gesture {
         DragGesture(minimumDistance: 0)
+            .updating($dragLive) { _, live, _ in live = true }
             .onChanged { value in
                 // A tap-to-zoom move is playing: touches wait until it lands.
                 if cameraLocked { return }
+                // Fallback for a cancel that `dragLive` missed: a new start with the old touch still set.
+                if touchDown, value.startLocation != dragStart { dragCancelled() }
                 if !touchDown {
+                    dragStart = value.startLocation
                     if gesturesLocked {
                         touchDown = true
                         dragPan = DragPan()
@@ -804,10 +816,9 @@ struct PlatformScene: View {
                     editing.onDrag(drag.key, Int((g.x - drag.start.x).rounded()), Int((g.y - drag.start.y).rounded()), false)
                     return
                 }
-                // While pinching, the pinch moves the camera (about the fingers); after a pinch, the
-                // finger left on the screen doesn't pan until it lifts (its drag began before the
-                // pinch, so it would jump).
-                if pinchAnchor != nil || pinched { return }
+                // While pinching, only the pinch moves the camera (about the fingers, and with a finger
+                // left down after it); the drag waits until every finger has lifted.
+                if pinch != nil || pinched { return }
                 // 1:1 with the finger, from where it stopped being a tap.
                 if let next = dragPan.pan(start: panStart, translation: value.translation) {
                     isPanning = true
@@ -1025,6 +1036,23 @@ struct PlatformScene: View {
         return HitPicker.nearestFallback(p, from: all, minimumTarget: IslandHitTester.minimumTarget)
     }
 
+    /// The system cancelled the drag (`onEnded` never ran): clear what the touch left behind.
+    private func dragCancelled() {
+        touchDown = false
+        isPanning = false
+        pinched = pinch != nil
+        longPressed = false
+        endPlotDrag()
+    }
+
+    /// Ends a held plot drag without moving it. A drag with no offset puts the plot back where it
+    /// started, clears the drag's base and drops its unused undo step (HomeView's `editDrag`).
+    private func endPlotDrag() {
+        guard let drag = draggingPlot else { return }
+        editing?.onDrag(drag.key, 0, 0, true)
+        draggingPlot = nil
+    }
+
     /// A finger went down: in edit mode, grab the plot under it; otherwise watch for a long press.
     private func touchBegan(at location: CGPoint, layout: IslandLayout) {
         touchDown = true
@@ -1037,6 +1065,8 @@ struct PlatformScene: View {
         let p = CGPoint(x: location.x - pan.width, y: location.y - pan.height)
         let g = layout.grid(p)
         if editing != nil {
+            // Mid-pinch, the fingers move the camera, never a plot.
+            guard pinch == nil else { return }
             // The plot under the finger, or the one whose building was touched.
             let hitKey = IslandHitTester.hit(point: location, layout: layout, pan: pan, items: island.items, plots: island.allPlots)
                 .flatMap { island.items[$0].plotKey }
@@ -1049,7 +1079,7 @@ struct PlatformScene: View {
         guard let onLongPress else { return }
         Task {
             try? await Task.sleep(for: .milliseconds(500))
-            guard touchDown, touchID == id, !isPanning, !pinched,
+            guard touchDown, touchID == id, !isPanning, !pinched, pinch == nil,
                   let index = IslandHitTester.hit(point: location, layout: layout, pan: pan, items: island.items, plots: island.allPlots),
                   island.items[index].plotKey != nil else { return }
             longPressed = true
@@ -1063,46 +1093,55 @@ struct PlatformScene: View {
     /// Saved zooms are trusted only up to this before the view's size is known.
     static let zoomCeiling: CGFloat = 80
 
-    /// Pinch to zoom about the point between your fingers. Past either limit it gives a little
-    /// (rubber-band), then eases back when you let go.
-    private func zoomGesture(size: CGSize) -> some Gesture {
-        MagnifyGesture()
-            .onChanged { value in pinchChanged(magnification: value.magnification, at: value.startLocation, size: size) }
-            .onEnded { _ in pinchEnded(size: size) }
+    /// Pinch to zoom about the point between your fingers, which also moves the island with them.
+    /// Past either limit it gives a little (rubber-band), then eases back when you let go.
+    private func zoomGesture(enabled: Bool, size: CGSize) -> IslandPinchGesture {
+        IslandPinchGesture(isEnabled: enabled,
+                           onChange: { scale, location, touches in
+                               pinchChanged(magnification: scale, at: location, touches: touches, size: size)
+                           },
+                           onEnd: { pinchEnded(size: size) })
     }
 
-    /// A pinch moved: zoom about the point between the fingers.
-    private func pinchChanged(magnification: CGFloat, at location: CGPoint, size: CGSize) {
+    /// A pinch moved: zoom about the point between the fingers, and follow it as it moves.
+    private func pinchChanged(magnification: CGFloat, at location: CGPoint, touches: Int = 2, size: CGSize) {
         if cameraLocked { return }
         pinched = true
-        if pinchAnchor == nil {
+        if pinch == nil {
+            // A plot held when the pinch began goes back: the pinch moves the camera instead.
+            endPlotDrag()
             cameraGlide += 1
             gliding = false
             isPanning = false
-            pinchAnchor = location
-            pinchFrom = (zoom, pan)
+            pinch = PinchPan(zoom: zoom, pan: pan, at: location, scale: magnification, touches: touches)
         }
-        guard let anchor = pinchAnchor, let from = pinchFrom else { return }
-        // Smoothed (a wobbling finger doesn't twitch the island), then the pan that keeps the
-        // spot between the fingers exactly where it is. Nothing else moves the camera meanwhile;
-        // it's kept inside its limits once the fingers lift.
-        let limit = maxZoom(size)
-        let target = IslandLayout.clampedZoom(Self.rubberBand(from.zoom * magnification, min: IslandLayout.minZoom, max: limit), maxZoom: limit)
-        let z = PinchSmoothing.next(current: zoom, target: target)
-        zoom = z
-        pan = Self.panKeeping(anchor, from: from, toZoom: z, centre: freeCentre(size))
+        guard var next = pinch else { return }
+        // Smoothed (a wobbling finger doesn't twitch the island), with the pan that keeps the spot
+        // under the fingers between them. Nothing else moves the camera meanwhile; it's kept inside
+        // its limits once the last finger lifts.
+        let camera = next.update(scale: magnification, at: location, touches: touches, zoom: zoom, pan: pan,
+                                 maxZoom: maxZoom(size), centre: freeCentre(size))
+        pinch = next
+        zoom = camera.zoom
+        pan = camera.pan
     }
 
 
-    /// The pinch ended: settle inside the limits.
+    /// The pinch ended (the last finger lifted, or it was cancelled): settle inside the limits.
     private func pinchEnded(size: CGSize) {
-        defer { pinchAnchor = nil; pinchFrom = nil }
-        guard pinchAnchor != nil else { return }
+        defer {
+            pinch = nil
+            // No drag still under way (its finger lifted first, or it was cancelled): nothing else
+            // would clear this, and the next drag must pan. Otherwise the drag's own end clears it,
+            // so lifting that finger isn't taken as a tap.
+            if !touchDown { pinched = false }
+        }
+        guard let current = pinch else { return }
         let limit = maxZoom(size)
         let settled = min(limit, max(IslandLayout.minZoom, zoom))
-        if settled != zoom, let anchor = pinchAnchor, let from = pinchFrom {
-            // Ease back inside the limit, still about the fingers.
-            let target = clampPan(Self.panKeeping(anchor, from: from, toZoom: settled, centre: freeCentre(size)), zoom: settled, size: size)
+        if settled != zoom {
+            // Ease back inside the limit, about where the fingers were last.
+            let target = clampPan(current.released(zoom: zoom, pan: pan, settled: settled, centre: freeCentre(size)), zoom: settled, size: size)
             animateCamera(zoom: settled, pan: settled == IslandLayout.minZoom ? clampPan(target, zoom: settled, size: size) : target,
                           duration: 0.35, easeOut: true)
         } else {

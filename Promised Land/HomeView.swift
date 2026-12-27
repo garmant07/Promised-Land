@@ -798,7 +798,7 @@ struct HomeView: View {
             withAnimation(.easeOut(duration: 0.2)) { draft[key] = base }
         }
         if (dx != 0 || dy != 0), fits { Haptics.play(.place) }
-        if dx == 0 && dy == 0 { undoStack.removeLast() } // just a tap
+        if dx == 0 && dy == 0 { _ = undoStack.popLast() } // just a tap
         dragBase = nil
     }
 
@@ -815,7 +815,7 @@ struct HomeView: View {
             withAnimation(.easeOut(duration: 0.2)) { draftExtras[index] = base }
         }
         if (dx != 0 || dy != 0), fits { Haptics.play(.place) }
-        if dx == 0 && dy == 0 { undoStack.removeLast() }
+        if dx == 0 && dy == 0 { _ = undoStack.popLast() }
         extraDragBase = nil
     }
 
@@ -860,6 +860,8 @@ struct HomeView: View {
         draft = [:]
         draftExtras = []
         undoStack = []
+        dragBase = nil
+        extraDragBase = nil
         editSelected = nil
     }
 

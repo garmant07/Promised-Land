@@ -75,7 +75,8 @@ struct PinchPanTests {
         point = CGPoint(x: point.x + 45, y: point.y - 30)
         (zoom, pan) = pinch.update(scale: scale, at: point, touches: 1, zoom: zoom, pan: pan,
                                    maxZoom: Self.maxZoom, centre: Self.centre)
-        #expect(zoom == before.0 && pan == before.1)
+        #expect(zoom == before.0)
+        expectClose(CGPoint(x: pan.width, y: pan.height), CGPoint(x: before.1.width, y: before.1.height), 0.0001)
         // That finger keeps panning, exactly, at a fixed zoom.
         let oneFrom = (zoom, pan, point)
         for i in 1...10 {
@@ -93,7 +94,8 @@ struct PinchPanTests {
         scale = 0.85
         (zoom, pan) = pinch.update(scale: scale, at: point, touches: 2, zoom: zoom, pan: pan,
                                    maxZoom: Self.maxZoom, centre: Self.centre)
-        #expect(zoom == again.0 && pan == again.1)
+        #expect(zoom == again.0)
+        expectClose(CGPoint(x: pan.width, y: pan.height), CGPoint(x: again.1.width, y: again.1.height), 0.0001)
         // And pinching on keeps the new spot under the fingers.
         let held = spot(point, zoom: zoom, pan: pan)
         for _ in 1...20 {
