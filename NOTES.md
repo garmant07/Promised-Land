@@ -3127,3 +3127,6 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 
 ### Sprite batch 15 — 2 Samuel, 1 Kings, 2 Kings, 1 Chronicles and 2 Chronicles use new scenes with gateRoad, kingsRoad1, kingsRoad2, kingsRoad3 and gatherSquare as ground pieces.
 These five books no longer use the landmark swap. Ezra, Nehemiah and Esther still do.
+
+### Sprite batch 16 — Ezra, Nehemiah, Esther, Proverbs and Ecclesiastes use new scenes with homeRoad1/2, royalGarden1-3, brightPath1-3 and seaStreams1/2 as ground pieces (Nehemiah reuses gatherSquare).
+The first landmark swap table is gone. Only songofsongs, jeremiah, lamentations, daniel and hosea are left on the old swap (batchThree).

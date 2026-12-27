@@ -7,14 +7,7 @@ extension SceneLayout {
 }
 
 enum CodeSpriteLayouts {
-    private static let landmarks: [String: (slot: String, sprite: CodeSprite)] = [
-        "ezra": ("TE", .temple),
-        "nehemiah": ("GA", .gate), "esther": ("KG", .gate)
-    ]
-
     private static let batchThree: [String: (slot: String, sprite: CodeSprite)] = [
-        "proverbs": ("WH", .house),
-        "ecclesiastes": ("WE", .well),
         "songofsongs": ("GD", .garden),
         "jeremiah": ("HS", .house),
         "lamentations": ("HS", .ruinedHouse),
@@ -81,11 +74,9 @@ enum CodeSpriteLayouts {
     }
 
     static func layout(for bookID: String, source: SceneLayout) -> SceneLayout {
-        let usesCodeCards = batchThree[bookID] != nil
-        guard let landmark = batchThree[bookID] ?? landmarks[bookID] else { return source }
+        guard let landmark = batchThree[bookID] else { return source }
         var events = source.events.map { event in
-            let art = event.slot == landmark.slot ? landmark.sprite
-                : (usesCodeCards ? batchThreeSoftArt(event.sprite) : softArt(event.sprite))
+            let art = event.slot == landmark.slot ? landmark.sprite : batchThreeSoftArt(event.sprite)
             // The final flock is drawn as one animal, at the horse's width.
             if bookID == "job", event.chapter == 42, event.slot == "FO", event.sprite == "obj_flock_4" {
                 return SceneEvent(original: event, art: art, widthOverride: 0.0688)
@@ -97,8 +88,6 @@ enum CodeSpriteLayouts {
                                      slot: "extra-\(events.count)", u: u, v: v), at: events.count - 1)
         }
         switch bookID {
-        case "ecclesiastes":
-            decorate(.grass, 0.93, 0.76)
         case "songofsongs":
             decorate(.flowers, 0.13, 0.57)
         case "lamentations":

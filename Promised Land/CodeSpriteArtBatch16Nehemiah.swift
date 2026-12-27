@@ -242,7 +242,7 @@ extension BatchSixteenArt {
             }
         }
         if n > 9 {
-            for (x, y) in [(-28, 63), (2, 63)] as [(G, G)] {
+            for (x, _) in [(-28, 63), (2, 63)] as [(G, G)] {
                 box(x, 61, z, 2, 2, 12, rock)
                 flame(x, 61, z + 12, 0.5)
             }

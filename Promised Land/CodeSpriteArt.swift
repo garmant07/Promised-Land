@@ -730,6 +730,118 @@ enum CodeSprite: String, CaseIterable {
     case farmTower2 = "code_farm_tower_2"
     case titheHeaps = "code_tithe_heaps"
 
+    case secondTemple1 = "code_second_temple_1"
+    case secondTemple2 = "code_second_temple_2"
+    case secondTemple3 = "code_second_temple_3"
+    case secondTemple4 = "code_second_temple_4"
+    case secondTemple5 = "code_second_temple_5"
+    case secondTemple6 = "code_second_temple_6"
+    case secondTemple7 = "code_second_temple_7"
+    case secondTemple8 = "code_second_temple_8"
+    case secondTemple9 = "code_second_temple_9"
+    case homeRoad1 = "code_home_road_1"
+    case homeRoad2 = "code_home_road_2"
+    case returnHomes1 = "code_return_homes_1"
+    case returnHomes2 = "code_return_homes_2"
+    case returnHomes3 = "code_return_homes_3"
+    case cyrusRecord = "code_cyrus_record"
+    case vesselChest = "code_vessel_chest"
+    case cedarRaft = "code_cedar_raft"
+    case idleTools = "code_idle_tools"
+    case rainShelter = "code_rain_shelter"
+
+    case cityWall1 = "code_city_wall_1"
+    case cityWall2 = "code_city_wall_2"
+    case cityWall3 = "code_city_wall_3"
+    case cityWall4 = "code_city_wall_4"
+    case cityWall5 = "code_city_wall_5"
+    case cityWall6 = "code_city_wall_6"
+    case cityWall7 = "code_city_wall_7"
+    case cityWall8 = "code_city_wall_8"
+    case cityWall9 = "code_city_wall_9"
+    case cityWall10 = "code_city_wall_10"
+    case kingsCup = "code_kings_cup"
+    case buildersPost = "code_builders_post"
+    case readPlatform1 = "code_read_platform_1"
+    case readPlatform2 = "code_read_platform_2"
+    case leafyBooths = "code_leafy_booths"
+    case storeRooms1 = "code_store_rooms_1"
+    case storeRooms2 = "code_store_rooms_2"
+    case shelahPool = "code_shelah_pool"
+
+    case susaPalace1 = "code_susa_palace_1"
+    case susaPalace2 = "code_susa_palace_2"
+    case susaPalace3 = "code_susa_palace_3"
+    case susaPalace4 = "code_susa_palace_4"
+    case susaPalace5 = "code_susa_palace_5"
+    case susaPalace6 = "code_susa_palace_6"
+    case susaPalace7 = "code_susa_palace_7"
+    case susaPalace8 = "code_susa_palace_8"
+    case susaPalace9 = "code_susa_palace_9"
+    case susaPalace10 = "code_susa_palace_10"
+    case royalGarden1 = "code_royal_garden_1"
+    case royalGarden2 = "code_royal_garden_2"
+    case royalGarden3 = "code_royal_garden_3"
+    case gardenCourt1 = "code_garden_court_1"
+    case gardenCourt2 = "code_garden_court_2"
+    case susaGate1 = "code_susa_gate_1"
+    case susaGate2 = "code_susa_gate_2"
+    case lotsCup = "code_lots_cup"
+    case goldSceptre = "code_gold_sceptre"
+    case kingsSteed = "code_kings_steed"
+    case queensBanquet = "code_queens_banquet"
+    case royalPost = "code_royal_post"
+    case purimGifts1 = "code_purim_gifts_1"
+    case purimGifts2 = "code_purim_gifts_2"
+
+    case wisdomHouse1 = "code_wisdom_house_1"
+    case wisdomHouse2 = "code_wisdom_house_2"
+    case wisdomHouse3 = "code_wisdom_house_3"
+    case wisdomHouse4 = "code_wisdom_house_4"
+    case wisdomHouse5 = "code_wisdom_house_5"
+    case wisdomHouse6 = "code_wisdom_house_6"
+    case wisdomHouse7 = "code_wisdom_house_7"
+    case wisdomHouse8 = "code_wisdom_house_8"
+    case wisdomHouse9 = "code_wisdom_house_9"
+    case wisdomHouse10 = "code_wisdom_house_10"
+    case wisdomGate1 = "code_wisdom_gate_1"
+    case wisdomGate2 = "code_wisdom_gate_2"
+    case brightPath1 = "code_bright_path_1"
+    case brightPath2 = "code_bright_path_2"
+    case brightPath3 = "code_bright_path_3"
+    case antHill1 = "code_ant_hill_1"
+    case antHill2 = "code_ant_hill_2"
+    case antHill3 = "code_ant_hill_3"
+    case fairScales = "code_fair_scales"
+    case strongTower1 = "code_strong_tower_1"
+    case strongTower2 = "code_strong_tower_2"
+    case goldApples = "code_gold_apples"
+    case smallWise = "code_small_wise"
+    case nobleTable = "code_noble_table"
+
+    case sundialGarden1 = "code_sundial_garden_1"
+    case sundialGarden2 = "code_sundial_garden_2"
+    case sundialGarden3 = "code_sundial_garden_3"
+    case sundialGarden4 = "code_sundial_garden_4"
+    case sundialGarden5 = "code_sundial_garden_5"
+    case sundialGarden6 = "code_sundial_garden_6"
+    case sundialGarden7 = "code_sundial_garden_7"
+    case sundialGarden8 = "code_sundial_garden_8"
+    case sundialGarden9 = "code_sundial_garden_9"
+    case sundialGarden10 = "code_sundial_garden_10"
+    case sundialGarden11 = "code_sundial_garden_11"
+    case sundialGarden12 = "code_sundial_garden_12"
+    case windVane = "code_wind_vane"
+    case seaStreams1 = "code_sea_streams_1"
+    case seaStreams2 = "code_sea_streams_2"
+    case longPool = "code_long_pool"
+    case gatherStones1 = "code_gather_stones_1"
+    case gatherStones2 = "code_gather_stones_2"
+    case threeCord = "code_three_cord"
+    case quietBench = "code_quiet_bench"
+    case breadWaters = "code_bread_waters"
+    case wheelWell = "code_wheel_well"
+
     enum Tag: String { case soft, hard }
 
     var tag: Tag {
@@ -751,6 +863,23 @@ enum CodeSprite: String, CaseIterable {
             return .soft
         case .bronzePlatform, .gatherSquare, .farmTower1, .farmTower2,
              .titheHeaps:
+            return .soft
+        case .homeRoad1, .homeRoad2, .returnHomes1, .returnHomes2, .returnHomes3,
+             .cyrusRecord, .vesselChest, .cedarRaft, .idleTools, .rainShelter:
+            return .soft
+        case .kingsCup, .buildersPost, .readPlatform1, .readPlatform2,
+             .leafyBooths, .storeRooms1, .storeRooms2, .shelahPool:
+            return .soft
+        case .royalGarden1, .royalGarden2, .royalGarden3, .gardenCourt1,
+             .gardenCourt2, .susaGate1, .susaGate2, .lotsCup, .goldSceptre,
+             .kingsSteed, .queensBanquet, .royalPost, .purimGifts1, .purimGifts2:
+            return .soft
+        case .wisdomGate1, .wisdomGate2, .brightPath1, .brightPath2, .brightPath3,
+             .antHill1, .antHill2, .antHill3, .fairScales, .strongTower1,
+             .strongTower2, .goldApples, .smallWise, .nobleTable:
+            return .soft
+        case .windVane, .seaStreams1, .seaStreams2, .longPool, .gatherStones1,
+             .gatherStones2, .threeCord, .quietBench, .breadWaters, .wheelWell:
             return .soft
         case .snakePole1, .snakePole2, .spyGrapes, .buddingStaff,
              .silverTrumpets, .quailFlock:
@@ -934,6 +1063,40 @@ enum CodeSprite: String, CaseIterable {
              .templeCourt9, .templeCourt10, .bronzePlatform, .gatherSquare,
              .farmTower1, .farmTower2, .titheHeaps:
             BatchFifteenArt(drawBox: box).drawSecondChronicles(self)
+        case .secondTemple1, .secondTemple2, .secondTemple3,
+             .secondTemple4, .secondTemple5, .secondTemple6,
+             .secondTemple7, .secondTemple8, .secondTemple9, .homeRoad1,
+             .homeRoad2, .returnHomes1, .returnHomes2, .returnHomes3,
+             .cyrusRecord, .vesselChest, .cedarRaft, .idleTools,
+             .rainShelter:
+            BatchSixteenArt(drawBox: box).drawEzra(self)
+        case .cityWall1, .cityWall2, .cityWall3, .cityWall4, .cityWall5,
+             .cityWall6, .cityWall7, .cityWall8, .cityWall9, .cityWall10,
+             .kingsCup, .buildersPost, .readPlatform1, .readPlatform2,
+             .leafyBooths, .storeRooms1, .storeRooms2, .shelahPool:
+            BatchSixteenArt(drawBox: box).drawNehemiah(self)
+        case .susaPalace1, .susaPalace2, .susaPalace3, .susaPalace4,
+             .susaPalace5, .susaPalace6, .susaPalace7, .susaPalace8,
+             .susaPalace9, .susaPalace10, .royalGarden1, .royalGarden2,
+             .royalGarden3, .gardenCourt1, .gardenCourt2, .susaGate1,
+             .susaGate2, .lotsCup, .goldSceptre, .kingsSteed,
+             .queensBanquet, .royalPost, .purimGifts1, .purimGifts2:
+            BatchSixteenArt(drawBox: box).drawEsther(self)
+        case .wisdomHouse1, .wisdomHouse2, .wisdomHouse3, .wisdomHouse4,
+             .wisdomHouse5, .wisdomHouse6, .wisdomHouse7, .wisdomHouse8,
+             .wisdomHouse9, .wisdomHouse10, .wisdomGate1, .wisdomGate2,
+             .brightPath1, .brightPath2, .brightPath3, .antHill1,
+             .antHill2, .antHill3, .fairScales, .strongTower1,
+             .strongTower2, .goldApples, .smallWise, .nobleTable:
+            BatchSixteenArt(drawBox: box).drawProverbs(self)
+        case .sundialGarden1, .sundialGarden2, .sundialGarden3,
+             .sundialGarden4, .sundialGarden5, .sundialGarden6,
+             .sundialGarden7, .sundialGarden8, .sundialGarden9,
+             .sundialGarden10, .sundialGarden11, .sundialGarden12,
+             .windVane, .seaStreams1, .seaStreams2, .longPool,
+             .gatherStones1, .gatherStones2, .threeCord, .quietBench,
+             .breadWaters, .wheelWell:
+            BatchSixteenArt(drawBox: box).drawEcclesiastes(self)
         case .tribeCamp1, .tribeCamp2, .tribeCamp3, .tribeCamp4,
              .tribeCamp5, .tribeCamp6, .tribeCamp7, .tribeCamp8,
              .tribeCamp9, .tribeCamp10, .snakePole1, .snakePole2,
