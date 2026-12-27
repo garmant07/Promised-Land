@@ -61,16 +61,19 @@ See the Haptics map in `BUILD_PLAN.md`. One helper, one Settings switch (Appeara
 
 ## 6. Journeys (Stages 43–45, `screens/12-journeys/`)
 
-• Meet: up to 3 short swipe cards, Start journey and Skip. Reopen any time from the person button on the journey.
+• Meet (`JourneyMeet`, `JourneyMeetLast`): up to 3 short swipe cards, '1 of 3 · title' on each. Next and Skip on cards 1–2, Start journey on the last. Reopen any time from the person button on the journey. The person button and Meet appear only when the journey has Meet cards.
 • Timeline keeps today's map (numbered stops, dashed path, your avatar at your last stop) and adds: a date and Bible reference under each stop, and the 'Where am I in history?' strip (AD 30–70, gold up to now, the emperor at that time).
 • Letter stops are small gold scroll tiles on the path: 'Paul writes 1 & 2 Thessalonians · from Corinth', with Read now or Save for later. Locked letter stops are dashed.
 • Letters button (bottom left) opens Letters to read. Saved letters still count toward the journey.
-• Stop sheet: What happened (from the Bible), then 'The world back then' with Political, Cultural and Spiritual tabs, each with its sources.
+• Stop sheet (`StopContext`, `StopContextScrolled`): stop number and date, title, reference and any letters written there, a fixed-date note when there is one, What happened, 'The world back then' (Political, Cultural, Spiritual tabs, each with its sources), then Scholars differ, then Chapters (each chapter in the stop with its read state, as today). The sheet scrolls; the Read button stays pinned at the bottom and opens the first unread chapter (or the first chapter, once all are read).
+• Journeys with no history content yet (`JourneyPlain`) keep today's map exactly: no history strip, no person button, no letters. In Release, an unreviewed journey looks like this.
+• Every letter is its own letter stop with its own Encouragement (Rome, 27 Dec): 13 letter stops on Paul's journey. 1 and 2 Thessalonians are two tiles, both from Corinth.
 • Sources sheet: scholar, degree, book, page, and what each source supports. Only Christian scholars with an MDiv, ThD, PhD or DPhil.
-• Letter stops (`LetterStop`): the letter, where and when Paul wrote it, a short story line, Read now and Save for later, then an **Encouragement** card. Encouragement appears only at letter stops: a short pastoral devotion rooted in that letter, with a title, a few warm sentences with one or two short ASV quotes, 'Think about it' (one question), 'Pray' (one line), then the references.
+• Letter stops (`LetterStop`): the letter, where and when Paul wrote it, a short story line, Read now and Save for later, then an **Encouragement** card. Encouragement appears only at letter stops: a short pastoral devotion rooted in that letter, with a title, a few warm sentences in our own words, one verse from that letter, 'Think about it' (one question) and 'Pray' (one line).
+• **Bible wording (Rome, 27 Dec):** journey content never stores verse text, only references. A verse shows in the reader's chosen translation when that text is on the phone, otherwise in the BSB, labelled with the translation it shows (the same rule as verse of the day). The story text retells the Bible in our own words.
 • 'Draft · not reviewed' shows only in debug builds. Unreviewed content never ships.
 
-- Journey text in the mockups (Corinth, Meet Paul, sources) is a draft for layout only.
+- Meet Paul and the Corinth stop show the real draft text from "Paul's journey: content draft" (27 Dec), not yet reviewed; the other boards' text is for layout only.
 - Paul's stops, dates and letter placement: `BUILD_PLAN.md`, "Pilot: Paul's journey in historical order".
 
 ## 7. Characters (D11)

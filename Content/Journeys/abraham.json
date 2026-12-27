@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "abraham",
+  "characterId": "abraham",
+  "order": 6,
+  "title": "Abraham's journey",
+  "subtitle": "The father of many nations",
+  "rarity": "rare",
+  "reference": "Genesis 11–25",
+  "source": "Genesis (ASV)",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "And he believed in Jehovah; and he reckoned it to him for righteousness.",
+  "unlockReference": "Genesis 15:6",
+  "required": [
+    {
+      "book": "genesis",
+      "from": 11,
+      "to": 25
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "abraham-ur",
+      "title": "Ur and Haran",
+      "place": "Ur of the Chaldees",
+      "placeType": "A city",
+      "date": null,
+      "reference": "Genesis 11:31–12:4",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 11,
+          "to": 12
+        }
+      ],
+      "happened": "Jehovah says, “Get thee out of thy country,” and Abram goes, as Jehovah had spoken.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-canaan",
+      "title": "Canaan",
+      "place": "The land of Canaan",
+      "placeType": "The promised land",
+      "date": null,
+      "reference": "Genesis 12:6–13:18",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 12,
+          "to": 13
+        }
+      ],
+      "happened": "Abram builds altars in the land; he and Lot part ways, and God promises him all the land he can see.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-covenant",
+      "title": "The covenant",
+      "place": "Canaan",
+      "placeType": "Under the night sky",
+      "date": null,
+      "reference": "Genesis 15:1–21; 17:1–8",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 15,
+          "to": 17
+        }
+      ],
+      "happened": "God promises descendants as many as the stars and makes a covenant; Abram is renamed Abraham.",
+      "lookedLike": "Abram brought outside to look toward heaven and number the stars.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-mamre",
+      "title": "The visitors at Mamre",
+      "place": "The oaks of Mamre",
+      "placeType": "A camp by the oaks",
+      "date": null,
+      "reference": "Genesis 18:1–15",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 18,
+          "to": 18
+        }
+      ],
+      "happened": "Three men come to Abraham's tent, and he hurries to welcome them.",
+      "lookedLike": "Abraham sitting in the tent door in the heat of the day.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-isaac",
+      "title": "Isaac is born",
+      "place": "Gerar",
+      "placeType": "Where they were sojourning",
+      "date": null,
+      "reference": "Genesis 21:1–7",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 21,
+          "to": 21
+        }
+      ],
+      "happened": "Isaac is born to Abraham and Sarah in their old age, at the set time God had spoken.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-moriah",
+      "title": "Mount Moriah",
+      "place": "The land of Moriah",
+      "placeType": "A mountain",
+      "date": null,
+      "reference": "Genesis 22:1–19",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 22,
+          "to": 22
+        }
+      ],
+      "happened": "God tests Abraham, and provides a ram caught in a thicket by its horns.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "abraham-death",
+      "title": "His death",
+      "place": "Machpelah",
+      "placeType": "A family tomb",
+      "date": null,
+      "reference": "Genesis 25:7–10",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 25,
+          "to": 25
+        }
+      ],
+      "happened": "Abraham dies in a good old age, and Isaac and Ishmael bury him in the cave of Machpelah.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

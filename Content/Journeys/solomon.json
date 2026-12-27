@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "solomon",
+  "characterId": "solomon",
+  "order": 7,
+  "title": "Solomon's journey",
+  "subtitle": "Wisdom and the temple",
+  "rarity": "rare",
+  "reference": "1 Kings 1–11; 2 Chronicles 1–9",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "Give thy servant therefore an understanding heart.",
+  "unlockReference": "1 Kings 3:9",
+  "required": [
+    {
+      "book": "1kings",
+      "from": 1,
+      "to": 11
+    },
+    {
+      "book": "2chronicles",
+      "from": 1,
+      "to": 9
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "solomon-king",
+      "title": "Becoming king",
+      "place": "Jerusalem",
+      "placeType": "The city of David",
+      "date": null,
+      "reference": "1 Kings 1:32–2:4",
+      "spans": [
+        {
+          "book": "1kings",
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "happened": "Solomon is anointed king at Gihon, and David charges him to walk in God's ways.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "solomon-wisdom",
+      "title": "The request for wisdom",
+      "place": "Gibeon",
+      "placeType": "A high place",
+      "date": null,
+      "reference": "1 Kings 3:4–15",
+      "spans": [
+        {
+          "book": "1kings",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "In a dream God says, “Ask what I shall give thee,” and Solomon asks for an understanding heart.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "solomon-temple",
+      "title": "Building the temple",
+      "place": "Jerusalem",
+      "placeType": "The house of Jehovah",
+      "date": null,
+      "reference": "1 Kings 5–8",
+      "spans": [
+        {
+          "book": "1kings",
+          "from": 5,
+          "to": 8
+        }
+      ],
+      "happened": "Solomon builds the house of Jehovah and dedicates it with a long prayer.",
+      "lookedLike": "Cedar from Lebanon, walls overlaid with gold, and two cherubim of olive-wood.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "solomon-sheba",
+      "title": "The queen of Sheba",
+      "place": "Jerusalem",
+      "placeType": "The king's court",
+      "date": null,
+      "reference": "1 Kings 10:1–13",
+      "spans": [
+        {
+          "book": "1kings",
+          "from": 10,
+          "to": 10
+        }
+      ],
+      "happened": "The queen of Sheba comes to prove him with hard questions, and is amazed at his wisdom.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "solomon-decline",
+      "title": "His decline",
+      "place": "Jerusalem",
+      "placeType": "The king's court",
+      "date": null,
+      "reference": "1 Kings 11:1–13",
+      "spans": [
+        {
+          "book": "1kings",
+          "from": 11,
+          "to": 11
+        }
+      ],
+      "happened": "In his old age Solomon's heart is turned away after other gods.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

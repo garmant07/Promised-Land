@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "jonah",
+  "characterId": "jonah",
+  "order": 1,
+  "title": "Jonah's journey",
+  "subtitle": "From Joppa to Nineveh",
+  "rarity": "common",
+  "reference": "Jonah 1–4",
+  "source": "Jonah (ASV)",
+  "reviewed": false,
+  "note": "Bonus journey: Jonah was not in the 12, but his art was commissioned, so he stays (see NOTES.md).",
+  "unlockLine": "I cried by reason of mine affliction unto Jehovah, and he answered me.",
+  "unlockReference": "Jonah 2:2",
+  "required": [
+    {
+      "book": "jonah",
+      "from": 1,
+      "to": 4
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "jonah-joppa",
+      "title": "Joppa",
+      "place": "Joppa",
+      "placeType": "A port",
+      "date": null,
+      "reference": "Jonah 1:1–3",
+      "spans": [
+        {
+          "book": "jonah",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Jonah flees from the presence of Jehovah and finds a ship going to Tarshish.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jonah-fish",
+      "title": "The great fish",
+      "place": "The sea",
+      "placeType": "Open sea",
+      "date": null,
+      "reference": "Jonah 1:4–2:10",
+      "spans": [
+        {
+          "book": "jonah",
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "happened": "In a mighty tempest the sailors cast Jonah into the sea. A great fish swallows him, and he prays from its belly three days and three nights.",
+      "lookedLike": "A mighty tempest, so that the ship was like to be broken.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jonah-nineveh",
+      "title": "Nineveh",
+      "place": "Nineveh",
+      "placeType": "A great city",
+      "date": null,
+      "reference": "Jonah 3:1–10",
+      "spans": [
+        {
+          "book": "jonah",
+          "from": 3,
+          "to": 3
+        }
+      ],
+      "happened": "Jonah cries that Nineveh shall be overthrown; the people believe God and turn from their evil way.",
+      "lookedLike": "An exceeding great city, of three days' journey.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "jonah-gourd",
+      "title": "The gourd",
+      "place": "East of the city",
+      "placeType": "A booth outside the city",
+      "date": null,
+      "reference": "Jonah 4:1–11",
+      "spans": [
+        {
+          "book": "jonah",
+          "from": 4,
+          "to": 4
+        }
+      ],
+      "happened": "Jonah is angry; God prepares a gourd to shade him, then a worm, and asks whether he should not have pity on Nineveh.",
+      "lookedLike": "A booth on the east side of the city, and a gourd growing over Jonah's head.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

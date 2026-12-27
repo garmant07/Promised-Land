@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "mary",
+  "characterId": "mary",
+  "order": 5,
+  "title": "Mary's journey",
+  "subtitle": "The mother of Jesus",
+  "rarity": "rare",
+  "reference": "Luke 1–2; Matthew 1–2; John 2, 19; Acts 1",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "Behold, the handmaid of the Lord; be it unto me according to thy word.",
+  "unlockReference": "Luke 1:38",
+  "required": [
+    {
+      "book": "luke",
+      "from": 1,
+      "to": 2
+    },
+    {
+      "book": "matthew",
+      "from": 1,
+      "to": 2
+    },
+    {
+      "book": "john",
+      "from": 2,
+      "to": 2
+    },
+    {
+      "book": "john",
+      "from": 19,
+      "to": 19
+    },
+    {
+      "book": "acts",
+      "from": 1,
+      "to": 1
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "mary-nazareth",
+      "title": "The angel's visit",
+      "place": "Nazareth",
+      "placeType": "A city of Galilee",
+      "date": null,
+      "reference": "Luke 1:26–38",
+      "spans": [
+        {
+          "book": "luke",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "The angel Gabriel tells Mary she will bear a son and call his name Jesus.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "mary-bethlehem",
+      "title": "Bethlehem",
+      "place": "Bethlehem",
+      "placeType": "The city of David",
+      "date": null,
+      "reference": "Luke 2:1–20; Matthew 2:1–12",
+      "spans": [
+        {
+          "book": "luke",
+          "from": 2,
+          "to": 2
+        },
+        {
+          "book": "matthew",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "Jesus is born and laid in a manger; shepherds come to see him, and later wise men from the east.",
+      "lookedLike": "A manger, because there was no room for them in the inn.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "mary-egypt",
+      "title": "The flight to Egypt",
+      "place": "Egypt",
+      "placeType": "A country",
+      "date": null,
+      "reference": "Matthew 2:13–15",
+      "spans": [
+        {
+          "book": "matthew",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "Warned in a dream, Joseph takes the young child and his mother by night into Egypt.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "mary-cana",
+      "title": "The wedding at Cana",
+      "place": "Cana of Galilee",
+      "placeType": "A village",
+      "date": null,
+      "reference": "John 2:1–11",
+      "spans": [
+        {
+          "book": "john",
+          "from": 2,
+          "to": 2
+        }
+      ],
+      "happened": "At a marriage, Mary says to the servants, “Whatsoever he saith unto you, do it.”",
+      "lookedLike": "Six waterpots of stone, set there after the Jews' manner of purifying.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "mary-cross",
+      "title": "At the cross",
+      "place": "Golgotha",
+      "placeType": "A place outside the city",
+      "date": null,
+      "reference": "John 19:25–27",
+      "spans": [
+        {
+          "book": "john",
+          "from": 19,
+          "to": 19
+        }
+      ],
+      "happened": "Mary stands by the cross; Jesus gives her into the care of the disciple whom he loved.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "mary-prayer",
+      "title": "Praying with the disciples",
+      "place": "Jerusalem",
+      "placeType": "An upper chamber",
+      "date": null,
+      "reference": "Acts 1:12–14",
+      "spans": [
+        {
+          "book": "acts",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "After the ascension, Mary is with the apostles in the upper chamber, continuing in prayer.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

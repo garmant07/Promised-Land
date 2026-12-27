@@ -3098,7 +3098,7 @@ Branch `stage-41-journal-organise`. The Settings move remains a separate stage. 
 - Only versioned WidgetSnapshot.json is shared. Its fields are the last 400 local reading days, the Library suggestion, the theme and seven dated verses. Unit tests and -uiTestStore use temporary files and skip widget reloads.
 - The app debounces writes and flushes when backgrounded. Reset cancels pending work and deletes the file. The snapshot stays absent until a read after reset. App and widget use the same streak maths.
 - The two widgets render four families. Timelines advance at local midnight. Links use Stage 42 A's app-root routes. Lock Screen content uses system colours. Palette uses ReaderTheme's display-adjusted Clay secondary.
-- Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to ASV with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
+- Rome moved the 366-reference list and tests from C1 to B. Text comes from the selected local or cached chapter, falling back to BSB (changed from ASV in the 42b fix, 23 Dec) with the actual translation label. REVIEW.md tracks content and permissions. No API keys, Bible files or network requests in the extension.
 - Checkpoint C remains Siri and Shortcuts only. No device run, commit or merge.
 
 ## Stage 42 — Checkpoint C (23 Dec 2026, uncommitted)
@@ -3142,6 +3142,12 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - The reader-card UI tests use `passReaderCards()` (`ReaderCards.swift`). It waits until a card is hittable and its frame has stopped changing, taps it, then checks it's gone. The tip's × is 32 pt in from the card's top-right corner when XCTest reports the whole card as the button.
 - Measured on the iPhone 17 Simulator, Debug, full Bible, PERF 6–20, before → after (mean fps / slowest second / worst ms): zoom 28.7/12/183.4 → 30.1/12/183.4 (3 runs each), pan 59.8/56/33.4 → 59.4/52/33.4 (2 runs each). No device measurement.
 - A synthesized double-tap (`d`) on the Simulator doesn't zoom in the old build or the new one; the second tap never reaches the drag. Not changed here; check double-tap zoom on a phone.
+## Stage 43 B — Journeys moved into JSON
+- The 13 journeys now load from `Content/Journeys/<id>.json`, with byte-identical copies in the app as `Promised Land/Journeys/journey_<id>.json` (a plain `<id>.json` would clash with `Questions/ruth.json` in the flat bundle).
+- `JourneyStore` (in CharacterJourneys.swift) decodes them once and uses `assertionFailure` if a file is missing, as `BookOverviewStore` does. `CharacterJourney`, `JourneyStopData`, `CharacterJourneys.all` and `journey(id:)` keep their names and shape.
+- Sort rule stays in code (fewest chapters, then the file's `order`). Files were generated from `JourneysBaseline.json`, not retyped.
+- New optional fields (biography, sources, stop date/context/scholarsDiffer/letter/sourceIDs) are empty and not shown yet.
+- Tests: permanent `JourneyBaselineTests` (IDs, characterId, rarity, required set, celebrated safety); Stage 43 only `JourneyMoveStage43Tests` (stop IDs/order, ordered required list, exact text; Stages 45–46 may update these on purpose); `JourneyFileTests` (validation, byte-identical copies, gating).
 
 ## Stage 35 — No water band round the island
 - `IslandPainter.drawTiles` no longer strokes the sea-level outline with a 30u pale `Earthy.shallow` band and a 9u `Earthy.foam` line. The foam was the cream half-circle beside the left (and right) corner, where it stuck out past the brown sides. `Earthy.shallow` is gone; `foam` stays for waves and sprites.

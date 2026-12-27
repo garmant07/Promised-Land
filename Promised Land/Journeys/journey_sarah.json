@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "sarah",
+  "characterId": "sarah",
+  "order": 4,
+  "title": "Sarah's journey",
+  "subtitle": "A promise kept",
+  "rarity": "common",
+  "reference": "Genesis 11–23",
+  "source": "Genesis (ASV)",
+  "reviewed": false,
+  "note": "",
+  "unlockLine": "God hath made me to laugh; every one that heareth will laugh with me.",
+  "unlockReference": "Genesis 21:6",
+  "required": [
+    {
+      "book": "genesis",
+      "from": 11,
+      "to": 23
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "sarah-ur",
+      "title": "Leaving Ur and Haran",
+      "place": "Ur of the Chaldees",
+      "placeType": "A city",
+      "date": null,
+      "reference": "Genesis 11:31–12:5",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 11,
+          "to": 12
+        }
+      ],
+      "happened": "Sarai goes with Abram from Ur of the Chaldees to Haran, and on into the land of Canaan.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "sarah-egypt",
+      "title": "Egypt",
+      "place": "Egypt",
+      "placeType": "A country",
+      "date": null,
+      "reference": "Genesis 12:10–20",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 12,
+          "to": 12
+        }
+      ],
+      "happened": "In a famine they go down into Egypt, where Abram says Sarai is his sister.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "sarah-promise",
+      "title": "The promise of a son",
+      "place": "The oaks of Mamre",
+      "placeType": "A camp by the oaks",
+      "date": null,
+      "reference": "Genesis 17:15–19; 18:1–15",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 17,
+          "to": 18
+        }
+      ],
+      "happened": "God names her Sarah and promises she will bear a son. Hearing it at the tent door, she laughs.",
+      "lookedLike": "Abraham sitting in the tent door in the heat of the day.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "sarah-isaac",
+      "title": "Isaac is born",
+      "place": "Gerar",
+      "placeType": "Where they were sojourning",
+      "date": null,
+      "reference": "Genesis 21:1–7",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 21,
+          "to": 21
+        }
+      ],
+      "happened": "Sarah bears Isaac in her old age: “God hath made me to laugh.”",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV. TODO(review): Genesis 20–21 places them in Gerar; confirm.",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "sarah-hebron",
+      "title": "Hebron",
+      "place": "Hebron",
+      "placeType": "A town in Canaan",
+      "date": null,
+      "reference": "Genesis 23:1–20",
+      "spans": [
+        {
+          "book": "genesis",
+          "from": 23,
+          "to": 23
+        }
+      ],
+      "happened": "Sarah dies in Hebron, and Abraham buries her in the cave of the field of Machpelah.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

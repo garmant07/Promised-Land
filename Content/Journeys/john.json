@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "john",
+  "characterId": "john",
+  "order": 9,
+  "title": "John's journey",
+  "subtitle": "The disciple whom Jesus loved",
+  "rarity": "rare",
+  "reference": "John; 1–3 John; Revelation",
+  "source": "ASV",
+  "reviewed": false,
+  "note": "That the disciple whom Jesus loved, and the writer of the letters and Revelation, are John is church tradition, not stated in these texts. TODO(review): wording.",
+  "unlockLine": "Beloved, let us love one another: for love is of God.",
+  "unlockReference": "1 John 4:7",
+  "required": [
+    {
+      "book": "john",
+      "from": 1,
+      "to": 21
+    },
+    {
+      "book": "1john",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "book": "2john",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "3john",
+      "from": 1,
+      "to": 1
+    },
+    {
+      "book": "revelation",
+      "from": 1,
+      "to": 22
+    }
+  ],
+  "biography": [],
+  "sources": [],
+  "stops": [
+    {
+      "id": "john-follow",
+      "title": "Following Jesus",
+      "place": "Beyond the Jordan",
+      "placeType": "Where John was baptizing",
+      "date": null,
+      "reference": "John 1:35–39",
+      "spans": [
+        {
+          "book": "john",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Two disciples hear John the Baptist say “Behold, the Lamb of God,” and follow Jesus.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-upper",
+      "title": "The upper room",
+      "place": "Jerusalem",
+      "placeType": "A room for supper",
+      "date": null,
+      "reference": "John 13–17",
+      "spans": [
+        {
+          "book": "john",
+          "from": 13,
+          "to": 17
+        }
+      ],
+      "happened": "Jesus washes the disciples' feet and speaks with them at supper.",
+      "lookedLike": "One of the disciples, whom Jesus loved, reclining in Jesus' bosom.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-cross",
+      "title": "At the cross",
+      "place": "Golgotha",
+      "placeType": "A place outside the city",
+      "date": null,
+      "reference": "John 19:25–27",
+      "spans": [
+        {
+          "book": "john",
+          "from": 19,
+          "to": 19
+        }
+      ],
+      "happened": "The disciple whom Jesus loved stands by the cross, and takes Mary into his home.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-tomb",
+      "title": "The empty tomb",
+      "place": "A garden tomb",
+      "placeType": "A tomb in a garden",
+      "date": null,
+      "reference": "John 20:1–10",
+      "spans": [
+        {
+          "book": "john",
+          "from": 20,
+          "to": 20
+        }
+      ],
+      "happened": "Peter and the other disciple run to the tomb and find the linen cloths lying.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-letters",
+      "title": "His letters",
+      "place": "To the churches",
+      "placeType": "Letters",
+      "date": null,
+      "reference": "1 John 4:7–21",
+      "spans": [
+        {
+          "book": "1john",
+          "from": 1,
+          "to": 5
+        },
+        {
+          "book": "2john",
+          "from": 1,
+          "to": 1
+        },
+        {
+          "book": "3john",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "Letters urging believers to love one another, for God is love.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-patmos",
+      "title": "Patmos",
+      "place": "The isle called Patmos",
+      "placeType": "An island",
+      "date": null,
+      "reference": "Revelation 1:9–20",
+      "spans": [
+        {
+          "book": "revelation",
+          "from": 1,
+          "to": 1
+        }
+      ],
+      "happened": "On Patmos, John sees one like unto a son of man and is told to write what he sees.",
+      "lookedLike": "",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    },
+    {
+      "id": "john-jerusalem",
+      "title": "The New Jerusalem",
+      "place": "The holy city",
+      "placeType": "A vision",
+      "date": null,
+      "reference": "Revelation 21–22",
+      "spans": [
+        {
+          "book": "revelation",
+          "from": 21,
+          "to": 22
+        }
+      ],
+      "happened": "John sees a new heaven and a new earth, and the holy city coming down out of heaven from God.",
+      "lookedLike": "A city with the glory of God, and a river of water of life, bright as crystal.",
+      "whyItMatters": "",
+      "context": [],
+      "scholarsDiffer": null,
+      "letter": null,
+      "source": "ASV",
+      "sourceIDs": [],
+      "reviewed": false
+    }
+  ]
+}

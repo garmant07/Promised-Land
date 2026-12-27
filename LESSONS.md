@@ -12,7 +12,7 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **What happened:** a test run started on the real phone and may have cleared its progress (it held only test data). The destination was wrong again in two later rounds.
 - **Do this:** check the destination immediately before every build and test run.
 - **Guard:** partly built. UI tests skip on real devices, and reset arguments are ignored there. Nothing stops the switch itself. **Repeated.**
-- **Source:** NOTES, Stage 40 A and B, Stage 41 B
+- **Source:** NOTES, Stage 40 A and B, Stage 41 B, Stage 43 fix report (caught before running)
 
 ### L2. The rules file can be out of date
 - **What happened:** the Stage 41b prompt asked to keep the Kids "Strict" rules, which had been removed long before. `AGENTS.md` still described them. Fixed Bible ids were also reported as a rule break when Rome had chosen them.
@@ -26,11 +26,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** if a test can't be fixed in its stage, list it here with a reason. Otherwise it blocks the stage.
 - **Source:** commit 205b523
 
-### L4. A flaky test is not a pass
+### L4. Verify the visible result and report flaky runs
 - **What happened:** the hold-menu Copy test and the reader-note "Back to Library" test each failed in a full run, then passed when run alone.
-- **Do this:** report both results. Wait for a sheet or card to stop moving before the next tap; don't add fixed delays.
-- **Guard:** for the reader's opening cards, `passReaderCards()` (`ReaderCards.swift`) waits until each card settles, then checks it closed. A card that never appears is still skipped silently. Other sheets: words only.
-- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A, Stage 34
+- **Do this:** report both results. Wait for a sheet or card to stop moving before the next tap; don't add fixed delays. To tell a branch regression from an old flake, run the test five times on `main` and on the branch (Stage 42: Copy failed 1 of 5 on `main` too, so it was timing, not the branch). The Copy test now waits on real state and checks the clipboard through the `copied-verse-text` marker.
+- **Stage 43:** The first check missed Jonah’s welcome. Home saves the ID before presenting the sheet. Observe the welcome, dismiss it, then check it stays gone after relaunch.
+- **Guard:** for the reader's opening cards, `passReaderCards()` (`ReaderCards.swift`) waits until each card settles, then checks it closed. A card that never appears is still skipped silently. Copy and Back wait for UI state. The welcome still needs a manual check. Other sheets: words only.
+- **Source:** NOTES, Stage 34, Stage 40 A, Stage 41 B, Stage 42 A, Stage 42 fix report, Stage 43 B and fix reports
 
 ## Tests
 
@@ -127,5 +128,11 @@ Mistakes already made in Promised Land, and how not to make them again.
 ### L15. Adding an App Group moves SwiftData's default store; always set groupContainer: .none.
 - **What happened:** Stage 42 caught the default automatic group selection before the widget entitlement shipped.
 - **Do this:** keep the app database private. Share only the widget snapshot.
-- **Guard:** the store location test and a Simulator upgrade over a populated pre-widget installation.
+- **Guard:** `WidgetTests.actualStoreIsPrivate` asserts the live store is outside the group and inside Application Support. Also do a Simulator upgrade over a populated pre-widget install (done in Stage 42 C; kept chapters and a journal entry). Tyler's bundle ID gets its own group, so each machine must check Signing.
 - **Source:** Stage 42 B, SwiftData ModelConfiguration.GroupContainer
+
+### L16. Remove a comparison worktree when you're done
+- **What happened:** Stage 42 made `/tmp/pl-main` to compare tests on `main`. It held `main` open, so Rome's `git checkout main` failed and the merge silently didn't happen.
+- **Do this:** after comparing, run `git worktree remove --force /tmp/pl-main` and say so in the report. Never leave a worktree on `main`.
+- **Guard:** words only. The Stage 42 review ran `git worktree list` and found it clean, so REVIEW should always run it. A hook would be the real guard.
+- **Source:** Stage 42 merge, 23 Dec 2026
