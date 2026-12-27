@@ -12,7 +12,7 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **What happened:** a test run started on the real phone and may have cleared its progress (it held only test data). The destination was wrong again in two later rounds.
 - **Do this:** check the destination immediately before every build and test run.
 - **Guard:** partly built. UI tests skip on real devices, and reset arguments are ignored there. Nothing stops the switch itself. **Repeated.**
-- **Source:** NOTES, Stage 40 A and B, Stage 41 B
+- **Source:** NOTES, Stage 40 A and B, Stage 41 B, Stage 43 fix report (caught before running)
 
 ### L2. The rules file can be out of date
 - **What happened:** the Stage 41b prompt asked to keep the Kids "Strict" rules, which had been removed long before. `AGENTS.md` still described them. Fixed Bible ids were also reported as a rule break when Rome had chosen them.
@@ -26,11 +26,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** if a test can't be fixed in its stage, list it here with a reason. Otherwise it blocks the stage.
 - **Source:** commit 205b523
 
-### L4. A flaky test is not a pass
+### L4. Verify the visible result and report flaky runs
 - **What happened:** the hold-menu Copy test and the reader-note "Back to Library" test each failed in a full run, then passed when run alone.
 - **Do this:** report both results. Wait for a sheet to finish closing before the next tap; don't add fixed delays. To tell a branch regression from an old flake, run the test five times on `main` and on the branch (Stage 42: Copy failed 1 of 5 on `main` too, so it was timing, not the branch). The Copy test now waits on real state and checks the clipboard through the `copied-verse-text` marker.
-- **Guard:** the rewritten UI tests wait on state, not time. Otherwise words only.
-- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A, Stage 42 fix report
+- **Stage 43:** The first check missed Jonah’s welcome. Home saves the ID before presenting the sheet. Observe the welcome, dismiss it, then check it stays gone after relaunch.
+- **Guard:** Copy and Back wait for UI state. The welcome still needs a manual check.
+- **Source:** NOTES, Stage 40 A, Stage 41 B, Stage 42 A, Stage 42 fix report, Stage 43 B and fix reports
 
 ## Tests
 
