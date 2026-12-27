@@ -196,8 +196,7 @@ enum IslandHitTester {
 // MARK: - Drawing
 
 enum IslandPainter {
-    /// The ground: sand on two soft layers of earth, a shallow band and foam where it meets
-    /// the sea.
+    /// The ground: sand on two soft layers of earth, meeting the sea directly.
     /// - Parameter visible: only tiles near this rect (in the layout's points) are drawn, so a
     ///   ground chunk draws just its own part of a big island.
     static func drawTiles(_ c: inout GraphicsContext, island: Island, layout: IslandLayout, visible: CGRect? = nil) {
@@ -213,14 +212,6 @@ enum IslandPainter {
              layout.point(CGFloat(t.x + 1), CGFloat(t.y + 1)), layout.point(CGFloat(t.x), CGFloat(t.y + 1))]
         }
         let round = StrokeStyle(lineWidth: layout.u * 3, lineJoin: .round)
-        let down = layout.depth
-
-        // Shallow water and foam around the shore, at sea level.
-        let base = Path { p in
-            for t in tiles { p.addLines(corners(t).map { CGPoint(x: $0.x, y: $0.y + down) }); p.closeSubpath() }
-        }
-        c.stroke(base, with: .color(Earthy.shallow), style: StrokeStyle(lineWidth: layout.u * 30, lineJoin: .round))
-        c.stroke(base, with: .color(Earthy.foam), style: StrokeStyle(lineWidth: layout.u * 9, lineJoin: .round))
 
         // Stage 5 terrain walls: one full-depth face for each land edge facing water.
         // Derive from all land cells so a visible chunk never mistakes an off-screen land

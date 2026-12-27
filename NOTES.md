@@ -3142,3 +3142,8 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - The reader-card UI tests use `passReaderCards()` (`ReaderCards.swift`). It waits until a card is hittable and its frame has stopped changing, taps it, then checks it's gone. The tip's × is 32 pt in from the card's top-right corner when XCTest reports the whole card as the button.
 - Measured on the iPhone 17 Simulator, Debug, full Bible, PERF 6–20, before → after (mean fps / slowest second / worst ms): zoom 28.7/12/183.4 → 30.1/12/183.4 (3 runs each), pan 59.8/56/33.4 → 59.4/52/33.4 (2 runs each). No device measurement.
 - A synthesized double-tap (`d`) on the Simulator doesn't zoom in the old build or the new one; the second tap never reaches the drag. Not changed here; check double-tap zoom on a phone.
+
+## Stage 35 — No water band round the island
+- `IslandPainter.drawTiles` no longer strokes the sea-level outline with a 30u pale `Earthy.shallow` band and a 9u `Earthy.foam` line. The foam was the cream half-circle beside the left (and right) corner, where it stuck out past the brown sides. `Earthy.shallow` is gone; `foam` stays for waves and sprites.
+- Every island picture goes through `drawTiles` (home, edit, visited, share picture). Ground pictures are memory-only (`NSCache`), so no cache key change was needed. The tile-culling `reach` still allows for the old 30u; left alone as the brief asked.
+- Guard: `ShoreTests` reads plain sea just below the front brown side and beside the left corner.
