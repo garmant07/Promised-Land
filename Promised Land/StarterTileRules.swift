@@ -74,4 +74,8 @@ enum StarterTileRules {
         if starterSeen || !starterFilled { return .neither }
         return .play
     }
+
+    static func fillsQuietly(wasFilled: Bool, isFilled: Bool) -> Bool {
+        !wasFilled && isFilled
+    }
 }

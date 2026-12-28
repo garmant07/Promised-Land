@@ -25,16 +25,21 @@ enum StarterTileArt {
     }
 
     static func pictureFrame(tileWidth: CGFloat) -> CGRect {
+        CGRect(x: -1.35 * tileWidth, y: -2.8125 * tileWidth,
+               width: 2.55 * tileWidth, height: 3.6 * tileWidth)
+    }
+
+    static func treeFrame(tileWidth: CGFloat) -> CGRect {
         CGRect(x: -1.2 * tileWidth, y: -2.8125 * tileWidth,
                width: 2.4 * tileWidth, height: 3.6 * tileWidth)
     }
 
     static func treeHitFrame(tileWidth: CGFloat) -> CGRect {
-        pictureFrame(tileWidth: tileWidth)
+        treeFrame(tileWidth: tileWidth)
     }
 
     static func hitRegion(base: CGPoint, tileWidth: CGFloat) -> HitRegion {
-        let frame = pictureFrame(tileWidth: tileWidth).offsetBy(dx: base.x, dy: base.y)
+        let frame = treeFrame(tileWidth: tileWidth).offsetBy(dx: base.x, dy: base.y)
         let tree = ArtAssets.image("code_bonsai")
         let alpha = tree.map { OpaqueBounds.alphaMask(of: $0.image) }
         return HitRegion(parts: [HitRegion.Part(bounds: frame, alpha: alpha)])

@@ -170,8 +170,8 @@ enum IslandHitTester {
                                 onGround: isPlace ? (plot?.rect.contains(g) ?? false)
                                     : item.footprint.contains(g),
                                 bounds: starter
-                                    ? StarterTileArt.pictureFrame(tileWidth: layout.scale * 2).offsetBy(dx: layout.point(item.gx, item.gy).x,
-                                                                                                     dy: layout.point(item.gx, item.gy).y)
+                                    ? StarterTileArt.treeFrame(tileWidth: layout.scale * 2).offsetBy(dx: layout.point(item.gx, item.gy).x,
+                                                                                                   dy: layout.point(item.gx, item.gy).y)
                                     : IslandPainter.drawnBounds(of: item, layout: layout),
                                 art: art, allowsFallback: !isPlace)
         }

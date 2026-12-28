@@ -876,17 +876,18 @@ struct HomeView: View {
 
     private func finishEditing(save: Bool) {
         if save {
+            let chapters = chapterReads.map { ($0.bookID, $0.chapterNumber, $0.date) }
+            let unchecked = chapterReads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) }
+            let wasFilled = Island.starterIsFilled(chapters: chapters, unchecked: unchecked,
+                                                   placements: savedPlacements)
             var final = island.placements
             for k in final.keys { final[k]?.moved = draft[k]?.moved ?? false }
+            let isFilled = Island.starterIsFilled(chapters: chapters, unchecked: unchecked,
+                                                  placements: final)
             context.savePlacements(final)
             context.saveExtras(draftExtras)
             try? IslandBackfill.repairStarterExtras(context)
-            let filled = Island.starterIsFilled(chapters: chapterReads.map { ($0.bookID, $0.chapterNumber, $0.date) },
-                                                unchecked: chapterReads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) },
-                                                placements: final)
-            if StarterTileRules.revealDecision(gardenSeen: gardenSeen,
-                                               starterSeen: starterTileSeen,
-                                               starterFilled: filled) == .markSeen {
+            if StarterTileRules.fillsQuietly(wasFilled: wasFilled, isFilled: isFilled) {
                 starterTileSeen = true
             }
         }
@@ -1024,6 +1025,15 @@ struct HomeView: View {
             gardenSeen = island.items.count
             progressSeen = signature.split(separator: ",").filter { !$0.hasPrefix("library:") }.joined(separator: ",")
             if let libraryStage { libraryStageSeen = libraryStage.rawValue }
+        }
+        guard gardenSeen >= 0 else {
+            if StarterTileRules.revealDecision(gardenSeen: gardenSeen,
+                                               starterSeen: starterTileSeen,
+                                               starterFilled: island.hasFilledStarter) == .markSeen {
+                starterTileSeen = true
+            }
+            showArrivals()
+            return
         }
         let starterDecision = StarterTileRules.revealDecision(gardenSeen: gardenSeen,
                                                                starterSeen: starterTileSeen,

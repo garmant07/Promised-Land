@@ -326,6 +326,23 @@ struct StarterTileTests {
                                             starterIsNowBlocked: false) == .accepted)
     }
 
+    @Test("A starter that becomes filled during editing is marked seen quietly")
+    func fillsQuietly() {
+        #expect(!StarterTileRules.fillsQuietly(wasFilled: false, isFilled: false))
+        #expect(StarterTileRules.fillsQuietly(wasFilled: false, isFilled: true))
+        #expect(!StarterTileRules.fillsQuietly(wasFilled: true, isFilled: false))
+        #expect(!StarterTileRules.fillsQuietly(wasFilled: true, isFilled: true))
+    }
+
+    @Test("Starter flowers lie fully inside the picture frame")
+    func flowersFitInsidePictureFrame() {
+        let flowers = CGRect(x: StarterTileArt.flowersOffset.0 - StarterTileArt.flowersWidth / 2,
+                             y: StarterTileArt.flowersOffset.1 - StarterTileArt.flowersWidth / 2,
+                             width: StarterTileArt.flowersWidth,
+                             height: StarterTileArt.flowersWidth)
+        #expect(StarterTileArt.pictureFrame(tileWidth: 1).contains(flowers))
+    }
+
     @Test("Extra placement stays on open land outside the moved starter's 3 by 3")
     func extraPlacementRules() {
         for chapters in [[], psalm(), psalm(2)] {
@@ -413,10 +430,10 @@ struct StarterTileTests {
         for zoom in [CGFloat(1), 4] {
             let direct = pixels(zoom) { context, layout in IslandPainter.drawItem(&context, item, layout: layout) }
             let cached = pixels(zoom) { context, layout in IslandRenderCache.shared.drawItem(&context, item, layout: layout) }
-            #expect(abs(direct.bounds.minX - cached.bounds.minX) <= 8)
-            #expect(abs(direct.bounds.minY - cached.bounds.minY) <= 8)
-            #expect(abs(direct.bounds.maxX - cached.bounds.maxX) <= 8)
-            #expect(abs(direct.bounds.maxY - cached.bounds.maxY) <= 8)
+            #expect(abs(direct.bounds.minX - cached.bounds.minX) <= 2)
+            #expect(abs(direct.bounds.minY - cached.bounds.minY) <= 2)
+            #expect(abs(direct.bounds.maxX - cached.bounds.maxX) <= 2)
+            #expect(abs(direct.bounds.maxY - cached.bounds.maxY) <= 2)
             #expect(abs(Double(direct.count - cached.count)) / Double(max(direct.count, cached.count)) <= 0.03)
         }
     }
