@@ -62,7 +62,6 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.templeRiver3.rawValue
             || sprite == CodeSprite.boneValley1.rawValue
             || sprite == CodeSprite.boneValley2.rawValue
-            || sprite == CodeSprite.psalmSpring.rawValue
             || sprite == CodeSprite.jordanLow.rawValue
             || sprite == CodeSprite.jordanFull.rawValue
             || sprite == CodeSprite.jordanPath.rawValue

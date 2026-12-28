@@ -890,6 +890,8 @@ final class IslandRenderCache {
         let frame: CGRect
         if case .library = item.kind {
             frame = LibraryArt.pictureFrame(item, u: ub)
+        } else if item.kind == .starter {
+            frame = StarterTileArt.pictureFrame(tileWidth: ub * 44)
         } else {
             let shape: CGRect
             if sceneLayer == .tall, item.source.bookID.map(SceneSystem.isSceneBook) == true {

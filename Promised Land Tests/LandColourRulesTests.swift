@@ -94,7 +94,7 @@ struct LandColourRulesTests {
     @MainActor
     func biomeChangesCacheKey() {
         let date = Date(timeIntervalSince1970: 1_780_000_000)
-        let grassIsland = Island.build(chapters: [(book: "psalms", chapter: 1, date: date)], quizzes: [], verses: [])
+        let grassIsland = Island.build(chapters: [(book: "psalms", chapter: 2, date: date)], quizzes: [], verses: [])
         let sandIsland = Island.build(chapters: [(book: "obadiah", chapter: 1, date: date)], quizzes: [], verses: [])
         let grassItem = grassIsland.items[grassIsland.placeIndex("psalms")!]
         let sandItem = sandIsland.items[sandIsland.placeIndex("obadiah")!]

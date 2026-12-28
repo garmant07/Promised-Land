@@ -3160,3 +3160,8 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Readers walk only Library roads with a tile at both ends; nobody walks a link. Roads are not saved yet (`storedPaths` unused).
 - Full-Bible build ~83 ms vs ~70 ms before (Debug, Simulator); plan ~17 ms. Guards: `TileRoadTests`, `RoadDrawingTests`.
 - Road ends: each cell's 3u stroke let a later lighter neighbour cover ~1.5u of a tile's edge, so a light strip showed between road and tile. `drawTiles` now refills the grass and sand cores (one unstroked fill per colour) before the roads. Guard: `RoadDrawingTests.roadEndsTouchTheTile`.
+
+## Stage 37 — Psalm 1 starter tile
+- The starter tile is movable; it stays 2×2 until Psalm 1 is checked, then becomes 3×3.
+- New books always leave the starter's 3×3 area free; existing Psalms tiles stay where they are.
+- Starter art and the approved sizes are unchanged.

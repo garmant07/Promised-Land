@@ -675,8 +675,8 @@ enum CodeSprite: String, CaseIterable {
     case boneValley1 = "code_bone_valley_1"
     case boneValley2 = "code_bone_valley_2"
 
-    case waterTree = "code_water_tree"
-    case psalmSpring = "code_psalm_spring"
+    case bonsaiPool = "code_bonsai_pool"
+    case bonsai = "code_bonsai"
 
     case tribeCamp1 = "code_tribe_camp_1"
     case tribeCamp2 = "code_tribe_camp_2"
@@ -1050,7 +1050,7 @@ enum CodeSprite: String, CaseIterable {
         case .templeRiver1, .templeRiver2, .templeRiver3, .boneValley1,
              .boneValley2:
             return .soft
-        case .psalmSpring:
+        case .bonsaiPool:
             return .soft
         case .redSea1, .redSea2, .desertTrail, .reedBasket,
              .burningBush, .passoverLamb, .cloudPillar, .elimPalms,
@@ -1324,7 +1324,7 @@ enum CodeSprite: String, CaseIterable {
              .riverTemple9, .riverTemple10, .riverTemple11, .templeRiver1,
              .templeRiver2, .templeRiver3, .boneValley1, .boneValley2:
             BatchThirteenArt(drawBox: box).drawEzekiel(self)
-        case .waterTree, .psalmSpring:
+        case .bonsaiPool, .bonsai:
             BatchThirteenArt(drawBox: box).drawPsalmOne(self)
         case .sinai1, .sinai2, .sinai3, .sinai4,
              .sinai5, .sinai6, .sinai7, .sinai8,

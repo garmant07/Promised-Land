@@ -92,7 +92,7 @@ struct TileRoadTests {
     @Test("Library, starting square and Psalms get exactly the mockup's two roads")
     func exactRoads() throws {
         // The app places Psalms alone at (-2, 3); the mockup's spot is set as a moved placement.
-        let island = Island.build(chapters: [("psalms", 1, start)], quizzes: [], verses: [], features: [.library],
+        let island = Island.build(chapters: [("psalms", 2, start)], quizzes: [], verses: [], features: [.library],
                                   placements: ["psalms": IslandPlacement(x: -5, y: -12, moved: true)])
         let library = try #require(island.library)
         #expect((library.x, library.y, library.size) == (-4, -4, 3))
@@ -104,6 +104,20 @@ struct TileRoadTests {
             [[-3, -5], [-3, -6], [-3, -7]],
             [[-3, -1], [-2, -1], [-1, -1], [0, -1], [1, -1]]
         ])
+    }
+
+    @Test("Psalm 1 changes only the shown starter footprint, not automatic book positions")
+    func starterShownSizeDoesNotReshuffleAutomaticLayout() throws {
+        let before = Island.build(chapters: [("psalms", 2, start)], quizzes: [], verses: [], features: [.library])
+        let after = Island.build(chapters: [("psalms", 1, start), ("psalms", 2, start.addingTimeInterval(1))],
+                                 quizzes: [], verses: [], features: [.library])
+        let beforePsalm = try #require(before.plots.first { $0.bookID == "psalms" })
+        let afterPsalm = try #require(after.plots.first { $0.bookID == "psalms" })
+        #expect(before.starterPlot.size == 2)
+        #expect(after.starterPlot.size == 3)
+        #expect((beforePsalm.x, beforePsalm.y) == (-2, 3))
+        #expect((afterPsalm.x, afterPsalm.y) == (beforePsalm.x, beforePsalm.y))
+        for y in -1...3 { for x in -1...3 { #expect(after.tiles.contains { $0.x == x && $0.y == y }) } }
     }
 
     /// Where roads touch or share a cell, other than a join's last cell meeting the road it joins.

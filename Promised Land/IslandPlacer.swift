@@ -9,8 +9,9 @@ import OSLog
 /// never moved. Everything follows from the order books were first read, so nothing moves on its own.
 struct IslandPlacer {
     private static let placementLog = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandPlacement")
-    /// The starting square (2 × 2 tiles from the origin), where your character begins.
+    /// The starting square's automatic reservation (2 × 2 tiles from the origin).
     static let start = (x: 0, y: 0, size: 2)
+    static let starterAreaSize = 3
     /// The Library's default spot, beside the starting square: together they are the plaza.
     static let library = (x: -4, y: -4)
 
@@ -20,6 +21,7 @@ struct IslandPlacer {
     private(set) var blocked: Set<Island.Tile> = []
     private var regions: [(x: Int, y: Int, size: Int)] = []
     private let placements: [String: IslandPlacement]
+    private let shownStarterSize: Int
     /// Saved places that overlap another (only possible mid-drag in edit mode).
     private(set) var conflicts: Set<String> = []
     /// The hut's spot (the Library's anchor) and its footprint now (it grows from the hut).
@@ -37,13 +39,16 @@ struct IslandPlacer {
     ///     Defaults to `placements`; edit mode passes the saved places, so dropping something on
     ///     the Library is a conflict rather than a reason for it to shrink.
     init(placements: [String: IslandPlacement] = [:], keys: [String] = [], library: LibraryStage = .hut,
-         libraryAvoid: [String: IslandPlacement]? = nil) {
+         libraryAvoid: [String: IslandPlacement]? = nil, starterSize: Int = Self.start.size,
+         shownStarterSize: Int = Self.start.size) {
         self.placements = placements
+        self.shownStarterSize = shownStarterSize
         let lib = placements[IslandPlacement.libraryKey]
         let hut = lib.map { ($0.x, $0.y) } ?? (Self.library.x, Self.library.y)
         libraryHut = hut
+        let starter = Self.starterOrigin(placements)
         // What the Library must grow around: the plaza, and everything you moved yourself, except anything sitting on the hut itself (that's a conflict instead).
-        var avoid: [(x: Int, y: Int, size: Int)] = [(Self.start.x, Self.start.y, Self.start.size)]
+        var avoid: [(x: Int, y: Int, size: Int)] = [(starter.x, starter.y, Self.start.size)]
         let hutRect = (x: hut.0, y: hut.1, size: LibraryStage.hut.size)
         for (key, p) in libraryAvoid ?? placements where key != IslandPlacement.libraryKey && p.moved {
             guard let size = Self.size(of: key) else { continue }
@@ -53,7 +58,7 @@ struct IslandPlacer {
         }
         libraryRect = library == .hut ? (hut.0, hut.1, LibraryStage.hut.size)
             : LibraryFootprint.place(hutX: hut.0, hutY: hut.1, stage: library, avoid: avoid)
-        mark(Self.start.x, Self.start.y, Self.start.size)
+        mark(starter.x, starter.y, starterSize)
         var reserved: [(key: String, x: Int, y: Int, size: Int)] = [
             (IslandPlacement.libraryKey, libraryRect.x, libraryRect.y, libraryRect.size)
         ]
@@ -72,12 +77,15 @@ struct IslandPlacer {
         func tiles(_ r: (key: String, x: Int, y: Int, size: Int)) -> Set<Island.Tile> {
             Set((r.y..<(r.y + r.size)).flatMap { ty in (r.x..<(r.x + r.size)).map { Island.Tile(x: $0, y: ty) } })
         }
-        let start = Set((Self.start.y..<(Self.start.y + Self.start.size)).flatMap { ty in
-            (Self.start.x..<(Self.start.x + Self.start.size)).map { Island.Tile(x: $0, y: ty) }
+        let start = Set((starter.y..<(starter.y + shownStarterSize)).flatMap { ty in
+            (starter.x..<(starter.x + shownStarterSize)).map { Island.Tile(x: $0, y: ty) }
         })
         let footprints = reserved.map(tiles)
         for (i, a) in reserved.enumerated() {
-            if !footprints[i].isDisjoint(with: start) { conflicts.insert(a.key) }
+            if !footprints[i].isDisjoint(with: start) {
+                conflicts.insert(a.key)
+                conflicts.insert(Island.starterKey)
+            }
             for j in reserved.indices where j > i {
                 let b = reserved[j]
                 if !footprints[i].isDisjoint(with: footprints[j]) {
@@ -97,7 +105,13 @@ struct IslandPlacer {
     }
 
     static func size(of key: String) -> Int? {
+        if key == Island.starterKey { return Self.start.size }
         return BibleCatalog.book(id: key).map { _ in PlaceData.spec(for: key).size }
+    }
+
+    static func starterOrigin(_ placements: [String: IslandPlacement]) -> (x: Int, y: Int) {
+        let placement = placements[Island.starterKey]
+        return (placement?.x ?? Self.start.x, placement?.y ?? Self.start.y)
     }
 
     /// Finds a new core position beside the supplied occupied core tiles.
@@ -197,7 +211,8 @@ struct IslandPlacer {
 
     /// The throne room's spot: past the furthest land on the New Testament (right) side.
     mutating func placeThrone() -> Island.Plot {
-        let all = regions + [(x: Self.start.x, y: Self.start.y, size: Self.start.size)]
+        let starter = Self.starterOrigin(placements)
+        let all = regions + [(x: starter.x, y: starter.y, size: shownStarterSize)]
         let far = all.max { ($0.x - $0.y) < ($1.x - $1.y) }!
         let x = far.x + far.size + 2, y = far.y
         mark(x, y, 2)
@@ -364,12 +379,13 @@ struct IslandPlacer {
     /// Land: the plaza and every Place, each with a one-tile border (where roads run), and any
     /// gaps enclosed by land filled in. The starting square comes first.
     func tiles(features: Set<Island.Feature>) -> [Island.Tile] {
-        var shown = [Self.start] + regions
+        let starter = Self.starterOrigin(placements)
+        var shown = [(x: starter.x, y: starter.y, size: shownStarterSize)] + regions
         if features.contains(.library) { shown.append((libraryRect.x, libraryRect.y, libraryRect.size)) }
         var seen: Set<Island.Tile> = []
         var out: [Island.Tile] = []
-        for ty in Self.start.y..<(Self.start.y + Self.start.size) {
-            for tx in Self.start.x..<(Self.start.x + Self.start.size) {
+        for ty in starter.y..<(starter.y + shownStarterSize) {
+            for tx in starter.x..<(starter.x + shownStarterSize) {
                 let t = Island.Tile(x: tx, y: ty)
                 if seen.insert(t).inserted { out.append(t) }
             }

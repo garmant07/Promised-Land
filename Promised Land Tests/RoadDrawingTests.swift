@@ -9,7 +9,7 @@ extension ImageRenderingTests {
 struct RoadDrawingTests {
     @Test("Road cells show the road grey in the middle, and open ground has no cream patches")
     func roadsAndNoPatches() throws {
-        let island = Island.build(chapters: [("psalms", 1, Date(timeIntervalSince1970: 1_780_000_000))], quizzes: [], verses: [],
+        let island = Island.build(chapters: [("psalms", 2, Date(timeIntervalSince1970: 1_780_000_000))], quizzes: [], verses: [],
                                   features: [.library], placements: ["psalms": IslandPlacement(x: -5, y: -12, moved: true)])
         let size = CGSize(width: 600, height: 800)
         let layout = IslandLayout(island: island, size: size, insets: EdgeInsets(top: 40, leading: 40, bottom: 40, trailing: 40))

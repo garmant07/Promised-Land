@@ -564,9 +564,9 @@ struct GenesisSceneTests {
 
     @Test("Psalm 1 sprites have their intended tags and canvas size")
     func psalmOneSprites() {
-        #expect(CodeSprite.waterTree.tag == .hard)
-        #expect(CodeSprite.psalmSpring.tag == .soft)
-        for sprite in [CodeSprite.waterTree, .psalmSpring] {
+        #expect(CodeSprite.bonsai.tag == .hard)
+        #expect(CodeSprite.bonsaiPool.tag == .soft)
+        for sprite in [CodeSprite.bonsai, .bonsaiPool] {
             #expect(sprite.image().size == CGSize(width: 256, height: 384))
         }
     }

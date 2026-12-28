@@ -162,10 +162,17 @@ enum IslandHitTester {
             let bookID = item.source.bookID
             let plot = bookID.flatMap { id in plots.first { $0.bookID == id } }
             let isPlace = item.source.isPlace
-            let art = IslandPainter.artRegion(of: item, layout: layout)
+            let starter = item.kind == .starter
+            let art = starter
+                ? StarterTileArt.hitRegion(base: layout.point(item.gx, item.gy), tileWidth: layout.scale * 2)
+                : IslandPainter.artRegion(of: item, layout: layout)
             return HitCandidate(id: i, depth: layout.depth(item.gx, item.gy),
-                                onGround: isPlace ? (plot?.rect.contains(g) ?? false) : item.footprint.contains(g),
-                                bounds: IslandPainter.drawnBounds(of: item, layout: layout),
+                                onGround: isPlace ? (plot?.rect.contains(g) ?? false)
+                                    : item.footprint.contains(g),
+                                bounds: starter
+                                    ? StarterTileArt.pictureFrame(tileWidth: layout.scale * 2).offsetBy(dx: layout.point(item.gx, item.gy).x,
+                                                                                                     dy: layout.point(item.gx, item.gy).y)
+                                    : IslandPainter.drawnBounds(of: item, layout: layout),
                                 art: art, allowsFallback: !isPlace)
         }
     }
@@ -185,6 +192,8 @@ enum IslandHitTester {
             return LibraryArt.shape(item, u: u).offsetBy(dx: base.x, dy: base.y)
         case .throne:
             return rect(CGSize(width: 46, height: 66), base: base, u: u)
+        case .starter:
+            return StarterTileArt.treeHitFrame(tileWidth: u * 44).offsetBy(dx: base.x, dy: base.y)
         }
     }
 
@@ -349,6 +358,8 @@ enum IslandPainter {
             LibraryArt.draw(pen, item: item)
         case .throne:
             ThroneArt.draw(pen)
+        case .starter:
+            StarterTileArt.draw(&c, at: .zero, tileWidth: tileWidth)
         }
     }
 
@@ -394,6 +405,9 @@ enum IslandPainter {
     /// The bounds of what's actually drawn for an item, in view points (before panning).
     static func drawnBounds(of item: Island.Item, layout: IslandLayout) -> CGRect {
         let base = layout.point(item.gx, item.gy)
+        if item.kind == .starter {
+            return StarterTileArt.pictureFrame(tileWidth: layout.scale * 2).offsetBy(dx: base.x, dy: base.y)
+        }
         if case .place = item.source, SceneSystem.isSceneBook(item.source.bookID ?? "") {
             return SceneSystem.localBounds(item: item, u: layout.u).offsetBy(dx: base.x, dy: base.y)
         }

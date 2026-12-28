@@ -151,10 +151,34 @@ enum VillagerData {
     static let sailor = Routine(name: "Brings a ship into the harbour", waypoints: [
         Waypoint(2.6, 0.2, pause: 1, .boat), Waypoint(1.35, 0.5, pause: 4, .boat), Waypoint(2.6, 0.8, pause: 6, .boat),
     ], speed: 0.4)
-    /// The crowd that gathers in the plaza (local to the 2 × 2 starting square).
+    /// The crowd that gathers in the plaza (local to the automatic starting square).
     static let crowd = Routine(name: "Gathers in the plaza", waypoints: [
         Waypoint(0.3, 0.4, pause: 3, .idle), Waypoint(0.6, 0.3, pause: 4, .idle), Waypoint(0.7, 0.7, pause: 3, .idle),
     ], speed: 0.25)
+    static func starterCrowdPlacement(island: Island) -> (origin: CGPoint, routine: Routine) {
+        let starter = island.starterPlot
+        let x = starter.x, y = starter.y, size = starter.size
+        let sides: [[Island.Tile]] = [
+            (0..<size).map { Island.Tile(x: x + $0, y: y + size) },
+            (0..<size).map { Island.Tile(x: x + $0, y: y - 1) },
+            (0..<size).map { Island.Tile(x: x + size, y: y + $0) },
+            (0..<size).map { Island.Tile(x: x - 1, y: y + $0) }
+        ]
+        let occupied = island.allPlots
+        let side = sides.first(where: { cells in
+            cells.allSatisfy { cell in
+                let centre = CGPoint(x: CGFloat(cell.x) + 0.5, y: CGFloat(cell.y) + 0.5)
+                return island.tiles.contains(cell) && !occupied.contains { $0.rect.contains(centre) }
+            }
+        }) ?? sides[0]
+        let points = side.map { CGPoint(x: CGFloat($0.x) + 0.5, y: CGFloat($0.y) + 0.5) }
+        let origin = CGPoint(x: CGFloat(starter.x), y: CGFloat(starter.y))
+        let waypoints = points.enumerated().map { index, point in
+            Waypoint((point.x - origin.x) / CGFloat(size), (point.y - origin.y) / CGFloat(size),
+                     pause: index == 0 ? 3 : index == 1 ? 4 : 3, .idle)
+        }
+        return (origin, Routine(name: "Gathers beside the tree by the water", waypoints: waypoints, speed: 0.25))
+    }
 
     /// Who lives in a complete Place of each style, in the order they move in.
     static func routines(for style: PlaceStyle) -> [Routine] {
@@ -243,9 +267,14 @@ enum VillagerData {
         // A small crowd gathers in the plaza once any Place is complete.
         if !out.isEmpty {
             let crowdSize = min(6, 2 + out.count / 6)
+            let crowdPlacement: (origin: CGPoint, routine: Routine) = island.hasFilledStarter
+                ? starterCrowdPlacement(island: island)
+                : (origin: CGPoint(x: CGFloat(island.starterPlot.x), y: CGFloat(island.starterPlot.y)), routine: crowd)
+            let crowdRoutine = crowdPlacement.routine
+            let crowdSizeInTiles = island.starterPlot.size
             for i in 0..<crowdSize {
-                out.append(Villager(id: "crowd-\(i)", routine: crowd, origin: CGPoint(x: IslandPlacer.start.x, y: IslandPlacer.start.y),
-                                    size: CGFloat(IslandPlacer.start.size), phase: Double(i) * 3.7, robe: i * 3,
+                out.append(Villager(id: "crowd-\(i)", routine: crowdRoutine, origin: crowdPlacement.origin,
+                                    size: CGFloat(crowdSizeInTiles), phase: Double(i) * 3.7, robe: i * 3,
                                     produce: .bread))
             }
         }

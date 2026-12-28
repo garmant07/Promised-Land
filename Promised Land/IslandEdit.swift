@@ -49,7 +49,19 @@ extension ModelContext {
         let keys = existing.compactMap { item in
             BibleCatalog.book(id: item.key) == nil ? nil : item.key
         }
-        let placer = IslandPlacer(placements: placements, keys: keys)
+        let reads = (try? fetch(FetchDescriptor<ChapterRead>())) ?? []
+        let tally = ReadTally(chapters: reads.map { ($0.bookID, $0.chapterNumber, $0.date) },
+                              unchecked: reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) })
+        if bookID == "psalms", tally.checkedChapters["psalms"] == Set([1]) {
+            return
+        }
+        let filledStarter = Island.starterIsFilled(
+            chapters: reads.map { ($0.bookID, $0.chapterNumber, $0.date) },
+            unchecked: reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) },
+            placements: placements)
+        let starterSize = filledStarter ? IslandPlacer.starterAreaSize : IslandPlacer.start.size
+        let placer = IslandPlacer(placements: placements, keys: keys, starterSize: IslandPlacer.starterAreaSize,
+                                 shownStarterSize: starterSize)
         guard let spot = IslandPlacer.findSpot(occupied: placer.core,
                                                footprintSize: PlaceData.spec(for: book.id).size,
                                                seed: seed) else {
@@ -81,7 +93,7 @@ extension Island {
     // Capture the footprints once per search, including the Library.
     var isOpenLand: (Tile) -> Bool {
         let land = Set(tiles)
-        let plots = allPlots
+        let plots = allPlots.filter { $0.bookID != Island.starterKey || hasFilledStarter }
         let throne = items.first { $0.kind == .throne }?.footprint
         return { tile in
             let point = CGPoint(x: CGFloat(tile.x) + 0.5, y: CGFloat(tile.y) + 0.5)
@@ -109,13 +121,82 @@ enum IslandBackfill {
     private static let log = Logger(subsystem: "com.Rome.PromisedLand", category: "IslandBackfill")
 
     static let repairKey = "island.decorationsRepaired.forestRemoved"
+    static let starterPlacementKey = "island.starterTile.legacyPsalmsPlacement.v1"
 
     static func run(_ context: ModelContext, defaults: UserDefaults = AppPreferences.defaults) {
         do {
+            try ensureLegacyPsalmPlacement(context, defaults: defaults)
             try backfill(context, defaults: defaults)
+            try repairStarterExtras(context)
         } catch {
             log.error("Island backfill could not finish. Will retry at next launch.")
         }
+    }
+
+    /// Preserve an existing Psalms Place, and add its automatic row only for a Psalm-1-only
+    /// reader. The starter is represented separately and never steals the old row.
+    private static func ensureLegacyPsalmPlacement(_ context: ModelContext, defaults: UserDefaults) throws {
+        guard !defaults.bool(forKey: starterPlacementKey) else { return }
+        let reads = try context.fetch(FetchDescriptor<ChapterRead>()).filter(\.checked)
+        guard reads.contains(where: { $0.bookID == "psalms" && $0.chapterNumber == 1 }) else {
+            defaults.set(true, forKey: starterPlacementKey)
+            return
+        }
+        let placed = try context.fetch(FetchDescriptor<PlacedItem>())
+        let hasOtherPsalm = reads.contains { $0.bookID == "psalms" && $0.chapterNumber != 1 }
+        if !hasOtherPsalm, !placed.contains(where: { $0.key == "psalms" }) {
+            let saved = Dictionary(placed.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y,
+                                                                          rotation: $0.rotation, moved: $0.moved)) },
+                                   uniquingKeysWith: { first, _ in first })
+            let chapters = reads.map { ($0.bookID, $0.chapterNumber, $0.date) }
+            let island = Island.build(chapters: chapters, quizzes: [], verses: [], features: [.library],
+                                      placements: saved, forcePsalmsTile: true)
+            if let plot = island.plots.first(where: { $0.bookID == "psalms" }) {
+                context.insert(PlacedItem(key: "psalms", x: plot.x, y: plot.y, rotation: plot.rotation))
+                try context.save()
+            }
+        }
+        // Psalm 1 marks the starter seen even if an old Psalms row already existed.
+        defaults.set(true, forKey: StorageKeys.starterTileSeen)
+        defaults.set(true, forKey: starterPlacementKey)
+    }
+
+    /// Decorations are not allowed to remain under the starter art after Psalm 1 fills it.
+    static func repairStarterExtras(_ context: ModelContext) throws {
+        let reads = try context.fetch(FetchDescriptor<ChapterRead>())
+        let placed = try context.fetch(FetchDescriptor<PlacedItem>())
+        let rows = try context.fetch(FetchDescriptor<PlacedExtra>()).sorted { $0.uid < $1.uid }
+        guard !rows.isEmpty else { return }
+        let saved = Dictionary(placed.map { ($0.key, IslandPlacement(x: $0.x, y: $0.y, rotation: $0.rotation, moved: $0.moved)) },
+                               uniquingKeysWith: { first, _ in first })
+        let chapters = reads.map { ($0.bookID, $0.chapterNumber, $0.date) }
+        guard Island.starterIsFilled(chapters: chapters,
+                                     unchecked: reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) },
+                                     placements: saved) else { return }
+        let starterOrigin = IslandPlacer.starterOrigin(saved)
+        let starterCells = Set((starterOrigin.y..<(starterOrigin.y + IslandPlacer.starterAreaSize)).flatMap { y in
+            (starterOrigin.x..<(starterOrigin.x + IslandPlacer.starterAreaSize)).map { Island.Tile(x: $0, y: y) }
+        })
+        guard rows.contains(where: { starterCells.contains(Island.Tile(x: Int(floor($0.x)), y: Int(floor($0.y)))) }) else { return }
+        let extras = rows.compactMap { row in
+            ExtraKind(rawValue: row.kind).map { PlacedExtraInfo(id: row.uid, kind: $0, x: row.x, y: row.y, rotation: row.rotation) }
+        }
+        let tally = ReadTally(chapters: chapters, unchecked: reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) })
+        let features: Set<Island.Feature> = tally.completed.count == BibleCatalog.books.count ? [.library, .throne] : [.library]
+        let home = Island.build(chapters: chapters, quizzes: [], verses: [], features: features,
+                               placements: saved, unchecked: reads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) },
+                               extras: extras)
+        let isOpen = home.isOpenLand
+        var taken = Set(rows.map { Island.Tile(x: Int(floor($0.x)), y: Int(floor($0.y))) })
+        var changed = false
+        for row in rows {
+            let cell = Island.Tile(x: Int(floor(row.x)), y: Int(floor(row.y)))
+            guard home.starterPlot.rect.contains(CGPoint(x: CGFloat(cell.x) + 0.5, y: CGFloat(cell.y) + 0.5)) else { continue }
+            guard !isOpen(cell), let spot = home.openLand(near: CGPoint(x: row.x, y: row.y), taken: taken) else { continue }
+            taken.insert(spot)
+            row.x = Double(spot.x) + 0.5; row.y = Double(spot.y) + 0.5; changed = true
+        }
+        if changed { try context.save() }
     }
 
     private static func backfill(_ context: ModelContext, defaults: UserDefaults) throws {
@@ -211,6 +292,7 @@ extension Island.Item {
         switch source {
         case .feature(.library): IslandPlacement.libraryKey
         case .quiz(let b), .verse(let b), .place(let b, _), .flourish(let b): b
+        case .feature(.starter): Island.starterKey
         case .extra(let id): "extra:\(id)"
         default: nil
         }

@@ -655,6 +655,7 @@ private struct ChapterReaderContent: View {
             context.recordRead(book.id, chapter, checked: true)
         }
         context.placeBookIfNeeded(book.id)
+        try? IslandBackfill.repairStarterExtras(context)
         if isFirstJourneyPsalm1 { FirstJourneyStore.advance() }
         counted = true
         reviewingQuestion = false

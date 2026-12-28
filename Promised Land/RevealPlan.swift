@@ -4,7 +4,7 @@ import Foundation
 /// One beat of the "see it built" moment: the camera glides to a Place, the new piece rises
 /// (or a field or village spreads), and a caption says what the chapter built.
 struct RevealStep: Equatable, Identifiable {
-    enum Kind: Equatable { case found, grow, complete, combined, library }
+    enum Kind: Equatable { case found, grow, complete, combined, library, starter }
 
     /// An island item changing during this step: its growth goes from `from` to `to`
     /// (0 = not there yet, so it pops up; otherwise it spreads).
@@ -33,12 +33,20 @@ struct RevealStep: Equatable, Identifiable {
         case .found, .complete: 3.4
         case .combined: 3.4
         case .library: 3.8
+        case .starter: 3.4
         }
     }
 }
 
 /// Works out the reveal after reading. Pure, so it's testable.
 enum RevealPlanner {
+    static func starterStep(island: Island) -> RevealStep? {
+        guard let index = island.index(of: .starter) else { return nil }
+        return RevealStep(id: "starter-psalm-1", bookID: "psalms", kind: .starter,
+                          caption: "Psalm 1: a tree grows by the water",
+                          progressLabel: "The tree by the water", progress: 1,
+                          changes: [.init(index: index, from: 0, to: 1)], focus: index)
+    }
     /// The Library growing to a new stage: the new wing or floor rises where the old one stood.
     /// - Parameter seen: the stage it had when the island was last seen.
     static func libraryStep(island: Island, seen: LibraryStage) -> RevealStep? {
@@ -62,50 +70,65 @@ enum RevealPlanner {
     ///   - chapterOrder: each book's distinct (checked) chapters, in the order first read.
     /// - Returns: the beats to play, and the growth every changing item should show before they start.
     static func plan(island: Island, before: [String: Int], chapterOrder: [String: [Int]]) -> (steps: [RevealStep], initial: [Int: CGFloat]) {
-        var raw: [(book: String, step: Int)] = []
+        var raw: [(book: String, step: Int, founding: Bool)] = []
         for (bookID, growth) in island.growth.sorted(by: { $0.key < $1.key }) where growth.isFounded {
             let now = chapterOrder[bookID]?.count ?? 0
             let old = before[bookID] ?? 0
             guard now > old else { continue }
-            for k in (old + 1)...now { raw.append((bookID, k)) }
+            let foundingPsalms = bookID == "psalms" && before[bookID] == nil && now >= 2
+            if foundingPsalms {
+                raw.append((bookID, 2, true))
+                if now >= 3 {
+                    for k in 3...now { raw.append((bookID, k, false)) }
+                }
+            } else {
+                for k in (old + 1)...now { raw.append((bookID, k, false)) }
+            }
         }
         guard !raw.isEmpty else { return ([], [:]) }
         // Steps play book by book, each book's chapters in the order they were read.
         var initial: [Int: CGFloat] = [:]
         for book in Set(raw.map(\.book)) {
             let first = raw.filter { $0.book == book }.map(\.step).min()!
-            for change in changes(island: island, bookID: book, from: first - 1, to: chapterOrder[book]?.count ?? 0) {
+            let startsAtFounding = raw.contains { $0.book == book && $0.founding }
+            let from = startsAtFounding ? 0 : first - 1
+            for change in changes(island: island, bookID: book, from: from, to: chapterOrder[book]?.count ?? 0) {
                 initial[change.index] = change.from
             }
         }
         if raw.count > maxSequence {
             return ([combined(island: island, raw: raw, chapterOrder: chapterOrder)], initial)
         }
-        let steps = raw.compactMap { step(island: island, bookID: $0.book, k: $0.step, chapterOrder: chapterOrder) }
+        let steps = raw.compactMap { step(island: island, bookID: $0.book, k: $0.step,
+                                          foundingPsalm: $0.founding, chapterOrder: chapterOrder) }
         return (steps, initial)
     }
 
-    private static func step(island: Island, bookID: String, k: Int, chapterOrder: [String: [Int]]) -> RevealStep? {
+    private static func step(island: Island, bookID: String, k: Int, foundingPsalm: Bool = false,
+                             chapterOrder: [String: [Int]]) -> RevealStep? {
         guard let book = BibleCatalog.book(id: bookID) else { return nil }
         let spec = PlaceData.spec(for: bookID)
-        let diff = changes(island: island, bookID: bookID, from: k - 1, to: k)
+        let diff = changes(island: island, bookID: bookID, from: foundingPsalm ? 0 : k - 1, to: k)
         let arriving: Int? = diff.first(where: { $0.from == 0 })?.index
         let growing: Int? = diff.first?.index
         guard let focus = arriving ?? growing ?? island.placeIndex(bookID) else { return nil }
         let chapter = chapterOrder[bookID].flatMap { k - 1 < $0.count ? $0[k - 1] : nil } ?? k
-        let kind: RevealStep.Kind = k == 1 ? .found : k == book.chapterCount ? .complete : .grow
+        let kind: RevealStep.Kind = k == 1 || foundingPsalm ? .found : k == book.chapterCount ? .complete : .grow
         let caption = "\(book.name) \(chapter): \(ChapterGrowthStep(book: book, step: k).caption)"
         return RevealStep(id: "\(bookID)-\(k)", bookID: bookID, kind: kind, caption: caption,
                           progressLabel: "\(spec.name) · \(k) of \(book.chapterCount) \(book.chapterCount == 1 ? "chapter" : "chapters")",
                           progress: Double(k) / Double(book.chapterCount), changes: diff, focus: focus)
     }
 
-    private static func combined(island: Island, raw: [(book: String, step: Int)], chapterOrder: [String: [Int]]) -> RevealStep {
+    private static func combined(island: Island, raw: [(book: String, step: Int, founding: Bool)], chapterOrder: [String: [Int]]) -> RevealStep {
         var all: [RevealStep.Change] = []
         let books = Array(Set(raw.map(\.book))).sorted()
         for book in books {
             let first = raw.filter { $0.book == book }.map(\.step).min()!
-            all += changes(island: island, bookID: book, from: first - 1, to: chapterOrder[book]?.count ?? 0)
+            let startsAtFounding = raw.contains { $0.book == book && $0.founding }
+            all += changes(island: island, bookID: book,
+                           from: startsAtFounding ? 0 : first - 1,
+                           to: chapterOrder[book]?.count ?? 0)
         }
         // Focus on the Place that grew the most.
         let main = books.max { a, b in raw.filter { $0.book == a }.count < raw.filter { $0.book == b }.count }!
@@ -115,9 +138,10 @@ enum RevealPlanner {
         let spec = PlaceData.spec(for: main)
         let focus = all.first { island.items.indices.contains($0.index) && island.items[$0.index].source.bookID == main }?.index
             ?? island.placeIndex(main) ?? 0
+        let built = raw.reduce(0) { $0 + ($1.founding ? 2 : 1) }
         let places = books.count == 1 ? spec.name : "\(books.count) Places"
         return RevealStep(id: "combined-\(raw.count)-\(main)", bookID: main, kind: .combined,
-                          caption: "\(raw.count) chapters built: \(places) grew", progressLabel: "\(spec.name) · \(k) of \(n) chapters",
+                          caption: "\(built) chapters built: \(places) grew", progressLabel: "\(spec.name) · \(k) of \(n) chapters",
                           progress: Double(k) / Double(n), changes: all, focus: focus)
     }
 

@@ -8,6 +8,7 @@ enum StorageKeys {
     static let hasOpenedReading = "hasOpenedReading"
     static let gardenSeenChapters = "gardenSeenChapters"
     static let islandProgressSeen = "islandProgressSeen"
+    static let starterTileSeen = "starterTileSeen"
     static let offerReflection = "offerReflection"
     static let ageGroup = "profile.ageGroup"
     static let playerName = "playerName"

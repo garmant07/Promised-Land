@@ -226,6 +226,7 @@ struct DebugToolsSection: View {
             if let domain = Bundle.main.bundleIdentifier { AppPreferences.defaults.removePersistentDomain(forName: domain) }
             AppPreferences.defaults.removePersistentDomain(forName: "PromisedLand.ReaderPosition")
         }
+        AppPreferences.defaults.set(true, forKey: IslandBackfill.starterPlacementKey)
         message = "Everything was erased."
     }
 }

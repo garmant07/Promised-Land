@@ -167,7 +167,9 @@ struct PlacementTests {
     @Test("All 66 Places: deterministic, never overlapping, with breathing room, on one piece of land")
     func wholeBible() {
         let ids = BibleCatalog.books.map(\.id)
-        let a = island(ids), b = island(ids)
+        let reads = ids.filter { $0 != "psalms" }.map { ($0, 1, start) } + [("psalms", 2, start.addingTimeInterval(1))]
+        let a = Island.build(chapters: reads, quizzes: [], verses: [], features: [.library])
+        let b = Island.build(chapters: reads, quizzes: [], verses: [], features: [.library])
         #expect(a.plots == b.plots && a.roads == b.roads)
         #expect(a.plots.count == 66)
         let rects = a.allPlots.map(\.rect)
@@ -378,9 +380,9 @@ extension PlacementTests {
             Island.build(chapters: [("genesis", genesis, start), ("psalms", psalm, start.addingTimeInterval(1))],
                          quizzes: [], verses: [], features: [.library])
         }
-        let trees = home(2, 1)
-        let ordinary = home(4, 2)
-        #expect(trees.allPlots.count == 3)
+        let trees = home(2, 2)
+        let ordinary = home(4, 3)
+        #expect(trees.allPlots.count == 4)
         #expect(Set(trees.tiles) == Set(ordinary.tiles))
         #expect(trees.roads.count == ordinary.roads.count)
         #expect(!UnlockNotices.all(island: trees).contains { $0.id == "forest" })

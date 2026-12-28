@@ -470,7 +470,10 @@ struct PlatformScene: View {
             }
             .onChange(of: focusBookID, initial: true) { _, bookID in
                 guard let bookID else { return }
-                guard let index = bookID == "library" ? island.index(of: .library) : island.placeIndex(bookID),
+                let index = bookID == "library" ? island.index(of: .library)
+                    : bookID == "psalms" ? (island.placeIndex(bookID) ?? island.index(of: .starter))
+                    : island.placeIndex(bookID)
+                guard let index,
                       island.items.indices.contains(index) else {
                     onFocusConsumed?()
                     return
@@ -548,7 +551,7 @@ struct PlatformScene: View {
             }
             #endif
         }
-        .onChange(of: island.tiles.count) { _, _ in if !walking { placeCharacter() } }
+        .onChange(of: island.signature) { _, _ in placeCharacter() }
         .onChange(of: scenePhase) { _, phase in if phase != .active { saveCamera() } }
         .onDisappear { saveCamera() }
         // Nothing is rendered in the background while the camera moves (see `IslandRenderCache.interacting`).
@@ -975,8 +978,8 @@ struct PlatformScene: View {
     private func crowdTapped(_ location: CGPoint, layout: IslandLayout) -> Bool {
         guard life.villagers.contains(where: { $0.id.hasPrefix("crowd") }) else { return false }
         let g = layout.grid(CGPoint(x: location.x - pan.width, y: location.y - pan.height))
-        return CGRect(x: IslandPlacer.start.x, y: IslandPlacer.start.y, width: IslandPlacer.start.size, height: IslandPlacer.start.size)
-            .insetBy(dx: -0.2, dy: -0.2).contains(g)
+        let plaza = island.starterPlot.rect
+        return plaza.insetBy(dx: -0.2, dy: -0.2).contains(g)
     }
 
     private func characterCandidates(layout: IslandLayout) -> [HitCandidate<String>] {
@@ -1364,7 +1367,27 @@ struct PlatformScene: View {
 
     /// Start somewhere sensible: the starting square.
     private func placeCharacter() {
-        guard let tile = island.tiles.first, !island.tiles.contains(where: { hypot(Double($0.x) + 0.5 - spot.x, Double($0.y) + 0.5 - spot.y) < 0.6 }) else { return }
+        let currentTile = Island.Tile(x: Int(floor(spot.x)), y: Int(floor(spot.y)))
+        let starter = island.starterPlot.rect
+        if island.hasFilledStarter && starter.contains(spot) {
+            let edge = island.tiles.filter { tile in
+                let point = CGPoint(x: CGFloat(tile.x) + 0.5, y: CGFloat(tile.y) + 0.5)
+                let beside = tile.x == Int(starter.minX) - 1 || tile.x == Int(starter.maxX)
+                    || tile.y == Int(starter.minY) - 1 || tile.y == Int(starter.maxY)
+                return beside && !starter.contains(point) && island.isOpenLand(tile)
+            }.min { hypot(CGFloat($0.x) + 0.5 - spot.x, CGFloat($0.y) + 0.5 - spot.y)
+                < hypot(CGFloat($1.x) + 0.5 - spot.x, CGFloat($1.y) + 0.5 - spot.y) }
+            if let edge {
+                walking = false
+                walkToken += 1
+                spot = CGPoint(x: Double(edge.x) + 0.5, y: Double(edge.y) + 0.5)
+                walkFrom = spot
+                return
+            }
+        }
+        guard !island.tiles.contains(currentTile) else { return }
+        let tile = island.tiles.first { !island.hasFilledStarter || !starter.contains(CGPoint(x: CGFloat($0.x) + 0.5, y: CGFloat($0.y) + 0.5)) }
+        guard let tile else { return }
         spot = CGPoint(x: Double(tile.x) + 0.5, y: Double(tile.y) + 0.5)
         walkFrom = spot
     }
@@ -1381,7 +1404,11 @@ struct PlatformScene: View {
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(Double.random(in: 1.2...3.5)))
             guard !Task.isCancelled else { return }
-            let nearby = island.tiles.filter { hypot(Double($0.x) + 0.5 - spot.x, Double($0.y) + 0.5 - spot.y) < 2.6 }
+            let starter = island.starterPlot.rect
+            let nearby = island.tiles.filter {
+                hypot(Double($0.x) + 0.5 - spot.x, Double($0.y) + 0.5 - spot.y) < 2.6
+                    && (!island.hasFilledStarter || !starter.contains(CGPoint(x: Double($0.x) + 0.5, y: Double($0.y) + 0.5)))
+            }
             guard let tile = nearby.randomElement() else { continue }
             let target = CGPoint(x: Double(tile.x) + Double.random(in: 0.2...0.8), y: Double(tile.y) + Double.random(in: 0.2...0.8))
             guard visit == nil else { continue } // stay at the door while visiting
@@ -1394,6 +1421,9 @@ struct PlatformScene: View {
 
     /// Walks the character to a grid point at a stroll.
     private func walk(to target: CGPoint, speed: Double = 0.55, maxDuration: Double = 30) async {
+        guard !island.hasFilledStarter || !StarterTileRules.walkCrossesStarter(from: position(at: .now),
+                                                                                to: target,
+                                                                                rect: island.starterPlot.rect) else { return }
         let distance = hypot(target.x - spot.x, target.y - spot.y)
         guard distance > 0.3 else { return }
         walkToken += 1
@@ -1406,6 +1436,11 @@ struct PlatformScene: View {
         walking = true
         try? await Task.sleep(for: .seconds(walkDuration))
         if walkToken == token { walking = false }
+    }
+
+    private func pathCrossesStarter(from: CGPoint, to: CGPoint) -> Bool {
+        island.hasFilledStarter && StarterTileRules.walkCrossesStarter(from: from, to: to,
+                                                                        rect: island.starterPlot.rect)
     }
 
     /// Walks to a building's door (just in front of it) while easing the camera in.
@@ -1426,6 +1461,11 @@ struct PlatformScene: View {
             if reduceMotion {
                 spot = door; walkFrom = door
             } else {
+                if island.hasFilledStarter && pathCrossesStarter(from: spot, to: door) {
+                    let starter = island.starterPlot
+                    let corner = StarterTileRules.cornerToWalkAround(from: spot, to: door, rect: starter.rect)
+                    if let corner { await walk(to: corner, speed: 2.2, maxDuration: walkTime / 2) }
+                }
                 await walk(to: door, speed: 2.2, maxDuration: walkTime)
                 try? await Task.sleep(for: .milliseconds(150))
             }
@@ -1463,7 +1503,14 @@ struct PlatformScene: View {
                     Task {
                         try? await Task.sleep(for: .milliseconds(700))
                         guard revealToken == token else { return }
-                        await walk(to: CGPoint(x: focus.gx + 0.6, y: focus.gy + 0.5), speed: 1.8, maxDuration: 1.4)
+                    let target: CGPoint
+                    if step.kind == .starter {
+                        let plot = island.starterPlot
+                        target = CGPoint(x: plot.rect.maxX + 0.25, y: plot.rect.maxY + 0.25)
+                    } else {
+                        target = CGPoint(x: focus.gx + 0.6, y: focus.gy + 0.5)
+                    }
+                    await walk(to: target, speed: 1.8, maxDuration: 1.4)
                     }
                 }
                 try? await Task.sleep(for: .seconds(reduceMotion ? 1.6 : step.duration - 0.75))

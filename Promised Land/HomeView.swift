@@ -100,6 +100,7 @@ struct HomeView: View {
     @AppStorage(StorageKeys.gardenSeenChapters) private var gardenSeen = -1
     /// Each building's chapters when last seen ("book:count,…"), so growth can be shown.
     @AppStorage(StorageKeys.islandProgressSeen) private var progressSeen = ""
+    @AppStorage(StorageKeys.starterTileSeen) private var starterTileSeen = false
     @State private var reveal: [RevealStep] = []
     @State private var revealInitial: [Int: CGFloat] = [:]
     @State private var revealID = 0
@@ -132,6 +133,7 @@ struct HomeView: View {
     @State private var draft: [String: IslandPlacement] = [:]
     @State private var editSelected: String?
     @State private var dragBase: IslandPlacement?
+    @State private var dragStartDraft: [String: IslandPlacement]?
     @State private var draftExtras: [PlacedExtraInfo] = []
     @State private var extraDragBase: PlacedExtraInfo?
     /// Earlier states while editing, for Undo.
@@ -598,7 +600,9 @@ struct HomeView: View {
     /// Hands a catalogue focus request to the island only after its outer presentation is gone.
     private func beginPendingPlaceFocus() {
         guard let bookID = placeFocus.pendingBookID else { return }
-        placeFocus.begin(isAvailable: island.placeIndex(bookID) != nil)
+        let available = bookID == "psalms" ? (island.placeIndex(bookID) != nil || island.index(of: .starter) != nil)
+            : island.placeIndex(bookID) != nil
+        placeFocus.begin(isAvailable: available)
     }
 
     private func handleSheetDismissed() {
@@ -674,6 +678,10 @@ struct HomeView: View {
         let item = island.items[index]
         selectedItem = index
         if case .feature = item.source {
+            if case .feature(.starter) = item.source, let subject = InsightSubject.island(item) {
+                activeSheet = .insight(subject)
+                return
+            }
             // Walk to the Library's (or throne room's) door and step inside, like any building.
             visitIndex = index
         } else if case .place = item.source {
@@ -774,7 +782,7 @@ struct HomeView: View {
 
     private func editDrag(_ key: String, _ dx: Int, _ dy: Int, ended: Bool) {
         if key.hasPrefix("extra:") { extraDrag(String(key.dropFirst(6)), dx, dy, ended: ended); return }
-        if dragBase == nil { dragBase = draft[key]; remember() }
+        if dragBase == nil { dragBase = draft[key]; dragStartDraft = draft; remember() }
         guard let base = dragBase else { return }
         editSelected = key
         var p = base
@@ -786,20 +794,27 @@ struct HomeView: View {
         // Dropped somewhere it doesn't fit, or too far from every other core: back to where it started.
         let overlaps = island.conflicts.contains(key)
         let sizes = draft.reduce(into: [String: Int]()) { result, entry in
-            if entry.key == IslandPlacement.libraryKey {
+            if entry.key == Island.starterKey {
+                result[entry.key] = island.starterPlot.size
+            } else if entry.key == IslandPlacement.libraryKey {
                 result[entry.key] = LibraryStage.hut.size
             } else if let size = IslandPlacer.size(of: entry.key) {
                 result[entry.key] = size
             }
         }
         let tooFar = IslandCoreGap.gap(for: key, in: draft, sizes: sizes).map { $0 > 5 } ?? false
-        let fits = !overlaps && !tooFar
-        if !fits {
+        let starterWasFree = dragStartDraft.map { Island.starterCellsAreFree($0, size: IslandPlacer.starterAreaSize) } ?? false
+        let starterIsNowBlocked = !Island.starterCellsAreFree(draft, size: IslandPlacer.starterAreaSize)
+        let drop = StarterTileRules.dropResult(conflict: overlaps, tooFar: tooFar,
+                                               starterWasFree: starterWasFree,
+                                               starterIsNowBlocked: starterIsNowBlocked)
+        if drop != .accepted {
             withAnimation(.easeOut(duration: 0.2)) { draft[key] = base }
         }
-        if (dx != 0 || dy != 0), fits { Haptics.play(.place) }
+        if (dx != 0 || dy != 0), drop == .accepted { Haptics.play(.place) }
         if dx == 0 && dy == 0 { _ = undoStack.popLast() } // just a tap
         dragBase = nil
+        dragStartDraft = nil
     }
 
     private func extraDrag(_ id: String, _ dx: Int, _ dy: Int, ended: Bool) {
@@ -824,7 +839,12 @@ struct HomeView: View {
         guard (extrasLeft[kind] ?? 0) > 0 else { return }
         let island = island
         let taken = Set(draftExtras.map { Island.Tile(x: Int(floor($0.x)), y: Int(floor($0.y))) })
-        guard let spot = island.openLand(near: CGPoint(x: 1.5, y: 1.5), taken: taken) else { return }
+        let origin = IslandPlacer.starterOrigin(island.placements)
+        let starter = CGRect(x: origin.x, y: origin.y,
+                             width: IslandPlacer.starterAreaSize, height: IslandPlacer.starterAreaSize)
+        let openLand = Set(island.tiles.filter(island.isOpenLand))
+        guard let spot = StarterTileRules.extraCell(tiles: island.tiles, openLand: openLand, taken: taken,
+                                                    starter: starter, reference: CGPoint(x: starter.midX, y: starter.midY)) else { return }
         remember()
         let extra = PlacedExtraInfo(id: UUID().uuidString, kind: kind, x: CGFloat(spot.x) + 0.5, y: CGFloat(spot.y) + 0.5)
         draftExtras.append(extra)
@@ -842,7 +862,12 @@ struct HomeView: View {
     /// Lays out again everything you haven't moved yourself.
     private func tidyUp() {
         remember()
-        draft = draft.filter { $0.value.moved }
+        let keepLegacyPsalms = chapterReads.filter(\.checked).contains {
+            $0.bookID == "psalms" && $0.chapterNumber == 1
+        } && !chapterReads.filter(\.checked).contains {
+            $0.bookID == "psalms" && $0.chapterNumber != 1
+        }
+        draft = Island.placementsAfterTidyUp(draft, keepLegacyPsalms: keepLegacyPsalms)
         // Freeze the new layout, keeping the moved flags.
         var fresh = island.placements
         for k in fresh.keys { fresh[k]?.moved = draft[k]?.moved ?? false }
@@ -855,6 +880,15 @@ struct HomeView: View {
             for k in final.keys { final[k]?.moved = draft[k]?.moved ?? false }
             context.savePlacements(final)
             context.saveExtras(draftExtras)
+            try? IslandBackfill.repairStarterExtras(context)
+            let filled = Island.starterIsFilled(chapters: chapterReads.map { ($0.bookID, $0.chapterNumber, $0.date) },
+                                                unchecked: chapterReads.filter { !$0.checked }.map { ($0.bookID, $0.chapterNumber) },
+                                                placements: final)
+            if StarterTileRules.revealDecision(gardenSeen: gardenSeen,
+                                               starterSeen: starterTileSeen,
+                                               starterFilled: filled) == .markSeen {
+                starterTileSeen = true
+            }
         }
         withAnimation(.easeInOut(duration: 0.25)) { editingIsland = false }
         draft = [:]
@@ -991,14 +1025,22 @@ struct HomeView: View {
             progressSeen = signature.split(separator: ",").filter { !$0.hasPrefix("library:") }.joined(separator: ",")
             if let libraryStage { libraryStageSeen = libraryStage.rawValue }
         }
-        // The first look (or the first after the move to growing Places) is quiet.
-        guard gardenSeen >= 0 else { showArrivals(); return }
+        let starterDecision = StarterTileRules.revealDecision(gardenSeen: gardenSeen,
+                                                               starterSeen: starterTileSeen,
+                                                               starterFilled: island.hasFilledStarter)
+        if starterDecision == .markSeen { starterTileSeen = true }
         let before = Dictionary(progressSeen.split(separator: ",").compactMap { pair -> (String, Int)? in
             let parts = pair.split(separator: ":")
             guard parts.count == 2, let n = Int(parts[1]) else { return nil }
             return (String(parts[0]), n)
         }, uniquingKeysWith: { a, _ in a })
         var plan = RevealPlanner.plan(island: island, before: before, chapterOrder: chapterOrder)
+        if starterDecision == .play,
+           let step = RevealPlanner.starterStep(island: island) {
+            plan.steps.insert(step, at: 0)
+            plan.initial[step.focus] = 0
+            starterTileSeen = true
+        }
         // The Library growing plays last, as the biggest moment (the first look at it is quiet).
         if librarySeen >= 0, let seen = LibraryStage(rawValue: librarySeen),
            let step = RevealPlanner.libraryStep(island: island, seen: seen) {

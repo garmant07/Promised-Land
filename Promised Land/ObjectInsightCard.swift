@@ -48,7 +48,7 @@ struct ObjectInsightCard: View {
                     if insight.memorised != nil || (learning != nil && quizPassed) { memorised(insight) }
                     journalSection(insight)
                     Button { readingChapter = ChapterRef(bookID: subject.bookID, chapter: chapterToRead) } label: {
-                        Label(insight.totalReads == 0 ? "Read \(subject.chapterLabel)" : "Read again", systemImage: "book")
+                        Label(subject.id == "island-starter" ? "Read Psalm 1" : insight.totalReads == 0 ? "Read \(subject.chapterLabel)" : "Read again", systemImage: "book")
                     }
                     .buttonStyle(PrimaryButtonStyle())
                 }

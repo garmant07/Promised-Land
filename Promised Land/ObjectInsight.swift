@@ -25,6 +25,11 @@ struct InsightSubject: Identifiable, Equatable {
     // MARK: Island items
 
     static func island(_ item: Island.Item) -> InsightSubject? {
+        if case .feature(.starter) = item.source {
+            return InsightSubject(id: "island-starter", title: "The tree by the water", region: "",
+                                  description: "Psalm 1 says that someone who loves God's teaching is like a tree planted by streams of water.",
+                                  bookID: "psalms", chapters: [1])
+        }
         guard let bookID = item.source.bookID, let book = BibleCatalog.book(id: bookID) else { return nil }
         let region = WorldData.landmark(bookID: bookID)?.region?.name ?? ""
         let id = "island-\(bookID)-\(item.seed)-\(item.gx)-\(item.gy)"
@@ -71,6 +76,7 @@ struct InsightSubject: Identifiable, Equatable {
         case .extra(let k): k.name
         case .library: "Library"
         case .throne: "Throne room"
+        case .starter: "The tree by the water"
         }
     }
 

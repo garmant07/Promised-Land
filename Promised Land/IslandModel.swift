@@ -33,6 +33,7 @@ struct Island: Equatable {
         case library
         /// The throne room: appears at the far edge once the whole Bible is read.
         case throne
+        case starter
         /// A decoration you placed in edit mode.
         case extra(ExtraKind)
 
@@ -75,7 +76,7 @@ struct Island: Equatable {
 
     /// Feature buildings: features unlock as buildings on the island.
     enum Feature: String, CaseIterable {
-        case library, throne
+        case library, throne, starter
     }
 
     struct Item: Equatable {
@@ -158,8 +159,8 @@ struct Island: Equatable {
         let shared: Bool
     }
 
-    /// The starting square's key in `routes` and `gapLinks`.
-    static let starterKey = "start"
+    /// The starting square's key in saved placements, routes and edit mode.
+    static let starterKey = "feature:starter"
 
     /// Every road's cells, roads and joins alike.
     var roads: [[Tile]] { routes.map(\.cells) }
@@ -171,7 +172,7 @@ struct Island: Equatable {
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
     }
 
-    /// Every plot's current place (books and the Library), for edit mode.
+    /// Every plot's current place (the starter, books and the Library), for edit mode.
     var placements: [String: IslandPlacement] {
         var out: [String: IslandPlacement] = [:]
         for p in allPlots { out[p.bookID] = IslandPlacement(x: p.x, y: p.y, rotation: p.rotation) }
@@ -182,8 +183,16 @@ struct Island: Equatable {
         return out
     }
 
-    /// Book Places plus the Library.
-    var allPlots: [Plot] { plots + [library].compactMap { $0 } }
+    /// The starter, book Places and the Library. The starter is not a book Place.
+    var allPlots: [Plot] { [starterPlot] + plots + [library].compactMap { $0 } }
+
+    var hasFilledStarter: Bool { items.contains { $0.source == .feature(.starter) } }
+
+    var starterPlot: Plot { startingSquare ?? Plot(bookID: Self.starterKey, x: IslandPlacer.start.x, y: IslandPlacer.start.y,
+                                                   size: IslandPlacer.start.size) }
+
+    /// The one starter rectangle used by land, edit mode, roads and the player.
+    var startingSquare: Plot?
 
     static let empty = Island.build(chapters: [], quizzes: [], verses: [])
 
@@ -220,7 +229,8 @@ struct Island: Equatable {
                       extras: [PlacedExtraInfo] = [],
                       richnessOverride: Int? = nil,
                       journalNotes: Int = 0,
-                      libraryAvoid: [String: IslandPlacement]? = nil) -> Island {
+                      libraryAvoid: [String: IslandPlacement]? = nil,
+                      forcePsalmsTile: Bool = false) -> Island {
         var hasher = Hasher()
         hasher.combine(LandColourRules.version)
         for r in chapters { hasher.combine(r.book); hasher.combine(r.chapter); hasher.combine(r.date) }
@@ -239,6 +249,7 @@ struct Island: Equatable {
         }
         hasher.combine(richnessOverride)
         hasher.combine(journalNotes)
+        hasher.combine(forcePsalmsTile)
         if let libraryAvoid {
             for (k, p) in libraryAvoid.sorted(by: { $0.key < $1.key }) {
                 hasher.combine(k); hasher.combine(p.x); hasher.combine(p.y); hasher.combine(p.moved)
@@ -248,7 +259,7 @@ struct Island: Equatable {
         if let memo, memo.key == key { return memo.island }
         var island = make(chapters: chapters, quizzes: quizzes, verses: verses, features: features,
                           placements: placements, unchecked: unchecked, extras: extras, richnessOverride: richnessOverride,
-                          journalNotes: journalNotes, libraryAvoid: libraryAvoid)
+                          journalNotes: journalNotes, libraryAvoid: libraryAvoid, forcePsalmsTile: forcePsalmsTile)
         island.signature = key == 0 ? 1 : key
         memo = (key, island)
         return island
@@ -263,11 +274,19 @@ struct Island: Equatable {
                              extras: [PlacedExtraInfo],
                              richnessOverride: Int?,
                              journalNotes: Int,
-                             libraryAvoid: [String: IslandPlacement]?) -> Island {
+                             libraryAvoid: [String: IslandPlacement]?,
+                             forcePsalmsTile: Bool) -> Island {
         let reads = ReadTally(chapters: chapters, unchecked: unchecked)
         let quizDate = Dictionary(quizzes.map { ($0.book, $0.date) }, uniquingKeysWith: min)
         let verseDate = Dictionary(verses.map { ($0.book, $0.date) }, uniquingKeysWith: min)
-        let keys = reads.booksInOrder
+        let psalmOneRead = reads.checkedChapters["psalms"]?.contains(1) == true
+        let savedPsalms = placements["psalms"] != nil
+        let hasOtherPsalm = reads.checkedChapters["psalms"]?.contains(where: { $0 != 1 }) == true
+        let showPsalms = forcePsalmsTile || hasOtherPsalm || savedPsalms
+        let keys = reads.booksInOrder.filter { $0 != "psalms" || showPsalms }
+        let starterFilled = psalmOneRead && starterCellsAreFree(libraryAvoid ?? placements, size: IslandPlacer.starterAreaSize)
+        let starterOrigin = IslandPlacer.starterOrigin(placements)
+        let shownStarterSize = starterFilled ? IslandPlacer.starterAreaSize : IslandPlacer.start.size
 
         let libraryGrowth = LibraryGrowth(volumes: reads.distinct.values.reduce(0, +), notes: journalNotes)
         let earnedStage = features.contains(.library) ? libraryGrowth.stage : .hut
@@ -294,7 +313,11 @@ struct Island: Equatable {
                 before[key] = (plot.x, plot.y)
             }
         }
-        var placer = IslandPlacer(placements: placements, keys: keys, library: stage, libraryAvoid: libraryAvoid)
+        // Normal rebuilds keep the historic 2 × 2 automatic layout. Edit-mode drafts use the
+        // filled footprint for conflict checking, while new saved Places reserve it in
+        // `placeBookIfNeeded`.
+        var placer = IslandPlacer(placements: placements, keys: keys, library: stage, libraryAvoid: libraryAvoid,
+                                  shownStarterSize: shownStarterSize)
         var plots: [Plot] = []
         var items: [Item] = []
         var growths: [String: PlaceGrowth] = [:]
@@ -341,6 +364,11 @@ struct Island: Equatable {
             items.insert(Item(kind: .throne, gx: c.x, gy: c.y, seed: 1, source: .feature(.throne),
                               footprint: CGRect(x: c.x - 0.95, y: c.y - 0.95, width: 1.9, height: 1.9)), at: 0)
         }
+        if starterFilled {
+            let plot = Plot(bookID: Self.starterKey, x: starterOrigin.x, y: starterOrigin.y, size: shownStarterSize)
+            items.append(Item(kind: .starter, gx: plot.centre.x, gy: plot.centre.y, seed: hash(Self.starterKey),
+                              source: .feature(.starter), footprint: plot.rect.insetBy(dx: 0.05, dy: 0.05)))
+        }
         let tiles = placer.tiles(features: features)
         let land = Set(tiles)
         func coreCells(_ plot: Island.Plot) -> Set<Tile> {
@@ -354,8 +382,9 @@ struct Island: Equatable {
             })
             return expanded.subtracting(coreCells(plot))
         }
-        var grassCells = Set((IslandPlacer.start.y..<(IslandPlacer.start.y + IslandPlacer.start.size)).flatMap { y in
-            (IslandPlacer.start.x..<(IslandPlacer.start.x + IslandPlacer.start.size)).map { Tile(x: $0, y: y) }
+        let starterPlot = Plot(bookID: Self.starterKey, x: starterOrigin.x, y: starterOrigin.y, size: shownStarterSize)
+        var grassCells = Set((starterPlot.y..<(starterPlot.y + starterPlot.size)).flatMap { y in
+            (starterPlot.x..<(starterPlot.x + starterPlot.size)).map { Tile(x: $0, y: y) }
         })
         var sandCells: Set<Tile> = []
         var grassSkirt: Set<Tile> = []
@@ -380,22 +409,55 @@ struct Island: Equatable {
             tile.colour = resolvedColours[tile] ?? .sand
             return tile
         }
-        let plan = roadPlan(plots: plots, library: library, throne: throne, land: land)
+        let plan = roadPlan(plots: plots, library: library, throne: throne, land: land,
+                            start: (starterPlot.x, starterPlot.y, starterPlot.size), starterSize: starterPlot.size)
         var conflicts = placer.conflicts
         for extra in extras {
             // An extra must stand on open land: not in the sea, not inside a Place.
             let tile = Tile(x: Int(floor(extra.x)), y: Int(floor(extra.y)))
-            if !land.contains(tile) || placer.blocked.contains(tile) { conflicts.insert("extra:\(extra.id)") }
+            let starterCells = starterPlot.rect.contains(CGPoint(x: CGFloat(tile.x) + 0.5, y: CGFloat(tile.y) + 0.5))
+            if !land.contains(tile) || placer.blocked.contains(tile) || (starterFilled && starterCells) {
+                conflicts.insert("extra:\(extra.id)")
+            }
             items.append(Item(kind: .extra(extra.kind), gx: extra.x, gy: extra.y, seed: hash(extra.id), source: .extra(extra.id),
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
         var island = Island(tiles: colouredTiles, items: items, plots: plots, library: library,
                             conflicts: conflicts, growth: growths, completed: reads.completed)
+        island.startingSquare = starterPlot
         island.boatTurns = VillagerData.boatTurns(plots: plots, land: land)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
         island.setRoads(plan)
         return island
+    }
+
+    static func starterIsFilled(chapters: [(book: String, chapter: Int, date: Date)],
+                                unchecked: [(book: String, chapter: Int)] = [],
+                                placements: [String: IslandPlacement]) -> Bool {
+        let tally = ReadTally(chapters: chapters, unchecked: unchecked)
+        return tally.checkedChapters["psalms"]?.contains(1) == true
+            && starterCellsAreFree(placements, size: IslandPlacer.starterAreaSize)
+    }
+
+    static func starterCellsAreFree(_ placements: [String: IslandPlacement], size: Int) -> Bool {
+        let starter = IslandPlacer.starterOrigin(placements)
+        let newCells = Set((starter.y..<(starter.y + size)).flatMap { y in
+            (starter.x..<(starter.x + size)).map { Tile(x: $0, y: y) }
+        })
+        return placements.allSatisfy { key, placement in
+            if key == Island.starterKey { return true }
+            let size = key == IslandPlacement.libraryKey ? LibraryStage.hut.size : (IslandPlacer.size(of: key) ?? 0)
+            guard size > 0 else { return true }
+            let cells = Set((placement.y..<(placement.y + size)).flatMap { y in
+                (placement.x..<(placement.x + size)).map { Tile(x: $0, y: y) }
+            })
+            return cells.isDisjoint(with: newCells)
+        }
+    }
+
+    static func placementsAfterTidyUp(_ placements: [String: IslandPlacement], keepLegacyPsalms: Bool) -> [String: IslandPlacement] {
+        placements.filter { $0.value.moved || (keepLegacyPsalms && $0.key == "psalms") }
     }
 
     /// One Place on its own patch of land (for its inside page and share card).
@@ -500,6 +562,7 @@ struct ReadTally {
     /// The date each Place was founded and the date it was completed (if it has been).
     var founded: [String: Date] = [:]
     var completed: [String: Date] = [:]
+    var checkedChapters: [String: Set<Int>] = [:]
 
     init(chapters: [(book: String, chapter: Int, date: Date)], unchecked: [(book: String, chapter: Int)],
          dailyRuleStart: Date = DailyReadRule.firstRun) {
@@ -514,6 +577,7 @@ struct ReadTally {
             // The newest reads of a chapter are the unchecked ones; skip that many from the end.
             if let w = waiting[key], w > 0, isAmongLatest(read, unchecked: w, in: chapters) { continue }
             eligible.append(read)
+            checkedChapters[read.book, default: []].insert(read.chapter)
             if seen[read.book, default: []].insert(read.chapter).inserted {
                 if founded[read.book] == nil { founded[read.book] = read.date; booksInOrder.append(read.book) }
                 if seen[read.book]!.count == book.chapterCount { completed[read.book] = read.date }
@@ -538,9 +602,10 @@ extension Island {
     /// The roads between the Library, the starting square and every Place, as the tile builder
     /// lays them out (`PathPlanner`). The throne gets no road, and roads go round it.
     static func roadPlan(plots: [Plot], library: Plot?, throne: Plot?, land: Set<Tile>,
-                         start: (x: Int, y: Int, size: Int) = IslandPlacer.start) -> PathPlanner.Result {
+                         start: (x: Int, y: Int, size: Int) = IslandPlacer.start,
+                         starterSize: Int? = nil) -> PathPlanner.Result {
         var tiles = plots.map { PathPlanner.Tile(x: $0.x, y: $0.y, coreSize: $0.size, bookID: $0.bookID) }
-        tiles.append(PathPlanner.Tile(x: start.x, y: start.y, coreSize: start.size, isStarter: true))
+        tiles.append(PathPlanner.Tile(x: start.x, y: start.y, coreSize: starterSize ?? start.size, isStarter: true))
         if let library {
             tiles.append(PathPlanner.Tile(x: library.x, y: library.y, coreSize: library.size, isLibrary: true,
                                           bookID: library.bookID))
