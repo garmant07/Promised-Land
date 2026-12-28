@@ -30,7 +30,7 @@ struct CompleteBibleIslandTests {
                                   richnessOverride: 5)
         #expect(island.plots.count == 66)
         #expect(island.completed.count == 66)
-        #expect(island.roads.count == island.allPlots.count)
+        #expect(island.keysOnRoadNetwork == Set(island.allPlots.map(\.bookID) + [Island.starterKey]))
         #expect(island.items.contains { $0.kind == .throne })
         let villagers = VillagerData.villagers(island: island)
         #expect(villagers.filter { !$0.id.hasPrefix("crowd") }.count == 66 * VillagerData.perPlace)

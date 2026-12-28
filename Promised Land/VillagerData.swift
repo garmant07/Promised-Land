@@ -288,15 +288,20 @@ struct Traveller: Equatable {
         return (p, CGFloat((b.x - a.x) - (b.y - a.y)) * CGFloat(dir) < 0)
     }
 
-    /// The longest roads get travellers (at most `VillagerData.maxTravellers`). Once the Library
-    /// has two storeys, readers also walk the roads to it from the furthest Places.
+    /// The longest roads get travellers (at most `VillagerData.maxTravellers`); a join is walked to
+    /// its last cell and back. Once the Library has two storeys, readers also walk the longest roads
+    /// that end at the Library, from the tile at the other end, stopping at the Library's side.
     static func make(island: Island) -> [Traveller] {
         var out = island.roads.filter { $0.count >= 4 }.sorted { ($0.count, $0.first?.x ?? 0) > ($1.count, $1.first?.x ?? 0) }
             .prefix(VillagerData.maxTravellers).enumerated()
             .map { Traveller(road: $1, cart: $0 % 3 == 1, phase: Double($0) * 11.3, robe: $0 * 5 + 2) }
         if island.library != nil, island.libraryGrowth.stage >= .upperFloor {
             let readers = island.libraryGrowth.stage == .upperFloor ? 2 : 4
-            let routes = island.plots.map { island.routeToLibrary(from: $0.bookID) }.filter { $0.count >= 6 }
+            let library = IslandPlacement.libraryKey
+            let routes = island.routes.compactMap { road -> [Island.Tile]? in
+                guard let to = road.to, road.from == library || to == library, road.cells.count >= 3 else { return nil }
+                return road.from == library ? road.cells.reversed() : road.cells
+            }
                 .sorted { ($0.count, $0.first?.x ?? 0, $0.first?.y ?? 0) > ($1.count, $1.first?.x ?? 0, $1.first?.y ?? 0) }
             for (i, route) in routes.prefix(readers).enumerated() {
                 out.append(Traveller(road: route, cart: false, phase: Double(i) * 17.9, robe: i * 3 + 1, carrying: .bread))

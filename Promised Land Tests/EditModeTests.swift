@@ -120,7 +120,10 @@ struct EditGapTests {
             let i = moved(key, by: d)
             #expect(channels(i) == 0, "moved by \(d)")
             #expect(pieces(i) == 1, "moved by \(d)")
-            for plot in i.plots { #expect(!i.routeToLibrary(from: plot.bookID).isEmpty, "\(plot.bookID) after moving by \(d)") }
+            let network = i.keysOnRoadNetwork
+            for plot in i.plots where !i.conflicts.contains(plot.bookID) {
+                #expect(network.contains(plot.bookID), "\(plot.bookID) after moving by \(d)")
+            }
         }
     }
 
@@ -132,7 +135,8 @@ struct EditGapTests {
         #expect(built.plots.count == 66)
         #expect(pieces(built) == 1)
         #expect(channels(built) == 0)
-        for plot in built.plots { #expect(!built.routeToLibrary(from: plot.bookID).isEmpty) }
+        let network = built.keysOnRoadNetwork
+        for plot in built.plots { #expect(network.contains(plot.bookID), "\(plot.bookID)") }
 
         let land = Set(built.tiles)
         let xs = land.map(\.x), ys = land.map(\.y)

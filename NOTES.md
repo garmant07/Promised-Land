@@ -3153,3 +3153,10 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - `IslandPainter.drawTiles` no longer strokes the sea-level outline with a 30u pale `Earthy.shallow` band and a 9u `Earthy.foam` line. The foam was the cream half-circle beside the left (and right) corner, where it stuck out past the brown sides. `Earthy.shallow` is gone; `foam` stays for waves and sprites.
 - Every island picture goes through `drawTiles` (home, edit, visited, share picture). Ground pictures are memory-only (`NSCache`), so no cache key change was needed. The tile-culling `reach` still allows for the old 30u; left alone as the brief asked.
 - Guard: `ShoreTests` reads plain sea just below the front brown side and beside the left corner.
+
+## Stage 36 — Tile builder roads
+- `Island.build` plans roads with `PathPlanner` (the tile builder's `computePaths`): Library, starting square (`IslandPlacer.start`), then books by id; the throne gets none and roads go round it. Drawn as `pathPieces` (#DCD8CC, a third of a cell wide, one fill). The old `IslandRoads`, cream roads and cream patches are gone.
+- Two steps not on the page: a join (a cut-off tile's road to the nearest cell beside a road) and a link (a boxed-in tile whose neighbours own all its entries gets a one-cell road, or shares a road end). Without them some growing islands left tiles roadless.
+- Readers walk only Library roads with a tile at both ends; nobody walks a link. Roads are not saved yet (`storedPaths` unused).
+- Full-Bible build ~83 ms vs ~70 ms before (Debug, Simulator); plan ~17 ms. Guards: `TileRoadTests`, `RoadDrawingTests`.
+- Road ends: each cell's 3u stroke let a later lighter neighbour cover ~1.5u of a tile's edge, so a light strip showed between road and tile. `drawTiles` now refills the grass and sand cores (one unstroked fill per colour) before the roads. Guard: `RoadDrawingTests.roadEndsTouchTheTile`.

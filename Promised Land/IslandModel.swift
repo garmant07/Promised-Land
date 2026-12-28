@@ -120,8 +120,9 @@ struct Island: Equatable {
     var boatTurns: [String: Int] = [:]
     /// The Library's spot.
     var library: Plot?
-    /// Dirt roads joining every Place, as runs of tiles.
-    var roads: [[Tile]] = []
+    /// The roads between the Library, the starting square and every Place (tile builder rules,
+    /// `PathPlanner`), worked out once per build.
+    var routes: [Road] = []
     /// Plots placed on top of (or too close to) another: only while editing.
     var conflicts: Set<String> = []
     /// Each Place's growth, by book (for reveals and cards).
@@ -134,19 +135,40 @@ struct Island: Equatable {
     var libraryGrowth = LibraryGrowth.empty
     /// The Library's first tile (the hut's corner): where it's anchored as it grows.
     var libraryHut: Tile?
-    /// Which road leaves each plot, and where it leads (towards the Library).
-    var roadLinks: IslandRoads.Links = [:]
+    /// One-cell links where a boxed-in tile meets a neighbour (nobody walks these).
+    var gapLinks: [GapLink] = []
+    /// The roads' shape in grid units (`PathPlanner.pieces`), drawn as one shape.
+    var roadPieces: [CGRect] = []
+
+    /// A road's cells, from one tile's entry to the other's (or, for a join, to the cell beside
+    /// the road it meets). Ends are plot keys, or `starterKey` for the starting square.
+    struct Road: Equatable {
+        let cells: [Tile]
+        let from: String
+        /// Nil for a join.
+        let to: String?
+    }
+
+    /// A boxed-in tile linked to its neighbour at the neighbour's entry `cell`: a one-cell road
+    /// there, or (when `shared`) the end of a road already there.
+    struct GapLink: Equatable {
+        let cell: Tile
+        let owner: String
+        let tile: String
+        let shared: Bool
+    }
+
+    /// The starting square's key in `routes` and `gapLinks`.
+    static let starterKey = "start"
+
+    /// Every road's cells, roads and joins alike.
+    var roads: [[Tile]] { routes.map(\.cells) }
 
     static func == (a: Island, b: Island) -> Bool {
         a.signature == b.signature && a.signature != 0 ? true
             : a.tiles == b.tiles && a.items == b.items && a.plots == b.plots && a.library == b.library
-                && a.roads == b.roads && a.conflicts == b.conflicts && a.growth == b.growth
+                && a.routes == b.routes && a.gapLinks == b.gapLinks && a.conflicts == b.conflicts && a.growth == b.growth
                 && a.completed == b.completed && a.libraryGrowth == b.libraryGrowth && a.libraryHut == b.libraryHut
-    }
-
-    /// The walk from a Place (by key) along the roads to the Library (empty if there's no road).
-    func routeToLibrary(from key: String) -> [Tile] {
-        IslandRoads.toLibrary(from: key, roads: roads, links: roadLinks)
     }
 
     /// Every plot's current place (books and the Library), for edit mode.
@@ -311,8 +333,10 @@ struct Island: Equatable {
             item.libraryTouches = libraryGrowth.touches.reduce(0) { $0 | (1 << (LibraryTouch.allCases.firstIndex(of: $1) ?? 0)) }
             items.insert(item, at: 0)
         }
+        var throne: Plot?
         if features.contains(.throne) {
             let plot = placer.placeThrone()
+            throne = plot
             let c = plot.centre
             items.insert(Item(kind: .throne, gx: c.x, gy: c.y, seed: 1, source: .feature(.throne),
                               footprint: CGRect(x: c.x - 0.95, y: c.y - 0.95, width: 1.9, height: 1.9)), at: 0)
@@ -356,9 +380,7 @@ struct Island: Equatable {
             tile.colour = resolvedColours[tile] ?? .sand
             return tile
         }
-        let network = IslandRoads.network(plots: plots, library: library, land: land,
-                                          blocked: placer.blocked)
-        let roads = network.roads
+        let plan = roadPlan(plots: plots, library: library, throne: throne, land: land)
         var conflicts = placer.conflicts
         for extra in extras {
             // An extra must stand on open land: not in the sea, not inside a Place.
@@ -368,11 +390,11 @@ struct Island: Equatable {
                               footprint: CGRect(x: extra.x - 0.3, y: extra.y - 0.3, width: 0.6, height: 0.6), turned: 0))
         }
         var island = Island(tiles: colouredTiles, items: items, plots: plots, library: library,
-                            roads: roads, conflicts: conflicts, growth: growths, completed: reads.completed)
+                            conflicts: conflicts, growth: growths, completed: reads.completed)
         island.boatTurns = VillagerData.boatTurns(plots: plots, land: land)
         island.libraryGrowth = libraryGrowth
         island.libraryHut = library.map { _ in Tile(x: placer.libraryHut.x, y: placer.libraryHut.y) }
-        island.roadLinks = network.links
+        island.setRoads(plan)
         return island
     }
 
@@ -509,5 +531,41 @@ struct ReadTally {
                                in all: [(book: String, chapter: Int, date: Date)]) -> Bool {
         let newer = all.filter { $0.book == read.book && $0.chapter == read.chapter && $0.date > read.date }.count
         return newer < count
+    }
+}
+
+extension Island {
+    /// The roads between the Library, the starting square and every Place, as the tile builder
+    /// lays them out (`PathPlanner`). The throne gets no road, and roads go round it.
+    static func roadPlan(plots: [Plot], library: Plot?, throne: Plot?, land: Set<Tile>,
+                         start: (x: Int, y: Int, size: Int) = IslandPlacer.start) -> PathPlanner.Result {
+        var tiles = plots.map { PathPlanner.Tile(x: $0.x, y: $0.y, coreSize: $0.size, bookID: $0.bookID) }
+        tiles.append(PathPlanner.Tile(x: start.x, y: start.y, coreSize: start.size, isStarter: true))
+        if let library {
+            tiles.append(PathPlanner.Tile(x: library.x, y: library.y, coreSize: library.size, isLibrary: true,
+                                          bookID: library.bookID))
+        }
+        var blocked = Set<PathPlanner.Cell>()
+        if let throne {
+            for y in throne.y..<(throne.y + throne.size) {
+                for x in throne.x..<(throne.x + throne.size) { blocked.insert(PathPlanner.Cell(x: x, y: y)) }
+            }
+        }
+        return PathPlanner.compute(tiles: tiles, land: Set(land.map { PathPlanner.Cell(x: $0.x, y: $0.y) }),
+                                   blocked: blocked)
+    }
+
+    /// Keeps a road plan: its roads (by tile key), links and shapes. Tiles it can't reach stay
+    /// without a road (logged in DEBUG).
+    mutating func setRoads(_ plan: PathPlanner.Result) {
+        func key(_ tile: PathPlanner.Tile) -> String { tile.isStarter ? Self.starterKey : tile.bookID ?? Self.starterKey }
+        func cell(_ cell: PathPlanner.Cell) -> Tile { Tile(x: cell.x, y: cell.y) }
+        routes = plan.paths.map { Road(cells: $0.cells.map(cell), from: key($0.start), to: key($0.end)) }
+            + plan.joins.map { Road(cells: $0.cells.map(cell), from: key($0.tile), to: nil) }
+        gapLinks = plan.gapLinks.map { GapLink(cell: cell($0.cell), owner: key($0.owner), tile: key($0.tile), shared: $0.shared) }
+        roadPieces = PathPlanner.pieces(plan)
+        #if DEBUG
+        for tile in plan.unreached { print("Island roads: \(key(tile)) has no road (no route, join or link)") }
+        #endif
     }
 }

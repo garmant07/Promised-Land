@@ -149,16 +149,21 @@ struct LibraryTests {
         #expect(grown.conflicts.isEmpty)
     }
 
-    @Test("Every Place's road leads to the Library")
+    @Test("The Library has roads, and each stops directly beside it")
     func roadsLeadToTheLibrary() {
         let island = Island.build(chapters: reads(books: 20), quizzes: [], verses: [], features: [.library])
         guard let lib = island.library else { Issue.record("no library"); return }
-        for plot in island.plots {
-            let route = island.routeToLibrary(from: plot.bookID)
-            #expect(!route.isEmpty, "no road from \(plot.bookID)")
-            if let last = route.last {
-                #expect(IslandPlacer.overlaps((last.x, last.y, 1), (lib.x, lib.y, lib.size), gap: 0))
-            }
+        let ends = island.routes.compactMap { road -> Island.Tile? in
+            if road.from == lib.bookID { return road.cells.first }
+            if road.to == lib.bookID { return road.cells.last }
+            return nil
+        }
+        #expect(!ends.isEmpty)
+        for end in ends {
+            let inside = { (t: Island.Tile) in t.x >= lib.x && t.x < lib.x + lib.size && t.y >= lib.y && t.y < lib.y + lib.size }
+            #expect(!inside(end))
+            #expect([(1, 0), (-1, 0), (0, 1), (0, -1)].contains { inside(Island.Tile(x: end.x + $0.0, y: end.y + $0.1)) },
+                    "road end \(end.x),\(end.y) isn't beside the Library")
         }
     }
 

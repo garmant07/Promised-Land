@@ -210,48 +210,34 @@ struct PlacementTests {
         }
     }
 
-    @Test("Roads join every Place to the island, over land")
+    @Test("Roads join every Place to the island, over land, never onto a tile")
     func roads() {
         let i = island(["genesis", "john", "ruth", "jonah", "acts", "psalms", "romans"])
-        #expect(i.roads.count == i.allPlots.count) // each Place, plus the Library to the start
+        // Every tile (each Place, the Library and the starting square) is on the Library's network.
+        #expect(i.keysOnRoadNetwork == Set(i.allPlots.map(\.bookID) + [Island.starterKey]))
         let land = Set(i.tiles)
-        for road in i.roads {
-            #expect(road.count >= 2)
-            #expect(road.allSatisfy { land.contains($0) })
-            for (a, b) in zip(road, road.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) <= 1) }
+        let cores = i.roadFreeCores
+        for road in i.routes {
+            #expect(road.cells.count >= (road.to == nil ? 1 : 2))
+            #expect(road.cells.allSatisfy { land.contains($0) && !cores.contains($0) })
+            for (a, b) in zip(road.cells, road.cells.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) == 1) }
         }
     }
 
-    @Test("All the roads are one connected network, and every walk to the Library steps tile by tile")
+    @Test("Every tile is on one road network, roads never touch or cross a tile, and walkers step tile by tile")
     func roadsConnect() {
         for island in [island(["genesis", "john", "ruth", "jonah", "acts", "psalms", "romans"]),
                        Island.build(chapters: BibleProgressFixture.reads, quizzes: [], verses: [], features: [.library, .throne],
                                     richnessOverride: 5)] {
-            // Road tiles form a single piece (4-way neighbours).
-            let tiles = Set(island.roads.flatMap { $0 })
-            var seen: Set<Island.Tile> = [], pieces = 0
-            for t in tiles where !seen.contains(t) {
-                pieces += 1
-                var stack = [t]
-                seen.insert(t)
-                while let c = stack.popLast() {
-                    for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
-                        let n = Island.Tile(x: c.x + dx, y: c.y + dy)
-                        if tiles.contains(n), seen.insert(n).inserted { stack.append(n) }
-                    }
-                }
-            }
-            #expect(pieces == 1)
-            // Every Place's walk to the Library exists and never jumps (no gliding through buildings).
-            for plot in island.plots {
-                let walk = island.routeToLibrary(from: plot.bookID)
-                #expect(!walk.isEmpty, "\(plot.bookID) has no road to the Library")
-                for (a, b) in zip(walk, walk.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) == 1, "\(plot.bookID)") }
-                if let library = island.library { #expect(library.rect.contains(CGPoint(x: CGFloat(walk.last!.x) + 0.5, y: CGFloat(walk.last!.y) + 0.5))) }
-            }
-            // Travellers' roads never jump either.
+            #expect(island.keysOnRoadNetwork == Set(island.allPlots.map(\.bookID) + [Island.starterKey]))
+            // Roads only meet where a join reaches a road; none crosses a tile.
+            #expect(island.roadTouchProblems.isEmpty, "\(island.roadTouchProblems)")
+            let cores = island.roadFreeCores
+            #expect(island.roads.allSatisfy { $0.allSatisfy { !cores.contains($0) } })
+            // Travellers (and readers walking to the Library) never jump and never cross a tile.
             for t in Traveller.make(island: island) {
-                for (a, b) in zip(t.road, t.road.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) <= 1) }
+                for (a, b) in zip(t.road, t.road.dropFirst()) { #expect(abs(a.x - b.x) + abs(a.y - b.y) == 1) }
+                #expect(t.road.allSatisfy { !cores.contains($0) })
             }
         }
     }
@@ -420,7 +406,7 @@ extension PlacementTests {
         for (id, x) in zip(ids, positions) {
             #expect(placements[id]?.x == x, "\(id)")
             #expect(placements[id]?.y == 0, "\(id)")
-            #expect(!result.routeToLibrary(from: id).isEmpty, "\(id)")
+            #expect(result.keysOnRoadNetwork.contains(id), "\(id)")
         }
     }
 
@@ -437,7 +423,7 @@ extension PlacementTests {
         #expect(connected(result))
         #expect(result.plots.count == 66)
         for book in BibleCatalog.books {
-            #expect(!result.routeToLibrary(from: book.id).isEmpty, "\(book.id)")
+            #expect(result.keysOnRoadNetwork.contains(book.id), "\(book.id)")
         }
     }
 }

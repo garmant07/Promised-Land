@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 nonisolated enum PathPlanner {
@@ -12,12 +13,15 @@ nonisolated enum PathPlanner {
         let origin: Cell
         let coreSize: Int
         let isLibrary: Bool
+        /// The starting square: planned straight after the Library.
+        let isStarter: Bool
         let bookID: String?
 
-        init(x: Int, y: Int, coreSize: Int, isLibrary: Bool = false, bookID: String? = nil) {
+        init(x: Int, y: Int, coreSize: Int, isLibrary: Bool = false, isStarter: Bool = false, bookID: String? = nil) {
             origin = Cell(x: x, y: y)
             self.coreSize = coreSize
             self.isLibrary = isLibrary
+            self.isStarter = isStarter
             self.bookID = bookID
         }
 
@@ -41,6 +45,24 @@ nonisolated enum PathPlanner {
         let cells: [Cell]
     }
 
+    /// A road from a tile that step 1 couldn't reach to the nearest cell beside a road already
+    /// there. It doesn't link two tiles; only its first cell (the tile's entry) is a used side.
+    nonisolated struct Join: Equatable, Sendable {
+        let tile: Tile
+        let cells: [Cell]
+    }
+
+    /// A boxed-in tile (its neighbours own all its entries) linked to a reached neighbour at one of
+    /// those entries: a new one-cell road there, or (when `shared`) the end of a road already there.
+    nonisolated struct GapLink: Equatable, Sendable {
+        let cell: Cell
+        /// The tile that owns the entry cell.
+        let owner: Tile
+        /// The boxed-in tile.
+        let tile: Tile
+        let shared: Bool
+    }
+
     nonisolated struct Link: Equatable, Sendable {
         let start: Tile
         let end: Tile
@@ -61,6 +83,8 @@ nonisolated enum PathPlanner {
 
     nonisolated struct Result: Equatable, Sendable {
         let paths: [Path]
+        let joins: [Join]
+        let gapLinks: [GapLink]
         let links: [Link]
         let unreached: [Tile]
         let stored: StoredPathResult
@@ -81,60 +105,89 @@ nonisolated enum PathPlanner {
         let entries: [Cell]
     }
 
+    /// Works out the paths between tiles, following `computePaths` in reference/island-tile-builder.html.
+    /// - Parameters:
+    ///   - land: the ground a path may use.
+    ///   - blocked: other cells no path may use (the throne's core).
     static func compute(
         tiles input: [Tile],
         land: Set<Cell>,
+        blocked: Set<Cell> = [],
         storedPaths: [StoredPath] = []
     ) -> Result {
+        // Planner order: the Library, the starting square, then books by id.
         let tiles = input.sorted {
             if $0.isLibrary != $1.isLibrary { return $0.isLibrary }
+            if $0.isStarter != $1.isStarter { return $0.isStarter }
             if $0.bookID != $1.bookID { return ($0.bookID ?? "") < ($1.bookID ?? "") }
             if $0.origin.x != $1.origin.x { return $0.origin.x < $1.origin.x }
-            return $0.origin.y < $1.origin.y
+            if $0.origin.y != $1.origin.y { return $0.origin.y < $1.origin.y }
+            return $0.coreSize < $1.coreSize
         }
-        let indexed = tiles.map { IndexedTile(tile: $0, entries: entryCells(for: $0, land: land)) }
-        let indexByOrigin = Dictionary(uniqueKeysWithValues: tiles.enumerated().map { ($0.element.origin, $0.offset) })
-        let owner = Dictionary(uniqueKeysWithValues: indexed.enumerated().flatMap { index, tile in
-            tile.entries.map { ($0, index) }
-        })
+        // Every tile core (and the throne) is worked out once; paths and entries never use them.
+        var closed = blocked
+        for tile in tiles { closed.formUnion(tile.core) }
+        let walkable: (Cell) -> Bool = { land.contains($0) && !closed.contains($0) }
+        // An entry shared by two tiles, or a tile on the same spot as another (mid-drag in edit
+        // mode), belongs to the first in planner order.
+        var owner = [Cell: Int]()
+        var indexed = [IndexedTile]()
+        for (index, tile) in tiles.enumerated() {
+            var entries = [Cell]()
+            for entry in entryCells(for: tile, land: land) where walkable(entry) && owner[entry] == nil {
+                owner[entry] = index
+                entries.append(entry)
+            }
+            indexed.append(IndexedTile(tile: tile, entries: entries))
+        }
+        var indexByOrigin = [Cell: Int]()
+        for (index, tile) in tiles.enumerated() where indexByOrigin[tile.origin] == nil {
+            indexByOrigin[tile.origin] = index
+        }
         let directions = [Cell(x: 1, y: 0), Cell(x: -1, y: 0), Cell(x: 0, y: 1), Cell(x: 0, y: -1)]
-        let walkable: (Cell) -> Bool = { cell in
-            land.contains(cell) && !tiles.contains { $0.core.contains(cell) }
-        }
-        func nearUsed(_ cell: Cell, _ used: Set<Cell>) -> Bool {
-            directions.contains { used.contains(Cell(x: cell.x + $0.x, y: cell.y + $0.y)) }
-        }
         func pair(_ lhs: Int, _ rhs: Int) -> Pair { Pair(lhs, rhs) }
 
         var used = Set<Cell>()
+        // Every cell on a road or beside one (kept up to date, so it isn't worked out per check).
+        var nearRoad = Set<Cell>()
         var routeCells = [[Cell]]()
         var endpoints = Set<Cell>()
         var joined = Set<Pair>()
         var validStored = [StoredPath]()
         var replacements = [(Cell, Cell)]()
 
+        func lay(_ path: [Cell]) {
+            used.formUnion(path)
+            for cell in path {
+                nearRoad.insert(cell)
+                for direction in directions { nearRoad.insert(Cell(x: cell.x + direction.x, y: cell.y + direction.y)) }
+            }
+        }
+
         func commit(_ path: [Cell]) {
             guard let first = path.first, let last = path.last,
                   let firstOwner = owner[first], let lastOwner = owner[last] else { return }
             routeCells.append(path)
             joined.insert(pair(firstOwner, lastOwner))
-            used.formUnion(path)
+            lay(path)
             endpoints.insert(first)
             endpoints.insert(last)
         }
 
-        func route(from sources: [Cell], accepting: (Int) -> Bool) -> [Cell]? {
+        /// The join step's search: from the sources through open cells that aren't on a road or
+        /// any tile's entry, to the first cell directly beside a road (possibly a source itself).
+        func joinRoute(from sources: [Cell]) -> [Cell]? {
             var parents = [Cell: Cell?]()
             var queue = [Cell]()
             for source in sources where parents[source] == nil {
-                parents[source] = nil
+                parents[source] = .some(nil)
                 queue.append(source)
             }
             var cursor = 0
             while cursor < queue.count {
                 let current = queue[cursor]
                 cursor += 1
-                if let tile = owner[current], accepting(tile), !used.contains(current), !nearUsed(current, used) {
+                if directions.contains(where: { used.contains(Cell(x: current.x + $0.x, y: current.y + $0.y)) }) {
                     var path = [Cell]()
                     var cell: Cell? = current
                     while let current = cell {
@@ -145,7 +198,37 @@ nonisolated enum PathPlanner {
                 }
                 for direction in directions {
                     let next = Cell(x: current.x + direction.x, y: current.y + direction.y)
-                    guard parents[next] == nil, walkable(next), !used.contains(next), !nearUsed(next, used) else { continue }
+                    guard parents[next] == nil, walkable(next), !used.contains(next), owner[next] == nil else { continue }
+                    parents[next] = current
+                    queue.append(next)
+                }
+            }
+            return nil
+        }
+
+        func route(from sources: [Cell], accepting: (Int) -> Bool) -> [Cell]? {
+            var parents = [Cell: Cell?]()
+            var queue = [Cell]()
+            for source in sources where parents[source] == nil {
+                parents[source] = .some(nil)
+                queue.append(source)
+            }
+            var cursor = 0
+            while cursor < queue.count {
+                let current = queue[cursor]
+                cursor += 1
+                if let tile = owner[current], accepting(tile), !nearRoad.contains(current) {
+                    var path = [Cell]()
+                    var cell: Cell? = current
+                    while let current = cell {
+                        path.append(current)
+                        cell = parents[current] ?? nil
+                    }
+                    return path.reversed()
+                }
+                for direction in directions {
+                    let next = Cell(x: current.x + direction.x, y: current.y + direction.y)
+                    guard parents[next] == nil, walkable(next), !nearRoad.contains(next) else { continue }
                     if let tile = owner[next], !accepting(tile) { continue }
                     parents[next] = current
                     queue.append(next)
@@ -155,7 +238,7 @@ nonisolated enum PathPlanner {
         }
 
         func freeEntries(_ index: Int) -> [Cell] {
-            indexed[index].entries.filter { !used.contains($0) && !nearUsed($0, used) }
+            indexed[index].entries.filter { !nearRoad.contains($0) }
         }
 
         for stored in storedPaths {
@@ -205,21 +288,75 @@ nonisolated enum PathPlanner {
         }
 
         var links = [Link]()
-        while true {
-            var sources = [Cell]()
-            var sourceOwner = [Cell: Int]()
-            for index in tiles.indices where inTree[index] {
-                for entry in freeEntries(index) {
-                    sources.append(entry)
-                    sourceOwner[entry] = index
+        func joinEveryTile() {
+            while true {
+                var sources = [Cell]()
+                var sourceOwner = [Cell: Int]()
+                for index in tiles.indices where inTree[index] {
+                    for entry in freeEntries(index) {
+                        sources.append(entry)
+                        sourceOwner[entry] = index
+                    }
                 }
+                guard let path = route(from: sources, accepting: { !inTree[$0] }),
+                      let first = path.first, let last = path.last,
+                      let start = sourceOwner[first], let end = owner[last] else { break }
+                links.append(Link(start: tiles[start], end: tiles[end]))
+                commit(path)
+                joinGroup(end)
             }
-            guard let path = route(from: sources, accepting: { !inTree[$0] }),
-                  let first = path.first, let last = path.last,
-                  let start = sourceOwner[first], let end = owner[last] else { break }
-            links.append(Link(start: tiles[start], end: tiles[end]))
-            commit(path)
-            joinGroup(end)
+        }
+        // 1. Join any tile that isn't reached yet with one route from a free side of a joined tile.
+        joinEveryTile()
+
+        // The join step (not on the page): a tile step 1 can't reach gets a road from one of its
+        // entries to the nearest cell beside a road already there, then step 1 runs again.
+        var joins = [Join]()
+        func joinStep() {
+            while inTree.contains(false) {
+                var sources = [Cell]()
+                for index in tiles.indices where !inTree[index] {
+                    sources += indexed[index].entries.filter { !used.contains($0) }
+                }
+                guard let path = joinRoute(from: sources), let first = path.first, let index = owner[first] else { break }
+                joins.append(Join(tile: tiles[index], cells: path))
+                lay(path)
+                endpoints.insert(first)
+                join(index, 0)
+                joinGroup(index)
+                joinEveryTile()
+            }
+        }
+        joinStep()
+
+        // The link step (not on the page): a tile whose neighbours own all its entries is linked
+        // to a reached neighbour at one of them: a one-cell road on a free entry, or else the end
+        // of a road already there. Then step 1 and the join step run again.
+        var gapLinks = [GapLink]()
+        linking: while inTree.contains(false) {
+            for index in tiles.indices where !inTree[index] && indexed[index].entries.isEmpty {
+                let shared = entryCells(for: tiles[index], land: land).compactMap { cell -> (Cell, Int)? in
+                    guard walkable(cell), let neighbour = owner[cell], inTree[neighbour] else { return nil }
+                    return (cell, neighbour)
+                }
+                if let free = shared.first(where: { !nearRoad.contains($0.0) }) {
+                    lay([free.0])
+                    endpoints.insert(free.0)
+                    joined.insert(pair(free.1, index))
+                    gapLinks.append(GapLink(cell: free.0, owner: tiles[free.1], tile: tiles[index], shared: false))
+                } else if let onRoad = shared.first(where: { used.contains($0.0) }) {
+                    joined.insert(pair(onRoad.1, index))
+                    gapLinks.append(GapLink(cell: onRoad.0, owner: tiles[onRoad.1], tile: tiles[index], shared: true))
+                } else {
+                    continue
+                }
+                join(index, 0)
+                joinGroup(index)
+                joinEveryTile()
+                joinStep()
+                continue linking
+            }
+            break
         }
 
         if !tiles.isEmpty {
@@ -249,13 +386,65 @@ nonisolated enum PathPlanner {
                   let start = owner[first], let end = owner[last] else { return nil }
             return Path(start: tiles[start], end: tiles[end], cells: cells)
         }
-        let reached = Set(paths.flatMap { [$0.start, $0.end] })
+        // Like the page: a tile is reached when it joins the first tile's network.
         return Result(
             paths: paths,
+            joins: joins,
+            gapLinks: gapLinks,
             links: links,
-            unreached: tiles.filter { !reached.contains($0) },
+            unreached: tiles.indices.filter { !inTree[$0] }.map { tiles[$0] },
             stored: StoredPathResult(validPaths: validStored, pairsNeedingNewPaths: replacements)
         )
+    }
+
+    /// The roads' shape, as `pathPieces` in the tile builder draws it, in grid units: each road cell
+    /// gets a centre square a third of a cell wide, plus a bar to every neighbouring road cell and,
+    /// at a road's end, to the tile core it meets (ending exactly at the core's edge).
+    static func pieces(_ result: Result) -> [CGRect] {
+        var cells = Set<Cell>()
+        var towardTile = [Cell: [Cell]]()
+        func face(_ cell: Cell, _ tile: Tile) {
+            let direction: Cell = cell.y < tile.origin.y ? Cell(x: 0, y: 1)
+                : cell.y >= tile.origin.y + tile.coreSize ? Cell(x: 0, y: -1)
+                : cell.x < tile.origin.x ? Cell(x: 1, y: 0) : Cell(x: -1, y: 0)
+            towardTile[cell, default: []].append(direction)
+        }
+        for path in result.paths {
+            guard let first = path.cells.first, let last = path.cells.last else { continue }
+            cells.formUnion(path.cells)
+            face(first, path.start)
+            face(last, path.end)
+        }
+        for join in result.joins {
+            guard let first = join.cells.first else { continue }
+            cells.formUnion(join.cells)
+            face(first, join.tile)
+        }
+        // A one-cell link runs straight across the gap; a shared road end gets one more bar.
+        for link in result.gapLinks {
+            if !link.shared {
+                cells.insert(link.cell)
+                face(link.cell, link.owner)
+            }
+            face(link.cell, link.tile)
+        }
+        let half = 1.0 / 6
+        var out = [CGRect]()
+        for cell in cells.sorted(by: { ($0.y, $0.x) < ($1.y, $1.x) }) {
+            let toward = towardTile[cell] ?? []
+            func joins(_ dx: Int, _ dy: Int) -> Bool {
+                cells.contains(Cell(x: cell.x + dx, y: cell.y + dy)) || toward.contains(Cell(x: dx, y: dy))
+            }
+            let east = joins(1, 0), west = joins(-1, 0), south = joins(0, 1), north = joins(0, -1)
+            guard east || west || south || north else { continue }
+            let x = Double(cell.x), y = Double(cell.y), cx = x + 0.5, cy = y + 0.5
+            out.append(CGRect(x: cx - half, y: cy - half, width: 2 * half, height: 2 * half))
+            if east { out.append(CGRect(x: cx, y: cy - half, width: 0.5, height: 2 * half)) }
+            if west { out.append(CGRect(x: x, y: cy - half, width: 0.5, height: 2 * half)) }
+            if south { out.append(CGRect(x: cx - half, y: cy, width: 2 * half, height: 0.5)) }
+            if north { out.append(CGRect(x: cx - half, y: y, width: 2 * half, height: 0.5)) }
+        }
+        return out
     }
 
     static func entryCells(for tile: Tile, land: Set<Cell>) -> [Cell] {

@@ -240,27 +240,33 @@ enum IslandPainter {
             c.fill(top, with: .color(LandColourRules.color(for: t.colour)))
             c.stroke(top, with: .color(LandColourRules.color(for: t.colour)), style: round)
         }
-
-        drawRoads(&c, island: island, layout: layout)
-        // A few light patches, so the sand isn't flat.
-        for t in tiles where Noise.hash(t.x, t.y, seed: 41) > 0.9 {
-            let p = layout.point(CGFloat(t.x) + 0.5, CGFloat(t.y) + 0.5)
-            let w = layout.u * (10 + 8 * Noise.hash(t.x, t.y, seed: 43))
-            c.fill(Path(ellipseIn: CGRect(x: p.x - w, y: p.y - w * 0.32, width: 2 * w, height: w * 0.64)), with: .color(Earthy.groundLight))
+        // Stage 36: a later neighbour's stroke covers about 1.5u of a tile's edge, leaving a lighter
+        // strip where a road meets it. Fill the tile cores again, unstroked, so each ends on its cell edges.
+        for colour in [LandColour.grassCore, .sandCore] {
+            let cores = Path { p in
+                for t in tiles where t.colour == colour { p.addLines(corners(t)); p.closeSubpath() }
+            }
+            c.fill(cores, with: .color(LandColourRules.color(for: colour)))
         }
+
+        drawPaths(&c, island: island, layout: layout, near: near)
     }
 
-    /// Soft dirt roads between Places, through the middle of their tiles.
-    static func drawRoads(_ c: inout GraphicsContext, island: Island, layout: IslandLayout) {
-        guard !island.roads.isEmpty else { return }
+    /// The tile builder's colour for road pieces (`PIECE_GRAY`).
+    static let roadColour = Color(hex: "#DCD8CC")
+
+    /// Thin light grey roads (`pathPieces` in the tile builder), filled as one shape so no seams show.
+    static func drawPaths(_ c: inout GraphicsContext, island: Island, layout: IslandLayout,
+                          near: (Island.Tile) -> Bool) {
+        guard !island.roadPieces.isEmpty else { return }
         let path = Path { p in
-            for road in island.roads where road.count > 1 {
-                p.move(to: layout.point(CGFloat(road[0].x) + 0.5, CGFloat(road[0].y) + 0.5))
-                for t in road.dropFirst() { p.addLine(to: layout.point(CGFloat(t.x) + 0.5, CGFloat(t.y) + 0.5)) }
+            for piece in island.roadPieces where near(Island.Tile(x: Int(floor(piece.midX)), y: Int(floor(piece.midY)))) {
+                p.addLines([layout.point(piece.minX, piece.minY), layout.point(piece.maxX, piece.minY),
+                            layout.point(piece.maxX, piece.maxY), layout.point(piece.minX, piece.maxY)])
+                p.closeSubpath()
             }
         }
-        c.stroke(path, with: .color(Earthy.groundWarm), style: StrokeStyle(lineWidth: layout.scale * 0.62, lineCap: .round, lineJoin: .round))
-        c.stroke(path, with: .color(Earthy.path), style: StrokeStyle(lineWidth: layout.scale * 0.42, lineCap: .round, lineJoin: .round))
+        c.fill(path, with: .color(roadColour))
     }
 
     /// Gentle waves on the sea around the island (drawn under it, animated by `time`). Their

@@ -180,14 +180,24 @@ final class IslandRenderCache {
                     overrides: overrides, hidden: hidden, bake: bake, viewport: viewport, deferMissing: deferMissing)
     }
 
-    /// The land alone (tiles, roads, plots), which is all the ground drawing depends on.
+    /// The land alone (tiles, roads, joins, links, plots), which is all the ground drawing depends on.
     func groundSignature(_ island: Island) -> Int {
         if let known = groundSignatures[island.signature], island.signature != 0 { return known }
         var h = Hasher()
         h.combine(LandColourRules.version)
         h.combine(island.tiles.count)
         for t in island.tiles { h.combine(t.x); h.combine(t.y) }
-        for road in island.roads { h.combine(road.count); for t in road { h.combine(t.x); h.combine(t.y) } }
+        // Roads, joins and links, and the shape drawn from them: any road change redraws the ground.
+        for road in island.routes {
+            h.combine(road.from); h.combine(road.to); h.combine(road.cells.count)
+            for t in road.cells { h.combine(t.x); h.combine(t.y) }
+        }
+        for link in island.gapLinks {
+            h.combine(link.cell.x); h.combine(link.cell.y); h.combine(link.owner); h.combine(link.tile); h.combine(link.shared)
+        }
+        for piece in island.roadPieces {
+            h.combine(piece.minX); h.combine(piece.minY); h.combine(piece.width); h.combine(piece.height)
+        }
         for p in island.allPlots { h.combine(p.bookID); h.combine(p.x); h.combine(p.y); h.combine(p.size) }
         let sig = h.finalize()
         if groundSignatures.count > 32 { groundSignatures.removeAll() }
