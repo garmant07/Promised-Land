@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player builder mockup</title>
+<meta name="claude:search" content="Working mockup of the character builder for the Promised Land app, in the same small block style as the island villagers. Pick skin, hair, clothes, cloaks and items on a phone screen, then see the finished player from four sides, on an island tile and next to the villagers. Also known as an avatar creator or character editor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfd9de,#1d3438);--land:light-dark(#e3dca6,#3a3a24);--ink:light-dark(#3b2a1e,#f5f1e6);--btn:light-dark(#f5f1e6,#55543a);--on:light-dark(#7a4a2a,#f0c88c);--onink:light-dark(#fff,#2b1d12);
+--page:light-dark(#F7EEDD,#211710);--card:light-dark(#FFF9EE,#2E2118);--chip:light-dark(#EFE2C9,#3A2A1F);--text:light-dark(#3B2417,#F1E3CC);--sec:light-dark(#7A5A45,#BFA88E);--acc:light-dark(#A84A28,#EBA07D);--cacc:light-dark(#9E4423,#EBA07D);--ont:light-dark(#FFF9EE,#2B1A10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+section{padding:36px max(4vw,16px)}section>*{max-width:1180px;margin-inline:auto}
+h1{font-size:40px;line-height:1.05;margin-block:0 8px}h2{font-size:29px;line-height:1.1;margin-block:0 6px}
+p{margin-block:0 10px;max-width:60ch}section>p{max-width:1180px}p span{display:block;max-width:66ch}canvas{width:100%;display:block}
+.land{background:var(--land)}
+button,input{font:600 16px Figtree,system-ui,sans-serif;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 6px}.bar button{min-height:44px;padding:0 18px;border-radius:10px;background:var(--btn);color:var(--ink)}.bar button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px max(4vw,28px);align-items:center}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.top #phone{margin-inline:auto}}
+#phone{position:relative;width:100%;max-width:390px;height:852px;border-radius:44px;background:var(--page);color:var(--text);overflow:hidden;border:8px solid #2b1d12;display:flex;flex-direction:column}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 14px 4px;flex:none}.nav b{font-size:17px}.nav button{background:none;color:var(--acc);min-height:44px;justify-self:start;padding:0 6px}.nav #done{justify-self:end}
+.scr{overflow-y:auto;padding:4px 14px 24px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}.scr>*{flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden}.seg button{min-height:44px;font-size:15px;background:var(--card);color:var(--acc)}.seg [aria-pressed=true]{background:var(--text);color:var(--ont)}
+.st{position:relative;border-radius:18px;background:var(--sea);overflow:hidden}.st button{position:absolute;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--acc);display:grid;place-items:center}#left{left:10px}#right{right:10px}
+#name{width:100%;min-height:48px;border:0;border-radius:14px;padding:0 14px;background:var(--card);font-weight:400}
+.act{display:flex;gap:6px}.act button{flex:auto;min-height:44px;border-radius:12px;padding:0 8px;background:var(--chip);color:var(--cacc);font-size:13px;white-space:nowrap}.act button:disabled{opacity:.45}
+.row,#tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}#tabs{gap:6px}
+#tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;background:var(--card);color:var(--acc)}#tabs [aria-pressed=true]{background:var(--text);color:var(--ont)}
+#pick{display:grid;gap:10px}h4{margin:2px 0 -4px;font-size:15px;color:var(--sec)}
+.th{flex:none;width:92px;padding:6px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:4px;align-items:center;font-size:13px;line-height:1.15;box-shadow:inset 0 0 0 2px transparent}.th[aria-pressed=true]{background:var(--chip);box-shadow:inset 0 0 0 2px var(--acc)}
+.sw{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);padding:5px}.sw i{display:block;height:100%;border-radius:50%}.sw[aria-pressed=true]{background:var(--text)}
+#sheet{position:absolute;inset:0;background:var(--page);overflow-y:auto}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:10px 14px 24px}.grid button{background:var(--card);border-radius:16px;padding:8px 6px 10px;font-size:15px;line-height:1.25}.grid span{display:block;font-size:13px;font-weight:400;color:var(--sec)}.grid b{display:block}.grid :disabled canvas{filter:grayscale(1);opacity:.4}
+.ask{padding:60px 22px;text-align:center;display:grid;gap:12px}.ask h3{font-size:24px;margin:0}.ask button{min-height:52px;border-radius:18px;background:var(--chip);color:var(--cacc)}.ask #go{background:var(--text);color:var(--ont)}
+</style>
+<section class="top land">
+<div id="phone">
+ <div class="nav"><span></span><b>Your character</b><button id="done">Done</button></div>
+ <div class="scr">
+  <div class="seg"><button data-sex="male" aria-pressed="true">Male</button><button data-sex="female" aria-pressed="false">Female</button></div>
+  <div class="st"><canvas id="stage" role="img" aria-label="Preview of your character standing on a small grass tile"></canvas>
+   <button id="left" aria-label="Turn left"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button id="right" aria-label="Turn right"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+  <input id="name" value="Tyler" maxlength="20" aria-label="Your name" placeholder="Your name" autocomplete="off">
+  <div class="act"><button id="rand">Randomise</button><button id="from">Start from a character</button><button id="undo" disabled>Undo</button></div>
+  <div id="tabs"></div><div id="pick"></div>
+ </div><div id="sheet" hidden></div>
+</div>
+<div><h1>Player builder</h1><p>The app's current editor, with the player redrawn in the villagers' blocks. Everything on the phone works.</p>
+<h2 style="margin-top:28px">Your player</h2><p>From all four sides. It updates as you build.</p>
+<div class="bar"><button data-pose="stand" aria-pressed="true">Standing</button><button data-pose="walk" aria-pressed="false">Walking</button><button data-pose="read" aria-pressed="false">Reading</button></div>
+<canvas id="sides" role="img" aria-label="Your player from the front left, front right, back right and back left"></canvas></div>
+</section>
+<section id="island"><h2>On the island</h2><p><span>Your player at the front of the finished Luke tile, with the villagers around them. The name tag shows when you tap your player.</span></p>
+<canvas id="luke" role="img" aria-label="The finished Luke tile with your player walking at the front and ten villagers around them"></canvas></section>
+<style>#mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}@media(min-width:1000px){#mix{grid-template-columns:repeat(8,1fr)}}#mix button{background:none;padding:0;border-radius:14px}</style>
+<section class="land"><h2>Eight players people could make</h2><p><span>Tap one to load it into the builder.</span></p><div id="mix"></div></section>
+<style>.cap{display:grid;grid-template-columns:34fr 16fr 16fr 34fr;text-align:center;font-weight:600;line-height:1.25}</style>
+<section><h2>Size</h2><p><span>All at the same zoom. The player is about a third taller than an adult villager, so you can find yourself in a crowd.</span></p>
+<canvas id="size" role="img" aria-label="Villagers, today's player, the new player and a house side by side"></canvas><div class="cap"><span>Villagers</span><span>Player today</span><span>New player</span><span>House</span></div></section>
+</main><script>
+let SEAL=0;
+// Same routine and palette as CodeSpriteArt.swift. All numbers are canvas pixels on a 256 x 384 canvas, ground point (128, 300).
+const E={wallLeft:'#F4D6AA',wallRight:'#E8C192',wallTop:'#F9E4C0',window:'#9C6E4E',roofLight:'#E39A7E',roofDark:'#C97A60',dome:'#BFA9DA',domeShine:'#D7C9EC',domeShade:'#A690C4',goldDome:'#F0C88C',goldShine:'#F8DFB2',goldShade:'#DDAA6E',leaf:'#A9B47C',leafShade:'#97A26B',bush:'#B3BE88',woodLight:'#C99466',wood:'#C08A5C',woodDark:'#A06A44',woodDeep:'#8A5A38',stone:'#E9D3AA',stoneShade:'#D9BD8E',water:'#B9D3DA',waterShine:'#D5E6EA',sea:'#BFD9DE',foam:'#F5F1E6',cloth:'#F1E6D7',clothShade:'#E2D3BF',clayL:'#EDC3A4',clayR:'#DDA987',clayT:'#F5D5BC'};
+const leaf=[E.leaf,E.leafShade,E.bush],wood=[E.wood,E.woodDark,E.woodLight],rock=[E.stone,E.stoneShade,E.wallTop],gold=[E.goldDome,E.goldShade,E.goldShine],clay=[E.roofLight,E.roofDark,E.goldDome],linen=[E.cloth,E.clothShade,E.foam],wall=[E.wallLeft,E.wallRight,E.wallTop],dark=[E.woodDark,E.woodDeep,E.wood],hole=[E.woodDeep,E.woodDark,E.wood],water=[E.water,E.sea,E.waterShine],red=[E.clayL,E.clayR,E.clayT],grape=[E.dome,E.domeShade,E.domeShine];
+let G,BB;
+function box(u,v,z,a,b,h,c,pitch=0){
+  const P=(x,y,e)=>{const p=[128+u+x-v-y,300+(u+x+v+y)/2-z-e];BB&&BB.push(p);return p};
+  const face=(col,...p)=>{G.fillStyle=col;G.beginPath();p.forEach((q,i)=>i?G.lineTo(...q):G.moveTo(...q));G.closePath();G.fill();if(SEAL){G.strokeStyle=col;G.lineWidth=SEAL;G.lineJoin='round';G.stroke()}};
+  const back=P(-a,-b,h),left=P(-a,b,h),front=P(a,b,h),right=P(a,-b,h),near=P(a,b,0);
+  face(c[0],left,front,near,P(-a,b,0));face(c[1],front,right,P(a,-b,0),near);
+  if(pitch>0){const s=P(-a,0,h+pitch),e=P(a,0,h+pitch);face(c[1],front,e,right);face(c[2],left,s,e,front)}
+  else face(c[2],back,right,front,left);
+}
+function flatHouse(x,y,z,a,b,h,door=1){
+  box(x,y,z,a,b,h,wall);
+  if(door)box(x-a*.25,y+b,z,6,1,Math.min(30,h*.6),hole);
+  box(x+a*.45,y+b,z+h*.55,4,1,10,hole);box(x+a,y,z+h*.5,1,5,12,hole);
+  box(x,y,z+h,a+3,b+3,7,clay);box(x,y,z+h+5,a-2,b-2,2,rock);
+}
+// Stone faces with a few darker blocks picked out on the two visible sides.
+function bricks(x,y,z,a,b,h,rows,n){
+  box(x,y,z,a,b,h,wall);const rh=h/rows,su=a/n,sv=b/n;
+  for(let r=0;r<rows;r++)for(let i=0;i<n;i++)if((r*2+i)%3==0){
+    box(x-a+su+i*2*su,y+b,z+r*rh,su-1,.6,rh-1.5,rock);box(x+a,y-b+sv+i*2*sv,z+r*rh,.6,sv-1,rh-1.5,rock)}
+}
+// A coursed wall whose top steps down along its length. hs: height in rows for each block.
+function rising(x,y,z,t,s,rh,along,hs){
+  const n=hs.length;hs.forEach((rows,i)=>{const o=(i-(n-1)/2)*2*s;for(let r=0;r<rows;r++){const c=(r*2+i)%3?wall:rock;
+    along=='u'?box(x+o,y,z+r*rh,s-.4,t,rh-.8,c):box(x,y+o,z+r*rh,t,s-.4,rh-.8,c)}});
+}
+function deer(x,y,z){
+  for(const i of[-20,18])for(const j of[-8,8])box(x+i,y+j,z,3,3,36,dark);
+  box(x-29,y,z+50,4,5,14,linen);box(x,y,z+34,27,13,26,wood);box(x-2,y+13,z+34,20,.6,8,linen);
+  box(x+23,y,z+54,7,7,32,wood);box(x+31,y,z+80,14,8,15,wood);box(x+43,y,z+80,3,6,8,dark);
+  for(const j of[-9,9]){box(x+22,y+j*1.2,z+90,3,5,5,wood);box(x+22,y+j*.7,z+95,2,2,36,dark);box(x+30,y+j*.7,z+108,7,2,4,dark);box(x+36,y+j*.7,z+112,2,2,12,dark);box(x+16,y+j*.7,z+119,6,2,4,dark);box(x+11,y+j*.7,z+123,2,2,9,dark)}
+}
+function horse(c,m){
+  for(const i of[-36,34])for(const j of[-14,14]){box(i,j,0,7,7,10,dark);box(i,j,10,6,6,44,c)}
+  box(-55,0,34,6,7,52,m);box(0,0,52,50,23,44,c);
+  box(40,0,84,15,13,52,c);box(26,0,92,5,7,56,m);box(62,0,118,25,13,26,c);box(83,0,116,7,12,18,m);
+  for(const j of[-8,8])box(42,j,142,4,4,13,c);box(64,13.5,130,3,.6,6,hole);
+}
+// A villager. up: arms raised in song.
+function person(x,y,s,robe,sash,hair,up){
+  const b=(i,j,z,a,c,h,f)=>box(x+i*s,y+j*s,z*s,a*s,c*s,h*s,f);
+  up?(b(-15,0,46,3.5,3.5,26,robe),b(-15,0,72,3.5,3.5,6,red)):b(-13,0,20,3.5,5,28,robe);
+  b(0,0,0,12,10,30,robe);b(0,0,30,10,8.5,5,sash);b(0,0,35,10,8.5,17,robe);
+  b(0,0,52,7.5,7.5,15,red);b(-1,-1,67,8.5,8.5,6,hair);b(-7,-2,54,2,7,14,hair);
+  if(up)b(3,7.6,55,2.4,.4,5,hole);
+  up?(b(15,0,46,3.5,3.5,26,robe),b(15,0,72,3.5,3.5,6,red)):b(13,0,20,3.5,5,28,robe);
+}
+function sack(x,y,z){box(x,y,z,12,11,22,linen);box(x,y,z+22,6,6,4,wood);box(x,y,z+26,8,8,5,linen)}
+function store(n){
+  box(0,0,0,63,47,8,rock);box(0,-40,8,60,5,86,[E.woodDark,E.woodDark,E.wood]);bricks(-56,-4,8,5,40,86,4,3);
+  if(n>1){for(const x of[-36,-10])sack(x,-14,8);box(26,-14,8,18,14,40,gold)}
+  if(n>2){for(const x of[-36,-10,16])sack(x,-14,39);sack(16,-14,8)}
+  if(n>1){for(const x of[-38,-12])sack(x,16,8)}
+  if(n>2){sack(14,16,8);sack(-25,14,39);box(38,16,8,11,11,34,clay);box(38,16,42,7,7,6,clay)}
+  bricks(57,0,8,5,45,86,4,4);
+  for(const x of[-56,0])box(x,40,8,6,5,86,wall);
+  box(0,40,82,62,6,12,wood);
+  for(let i=0;i<6;i++)box(i*22-55,47,86,4,4,6,dark);
+  box(0,0,94,68,53,9,clay);box(0,0,103,63,48,3,rock);
+  for(const[x,y,a,b]of[[0,-48,68,4],[-64,0,4,45]])box(x,y,103,a,b,10,wall);
+  if(n>2){box(-14,-6,106,30,22,7,gold);box(-14,-6,113,18,13,7,gold)}
+  for(const[x,y,a,b]of[[64,0,4,45],[0,49,68,4]])box(x,y,103,a,b,10,wall);
+}
+function smallHouse(x,y,h,a=15){box(x,y,0,a,a,h,wall);box(x-4,y+a,0,4,.8,17,hole);box(x+a,y,h*.5,.8,4,9,hole);if(h>40)box(x+5,y+a,h*.6,3,.8,8,hole);box(x,y,h,a+2,a+2,5,clay);box(x,y,h+4,a-1,a-1,2,rock)}
+function openCity(n){
+  const L=[[-42,-42,58,2],[0,-42,44,3],[42,-42,34,2],[-42,0,40,1],[0,0,76,1],[42,0,30,2],[-42,42,30,3],[0,42,26,2],[42,42,22,3]].filter(q=>q[3]<=n).sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+  for(const[x,y,h]of L){smallHouse(x,y,h,x||y?14:17);
+    if(!x&&!y&&n>2){box(0,0,h+6,13,13,9,gold);box(0,0,h+15,10,10,8,gold);box(0,0,h+23,5,5,6,gold);box(0,0,h+29,1.5,1.5,12,wood)}}
+}
+const S={
+  // --- already in the app ---
+  grass(){for(const[u,v,h]of[[-45,5,54],[8,-32,82],[35,22,42]])box(u,v,0,10,10,h,leaf)},
+  flowers(){for(const[u,v,h]of[[-45,5,54],[8,-32,82],[35,22,42]]){box(u,v,0,10,10,h,leaf);box(u,v,h,21,21,28,u==8?gold:clay)}},
+  reeds(){for(const[u,v,h]of[[-45,5,112],[8,-32,140],[35,22,100]]){box(u,v,0,10,10,h,leaf);box(u,v,h,12,12,46,wood)}},
+  pebbles(){box(-20,-18,0,42,40,36,rock);box(-16,46,0,28,28,20,rock);box(46,-6,0,28,32,25,rock)},
+  bush(){box(-20,-18,0,42,40,90,leaf);box(-16,46,0,28,28,50,leaf);box(46,-6,0,28,32,63,leaf)},
+  tree(){box(0,0,0,16,16,115,wood);box(0,0,98,55,55,70,leaf);box(0,0,168,35,35,47,leaf)},
+  animal(){for(const x of[-32,32])for(const y of[-20,20])box(x,y,0,8,8,40,wood);box(0,0,36,51,34,62,linen);box(58,0,64,22,22,42,wood);box(56,23,89,9,7,14,linen)},
+  jars(){for(const x of[-37,37]){const h=x<0?98:65;box(x,0,0,31,31,h,clay);box(x,0,h,17,17,16,clay);box(x,0,h+16,22,22,9,[E.roofLight,E.roofDark,E.woodDeep])}},
+  lamp(){box(0,0,0,32,32,20,gold);box(0,0,20,12,12,86,wood);box(0,0,106,37,37,28,gold);box(0,0,134,22,22,39,clay);box(0,0,173,12,12,38,gold)},
+  banner(){box(-44,0,0,7,7,196,wood);box(7,0,110,46,4,76,clay);box(42,0,110,8,5,76,gold)},
+  field(){for(const y of[-42,0,42])box(0,y,0,56,14,38,gold)},
+  harp(){box(0,0,0,81,21,27,wood);box(-70,0,27,9,10,171,gold);for(let i=0;i<8;i++){const x=i*18-52,h=156-i*15;box(x,0,27,2,2,h,linen);box(x,0,27+h,12,9,18,gold)}box(74,0,27,9,10,52,wood)},
+  water(){box(0,0,0,63,49,14,water);box(-14,8,14,29,5,4,[E.water,E.sea,E.foam])},
+  figTree(){
+    box(-10,0,0,10,10,66,wood);box(14,4,0,8,8,58,wood);
+    box(-22,-22,60,34,32,42,leaf);box(28,-16,54,30,32,38,leaf);box(-2,0,96,34,32,34,leaf);box(-8,28,50,38,26,42,leaf);
+    for(const[x,z]of[[-34,60],[-10,72],[16,58]])box(x,55,z,6,3,12,grape);
+    for(const[y,z]of[[-30,62],[0,70]])box(59,y,z,3,6,12,grape);box(10,33,104,6,3,12,grape);
+  },
+  sycamoreFig(){
+    box(0,0,0,19,18,12,wood);box(0,0,12,14,13,82,wood);box(-26,6,66,9,8,26,wood);box(28,4,62,9,8,30,wood);
+    box(0,0,90,64,60,32,leaf);box(-6,-8,122,48,44,28,leaf);box(4,0,150,26,26,18,leaf);
+    for(const[x,z]of[[-46,98],[-20,106],[8,95],[36,104]])box(x,61,z,7,3,12,clay);
+    for(const[y,z]of[[-34,100],[-4,94],[28,104]])box(65,y,z,3,7,12,clay);
+    for(const[x,z]of[[-30,130],[16,128]])box(x,37,z,6,3,11,clay);
+  },
+  harbourWater(){
+    box(0,2,0,89,34,5,water);box(0,-34,0,89,4,11,rock);
+    for(const[x,y,l]of[[-66,-14,12],[-30,14,16],[4,-16,10],[40,20,16],[66,-8,12],[-70,24,9],[8,28,9]])box(x,y,5,l,1.6,.8,[E.foam,E.foam,E.foam]);
+  },
+  dock(){
+    for(const y of[-70,-24,22,68])for(const x of[-17,17])box(x,y,0,4,4,18,dark);
+    for(let i=0;i<9;i++)box(0,-76+i*19,18,24,8.6,7,i%2?wood:[E.wood,E.woodDark,E.goldDome]);
+    for(const y of[-24,68])box(19,y,25,4,4,22,wood);
+    box(-8,-52,25,11,11,17,gold);box(8,-62,25,8,8,24,clay);
+  },
+  vine(){
+    for(const x of[-48,0,48])box(x,-24,0,5,5,88,wood);
+    box(-26,0,0,8,8,88,wood);
+    for(const x of[-48,0,48])box(x,24,0,5,5,88,wood);
+    for(const y of[-24,24])box(0,y,88,62,5,7,wood);
+    for(const x of[-44,-22,0,22,44])box(x,29,66,7,6,22,grape);
+    for(const y of[-14,10])box(58,y,66,6,7,22,grape);
+    box(0,0,95,62,36,14,leaf);box(-26,-6,109,26,22,12,leaf);box(28,6,109,24,22,10,leaf);
+  },
+  oliveTree(){
+    box(0,0,0,22,20,12,wood);box(-7,3,12,13,12,40,wood);box(9,-3,12,10,10,56,wood);
+    box(-24,8,46,14,10,26,wood);box(24,-6,56,13,10,20,wood);
+    box(26,-26,78,36,32,40,leaf);box(-28,-20,86,36,34,48,leaf);box(0,-10,124,38,34,34,leaf);
+    box(26,24,68,34,32,38,leaf);box(-26,30,66,34,30,44,leaf);box(0,14,108,30,28,24,leaf);
+    for(const[x,z]of[[-48,82],[-30,74],[-12,90]])box(x,61,z,4.5,2,9,hole);
+    for(const[x,z]of[[8,78],[26,90],[46,76]])box(x,57,z,4.5,2,9,hole);
+    for(const[y,z]of[[4,82],[26,92],[42,76]])box(61,y,z,2,4.5,9,hole);
+    for(const[x,z]of[[-16,114],[10,118]])box(x,43,z,4.5,2,9,hole);
+  },
+  grainSacks(){sack(-26,-16,0);sack(4,-20,0);sack(32,-14,0);sack(-12,-18,31);sack(18,-16,31);sack(-14,16,0);sack(18,18,0);
+    box(-44,30,0,17,17,16,wood);box(-44,30,16,14,14,7,gold);box(-44,30,23,7,7,5,gold)},
+  redHorse(){horse(clay,hole)}
+};
+// ---------- batch 6 helpers ----------
+const lit=[E.goldDome,E.goldShade,E.goldShine],flat=c=>[c,c,c];
+function lakeBody(along){
+  const b=(x,y,z,a,c,h,f)=>along=='u'?box(x,y,z,a,c,h,f):box(y,x,z,c,a,h,f);
+  b(0,-31,0,80,5,3,rock);b(0,2,0,80,30,4,water);
+  for(const[x,l]of[[-58,18],[-8,14],[46,22]])b(x,-26,3,l,3,2,rock);
+  for(const[x,y,l]of[[-62,-10,11],[-28,6,14],[6,-12,10],[34,10,15],[62,-6,10],[-60,22,9],[4,24,11],[58,25,8]])b(x,y,4,l,1.4,.7,flat(E.foam));
+}
+function hull(){
+  box(0,0,0,48,15,7,dark);box(0,0,7,58,20,11,wood);box(0,0,18,64,24,6,gold);box(0,0,24,57,17,.5,dark);
+  box(-60,0,24,6,16,12,wood);
+}
+function bow(){box(60,0,24,7,13,12,wood);box(66,0,34,4,5,18,gold)}
+function boat(sail){
+  hull();for(const x of[-34,4])box(x,0,24.5,6,17,5,wood);
+  if(sail){box(-14,0,24,3.5,3.5,136,wood);box(-14,3,60,34,2,78,linen);box(-14,5.3,84,34,.4,16,gold);box(-14,3,138,38,4,6,wood)}
+  else{for(const[x,y,c]of[[-20,-6,water],[-14,6,linen],[-22,8,water],[-10,-7,linen]])box(x,y,24.5,6,4,6,c)}
+  for(const[x,y,c]of[[24,-7,water],[30,5,linen],[38,-4,water],[22,7,water]])box(x,y,24.5,7,4,5,c);
+  box(10,25,14,40,1.6,3,woodL);box(54,25,11,9,1.6,9,woodL);bow();
+}
+const woodL=[E.woodLight,E.wood,E.goldDome];
+function thatch(x,y,z,a,b,p){box(x,y,z,a,b,5,gold,p);for(let i=1;i<4;i++){const t=i/4;box(x,y+b*(1-t)+.5,z+5+p*t-1,a,.8,1.6,flat(E.goldShade))}}
+function net(x0,x1,y,z0,z1){
+  for(let x=x0;x<=x1+.1;x+=(x1-x0)/8)box(x,y,z0,.9,.6,z1-z0,flat(E.foam));
+  for(let z=z0;z<=z1;z+=(z1-z0)/5)box((x0+x1)/2,y,z,(x1-x0)/2,.6,1.6,flat(E.cloth));
+}
+function steps(x,y,n,w,dx,rise){for(let i=0;i<n;i++)box(x+i*dx,y,0,Math.abs(dx)/2,w,(i+1)*rise,rock)}
+function win(x,y,z,a,h,c=hole){box(x,y,z,a,.8,h,c)}
+function winR(x,y,z,b,h,c=hole){box(x,y,z,.8,b,h,c)}
+function homes(n){
+  box(-26,-26,0,33,31,14,rock);flatHouse(-26,-26,14,26,24,56);
+  if(n>2){flatHouse(-32,-32,81,15,14,30,0)}
+  if(n>1){flatHouse(36,-32,0,20,20,58);box(6,-6,0,8,8,14,rock);box(8,4,0,8,6,7,rock)}
+  if(n>2){flatHouse(-40,34,0,20,19,50);box(-4,30,0,9,9,16,clay);box(-4,30,16,5,5,6,clay);
+    flatHouse(38,30,0,20,19,44);for(const x of[24,54])box(x,64,0,2,2,30,wood);box(39,57,30,19,9,3,clay);box(39,57,33,15,6,1,linen)}
+}
+function hut(n){
+  box(-4,-8,0,54,44,8,rock);
+  if(n>1){box(-40,-26,8,18,22,84,wall);winR(-21,-26,66,5,12,lit);box(-40,-26,92,21,25,6,clay);box(-40,-26,97,17,21,2,rock)}
+  box(4,-12,8,38,30,50,wall);win(-10,18.6,8,8,32);win(20,18.6,28,6,12,n>1?lit:hole);winR(42.6,-12,30,7,13,n>1?lit:hole);
+  thatch(4,-12,58,44,36,30);
+  if(n>1){
+    box(-46,14,8,9,9,16,clay);box(-46,14,24,5,5,5,clay);
+    for(const x of[-26,40])box(x,46,8,3,3,40,wood);box(7,34,48,38,15,4,wood);box(7,34,52,36,13,3,gold);
+    box(54,14,8,2,2,40,wood);box(54,14,48,6,6,10,lit);
+  }
+}
+function lowWall(x,y,len,along,h=20){const n=Math.round(len/11);for(let i=0;i<n;i++){const o=(i-(n-1)/2)*2*len/n;along=='u'?box(x+o,y,0,len/n-.4,5,h,i%3?wall:rock):box(x,y+o,0,5,len/n-.4,h,i%3?wall:rock)}}
+function innHouse(n){
+  const w=n>1?lit:hole;
+  box(0,-2,0,66,56,5,rock);
+  box(4,-32,5,54,22,60,wall);for(const x of[-18,8,40])win(x,-9.4,32,5,14,w);win(22,-9.4,5,8,30);winR(58.6,-32,32,6,14,w);
+  box(4,-32,65,57,25,7,clay);box(4,-32,70,52,20,2,rock);
+  if(n>1){box(-10,-34,72,38,17,46,wall);for(const x of[-34,-10,14])win(x,-16.4,88,5,15,lit);winR(28.6,-34,88,5,15,lit);
+    box(-10,-34,118,42,21,7,clay);box(-10,-34,124,37,16,2,rock);
+    for(const x of[-46,-10,26])box(x,-13,72,2,2,16,wood);box(-10,-13,86,38,2,3,wood)}
+  box(-44,18,5,18,30,46,wall);winR(-25.4,20,5,8,28);win(-44,48.6,24,5,12,w);box(-44,18,51,21,33,7,clay);box(-44,18,56,17,28,2,rock);
+  box(10,14,5,11,11,15,rock);box(10,14,20,8,8,.6,water);
+  lowWall(58,20,32,'v',22);lowWall(-10,50,14,'u',22);lowWall(47,50,14,'u',22);
+  if(n>1){for(const x of[8,29])box(x,50,0,4,4,62,wood);box(18.5,50,62,17,6,6,clay);box(18.5,51,46,5,4,10,lit);box(18.5,51,56,1.5,1.5,6,wood)}
+}
+function garland(x,y,z,w,n){for(let i=0;i<n;i++){const t=i/(n-1);box(x-w+2*w*t,y,z-Math.sin(t*Math.PI)*9,3.4,1.4,7,[clay,gold,linen,grape][i%4])}}
+function cana(n){
+  if(n>1){flatHouse(40,-38,0,20,19,72)}
+  flatHouse(-10,-24,0,34,28,60);
+  if(n>2){box(-14,-28,67,24,19,34,wall);win(-22,-8.4,76,5,14,lit);win(-2,-8.4,76,5,14,lit);winR(10.6,-28,76,5,14,lit);box(-14,-28,101,27,22,6,clay);
+    for(const x of[-34,6])for(const y of[-44,-12])box(x,y,107,2,2,30,wood);box(-14,-28,137,27,22,7,leaf);for(const x of[-32,-14,4])box(x,-5,127,5,3,11,grape)}
+  garland(-10,5.5,54,32,11);
+  if(n>1){flatHouse(-46,28,0,18,20,52)}
+  for(const[x,y]of[[-10,14],[40,14],[-10,54]])box(x,y,0,2.5,2.5,62,wood);
+  box(15,34,0,22,18,1.5,clay);box(15,34,1.5,17,13,.6,gold);
+  box(40,54,0,2.5,2.5,62,wood);
+  for(let i=0;i<5;i++)box(-9+i*12,34,62,6,23,4,i%2?linen:clay);
+  garland(15,57.5,58,25,8);
+}
+function vines(n){
+  for(const y of[-42,0,42]){
+    box(0,y,0,62,8,5,[E.woodLight,E.wood,E.woodLight]);
+    for(const x of[-56,-19,19,56])box(x,y,5,2.6,2.6,54,wood);
+    for(const z of[28,46])box(0,y,z,58,1,1.6,wood);
+    for(const[x,h]of[[-38,0],[0,6],[38,2]]){box(x,y,5,3,3,24,dark);
+      if(n>1){box(x,y,26,17.5,8,30+h,leaf);box(x-4,y,56+h,10,6,7,leaf);for(const[i,z]of[[-10,28],[1,36],[11,27]]){box(x+i,y+9,z,4,2,10,grape);box(x+i,y+9,z-4,2,1.5,4,grape)}}
+      else{box(x,y,26,9,6,14,leaf);box(x+5,y,40,6,4,8,leaf)}}
+  }
+}
+function disc(x,y,z,r,t,c){const k=9;for(let i=0;i<k;i++){const m=(i+.5)/k*2-1,w=Math.sqrt(1-m*m)*r;box(x,y,z+i*2*r/k,w,t,2*r/k+.3,c)}}
+const flatTop=[E.stoneShade,E.woodLight,E.stoneShade];
+function tomb(n){
+  box(0,-8,0,66,50,8,rock);
+  box(-4,-16,8,56,36,66,rock);box(-14,-22,74,42,28,24,rock);box(-20,-28,98,26,18,14,rock);
+  box(44,-14,8,16,30,38,rock);box(-54,-6,8,10,30,30,rock);
+  for(const[x,y,z,a,b,h]of[[-24,-28,112,18,12,8],[20,-20,74,12,16,12],[44,-20,46,12,16,10]])box(x,y,z,a,b,h,leaf);
+  for(const[x,z,a,h]of[[-40,40,3,34],[-34,52,2.5,22],[32,48,3,26]])box(x,20.6,z,a,1,h,leaf);
+  box(-8,20.5,8,20,.8,48,wall);box(-8,21,8,14,.8,40,n>1?lit:hole);
+  if(n>1){box(-8,21.6,8,14,.5,7,flat(E.foam));box(-8,21.6,15,6,.5,4,linen)}
+  box(8,28,8,50,6,3,wall);
+  disc(n>1?34:-8,28,11,22,4,flatTop);
+  box(-46,34,8,9,6,14,leaf);box(-46,34,22,4,4,6,clay);box(-30,36,8,5,4,10,leaf);box(-30,36,18,4,3,5,gold);
+}
+function upper(n){
+  const w=n>1?lit:hole;
+  if(n>3){flatHouse(-8,-60,0,15,14,74);flatHouse(-60,-8,0,14,15,62)}
+  if(n>2){flatHouse(38,-46,0,17,17,56);flatHouse(-46,38,0,17,17,50)}
+  box(-12,-14,0,34,30,58,wall);win(-26,16.6,0,7,32);win(4,16.6,30,5,12,w);winR(22.6,-22,30,6,13,w);
+  box(-12,-14,58,38,34,7,clay);box(-12,-14,64,34,30,2,rock);
+  box(-18,-20,66,26,22,46,wall);for(const x of[-32,-18,-4])win(x,2.6,78,4.5,22,w);for(const y of[-30,-12])winR(8.6,y,78,4.5,22,w);
+  box(-18,-20,112,30,26,7,clay);box(-18,-20,118,26,22,2,rock);
+  if(n>1)for(const[x,y,h]of[[-34,-30,20],[-14,-34,26],[-30,-10,24],[-6,-14,19]]){box(x,y,120,4.5,4.5,h*.35,clay);box(x,y,120+h*.35,3.2,3.2,h*.35,gold);box(x,y,120+h*.7,1.5,1.5,h*.35,flat(E.goldShine))}
+  for(let i=0;i<7;i++)box(28,22-i*7,0,5,3.5,9+i*8.6,rock);
+  if(n>2){flatHouse(8,40,0,15,14,40);flatHouse(48,2,0,14,14,42)}
+  if(n>3){flatHouse(42,42,0,17,17,54);flatHouse(-20,58,0,13,13,36,1)
+    for(const x of[62,74])box(x,24,0,1.8,1.8,26,wood);box(68,20,26,9,9,3,clay)}
+}
+function cargo(){
+  box(0,0,0,56,18,12,dark);box(0,0,12,68,23,14,wood);box(0,0,26,78,26,10,gold);box(0,0,36,70,20,1,dark);
+  box(-60,0,36,18,22,18,wood);box(-60,0,54,21,25,5,clay);box(-78,0,54,4,8,26,gold);
+  box(-26,-4,37,9,9,14,clay);box(28,-6,37,10,9,12,gold);box(26,-6,49,6,6,8,linen);
+  box(4,-4,37,4,4,160,wood);box(4,0,76,42,3,92,linen);for(const z of[92,124])box(4,3.4,z,42,.5,14,grape);box(4,0,168,48,5,6,wood);
+  box(68,0,36,9,15,16,wood);box(78,0,46,5,6,26,gold);for(const x of[-38,-14,10,34])box(x,26.5,26,5,1,6,hole);
+}
+function wreck(){
+  box(4,2,0,84,38,2.5,flat(E.foam));
+  // stern half, still upright
+  box(-50,-6,2,20,15,12,dark);box(-48,-6,14,25,19,14,wood);box(-50,-6,28,28,22,8,gold);box(-48,-6,36,22,16,1,dark);
+  box(-60,-6,37,15,18,16,wood);box(-60,-6,53,18,21,5,clay);
+  for(const[y,h]of[[-22,20],[-10,30],[2,16]])box(-20,y,14,4,4,h,dark);
+  // broken mast and sail across the gap
+  box(-34,-4,36,4,4,64,wood);box(12,6,10,44,3.5,6,wood);box(10,14,3,26,14,4,linen);box(10,14,7,26,4,.8,grape);
+  // bow half, lower in the water
+  for(const[y,h]of[[-12,18],[0,26],[12,14]])box(28,y-2,3,4,4,h,dark);
+  box(52,-4,2,20,17,12,wood);box(54,-4,14,24,20,7,gold);box(52,-4,21,18,14,1,dark);box(74,-4,21,5,8,22,wood);
+  for(const[x,y,a,b]of[[-10,34,14,3],[34,32,3,12],[58,30,13,3],[-52,30,12,3],[-22,26,3,9]])box(x,y,2.5,a,b,3.5,woodL);
+  box(-2,-24,2,14,10,18,rock);box(8,-20,2,8,8,10,rock);box(14,36,2.5,7,7,11,clay);
+}
+Object.assign(S,{
+  // --- new: Matthew ---
+  lake(){lakeBody('u')},
+  fishingHut(){
+    box(0,0,0,50,42,8,rock);
+    box(-4,-6,8,36,28,46,wood);for(const z of[18,30,42]){box(-4,22.5,z,36,.5,1.4,dark);box(32.5,-6,z,.5,28,1.4,dark)}
+    win(-18,23,8,8,32,[E.woodDeep,E.woodDeep,E.woodDeep]);win(12,23,28,7,12,lit);
+    thatch(-4,-6,54,43,35,34);
+    box(44,34,8,2,2,44,wood);box(4,34,8,2,2,44,wood);box(24,34,50,24,1.5,2.5,wood);for(let i=0;i<4;i++){box(10+i*9.5,34,34,3,1,14,i%2?linen:water);box(10+i*9.5,34,30,4,1,4,i%2?linen:water)}
+    box(-36,34,8,8,8,16,clay);box(-36,34,24,5,5,5,clay);
+  },
+  fishingBoat(){boat(0)},
+  netRack(){
+    for(const x of[-58,58])box(x,-16,0,4,4,96,wood);box(0,-16,92,64,3,6,wood);net(-52,52,-16,22,92);
+    for(let i=0;i<7;i++)box(-52+i*17.3,-14,86,4,3,7,clay);
+    for(const x of[-46,-6])box(x,24,0,3,3,48,wood);box(-26,24,46,24,3,5,wood);net(-42,-10,24,12,46);
+    box(36,22,0,18,15,12,wood);box(36,22,12,20,17,5,gold);for(const[x,y]of[[28,16],[42,18],[34,28]])box(x,y,17,8,4,6,x==42?linen:water);
+  },
+  hillside(){
+    box(0,0,0,64,60,22,leaf);box(-6,-6,22,52,48,22,leaf);box(-12,-12,44,40,36,22,leaf);box(-18,-18,66,26,24,18,leaf);
+    for(let i=0;i<7;i++)box(20-i*3.4,64-i*9.4,Math.max(0,i*11.2-5),9,4.7,11,rock);
+    box(-20,-18,84,11,10,12,rock);box(-20,-18,96,8,7,3,wall);
+    for(const[x,y,z]of[[-30,32,44],[-46,46,22],[42,20,22],[50,-20,22],[24,-10,44],[54,48,22]]){box(x,y,z,2,2,8,leaf);box(x,y,z+8,4,4,6,x>0?clay:gold)}
+    for(const[x,y,z]of[[36,-6,22+22],[-2,46,22],[40,44,22]])box(x,y,z>40?44:22,8,6,6,rock);
+  },
+  shoreHomes1(){homes(1)},shoreHomes2(){homes(2)},shoreHomes3(){homes(3)},
+  marketStall(){
+    for(const[x,y]of[[-54,-28],[54,-28]])box(x,y,0,3.5,3.5,92,wood);
+    box(0,-22,0,50,8,26,wood);for(const[x,c]of[[-34,grape],[-12,clay],[12,gold],[34,linen]]){box(x,-22,26,9,8,26,c)}
+    box(-54,28,0,3.5,3.5,82,wood);
+    box(0,16,0,50,14,28,wood);box(0,16,28,53,17,5,gold);
+    for(const[x,c]of[[-36,clay],[-12,leaf],[12,gold],[36,grape]]){box(x,16,33,10.5,13,4,wood);for(const[i,j]of[[-5,-6],[5,-6],[-5,5],[5,5]])box(x+i,16+j,37,4.4,4.8,7,c)}
+    box(54,28,0,3.5,3.5,82,wood);
+    for(let i=0;i<7;i++)box(-54+i*18,0,90,9,36,5,i%2?linen:clay);
+    for(let i=0;i<7;i++)box(-54+i*18,36,80,9,1.5,12,i%2?linen:clay);
+  },
+  loavesFish(){
+    box(0,0,0,44,44,12,wood);box(0,0,12,50,50,12,gold);box(0,0,24,55,55,12,wood);box(0,0,36,59,59,9,gold);box(0,0,45,52,52,1,linen);
+    for(const[x,y]of[[-30,-30],[6,-32],[-32,6],[36,-14],[0,2]]){box(x,y,46,18,15,14,[E.goldShade,E.woodLight,E.goldDome]);box(x,y,60,12,9,5,gold)}
+    for(const[x,y]of[[-8,34],[34,22]]){box(x,y,46,23,8,11,water);box(x-28,y,48,5,9,8,[E.sea,E.water,E.waterShine]);box(x+15,y+8.3,52,2,.4,3,hole)}
+  },
+  mustardTree(){
+    box(0,0,0,18,17,10,wood);box(0,0,10,12,11,74,wood);box(-24,10,54,9,8,26,wood);box(26,0,60,8,8,24,wood);
+    box(-30,-28,82,34,32,42,leaf);box(30,-30,78,34,30,36,leaf);box(0,-6,118,42,38,36,leaf);box(-4,-10,154,26,24,20,leaf);
+    box(-30,30,74,34,30,40,leaf);box(32,26,80,34,32,36,leaf);
+    for(const[x,z]of[[-54,92],[-38,84],[-20,98],[-8,80]])box(x,61,z,5,2,8,gold);for(const[x,z]of[[8,90],[26,102],[44,88]])box(x,59,z,5,2,8,gold);
+    for(const[y,z]of[[2,92],[22,104],[42,90]])box(67,y,z,2,5,8,gold);for(const[x,y,z]of[[-40,24,114],[-14,38,114],[40,30,116],[20,12,116+0]])box(x,y,z,6,6,6,gold);
+    for(const[x,y,z]of[[-8,-6,174],[46,8,116]]){box(x,y,z,9,6,9,linen);box(x+8,y,z+6,5,5,8,linen);box(x+14,y,z+8,2.5,2,3,gold)}
+  },
+  palm(){
+    box(0,0,0,16,16,8,wood);for(let i=0;i<9;i++)box(i*1.6,-i*1.2,8+i*17,10-i*.35,10-i*.35,16,i%2?wood:woodL);
+    const x=14,y=-10,z=160;
+    for(const[i,j]of[[-1,0],[0,-1]]){box(x+i*30,y+j*30,z+6,i?26:9,j?26:9,9,leaf);box(x+i*58,y+j*58,z-10,i?10:8,j?10:8,18,leaf)}
+    for(const[i,j]of[[-1,1],[1,-1]])box(x+i*22,y+j*22,z+2,13,13,9,leaf);
+    for(const[i,j]of[[8,16],[18,4],[-6,18]])box(x+i,y+j,z-14,5,5,16,clay);
+    for(const[i,j]of[[1,0],[0,1]]){box(x+i*30,y+j*30,z+6,i?26:9,j?26:9,9,leaf);box(x+i*58,y+j*58,z-14,i?10:8,j?10:8,22,leaf)}
+    box(x+20,y+20,z,12,12,9,leaf);box(x,y,z+14,15,15,12,leaf);
+  },
+  // --- new: Mark ---
+  lakeSide(){lakeBody('v')},
+  lakeHut1(){hut(1)},lakeHut2(){hut(2)},
+  sailBoat(){boat(1)},
+  openRoofHouse(){
+    box(0,-6,0,48,40,70,wall);win(-22,34.6,0,9,36);win(18,34.6,38,6,14);winR(48.6,-6,36,7,15);
+    box(0,-6,70,52,44,7,clay);box(0,-6,76,48,40,2,rock);
+    box(6,-8,78,25,21,.6,flat(E.woodDeep));for(const x of[-12,24])box(x,-8,78,2.2,21,3,wood);
+    for(const[x,y]of[[-36,20],[-30,8],[-38,-4],[40,16]])box(x,y,78,6,5,6,clay);
+    const m=[[-12,-22],[24,-22],[-12,6],[24,6]];
+    for(const[x,y]of m.slice(0,2))box(x,y,80,1.2,1.2,46,linen);
+    box(6,-8,88,17,13,4,gold);box(6,-8,92,17,13,3,linen);box(-7,-8,95,4,10,4,clay);
+    for(const[x,y]of m.slice(2))box(x,y,80,1.2,1.2,46,linen);
+    for(const y of[-22,6])box(6,y,124,24,2.2,4,wood);
+    for(let i=0;i<8;i++)box(48-i*11,44,0,5.5,8,9+i*9,rock);
+  },
+  meadow(){
+    const g=[E.leafShade,E.leafShade,E.bush];
+    box(0,0,0,58,56,3,g);box(-24,0,0,38,63,3,g);box(8,-8,0,60,40,3,g);
+    for(const[x,y,a,b]of[[-34,-30,14,12],[22,-34,18,9],[-12,36,18,12],[38,10,12,14]])box(x,y,3,a,b,.5,flat(E.leaf));
+    for(const[x,y,c]of[[-38,10,clay],[0,-14,gold],[30,-14,linen],[-8,20,linen],[26,30,clay],[-40,44,gold]]){box(x,y,3,10,8,1.5,c);box(x,y,4.5,6,4.5,.4,c==linen?clay:linen)}
+    for(const[x,y]of[[-52,-14],[-20,-44],[12,-40],[50,-30],[50,20],[14,8],[-22,2],[4,46],[42,44],[-24,54]]){box(x,y,3,1.6,1.6,11,leaf);box(x+5,y+2,3,1.6,1.6,7,leaf);box(x,y,14,3.2,3.2,5,(x+y)%4?gold:clay)}
+  },
+  // --- new: Luke ---
+  road(){
+    const s=[E.stoneShade,E.stoneShade,E.wallTop];
+    for(let i=0;i<9;i++){const o=[0,1.5,3,2,0,-2,-3,-1.5,0][i];box(i*18-72,o,0,9.2,13,2,s)}
+    for(let i=0;i<9;i++){const o=[0,1.5,3,2,0,-2,-3,-1.5,0][i];for(const j of[-6,6])box(i*18-72+(j>0?3:-1),o+j,2,j>0?5:7,4.6,.7,(i+j)%4?rock:flat(E.stone))}
+  },
+  stable(){
+    box(0,0,0,62,48,6,rock);box(2,2,6,54,40,1.5,gold);
+    box(0,-40,6,60,7,72,wall);for(const[x,z]of[[-30,20],[8,44],[34,18]])box(x,-32.6,z,9,.5,9,rock);
+    box(-54,2,6,7,40,72,wall);
+    box(30,-22,7.5,17,9,16,gold);box(30,-22,23,12,7,8,gold);
+    for(const x of[-22,14])for(const y of[-6,14])box(x,y,7,3,3,16,wood);box(-4,4,20,25,14,6,wood);box(-4,4,26,28,17,7,woodL);box(-4,4,33,23,12,5,gold);box(-6,4,38,13,8,8,linen);box(9,4,38,5,6,8,red);
+    box(54,40,6,4,4,72,wood);box(-54,42,6,4,3,72,wood);
+    box(0,-2,78,68,52,5,wood);thatch(0,-2,83,66,50,26);
+    box(34,30,64,1.2,1.2,14,wood);box(34,30,52,5,5,12,lit);
+  },
+  hillHomes(){
+    box(0,0,0,62,58,14,leaf);box(-12,-12,14,46,42,14,leaf);box(-24,-24,28,30,28,14,leaf);
+    for(const[x,y,z,a,h]of[[-26,-26,42,18,44],[28,-24,28,14,36],[-26,24,28,14,34]]){box(x,y,z,a,a,h,wall);win(x-4,y+a+.6,z,4,18);winR(x+a+.6,y,z+h*.5,4,9);box(x,y,z+h,a+2.5,a+2.5,5,clay);box(x,y,z+h+4,a-1,a-1,2,rock)}
+    for(let i=0;i<5;i++)box(4+i*2,8+i*10,0,8,5,38-i*7,rock);
+    box(40,38,14,14,14,32,wall);win(36,52.6,14,4,17);winR(54.6,38,30,4,9);box(40,38,46,16.5,16.5,5,clay);box(40,38,50,13,13,2,rock);
+    box(-40,46,14,8,8,16,leaf);
+  },
+  inn1(){innHouse(1)},inn2(){innHouse(2)},
+  donkey(){
+    const c=[E.stoneShade,E.woodLight,E.stone];
+    for(const i of[-34,32])for(const j of[-13,13]){box(i,j,0,6.5,6.5,8,dark);box(i,j,8,5.5,5.5,38,c)}
+    box(-52,0,32,3.5,4,40,c);box(-52,0,26,5,6,12,dark);box(0,0,44,46,21,38,c);
+    box(-2,0,60,20,22.5,23,clay);box(-2,0,83,17,18,4,gold);
+    for(const j of[-24,24])box(-2,j,46,14,7,26,woodL);
+    box(38,0,74,12,11,40,c);box(28,0,82,3.5,5,36,dark);box(56,0,102,22,12,23,c);box(76,0,101,6,11,15,linen);
+    for(const j of[-8,8])box(40,j,122,4,4,30,c);box(56,12.5,112,2.6,.5,5,hole);
+  },
+  table(){
+    for(const[x,c]of[[-38,clay],[0,grape],[38,clay]])box(x,-40,0,14,10,10,c);
+    for(const x of[-52,52])for(const y of[-14,14])box(x,y,0,4,4,28,wood);
+    box(0,0,28,62,22,6,wood);box(0,0,34,64,24,2,linen);box(0,24.4,22,64,.6,13,linen);box(0,0,36,64,8,.6,gold);
+    for(const x of[-46,-16])box(x,-4,36.6,10,8,9,[E.goldShade,E.woodLight,E.goldDome]);
+    box(12,-8,36.6,7,7,20,clay);box(12,-8,56,4.5,4.5,6,clay);
+    box(36,0,36.6,13,11,5,wood);for(const[i,j]of[[-5,-4],[5,-4],[0,4]])box(36+i,j,41,4.5,4.5,7,grape);
+    for(const x of[-32,0,22,54])box(x,14,36.6,3.4,3.4,8,gold);
+    for(const[x,c]of[[-38,grape],[0,clay],[38,grape]])box(x,42,0,14,10,10,c);
+  },
+  // --- new: John ---
+  stoneJars(){
+    for(const y of[-24,24])for(const x of[-44,0,44]){box(x,y,0,12,12,6,rock);box(x,y,6,19,18,44,rock);box(x,y,50,12,12,8,wall);box(x,y,58,16,15,6,rock);box(x,y,64,11,10,.6,(x+y)%5?flat(E.waterShine):flat(E.dome))}
+  },
+  jacobsWell(){
+    box(0,0,0,62,58,8,rock);box(0,0,8,50,46,8,wall);
+    for(const[x,y,a,b]of[[0,-26,34,8],[-26,0,8,34]])for(let r=0;r<2;r++)box(x,y,16+r*15,a,b,14.4,r?wall:rock);
+    box(0,0,16,19,19,20,flat(E.water));
+    for(const[x,y,a,b]of[[26,0,8,34],[0,26,34,8]])for(let r=0;r<2;r++)box(x,y,16+r*15,a,b,14.4,r?wall:rock);
+    for(const x of[-40,40])box(x,0,8,4,4,112,wood);box(0,0,114,50,5,8,wood);box(0,0,108,9,9,18,woodL);
+    box(0,0,60,1.3,1.3,50,linen);box(0,0,44,8,8,16,clay);box(0,0,60,9.5,9.5,3,clay);
+    box(50,48,8,10,9,22,clay);box(50,48,30,6,5,7,clay);box(50,48,37,8,7,3,clay);
+  },
+  canaHouse1(){cana(1)},canaHouse2(){cana(2)},canaHouse3(){cana(3)},
+  vineyard1(){vines(1)},vineyard2(){vines(2)},
+  gardenTomb1(){tomb(1)},gardenTomb2(){tomb(2)},
+  // --- new: Acts ---
+  upperRoom1(){upper(1)},upperRoom2(){upper(2)},upperRoom3(){upper(3)},upperRoom4(){upper(4)},
+  paulShip(){cargo()},shipwreck(){wreck()},
+  scrollDesk(){
+    box(0,0,0,58,34,8,wood);for(const x of[-46,46])box(x,0,8,6,24,48,wood);box(0,0,30,46,20,5,wood);
+    for(const[x,c]of[[-28,linen],[-10,gold],[10,linen],[28,clay]])box(x,4,35,6,16,10,c);
+    box(0,0,56,58,32,7,woodL);
+    box(0,0,63,38,20,1.4,linen);for(let i=0;i<5;i++)for(const x of[-18,18])box(x,-13+i*6.4,64.4,13-(i%2)*3,1.1,.5,flat(E.woodDark));
+    for(const x of[-42,42]){box(x,0,63,5,22,11,linen);box(x,0,66,3,28,5,wood)}
+  }
+});
+S.bird=function(){for(const s of[-1,1])for(let i=0;i<4;i++)box(-i*4,s*(24+i*16),35+i*13,36-i*4,11,16,i==3?linen:wood);box(0,0,12,54,19,40,wood);box(47,0,38,20,20,36,linen);box(73,0,44,11,9,10,gold)};
+S.yoke=function(){for(const x of[-51,51]){box(x,0,0,30,9,12,gold);for(const d of[-25,25])box(x+d,0,12,6,8,58,gold)}box(0,0,66,101,13,23,wood);box(0,0,61,13,16,39,rock)};
+S.tent=function(){box(0,0,0,59,51,12,linen,112);box(60,0,0,2,20,4,dark,60)};
+S.campfire=function(){for(const y of[-26,26])box(0,y,0,65,13,24,wood);box(0,0,24,14,66,22,wood);box(0,0,46,22,22,39,clay);box(0,0,85,12,12,38,gold)};
+// Flat ground pieces always draw before everything standing on them.
+const GROUND=new Set(['lake','lakeSide','meadow','road','harbourWater']);
+const NEW=[['lake','Lake shore','Matthew'],['fishingHut','Fishing hut','Matthew'],['fishingBoat','Fishing boat','Matthew'],['netRack','Nets drying','Matthew, Mark'],['hillside','Hillside','Matthew'],['shoreHomes1','Village, first home','Matthew'],['shoreHomes2','Village, growing','Matthew'],['shoreHomes3','Village, finished','Matthew, finishes the tile'],['marketStall','Market stall','Matthew, Acts'],['loavesFish','Loaves and fish','Matthew, Mark, Luke, John'],['mustardTree','Mustard tree','Matthew'],['palm','Palm tree','Matthew, Mark, John, Acts'],['lakeSide','Lake shore, side view','Mark'],['lakeHut1','Lakeside hut','Mark'],['lakeHut2','Lakeside hut, finished','Mark, finishes the tile'],['sailBoat','Sailing boat','Mark'],['openRoofHouse','House with the open roof','Mark'],['meadow','Meadow','Mark'],['road','Road','Luke, Acts'],['stable','Stable and manger','Luke'],['hillHomes','Hillside homes','Luke'],['inn1','Roadside inn','Luke'],['inn2','Inn, lit at evening','Luke, finishes the tile'],['donkey','Donkey','Mark, Luke'],['table','Table','Luke, John, Acts'],['stoneJars','Six stone jars','John'],['jacobsWell','Jacob\'s well','John'],['canaHouse1','Wedding house','John'],['canaHouse2','Wedding house, more rooms','John'],['canaHouse3','Wedding house, finished','John, finishes the tile'],['vineyard1','Vineyard, planted','John'],['vineyard2','Vineyard, full of grapes','John'],['gardenTomb1','Garden tomb, closed','John'],['gardenTomb2','Garden tomb, open','John'],['upperRoom1','Upper room','Acts'],['upperRoom2','Upper room, filled with light','Acts'],['upperRoom3','Upper room, homes around it','Acts'],['upperRoom4','Upper room town, finished','Acts, finishes the tile'],['paulShip','Ship','Acts'],['shipwreck','Shipwreck','Acts'],['scrollDesk','Scrolls','Acts']];
+// c: [chapter caption, slot it belongs to]; e: [chapter, slot, sprite, u, v, width]
+const SCENES={
+ matthew:{book:'Matthew',name:'Fishing Village',what:'A fishing hut, boats, a hillside, homes and a market by the lake.',chapters:28,land:'grass',
+  c:[['The Sea of Galilee laps at the shore','LK'],['A palm tree grows above the lake','PM'],['Reeds rise at the water\'s edge','R1'],['A fishing hut is built by the lake','HT'],['A quiet hillside looks over the water','HL'],['Lilies open in the field','F1'],['The first home is built on rock','VL'],['A fishing boat rests on calm water','B1'],['Fresh jars stand by the shore','J1'],['A small bird settles near the homes','BD'],['A light yoke rests in the grass','YK'],['Grain ripens beside the village','FD'],['A tiny mustard seed has become a tree','MT'],['Five loaves and two fish are shared','LF'],['Green spreads along the hillside','G2'],['Solid rock lies by the shore','P2'],['A second boat brings in its catch','B2'],['A lost sheep is safely home','A1'],['More families build homes','VL'],['A market opens by the homes','MK'],['Palm branches sway beside the homes','P3'],['Flowers are gathered for a wedding feast','F3'],['Herbs grow beside the homes','B3'],['A fig tree puts out its leaves','FG'],['A lamp is filled and burning','LM'],['A jar of perfume is set out','J2'],['New grass comes up by the lake','G3'],['The fishing village is complete','VL']],
+  e:[[1,'LK','lake',.50,.825,.80],[1,'P1','pebbles',.05,.63,.05],[2,'PM','palm',.04,.31,.19],[3,'R1','reeds',.06,.93,.065],[4,'NT','netRack',.40,.575,.17],[4,'HT','fishingHut',.17,.52,.24],[5,'HL','hillside',.21,.17,.35],[6,'F1','flowers',.50,.535,.04],[6,'F2','flowers',.245,.635,.04],[7,'VL','shoreHomes1',.60,.25,.41],[8,'B1','fishingBoat',.31,.83,.21],[9,'J1','jars',.29,.62,.055],[10,'BD','bird',.035,.56,.07],[11,'YK','yoke',.57,.565,.065],[12,'FD','field',.96,.43,.12],[13,'MT','mustardTree',.94,.12,.21],[14,'LF','loavesFish',.66,.60,.085],[15,'G2','grass',.31,.40,.05],[16,'P2','pebbles',.97,.66,.055],[17,'B2','fishingBoat',.73,.88,.21],[18,'A1','animal',.46,.47,.075],[19,'VL','shoreHomes2',.60,.25,.41],[20,'MK','marketStall',.84,.56,.19],[21,'P3','palm',.96,.29,.17],[22,'F3','flowers',.91,.635,.045],[23,'B3','bush',.97,.555,.065],[24,'FG','figTree',.84,.36,.15],[25,'LM','lamp',.52,.61,.05],[26,'J2','jars',.74,.62,.045],[27,'G3','grass',.95,.97,.05],[28,'VL','shoreHomes3',.60,.25,.41]]},
+ mark:{book:'Mark',name:'Lakeside Village',what:'A hut, a boat on the water, nets and a meadow for crowds.',chapters:16,land:'sand',
+  c:[['A fisherman\'s hut stands by the lake','HT'],['A roof is opened to let a friend in','RF'],['A small boat is kept ready','BT'],['Seed grows in good soil','FD'],['Rocks line the shore','P1'],['Green grass covers a meadow','MD'],['Water jars stand by the door','J1'],['Baskets of bread are gathered up','LF'],['A palm gives shade by the path','PM'],['Flowers open in the meadow','F1'],['A young donkey is tied in the street','DK'],['A vineyard is planted','VN'],['A fig tree puts out its leaves','FG'],['A lamp is lit for the evening','LM'],['Grass grows thick by the water','G1'],['The lakeside village is complete','HT']],
+  e:[[1,'LK','lakeSide',.825,.50,.80],[1,'NT','netRack',.61,.40,.18],[1,'HT','lakeHut1',.47,.20,.39],[2,'RF','openRoofHouse',.12,.36,.29],[3,'BT','sailBoat',.84,.47,.25],[4,'FD','field',.09,.55,.13],[5,'P1','pebbles',.66,.07,.07],[5,'P2','pebbles',.65,.95,.06],[6,'MD','meadow',.36,.76,.50],[7,'J1','jars',.29,.42,.06],[8,'LF','loavesFish',.36,.76,.11],[9,'PM','palm',.06,.12,.22],[10,'F1','flowers',.20,.80,.04],[10,'F2','flowers',.48,.90,.04],[11,'DK','donkey',.42,.47,.12],[12,'VN','vine',.10,.76,.17],[13,'FG','figTree',.13,.95,.18],[14,'LM','lamp',.61,.56,.065],[15,'G1','grass',.66,.72,.05],[15,'R1','reeds',.93,.94,.065],[15,'R2','reeds',.95,.08,.06],[16,'HT','lakeHut2',.47,.20,.39]]},
+ luke:{book:'Luke',name:"Shepherds' Village",what:"A manger, a shepherds' field, homes and a road with an inn.",chapters:24,land:'grass',
+  c:[['A road runs through the hill country','RD'],['A manger is ready in the stable','ST'],['A pool of clear water gathers','WA'],['Homes are built on the hillside','HM'],['New jars are set out for new wine','J1'],['A good measure of grain is heaped up','GS'],['Flowers open beside the road','F1'],['A lamp is set on its stand','LM'],['Bread and fish are shared','LF'],['An inn opens beside the road','IN'],['Herbs grow in the garden','B1'],['A bird finds food in the field','BD'],['A fig tree is given time to grow','FG'],['A table is set with room for everyone','TB'],['The lost sheep is back with the flock','A3'],['An olive tree grows by the road','OL'],['Fresh grass grows in the shepherds\' field','G1'],['Flowers brighten the field','F2'],['A sycamore-fig tree grows beside the road','SY'],['A vineyard is planted','VN'],['Summer green spreads through the village','B2'],['A water jar stands by the inn','J2'],['A garden comes into bloom','F3'],['The inn lights its lamps at evening','IN']],
+  e:[[1,'RD','road',.50,.60,.82],[1,'P1','pebbles',.96,.68,.05],[2,'A1','animal',.38,.80,.085],[2,'A2','animal',.52,.91,.085],[2,'CF','campfire',.40,.93,.065],[2,'ST','stable',.13,.41,.27],[3,'WA','water',.90,.90,.15],[4,'HM','hillHomes',.27,.15,.34],[5,'J1','jars',.29,.50,.05],[6,'GS','grainSacks',.36,.45,.09],[7,'F1','flowers',.30,.70,.04],[7,'F4','flowers',.10,.70,.04],[8,'LM','lamp',.47,.49,.055],[9,'LF','loavesFish',.24,.78,.08],[10,'DK','donkey',.62,.58,.11],[10,'IN','inn1',.75,.30,.41],[11,'B1','bush',.97,.21,.065],[12,'BD','bird',.27,.95,.06],[13,'FG','figTree',.08,.93,.17],[14,'TB','table',.66,.76,.15],[15,'A3','animal',.63,.94,.085],[16,'OL','oliveTree',.93,.06,.17],[17,'G1','grass',.48,.80,.05],[17,'G2','grass',.74,.95,.05],[18,'F2','flowers',.56,.83,.04],[19,'SY','sycamoreFig',.09,.75,.19],[20,'VN','vine',.86,.74,.15],[21,'B2','bush',.97,.44,.06],[21,'G3','grass',.30,.86,.05],[22,'J2','jars',.93,.52,.05],[23,'F3','flowers',.41,.40,.04],[23,'F5','flowers',.97,.32,.04],[24,'IN','inn2',.75,.30,.41]]},
+ john:{book:'John',name:'Vineyard Village',what:"A wedding at Cana, Jacob's well, a vineyard and a garden tomb. These are separate places.",chapters:21,land:'grass',
+  c:[['A fig tree gives quiet shade','FG'],['A wedding is held in Cana','CH'],['A lamp burns through the night','LM'],['Travellers stop at Jacob\'s well','WL'],['A still pool fills with water','PL'],['Five loaves and two fish are shared','LF'],['Reeds grow beside living water','R1'],['Flowers open to the light','F1'],['Smooth stones lie by the pool','P1'],['A sheep knows its shepherd\'s voice','A1'],['New green grows in the garden','B1'],['A palm tree spreads its branches','PM'],['A supper table is set','TB'],['More rooms are added to the house','CH'],['A vineyard is planted','VY'],['Flowers bloom around the garden','F2'],['The branches are heavy with grapes','VY'],['An olive tree grows in the garden','OL'],['A new tomb is cut in the garden','GT'],['The stone is rolled away','GT'],['The vineyard village is complete','CH']],
+  e:[[1,'FG','figTree',.09,.43,.17],[2,'SJ','stoneJars',.50,.33,.10],[2,'CH','canaHouse1',.27,.25,.41],[3,'LM','lamp',.64,.28,.055],[4,'WL','jacobsWell',.78,.18,.22],[5,'PL','water',.93,.42,.14],[6,'LF','loavesFish',.43,.63,.08],[7,'R1','reeds',.97,.33,.055],[8,'F1','flowers',.62,.14,.04],[8,'F4','flowers',.93,.27,.04],[9,'P1','pebbles',.80,.37,.05],[10,'A1','animal',.50,.90,.085],[10,'A2','animal',.46,.77,.075],[11,'B1','bush',.42,.96,.065],[12,'PM','palm',.56,.05,.20],[13,'TB','table',.67,.39,.14],[14,'CH','canaHouse2',.27,.25,.41],[15,'VY','vineyard1',.20,.77,.34],[16,'F2','flowers',.62,.93,.04],[16,'F3','flowers',.95,.95,.04],[17,'VY','vineyard2',.20,.77,.34],[18,'OL','oliveTree',.96,.62,.16],[19,'GT','gardenTomb1',.77,.79,.29],[20,'GT','gardenTomb2',.77,.79,.29],[21,'CF','campfire',.36,.60,.06],[21,'CH','canaHouse3',.27,.25,.41]]},
+ acts:{book:'Acts',name:'The Upper Room Town',what:'An upper room that grows into a town, with a road and a harbour where a ship is wrecked.',chapters:28,land:'sand',
+  c:[['An upper room is built','UR'],['Light fills the upper room','UR'],['A palm tree grows by the gate','PM'],['Food is stored up to share','GS'],['Fresh jars are filled','J1'],['A table is set so no one goes hungry','TB'],['A bush grows at the edge of the desert','B1'],['A desert road leads out of town','RD'],['More homes open around the upper room','UR'],['The harbour opens to the sea','HW'],['Gifts of grain are sent to those in need','G2'],['A lamp is lit for a night of prayer','LM'],['A ship is ready to sail','SP'],['Rain falls and the crops grow','FD'],['Flowers open along the road','F1'],['A seller of purple cloth sets up a stall','MK'],['Scrolls are opened and studied','SC'],['A tentmaker\'s tent goes up','TN'],['Another stall opens in the town','M2'],['Lamps burn late into the night','L2'],['A palm grows near the beach','P2'],['Stones mark the way','PB'],['A horse is ready for the road','HR'],['A quiet garden grows','FG'],['A banner flies beside the road','BN'],['Flowers turn to the light','F2'],['The ship breaks up in the shallows','SP'],['The upper room has become a town','UR']],
+  e:[[1,'UR','upperRoom1',.40,.27,.47],[2,'UR','upperRoom2',.40,.27,.47],[3,'PM','palm',.05,.26,.20],[4,'GS','grainSacks',.975,.30,.09],[5,'J1','jars',.19,.53,.055],[6,'TB','table',.65,.42,.14],[7,'B1','bush',.70,.04,.075],[8,'RD','road',.50,.565,.82],[9,'UR','upperRoom3',.40,.27,.47],[10,'HW','harbourWater',.50,.83,.70],[11,'G2','grainSacks',.72,.655,.09],[12,'LM','lamp',.60,.52,.055],[13,'DK','dock',.86,.80,.23],[13,'SP','paulShip',.38,.83,.29],[14,'FD','field',.80,.06,.11],[15,'F1','flowers',.30,.49,.04],[15,'F3','flowers',.97,.63,.04],[16,'MK','marketStall',.92,.39,.17],[17,'SC','scrollDesk',.76,.43,.11],[18,'TN','tent',.95,.13,.15],[19,'M2','marketStall',.09,.45,.15],[20,'L2','lamp',.18,.49,.055],[21,'P2','palm',.05,.62,.18],[22,'PB','pebbles',.96,.53,.05],[23,'HR','redHorse',.55,.58,.10],[24,'FG','figTree',.64,.06,.15],[25,'BN','banner',.82,.53,.08],[26,'F2','flowers',.85,.19,.04],[26,'G1','grass',.70,.14,.05],[27,'SP','shipwreck',.40,.83,.31],[28,'CF','campfire',.20,.635,.06],[28,'UR','upperRoom4',.40,.27,.47]]}
+};
+for(const s of Object.values(SCENES)){s.captions=s.c.map(q=>q[0]);s.cap=s.c.map(q=>q[1]);s.events=s.e;delete s.c;delete s.e}
+const HARD=new Set(['shoreHomes1','shoreHomes2','shoreHomes3','lakeHut1','lakeHut2','inn1','inn2','canaHouse1','canaHouse2','canaHouse3','upperRoom1','upperRoom2','upperRoom3','upperRoom4']);
+function drawSprite(g,k){G=g;S[k]()}
+function active(s,ch){const m={};for(const e of s.events)if(e[0]<=ch)m[e[1]]=e;return Object.values(m).sort((a,b)=>(GROUND.has(b[2])-GROUND.has(a[2]))||(a[3]+a[4]-b[3]-b[4])||a[0]-b[0])}
+function drawTile(g,W,s,ch){
+  const H=W*.8,PW=W*.66,cx=W/2,cy=H*.65;g.clearRect(0,0,W,H);
+  const p=(u,v,z=0)=>[cx+(u-v)*PW/2,cy+(u+v-1)*PW/4+z];
+  const poly=(c,...q)=>{g.fillStyle=c;g.beginPath();q.forEach((a,i)=>i?g.lineTo(...a):g.moveTo(...a));g.closePath();g.fill()};
+  const lo=-.2,hi=1.2,d=PW*14/220,sand=s.land=='sand';
+  poly(sand?'#E9C793':'#D7A973',p(lo,hi),p(hi,hi),p(hi,hi,d),p(lo,hi,d));poly(sand?'#DBB37D':'#C4935E',p(hi,hi),p(hi,lo),p(hi,lo,d),p(hi,hi,d));
+  poly(sand?'#F3DFB5':'#E3DCA6',p(lo,lo),p(hi,lo),p(hi,hi),p(lo,hi));poly(sand?'#ECD8B0':'#DCD5A1',p(0,0),p(1,0),p(1,1),p(0,1));
+  for(const[,,k,u,v,w]of active(s,ch)){const q=p(u,v),f=w*PW/256;g.save();g.translate(q[0]-128*f,q[1]-300*f);g.scale(f,f);drawSprite(g,k);g.restore()}
+}
+
+
+</script>
+<script>{
+// ---------- Villager drawing. Same box() and Earthy palette as the tiles. ----------
+// A figure is a list of blocks in its own space: i = its side, j = the way it faces, z = up.
+// d = facing: 0 down-left, 1 down-right, 2 up-right, 3 up-left. The light never turns with it.
+const skins={fair:[E.clayL,E.clayR,E.clayT],tan:['#DDAE8C','#C99474','#EDC3A4'],deep:['#C99466','#A97650','#DDAE8C']};
+const c3=(a,b,c)=>[a,b,c],same=c=>[c,c,c];
+const linenC=c3(E.cloth,E.clothShade,E.foam),clayC=c3(E.roofLight,E.roofDark,'#EDB39C'),grapeC=c3(E.dome,E.domeShade,E.domeShine),leafC=c3(E.leaf,E.leafShade,E.bush),
+ goldC=c3(E.goldDome,E.goldShade,E.goldShine),seaC=c3('#B9D3DA','#9DB8C6','#D5E6EA'),woodC=c3(E.wood,E.woodDark,E.woodLight),darkC=c3(E.woodDark,E.woodDeep,E.wood),sandC=c3(E.stone,E.stoneShade,E.wallTop),hairC=c3('#8A5A38','#6E4E3A','#A06A44'),greyC=c3(E.cloth,E.clothShade,E.foam),soil=same('#6E4E3A');
+const rd=(x,y,z,r,h,c)=>{const q=[[r,r*.42],[r*.76,r*.76],[r*.42,r]];for(const[a,b]of q)box(x,y,z,a,b,h,c);for(const[a,b]of q)box(x,y,z+h,a,b,0,c)};
+const turn=(d,i,j)=>[[i,j],[j,-i],[-i,-j],[-j,i]][d];
+function fig(){const L=[];const b=(i,j,z,a,c,h,f,round)=>L.push({i,j,z,a,b:c,h,f,round});b.L=L;return b}
+// Paint blocks back to front for the way the figure is turned.
+function paint(L,d,s,x=0,y=0,lift=0){
+  const Q=L.map(q=>{const[X,Y]=turn(d,q.i,q.j),[A,B]=d%2?[q.b,q.a]:[q.a,q.b];return{...q,X,Y,A,B}}),n=Q.length;
+  const scr=q=>[q.X-q.A-q.Y-q.B,q.X+q.A-q.Y+q.B,q.X-q.A-q.z-q.h,q.X+q.A-q.z,q.Y-q.B-q.z-q.h,q.Y+q.B-q.z];
+  const R=Q.map(scr),pre=Q.map(()=>[]);
+  for(let m=0;m<n;m++)for(let k=m+1;k<n;k++){const a=R[m],b=R[k];if(a.some((v,i)=>i%2?v<=b[i-1]+.01:v>=b[i+1]-.01))continue;
+    const p=Q[m],q=Q[k],g=[[q.X-q.A-p.X-p.A,1],[q.Y-q.B-p.Y-p.B,1],[q.z-p.z-p.h,1],[p.X-p.A-q.X-q.A,0],[p.Y-p.B-q.Y-q.B,0],[p.z-q.z-q.h,0]].sort((u,v)=>v[0]-u[0])[0];
+    g[1]?pre[k].push(m):pre[m].push(k)}
+  const done=[],go=k=>{if(done[k])return;done[k]=1;pre[k].forEach(go);const q=Q[k];
+    q.round?rd(x+q.X*s,y+q.Y*s,lift+q.z*s,q.A*s,q.h*s,q.f):box(x+q.X*s,y+q.Y*s,lift+q.z*s,q.A*s,q.B*s,q.h*s,q.f)};
+  for(let k=0;k<n;k++)go(k)}
+
+// ---------- What they carry ----------
+const carry={
+ fish(b,J,Z){b(0,J,Z,9,5.5,6,woodC);b(-4,J,Z+6,3,4.4,2.6,seaC);b(3.4,J,Z+6,3.4,4.4,3.6,seaC)},
+ lamb(b,J,Z){b(1,J,Z,8.5,4.6,8,linenC);b(-9.6,J,Z+4,2.4,3.2,6,darkC);for(const k of[-4,6])b(k,J,Z-4,1.5,2,4,darkC)},
+ wheat(b,J,Z){b(0,J,Z-9,5,4,8,goldC);b(0,J,Z-1,3.4,3,2,clayC);b(0,J,Z+1,6.6,4.6,7,c3(E.goldShine,E.goldDome,E.goldShine))},
+ bread(b,J,Z){b(0,J,Z,11,6.4,2,woodC);for(const k of[-6,0,6])b(k,J,Z+2,2.5,4.6,4,goldC)},
+ pour(b,J,Z){b(0,J,Z,5.6,5.4,9,clayC);b(0,J,Z+9,3.4,3.2,2,c3(E.roofDark,E.roofDark,E.woodDeep));b(0,J+7.4,Z+5,1.5,2,2.4,clayC)},
+ fruit(b,J,Z){b(0,J,Z,9.4,6,6,woodC);b(-5.4,J,Z+6,2.6,4,3,clayC);b(0,J,Z+6,2.6,4,4,grapeC);b(5.4,J,Z+6,2.6,4,3,leafC)},
+ flowers(b,J,Z){b(0,J,Z,2,2,7,leafC);b(-3.6,J,Z+7,2.6,2.6,4,clayC);b(3.6,J,Z+7,2.6,2.6,4,goldC);b(0,J,Z+11,2.6,2.6,4,linenC)},
+ scroll(b,J,Z){b(0,J,Z+1,6,1,9,linenC);for(const k of[-7.6,7.6])b(k,J,Z-1,1.5,1.5,13,woodC);for(const k of[3,5.4,7.8])b(0,J-1.2,Z+k,4,.2,.8,same(E.woodLight))},
+ toy(b,J,Z){b(0,J,Z,7,3.4,3.4,woodC);b(0,J,Z+3.4,.7,.7,9,darkC);b(3.2,J,Z+5,2.5,.4,6,linenC)},
+};
+const P={ // skin, robe, sash, hair/head cover, extras
+ fisherman:{n:'Fisherman',t:'Brings the catch home',skin:'tan',robe:seaC,sash:linenC,head:'band',cap:clayC,beard:hairC,item:'fish',short:1},
+ shepherd:{n:'Shepherd',t:'Walks with the flock',skin:'deep',robe:linenC,sash:darkC,head:'scarf',cap:goldC,tie:clayC,beard:hairC,item:'lamb',staff:'crook'},
+ farmer:{n:'Farmer',t:'Cuts and carries the wheat',skin:'tan',robe:leafC,sash:goldC,head:'straw',item:'wheat',short:1},
+ baker:{n:'Baker',t:'Brings bread from the oven',skin:'fair',robe:clayC,apron:linenC,sash:linenC,head:'veil',cap:goldC,item:'bread'},
+ gardener:{n:'Gardener',t:'Waters the plants',skin:'deep',robe:goldC,sash:leafC,head:'veil',cap:leafC,item:'pour'},
+ trader:{n:'Trader',t:'Keeps the market stall',skin:'tan',robe:grapeC,sash:goldC,head:'turban',cap:linenC,tie:clayC,beard:hairC,item:'fruit'},
+ mother:{n:'Mother',t:'Carries water from the well',skin:'tan',robe:clayC,sash:goldC,head:'veil',cap:linenC,item:'jar'},
+ father:{n:'Father',t:'Builds and mends the house',skin:'deep',robe:seaC,sash:darkC,head:'hair',beard:hairC,item:'plank',short:1},
+ boy:{n:'Boy',t:'Plays with his toy boat',skin:'tan',robe:goldC,sash:clayC,head:'hair',item:'toy',kid:1,short:1},
+ girl:{n:'Girl',t:'Picks flowers',skin:'fair',robe:grapeC,sash:linenC,head:'plaits',item:'flowers',kid:1},
+ elder:{n:'Elder',t:'Strolls through town',skin:'fair',robe:linenC,sash:grapeC,head:'scarf',cap:grapeC,tie:goldC,beard:greyC,staff:'stick'},
+ reader:{n:'Reader',t:'Walks to the Library',skin:'deep',robe:leafC,sash:linenC,head:'cap',cap:linenC,item:'scroll'},
+};
+// step: -1, 0, 1. work: arms out and head bowed.
+function person(b,o,step=0,work=0,carrying=1){
+  const k=o.kid?.72:1,H=o.kid?5:0,sk=skins[o.skin],r=o.robe,item=carrying&&o.item,onHead=item=='jar',onSide=item=='plank',front=item&&!onHead&&!onSide;
+  const sh=o.short?7:3,bz=sh,wz=bz+(o.short?15:19)*k,uz=wz+3.4,tz=uz+11*k,w=k*11;
+  for(const q of[-1,1]){const f=step*q*4;b(q*4.6*k,f+.6,0,3.4*k,5*k,2.6,darkC);if(o.short)b(q*4.6*k,f*.6,2.6,2.6*k,2.8*k,sh-2.6,sk)}
+  b(0,0,bz,w,8.6*k,wz-bz,r);b(0,0,wz,w-.4,8.2*k,3.4,o.sash);b(0,0,uz,w-.8,7.8*k,tz-uz,r);
+  if(o.apron){b(0,8.6*k+.3,bz+2,7*k,.3,wz-bz-2,o.apron)}
+  else b(0,8.6*k+.3,bz,1.1,.3,wz-bz,same(r[1]));
+  // arms
+  for(const q of[-1,1]){
+    const up=(onHead&&q>0)||(onSide&&q>0),hold=front||work;
+    if(up){b(q*(w+2.2),0,uz+4,2.4,3,15*k,r);b(q*(w+2.2),0,uz+4+15*k,2.2,2.6,3.4,sk)}
+    else if(o.staff&&q>0){b(q*(w+2),1,uz-3,2.4,3.6,(tz-uz)+1,r);b(q*(w+3.4),5.8,uz-3,2.2,1.2,4.4,sk)}
+    else if(hold){const z=uz+(work?-1:1);b(q*(w+1.6),3.4,z,2.4,5.4,6*k,r);b(q*(w-.8),10.8*k+1,z,2.2,2,4.6*k,sk)}
+    else{const s=-step*q*3;b(q*(w+2),s,wz-1,2.3,3.4,(tz-wz)*.95,r);b(q*(w+2),s,wz-4.2,2.1,2.8,3.2,sk)}}
+  // head
+  const hj=work?2.4:0,hz=tz-(work?1.6:0),a=o.kid?9.6:10.8,c=o.kid?9:10,h=o.kid?14.4:16;
+  b(0,hj,hz,a,c,h,sk);
+  const F=hj+c+.25;for(const q of[-1,1])b(q*4.6,F,hz+h*.42,1.35,.25,3.6,soil);
+  if(o.kid||!o.beard)for(const q of[-1,1])b(q*7.6,F,hz+h*.2,1.7,.2,1.8,same('#E39A7E'));
+  if(o.beard){b(0,hj+c+.9,hz-3,a*.72,.9,h*.42,o.beard);b(0,F+1.7,hz+h*.2,2.4,.2,1.1,same(o.beard==greyC?E.roofLight:E.clayR))}
+  const T=hz+h,C=o.cap;
+  if(o.head=='hair'||o.head=='band'||o.head=='straw'||o.head=='plaits'||o.head=='cap'){
+    b(0,hj-c-1.2,hz+3,a+.6,1.2,h-3,hairC);for(const q of[-1,1])b(q*(a+.7),hj-2.6,hz+6,.7,c-2.6,h-6,hairC)}
+  if(o.head=='hair'||o.head=='plaits'){b(0,hj-.6,T,a+1.4,c+1.4,3.6,hairC);b(-2,hj-1.5,T+3.6,a-3,c-3,2,hairC);b(2.6,F+.4,T-3,a-3,.5,3,hairC)}
+  if(o.head=='plaits')for(const q of[-1,1]){b(q*(a+2.6),hj,hz-5,1.9,2.2,11,hairC);b(q*(a+2.6),hj,hz-7,1.9,2.2,2,clayC)}
+  if(o.head=='band'){b(0,hj,T-4,a+1.6,c+1.6,3,C);b(0,hj,T-1,a+1.2,c+1.2,3.6,hairC)}
+  if(o.head=='cap'){b(0,hj,T-2.4,a+1.6,c+1.6,3.4,C);b(0,hj,T+1,a-1.4,c-1.4,3,C)}
+  if(o.head=='straw'){b(0,hj,T-1.6,17.4,17.4,2.2,goldC,1);b(0,hj,T+.6,a-1,c-1,2,clayC);b(0,hj,T+2.6,a-1.4,c-1.4,4.4,goldC)}
+  if(o.head=='turban'){b(0,hj,T-3,a+2,c+2,4.6,C);b(0,hj,T+1.6,a,c,3.4,o.tie);b(0,hj,T+5,a-3,c-3,2.6,C)}
+  if(o.head=='scarf'||o.head=='veil'){
+    b(0,hj-c-1.5,hz-7,a+1.4,1.5,h+7,C);for(const q of[-1,1])b(q*(a+1.2),hj-1.4,hz-(o.head=='veil'?4:6),1.2,c-1.4,h+(o.head=='veil'?4:6),C);
+    if(o.tie){b(0,hj,T-1,a+2.4,c+1.8,2.6,o.tie);b(0,hj,T+1.6,a+1.2,c+.8,2.8,C)}else{b(0,hj,T,a+2.4,c+1.4,3,C);b(0,hj-1.4,T+3,a-1.6,c-2.4,2,C)}}
+  // things in hand
+  if(front)carry[item](b,o.kid?14:17.4,uz+(work?-3:0));
+  const top=T+(o.head=='veil'?5:4);
+  if(onHead){b(0,hj,top,5,5,1.6,clayC);b(0,hj,top+1.6,8.6,8.6,10,clayC,1);b(0,hj,top+11.6,4.4,4.4,2.6,clayC);b(0,hj,top+14.2,5.8,5.8,1.8,c3(E.roofLight,E.roofDark,E.woodDeep))}
+  if(onSide){b(w+3,-10,uz+22.4*k,3,20,3,woodC);b(w+3,-10,uz+25.4*k,3,20,2.4,goldC)}
+  if(o.staff){const X=w+6.2,J=3;b(X,J,0,1.3,1.3,o.staff=='crook'?60:46,woodC);if(o.staff=='crook'){b(X,J+3,60,1.3,4.3,2.6,woodC);b(X,J+6,55,1.3,1.3,5,woodC)}else b(X,J,46,2.2,2.2,3,woodC)}
+}
+// ---------- Travellers ----------
+function donkey(b,step,J=0){const f=c3('#B7A595','#A29081','#CBBBAC');
+  for(const q of[-1,1])for(const e of[-1,1])b(q*5,J+e*13+step*q*e*3,0,2.4,2.6,15,f);
+  b(0,J,15,8.6,17.5,14,f);b(0,J-18.4,14,1.2,.9,13,darkC);b(0,J+17,27,5,4.4,10,f);b(0,J+21.5,34,6,7,9,f);b(0,J+30.4,34,4.6,2,6,linenC);
+  for(const q of[-1,1]){b(q*3.6,J+17.4,43,1.6,1.8,8,f);b(q*6.2,J+22.6,38.4,.25,1.2,2.8,soil)}b(0,J+13,37,1.6,1.6,6,darkC);b(0,J-1,29,9,8,1.8,clayC)}
+function wheel(b,i,j,r,ph){for(const[a,h]of[[r,r*.42],[r*.76,r*.76],[r*.42,r]])b(i,j,r-h,1.4,a,2*h,darkC);const o=i+Math.sign(i)*1.8;b(o,j,r-r*.6,.3,r*.13,r*1.2,goldC);b(o,j-r*.37,r-r*.13,.3,r*.23,r*.26,goldC);b(o,j+r*.37,r-r*.13,.3,r*.23,r*.26,goldC)}
+function cart(b,step){donkey(b,step,24);for(const q of[-1,1])b(q*11,12,20,1.2,22,2.2,woodC);
+  b(0,-28,18,15,19,3,woodC);for(const q of[-1,1])b(q*14,-28,21,1.2,19,8,woodC);b(0,-46,21,12.6,1.2,8,woodC);b(0,-10,21,12.6,1.2,8,woodC);
+  for(const y of[-37,-28,-19]){b(0,y,21,11.6,4,13,goldC);b(0,y,34,9,3.6,4,c3(E.goldShine,E.goldDome,E.goldShine))}
+  for(const q of[-1,1])wheel(b,q*18,-28,12,step+1)}
+function boat(b,step,who){
+  b(0,0,0,11,27,4,darkC);for(const q of[-1,1])b(q*12.4,0,3,1.6,29,8,woodC);b(0,30.6,3,10,1.8,11,woodC);b(0,-30.6,3,10,1.8,10,woodC);b(0,33.6,7,5,1.4,11,goldC);
+  b(0,17,4,9,5,5,seaC);b(0,17,9,6,3.4,2,c3(E.foam,'#9DB8C6',E.foam));b(0,-22,4,10.6,4,6,woodC);
+  const t=fig();person(t,who,0,0,0);t.L.forEach(q=>{if(q.z+q.h>9.5)b.L.push({...q,j:q.j-7,z:q.z-3})});
+  for(const q of[-1,1])b(q*25,-3+step*5,12,13,1,1.6,goldC),b(q*39,-3+step*5,9,2.6,3,3,goldC)}
+
+// ---------- Cached pictures ----------
+const cache=new Map(),SC=2.15,HGT=68*SC;             // SC: block units to canvas pixels
+function pic(key,d,frame,px,make){const id=key+d+frame+'|'+px;let c=cache.get(id);if(c)return c;
+  c=document.createElement('canvas');const f=px/HGT;c.width=Math.ceil(300*f);c.height=Math.ceil(330*f);const g=c.getContext('2d');g.scale(f,f);g.translate(22,-55);G=g;const b=fig();make(b);paint(b.L,d,SC);
+  c.f=f;cache.set(id,c);return c}
+const put=(g,c,x,y)=>g.drawImage(c,Math.round(x-150*c.f),Math.round(y-245*c.f));
+const who=(g,id,x,y,px,d,step=0,work=0,hold=1)=>put(g,pic(id,d,[step,work,hold]+'',px,b=>person(b,P[id],step,work,hold)),x,y);
+const rig=(g,id,x,y,px,d,step)=>put(g,pic(id,d,step,px,b=>id=='cart'?cart(b,step):boat(b,step,P.fisherman)),x,y);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i);
+const fit=(c,h)=>{const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth;if(!w)return null;const W=Math.round(w*r),H=Math.round(w*h*r);if(c.width!=W||c.height!=H){c.width=W;c.height=H;c.bg=null}return[c.getContext('2d'),W,H,r]};
+const STEP=[0,1,0,-1];
+
+// ---------- Scene: the finished Luke tile with people living in it ----------
+// Each walker: who, stops [u,v,pause,job], start offset in seconds. Speed is the app's 0.4 cells a second.
+const WALK=[
+ ['reader',[[.18,.50,2],[.44,.485,0],[.90,.60,3]],0],
+ ['mother',[[.97,.66,2],[.70,.565,0],[.36,.53,3]],4],
+ ['elder',[[.30,.565,4],[.42,.60,3]],1],
+ ['shepherd',[[.30,.98,3],[.66,1.04,3]],2],
+ ['boy',[[.98,.78,.6],[1.08,.52,.4],[1.07,.80,.8]],0],
+ ['girl',[[1.03,.98,2],[.92,1.03,3]],3],
+ ['trader',[[.10,.62,4],[.10,.76,2]],2],
+ ['farmer',[[-.08,.86,2],[-.08,1.10,1],[.42,1.12,3]],6],
+ ['gardener',[[1.09,.30,3,1],[1.09,.12,3,1]],1],
+ ['baker',[[.56,1.11,2],[.80,1.10,3]],5],
+];
+const facing=(du,dv)=>Math.abs(du)>Math.abs(dv)?(du>0?1:3):(dv>0?0:2);
+function where(stops,t,sp){const legs=stops.map((a,i)=>{const b=stops[(i+1)%stops.length];return{a,b,w:Math.max(.4,Math.hypot(b[0]-a[0],b[1]-a[1])*5/sp),p:b[2]}}),T=legs.reduce((s,l)=>s+l.w+l.p,0);t%=T;
+  for(const l of legs){const d=facing(l.b[0]-l.a[0],l.b[1]-l.a[1]);if(t<l.w){const k=t/l.w;return{u:l.a[0]+(l.b[0]-l.a[0])*k,v:l.a[1]+(l.b[1]-l.a[1])*k,d,go:1}}t-=l.w;if(t<l.p)return{u:l.b[0],v:l.b[1],d:d==2?1:d==3?0:d,go:0,job:l.b[3]};t-=l.p}
+  return{u:stops[0][0],v:stops[0][1],d:0}}
+function scene(t){
+  const c=$('luke'),q=fit(c,.62);if(!q)return;const[g,W,H]=q,PW=W*.70,cx=W/2,cy=H*.524,k=PW/10,s=SCENES.luke;
+  const p=(u,v,z=0)=>[cx+(u-v)*PW/2,cy+(u+v-1)*PW/4+z];
+  if(!c.bg){const mk=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;return o},base=mk();let h=base.getContext('2d');
+    const poly=(f,...a)=>{h.fillStyle=f;h.beginPath();a.forEach((e,i)=>i?h.lineTo(...e):h.moveTo(...e));h.closePath();h.fill()},lo=-.2,hi=1.2,d=k*.636;
+    poly('#A88764',p(lo,hi),p(hi,hi),p(hi,hi,d),p(lo,hi,d));poly('#8C6A48',p(hi,hi),p(hi,lo),p(hi,lo,d),p(hi,hi,d));poly('#E3DCA6',p(lo,lo),p(hi,lo),p(hi,hi),p(lo,hi));poly('#DCD5A1',p(0,0),p(1,0),p(1,1),p(0,1));
+    const tall=[];for(const[,,n,u,v,w]of active(s,24)){const f=w*PW/256,[x,y]=p(u,v),dr=h=>{h.save();h.translate(x-128*f,y-300*f);h.scale(f,f);drawSprite(h,n);h.restore()};
+      if(GROUND.has(n))dr(h);else{const o=document.createElement('canvas');o.width=Math.ceil(300*f);o.height=Math.ceil(460*f);const e=o.getContext('2d'),X=Math.floor(x-150*f),Y=Math.floor(y-380*f);e.translate(-X,-Y);dr(e);tall.push([u+v,()=>g.drawImage(o,X,Y)])}}
+    c.bg={base,tall}}
+  g.clearRect(0,0,W,H);g.drawImage(c.bg.base,0,0);
+  const L=[...c.bg.tall],px=Math.round(k*SIZE);
+  for(const[id,st,o]of WALK){const w=where(st,t+o,id=='boy'?.8:.4),[x,y]=p(w.u,w.v);L.push([w.u+w.v,()=>who(g,id,x,y,px,w.d,w.go?STEP[Math.floor((t+o)*5)%4]:0,w.job&&Math.floor(t*2)%2?1:0)])}
+  const m=where(MYWALK,t,.4),[mx,my]=p(m.u,m.v),mp=Math.round(k*HERO);L.push([m.u+m.v,()=>putHero(g,me,mx,my,mp,m.d,m.go?STEP[Math.floor(t*5)%4]:0)]);
+  L.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());label(g,name,mx,my-mp*1.3,q[3])}
+let SIZE=.6;                                        // figure height in cell steps
+
+// ---------- The player: a villager with every part of the app's character editor ----------
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const sh=(h,k)=>hex(rgb(h).map(v=>k<1?v*k:v+(255-v)*(k-1))),tone=h=>c3(h,sh(h,.87),sh(h,1.32));
+// Every option and colour below is the app's own (AvatarParts.swift).
+const SKIN={porcelain:'#F8E0C8',light:'#F4CDA8',warm:'#EDBB92',lighterTan:'#DBA67E',tan:'#CF9670',brown:'#9C6847',deep:'#6E4630'};
+const HAIRC={black:'#2E2420',darkBrown:'#4A3326',brown:'#6E4A33',auburn:'#9A5536',lightBrown:'#B48A6A',grey:'#A9A29A',white:'#EFE7DB'};
+const CLOTH={cream:'#F2E8D5',sand:'#E9D3AA',ochre:'#D9A54E',rose:'#E7A79A',sage:'#A9B88F',olive:'#8E9A5E',skyBlue:'#9DB8D2',slatePurple:'#9B8DB3',terracotta:'#D98A6C'};
+const SANDAL={brown:'#8E603F',darkBrown:'#5E3D28',tan:'#C9A27A'};
+const OPT={male:{hair:['bald','baldWithSides','shortCurly','longWavy','longStraight'],beard:['none','short','full','longFlowing'],head:['none','headband','headdress','crown'],robe:['longRobe','robeWithPanel','kneeTunic','sleevelessTunic']},
+ female:{hair:['longStraight','longWavy','shortCurly','braid','bun'],beard:['none'],head:['none','veil','veilWithWrap','queenCrown'],robe:['longRobe','robeWithPanel']}};
+const SASH=['none','brownBelt','goldTrim','redSash'],CLOAK=['none','shoulderCloak','longCloak','redCape','coat'],ITEM=['none','staff','shepherdsCrook','scroll','book','wheatBundle','scepter','pouch','dove'];
+const START={male:{sex:'male',skin:'warm',hair:'shortCurly',hairColour:'darkBrown',beard:'short',head:'none',headColour:'cream',robe:'longRobe',robeColour:'skyBlue',sash:'brownBelt',cloak:'none',cloakColour:'sand',item:'none',sandals:'brown'},
+ female:{sex:'female',skin:'warm',hair:'longWavy',hairColour:'darkBrown',beard:'none',head:'none',headColour:'cream',robe:'robeWithPanel',robeColour:'rose',sash:'goldTrim',cloak:'none',cloakColour:'sand',item:'none',sandals:'brown'}};
+const redC=tone('#B4533F'),beltC=tone('#7A4A2A'),brightC=tone('#E3B04B');
+function hero(b,o,step=0,read=0){
+  const fem=o.sex=='female',w=fem?10:11.4,sk=tone(SKIN[o.skin]),hr=c3(HAIRC[o.hairColour],sh(HAIRC[o.hairColour],.84),sh(HAIRC[o.hairColour],1.13)),r=tone(CLOTH[o.robeColour]),hc=tone(CLOTH[o.headColour]),sd=tone(SANDAL[o.sandals]),ck=o.cloak=='redCape'?redC:tone(CLOTH[o.cloakColour]);
+  const tun=o.robe=='kneeTunic'||o.robe=='sleevelessTunic',bare=o.robe=='sleevelessTunic',coat=o.cloak=='coat',cape=o.cloak!='none'&&!coat;
+  const item=read?'scroll':o.item,front={scroll:1,book:1,wheatBundle:1}[item],pole={staff:1,shepherdsCrook:1,scepter:1}[item],dove=item=='dove';
+  const bz=tun?13:3,wz=26,uz=wz+3.4,tz=uz+12,D=8.6,flare=fem?1.6:.4;
+  // feet and legs
+  for(const q of[-1,1]){const f=step*q*4.4;b(q*4.8,f+(tun?.8:4),0,3.5,tun?5.2:6,2.6,sd);if(tun){b(q*4.8,f*.6,2.6,2.7,2.9,bz-2.6,sk);b(q*4.8,f*.6,5,3,3.2,1.2,sd)}}
+  // skirt of the robe, sash, chest
+  const hem=o.sash=='goldTrim'?gold3:c3(r[1],sh(r[1],.92),r[2]);
+  b(0,0,bz,w+flare,D+.4,2.4,hem);b(0,0,bz+2.4,w+(tun?0:flare*.5),D,wz-bz-2.4,r);
+  b(0,0,wz,w-.4,D-.4,3.4,{none:c3(r[1],sh(r[1],.93),r[2]),brownBelt:beltC,goldTrim:gold3,redSash:redC}[o.sash]);
+  if(cape){b(0,0,uz,w-.8,D-.8,6.6,r);b(0,0,uz+6.6,w-.5,D,tz-uz-6.6,ck)}else b(0,0,uz,w-.8,D-.8,tz-uz,r);
+  const F0=D+.75;
+  if(o.robe=='robeWithPanel'){const p=o.robeColour=='cream'?tone('#E9D3AA'):linenC;b(0,F0,bz,5,.3,wz-bz,p);if(!cape)b(0,D-.4,uz,4,.3,tz-uz,p)}
+  else{b(0,F0,bz+2.6,1,.2,wz-bz-2.6,same(r[1]));if(!cape)b(0,D-.4,tz-5,2.4,.3,5,sk)}
+  if(o.sash=='brownBelt')b(0,D+.1,wz+.4,2.2,.4,2.6,gold3);
+  if(o.sash=='redSash')for(const[i,h]of[[-6.4,12],[-3.6,9]])b(i,F0+.4,wz-h,1.2,.3,h+2,redC);
+  if(o.sash=='goldTrim'&&!cape)b(0,D-.1,tz-2,w-3,.3,1.6,gold3);
+  // cloaks hang behind, in slabs
+  if(cape){const lo=o.cloak=='shoulderCloak'?wz-5:4.4,wd=o.cloak=='redCape'?3:1.8;b(0,-D-.8,lo,w+wd,.5,(tz-lo)*.55,ck);b(0,-D-.7,lo+(tz-lo)*.55,w+wd-1.6,.5,(tz-lo)*.45,ck);b(0,D+.4,tz-4,2,.4,2.8,gold3);
+    if(o.cloak=='longCloak')for(const q of[-1,1])b(q*(w-1.8),D+1.2,8,1.7,.4,tz-9,ck)}
+  if(coat){b(0,-D-.8,5,w+1.2,.5,tz-5,ck);for(const q of[-1,1]){b(q*(w-3),D+1.2,5,3.2,.4,tz-5.4,ck);b(q*(w+2.1),0,5,.5,D,wz-10,ck)}}
+  // arms: upper and lower sleeve, then hand
+  const slv=coat?ck:bare?sk:r,up=cape?ck:r;
+  for(const q of[-1,1]){const X=q*(w+2.7);
+    if(front){b(X-q*.9,3.6,uz+1,2.4,5.6,6.4,slv);b(q*(w-.6),11.8,uz+1.2,2.2,2.2,4.8,sk)}
+    else if(dove&&q<0){b(X,0,uz+5,2.4,3.2,6.6,up);b(X,6.4,uz+5,2.3,3.2,4.6,slv);b(X,11.6,uz+5.2,2.1,2,4,sk);
+      b(X,14.4,uz+9.4,2.6,4.6,4.4,linenC);b(X,18.4,uz+12.6,2,2,3.6,linenC);b(X,21,uz+13.6,.7,.7,1.2,gold3);b(X,8.6,uz+10,1.8,1.6,2,linenC);for(const e of[-1,1])b(X+e*3.2,13.6,uz+11.4,.6,3.4,2.6,c3(E.clothShade,'#D3C3AC',E.cloth))}
+    else if(pole&&q>0){b(X,0,uz+5,2.4,3.4,6.6,up);b(X,2.4,uz-1.5,2.3,4.4,6.4,slv);b(X+1.2,8.6,uz-1.4,2.2,1.8,4.6,sk)}
+    else{const s=-step*q*3.2;b(X,s*.3,uz+5,2.4,3.6,6.6,up);b(X,s,wz-1,2.3,3.4,uz+6-wz,slv);b(X,s,wz-4.2,2.1,2.8,3.2,sk)}}
+  // head
+  const hj=read?.8:0,hz=tz,a=10.8,c=10,h=16,T=hz+h,F=hj+c+.25,eye=same({brown:'#38241A',deep:'#22150F'}[o.skin]||'#5A3E2E');
+  b(0,hj,hz,a,c,h,sk);
+  for(const q of[-1,1]){b(q*4.6,F,hz+6.7,1.4,.25,3.7,eye);if(fem)b(q*6.6,F,hz+8.2,.8,.25,1.1,eye);b(q*7.7,F,hz+3.2,1.7,.2,1.9,same(sh(SKIN[o.skin],.0)&&mix(SKIN[o.skin],'#D9705A',.38)))}
+  if(o.beard=='none')b(0,F,hz+2.6,fem?1.5:2,.2,1.1,same(mix(SKIN[o.skin],'#9A4636',.55)));
+  else{const lip=same(mix(SKIN[o.skin],'#9A4636',.5));
+    const side=z=>{for(const q of[-1,1])b(q*(a-.9),F+.5,hz+z,1.3,.6,8.4-z,hr)};
+    if(o.beard=='short'){b(0,F+.4,hz-.8,a+.3,.6,2.8,hr);side(2);b(0,F,hz+3,1.9,.2,1.1,lip)}
+    if(o.beard=='full'){b(0,F+.7,hz-3.6,a-2.4,.9,3.4,hr);b(0,F+.7,hz-.2,a+.3,.9,2.6,hr);side(2.4);b(0,F+.5,hz+4.4,4.4,.6,1.5,hr);b(0,F,hz+2.9,2,.2,1.1,lip)}
+    if(o.beard=='longFlowing'){b(0,F+.7,hz-1,a-2,.9,5,hr);b(0,F+.9,hz-6.6,a-4,1,5.6,hr);b(0,F+.9,hz-11,a-7,1,4.4,hr);side(4);b(0,F+.5,hz+5,4.4,.6,1.4,hr);b(0,F+1.9,hz+2.6,2.2,.2,1.1,lip)}}
+  // hair, tucked in when something covers it
+  const H=o.hair,cloth=o.head=='veil'||o.head=='veilWithWrap'||o.head=='headdress',long=H=='longWavy'||H=='longStraight';
+  if(!cloth&&H!='bald'){
+    if(H=='baldWithSides'){b(0,hj-c-1.2,hz+3,a+.6,1.2,8.4,hr);for(const q of[-1,1])b(q*(a+.9),hj-2.4,hz+4,.9,c-3,7,hr)}
+    else{
+      const dn=long?tz-hz-10:3;
+      const z0={longWavy:-3,longStraight:-10,bun:6}[H]??2.4;b(0,hj-c-1.6,hz+z0,a+(long?1.2:.6),.9,h-z0,hr);
+      for(const q of[-1,1]){const lo=long?0:5;b(q*(a+1),hj-2.2,hz+lo,1,c-2.8,h-lo,hr);if(H=='longStraight')b(q*(a+1.4),hj-6.6,hz-9,.9,2,9,hr)}
+      if(H=='longWavy'){for(const q of[-1,1]){b(q*(a+2.5),hj-3,hz+.2,.5,c-3,5,hr);b(q*(a+1.7),hj-6.6,hz-6.5,1.2,2,6.5,hr)}for(const[i,z]of[[-8.7,6],[-2.9,9.5],[2.9,7],[8.7,10]])b(i,hj-c-1.8,hz-3-z,2.9,1.1,z,hr)}
+      b(0,hj-.6,T,a+1.6,c+1.4,3.4,hr);
+      if(H=='shortCurly'){b(0,hj-.6,T+3.4,a-1.4,c-1.6,2.2,hr);for(const[i,j,z]of[[-5,-5,2.6],[4.6,-5.4,1.8],[-5.4,4,1.8],[4.8,4.2,2.6]])b(i,hj+j-.4,T+5.6,3.7,3.5,z,hr);if(o.head!='headband')for(const[i,z]of[[-8.4,5],[-3.2,3],[2.4,4.6],[8,3]])b(i,F+1.1,T-z+3,2.5,1.1,z,hr);if(o.head!='headband')for(const q of[-1,1])for(const[j,z]of[[-6,5],[1,3.4]])b(q*(a+2.7),hj+j-1,T-z-1,.8,2.8,z+2,hr)}
+      else{b(-1.4,hj-1.4,T+3.4,a-2.6,c-3,1.8,hr);if(fem){b(-6.6,F+.7,T-3.4,4.2,.6,3.4,hr);b(5.4,F+.7,T-2.2,5.2,.6,2.2,hr)}else b(1.6,F+.7,T-3,a-2.4,.6,3,hr)}
+      if(H=='bun'){b(0,hj-3,T+5.2,5.4,5.4,5.4,hr,1);b(0,hj-3,T+10.6,3.2,3.2,1.6,hr);b(0,hj-3,T+4.4,6,6,.8,tone(CLOTH.terracotta),1)}
+      if(H=='braid'){ // hangs beside the ear, in front of the shoulder; shorter when that arm is raised
+        const X=a+2.2,Y=hj+5.9,n=front||pole?2:4,z=hz+3.4;b(a+1,hj+5.4,z+3.6,1,4.4,T-z-3.6,hr);
+        for(let k=0;k<n;k++)b(X,Y,z-k*4.4,2.1-k*.15,2.1-k*.1,3.7,hr);const e=z-(n-1)*4.4;b(X,Y,e-1.8,1.7,1.7,1.7,tone(CLOTH.terracotta));b(X,Y,e-4.4,1.4,1.4,2.5,hr)}}
+  }
+  const bare0=H=='bald'||H=='baldWithSides',top=T+(cloth?0:bare0?0:3.4);
+  if(o.head=='headband'){for(const e of[1]){b(0,hj+c+1.9,T-4.2,a+2.2,.6,3,hc);for(const q of[-1,1])b(q*(a+2.7),hj-.8,T-4.2,.5,c+2,3,hc);b(0,hj-c-3.4,T-4.2,a+2.2,.5,3,hc);b(5,hj-c-4.4,T-11,1.3,.5,7,hc)}}
+  if(o.head=='crown'||o.head=='queenCrown'){const Q=o.head=='queenCrown',z=top,ra=Q?a-1:a+.6,rb=Q?c-1.4:c+.2,ht=Q?2.6:4;
+    b(0,hj-rb,z,ra,.8,ht,brightC);b(-ra,hj,z,.8,rb-.8,ht,brightC);b(ra,hj,z,.8,rb-.8,ht,brightC);b(0,hj+rb,z,ra+.8,.8,ht,brightC);
+    const pts=[-1,-.33,.33,1];for(const e of pts){const m=Q&&Math.abs(e)<.5?4.4:3;for(const s of[-1,1])b(e*ra,hj+s*rb,z+ht,1.3,.8,m,brightC);if(Math.abs(e)<.5)for(const s of[-1,1])b(s*ra,hj+e*rb,z+ht,.8,1.3,3,brightC)}
+    b(0,hj+rb+1.1,z+.7,1.5,.3,Q?1.6:2.2,Q?tone('#9B8DB3'):redC);if(!Q)for(const e of[-6.6,6.6])b(e,hj+rb+1.1,z+.9,1,.3,1.6,seaC)}
+  if(cloth){const v=o.head!='headdress',lo=v?8:5;
+    b(0,hj-c-1.9,hz-lo,a+1.6,1.1,h+lo,hc);for(const q of[-1,1]){b(q*(a+1.4),hj-1.6,hz,1.3,c-1.6,h,hc);b(q*(a+1.6),hj-6.6,hz-(v?7:5),1.1,2,v?7:5,hc)}
+    if(v){b(0,hj,T,a+2.6,c+1.4,3,hc);b(0,hj-1.4,T+3,a-1.4,c-2.4,2,hc);for(const q of[-1,1])b(q*(a-1.6),F+.5,T-6,1.7,.5,6,hr);b(0,F+.5,T-2.4,a-3.4,.5,2.4,hr);
+      if(o.head=='veilWithWrap'){b(0,F+.7,hz-3,a+1.4,.8,4.6,hc);b(-3,F+1.8,hz-7.4,a-4,.8,5,hc);for(const q of[-1,1])b(q*(a+1.4),hj+c-.6,hz-3,1.2,1.2,5,hc)}}
+    else{const tie=o.headColour=='ochre'?redC:tone('#C08A3E');b(0,hj,T-1.4,a+2.8,c+2.2,2.8,tie);b(0,hj,T+1.4,a+1.6,c+1,2.8,hc);b(0,hj,T+4.2,a-1.6,c-2,1.8,hc);b(0,F+.4,T-3.4,a-1,.4,2,hr)}}
+  // things in hand
+  const J=o.beard=='longFlowing'&&!read?18.4:17.2,Z=uz-1;
+  if(item=='scroll')carry.scroll(b,J,Z);
+  if(item=='book'){b(0,J,Z,7,2.6,10,beltC);b(0,J,Z+10,6.2,1.8,.6,linenC);b(0,J+2.8,Z+2,.9,.2,6,gold3);b(0,J+2.8,Z+4.6,3,.2,1.2,gold3)}
+  if(item=='wheatBundle')carry.wheat(b,J+1,Z+1);
+  if(item=='pouch'){b(-w+2.4,D+2.6,wz-7,3.6,1.7,6.6,beltC);b(-w+2.4,D+2.6,wz-.4,2.4,1.3,1.6,gold3)}
+  if(pole){const X=w+4.2,Y=11.8;if(item=='scepter'){b(X,Y,uz-9,1.1,1.1,25,brightC);b(X,Y,uz+16,2.3,2.3,4,redC);b(X,Y,uz+20,1.2,1.2,2.4,brightC)}
+    else{const k=item=='staff'?58:62;b(X,Y,0,1.4,1.4,k,woodC);if(item=='staff')b(X,Y,k,2.4,2.4,3.6,woodC);else{b(X,Y+3.4,k,1.4,4.8,2.8,woodC);b(X,Y+6.8,k-6,1.4,1.4,6,woodC)}}}
+}
+const mix=(a,b,k)=>hex(rgb(a).map((v,i)=>v+(rgb(b)[i]-v)*k)),gold3=tone('#DDAA4E');
+const heroPic=(o,d,step,read,px)=>{SEAL=.9;const c=pic('me'+Object.values(o).join(),d,[step,read]+'',px,b=>hero(b,o,step,read));SEAL=0;return c};
+const putHero=(g,o,x,y,px,d,step=0,read=0)=>put(g,heroPic(o,d,step,read,px),x,y);
+// ---------- The builder ----------
+const nice=s=>{s=s.replace(/[A-Z]/g,c=>' '+c.toLowerCase());return s[0].toUpperCase()+s.slice(1)};
+const TITLE={skin:'Skin',hair:'Hair',beard:'Beard',head:'Head',robe:'Clothes',cloak:'Cloak',item:'Item',sandals:'Sandals'};
+const mk=(o)=>({...START[o.sex||'male'],head:'none',beard:'none',sash:'none',cloak:'none',item:'none',...o});
+let me={...START.male},past=[],tab='hair',dir=0,pose='stand',name='Tyler',sheet=0;
+const PRE={David:mk({skin:'tan',hairColour:'auburn',head:'headband',headColour:'ochre',robe:'kneeTunic',robeColour:'cream',cloak:'shoulderCloak',cloakColour:'sage',sash:'brownBelt',item:'shepherdsCrook'}),
+ Moses:mk({skin:'tan',hair:'longStraight',hairColour:'white',beard:'longFlowing',robeColour:'cream',cloak:'coat',cloakColour:'terracotta',sash:'brownBelt',item:'staff'}),
+ Daniel:mk({skin:'lighterTan',hairColour:'black',robe:'robeWithPanel',robeColour:'slatePurple',sash:'goldTrim'}),
+ Solomon:mk({skin:'lighterTan',hairColour:'black',head:'crown',robeColour:'cream',cloak:'redCape',sash:'brownBelt',item:'scepter'}),
+ Paul:mk({skin:'tan',hair:'baldWithSides',hairColour:'black',beard:'full',robeColour:'cream',cloak:'longCloak',cloakColour:'slatePurple',item:'book'}),
+ Jonah:mk({skin:'tan',hairColour:'black',beard:'short',robeColour:'cream',cloak:'longCloak',cloakColour:'skyBlue',sash:'brownBelt',item:'pouch'}),
+ Ruth:mk({sex:'female',skin:'lighterTan',hair:'longStraight',hairColour:'black',head:'veil',robe:'robeWithPanel',robeColour:'sage',item:'wheatBundle'}),
+ Sarah:mk({sex:'female',skin:'lighterTan',hair:'longStraight',hairColour:'black',head:'veilWithWrap',headColour:'rose',robe:'longRobe',robeColour:'rose',sash:'brownBelt'}),
+ Mary:mk({sex:'female',skin:'lighterTan',hair:'longStraight',hairColour:'black',head:'veil',robe:'longRobe',robeColour:'skyBlue'})};
+const OPEN=['David','Ruth'];
+const MIX=[mk({skin:'deep',hairColour:'black',beard:'full',robeColour:'ochre',sash:'redSash',item:'book'}),
+ mk({sex:'female',skin:'brown',hair:'braid',hairColour:'black',robe:'robeWithPanel',robeColour:'terracotta',sash:'goldTrim',item:'dove'}),
+ mk({skin:'light',hair:'bald',beard:'longFlowing',hairColour:'grey',robeColour:'olive',cloak:'coat',cloakColour:'sand',sash:'brownBelt',item:'staff'}),
+ mk({sex:'female',skin:'deep',hair:'bun',hairColour:'black',head:'none',robe:'longRobe',robeColour:'skyBlue',sash:'redSash',cloak:'longCloak',cloakColour:'cream'}),
+ mk({skin:'warm',hair:'longWavy',hairColour:'lightBrown',beard:'short',robe:'sleevelessTunic',robeColour:'sand',sash:'brownBelt',item:'pouch',head:'headband',headColour:'terracotta'}),
+ mk({sex:'female',skin:'porcelain',hair:'longWavy',hairColour:'auburn',head:'queenCrown',robe:'robeWithPanel',robeColour:'slatePurple',sash:'goldTrim',cloak:'redCape'}),
+ mk({skin:'brown',hair:'shortCurly',hairColour:'black',head:'headdress',headColour:'cream',robe:'robeWithPanel',robeColour:'sage',cloak:'shoulderCloak',cloakColour:'terracotta',item:'shepherdsCrook',beard:'short'}),
+ mk({sex:'female',skin:'tan',hair:'shortCurly',hairColour:'brown',robe:'longRobe',robeColour:'ochre',sash:'brownBelt',item:'scroll'})];
+const BACK=new Set(['cloak']);
+function parts(){const S=OPT[me.sex],any=k=>({skin:Object.keys(SKIN),sash:SASH,cloak:CLOAK,item:ITEM})[k]||S[k];
+  const th=k=>['t',k,any(k)],sw=(k,l,c)=>['s',k,Object.keys(c),l,c];
+  return{skin:[th('skin')],hair:[th('hair'),sw('hairColour','Hair colour',HAIRC)],beard:[th('beard'),sw('hairColour','Beard colour (matches hair)',HAIRC)],
+   head:[th('head'),...(/veil|dress|band/.test(me.head)?[sw('headColour','Cloth',CLOTH)]:[])],robe:[th('robe'),sw('robeColour','Clothes colour',CLOTH),['h','Sash or trim'],th('sash')],
+   cloak:[th('cloak'),...(/none|red/.test(me.cloak)?[]:[sw('cloakColour','Cloak colour',CLOTH)])],item:[th('item')],sandals:[sw('sandals','Sandals',SANDAL)]}[tab]}
+function change(n){if(JSON.stringify(n)==JSON.stringify(me))return;past.push(me);me=n;draw()}
+function drawPick(){
+  const tabs=Object.keys(TITLE).filter(t=>t!='beard'||me.sex=='male');if(!tabs.includes(tab))tab='skin';
+  const keep=$('tabs').scrollLeft,rows=[...document.querySelectorAll('#pick .row')].map(r=>r.scrollLeft),ae=document.activeElement?.id;
+  $('tabs').innerHTML=tabs.map(t=>`<button id="tab-${t}" data-tab="${t}" aria-pressed="${t==tab}">${TITLE[t]}</button>`).join('');$('tabs').scrollLeft=keep;
+  $('pick').innerHTML=parts().map(([k,key,list,label,cols])=>k=='h'?`<h4>${key}</h4>`:k=='t'?`<div class="row">${list.map(v=>`<button class="th" id="o-${key}-${v}" data-k="${key}" data-v="${v}" aria-pressed="${me[key]==v}"><canvas></canvas><span>${nice(v)}</span></button>`).join('')}</div>`
+    :`<h4>${label}</h4><div class="row">${list.map(v=>`<button class="sw" id="o-${key}-${v}" data-k="${key}" data-v="${v}" aria-pressed="${me[key]==v}" aria-label="${nice(v)}"><i style="background:${cols[v]}"></i></button>`).join('')}</div>`).join('');
+  document.querySelectorAll('#pick .row').forEach((r,i)=>r.scrollLeft=rows[i]||0);if(ae)document.getElementById(ae)?.focus({preventScroll:true});
+  document.querySelectorAll('.th').forEach(e=>{const k=e.dataset.k,q=fit(e.firstChild,1.32);if(!q)return;const[g,W,H]=q,o={...me,[k]:e.dataset.v},near=/skin|hair|beard|head/.test(k)&&k!='headColour',d=BACK.has(k)?1:0;
+    // Close-up on the face for face parts, whole figure for clothes.
+    near?putHero(g,o,W/2,H*1.42,Math.round(H*1.12),0):putHero(g,o,W*.5,H*.91,Math.round(H*.68),d)});
+  document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex==me.sex));$('undo').disabled=!past.length}
+function tileTop(g,cx,cy,w,d){const f=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill()},h=w/2;
+  f('#A88764',[cx-w,cy],[cx,cy+h],[cx,cy+h+d],[cx-w,cy+d]);f('#8C6A48',[cx,cy+h],[cx+w,cy],[cx+w,cy+d],[cx,cy+h+d]);f('#E3DCA6',[cx,cy-h],[cx+w,cy],[cx,cy+h],[cx-w,cy])}
+function tuft(g,n,x,y,w){const f=w/256;g.save();g.translate(x-128*f,y-300*f);g.scale(f,f);drawSprite(g,n);g.restore()}
+function stage(t){const q=fit($('stage'),.68);if(!q)return;const[g,W,H]=q;g.clearRect(0,0,W,H);const w=W*.32,cy=H*.71;tileTop(g,W/2,cy,w,H*.055);
+  tuft(g,'flowers',W/2-w*.66,cy+w*.03,W*.05);tuft(g,'grass',W/2+w*.05,cy-w*.36,W*.05);tuft(g,'pebbles',W/2+w*.66,cy+w*.05,W*.055);
+  putHero(g,me,W/2,cy+w*.09+(still?0:-Math.max(0,Math.sin(t*2))*H*.006),Math.round(H*.585),dir)}
+function sides(t){const q=fit($('sides'),matchMedia('(max-width:700px)').matches?1.34:.40);if(!q)return;const[g,W,H]=q,two=H>W;g.clearRect(0,0,W,H);
+  const st=pose=='walk'?(still?1:STEP[Math.floor(t*5)%4]):0,rd=pose=='read'?1:0,c=two?2:4,px=Math.round(W/c*.94);
+  [0,1,2,3].forEach(d=>putHero(g,me,W*((d%c)+.5)/c,H*(two?(d<2?.44:.94):.90),px,d,st,rd))}
+function draw(){drawPick();scene(T0);stage(T0);sides(T0);mixes();sizes();if(sheet)drawSheet()}
+$('phone').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.tab){tab=D.tab;drawPick();b.isConnected||$('tab-'+tab).scrollIntoView({block:'nearest',inline:'nearest'})}
+  else if(D.k)change({...me,[D.k]:D.v,...(D.k=='head'&&D.v=='veilWithWrap'?{beard:'none'}:{})});
+  else if(D.sex){if(D.sex!=me.sex)ask(D.sex)}
+  else if(D.pre){change({...PRE[D.pre]});close()}
+  else if(b.id=='undo'){me=past.pop();draw()}
+  else if(b.id=='left'||b.id=='right'){dir=(dir+(b.id=='left'?1:3))%4;stage(T0)}
+  else if(b.id=='rand'){const r=a=>a[Math.floor(Math.random()*a.length)],S=OPT[me.sex],rc=r(['cream','sand','skyBlue','rose','sage','slatePurple','terracotta']),hd=r(S.head);
+    change({sex:me.sex,skin:r(Object.keys(SKIN)),hair:r(S.hair),hairColour:r(Object.keys(HAIRC)),beard:r(S.beard),head:hd,headColour:r(['cream','sand','rose','skyBlue','ochre']),robe:r(S.robe),robeColour:rc,sash:r(SASH),cloak:r(['none','none',...CLOAK.slice(1)]),cloakColour:r(Object.keys(CLOTH).filter(c=>c!=rc)),item:Math.random()<.5?'none':r(ITEM),sandals:r(Object.keys(SANDAL))})}
+  else if(b.id=='from'){sheet='pre';drawSheet()}
+  else if(b.id=='go'){const s=sheet;me={...START[s],skin:me.skin};past=[];tab='skin';close()}
+  else if(b.id=='no'||b.id=='x')close();
+  else if(b.id=='done'){$('island').scrollIntoView({behavior:still?'auto':'smooth'})}};
+const close=()=>{sheet=0;$('sheet').hidden=true;draw()},ask=s=>{sheet=s;drawSheet()};
+function drawSheet(){const s=$('sheet');s.hidden=false;
+  if(sheet=='pre'){s.innerHTML=`<div class="nav"><button id="x">Cancel</button><b>Start from a character</b><span></span></div><div class="grid">${Object.keys(PRE).filter(n=>PRE[n].sex==me.sex).map(n=>`<button data-pre="${n}" ${OPEN.includes(n)?'':'disabled'}><canvas data-n="${n}"></canvas><b>${n}</b><span>${OPEN.includes(n)?'Use this look':'Complete their journey'}</span></button>`).join('')}</div>`;
+    s.querySelectorAll('canvas').forEach(c=>{const q=fit(c,1.15);if(q)putHero(q[0],PRE[c.dataset.n],q[1]/2,q[2]*.9,Math.round(q[2]*.68),0)})}
+  else{const N=nice(sheet);s.innerHTML=`<div class="ask"><canvas></canvas><h3>Switch to ${N}?</h3><p>Your character goes back to the ${sheet} starting look. Your skin tone stays the same.</p><button id="go">Switch to ${N}</button><button id="no">Keep ${nice(me.sex)}</button></div>`;
+    const q=fit(s.querySelector('canvas'),.6);if(q){const[g,W,H]=q;putHero(g,me,W*.28,H*.89,Math.round(H*.66),0);putHero(g,{...START[sheet],skin:me.skin},W*.72,H*.89,Math.round(H*.66),0)}}}
+$('name').oninput=e=>{name=e.target.value.trim().slice(0,20)};
+document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>{pose=b.dataset.pose;document.querySelectorAll('[data-pose]').forEach(q=>q.setAttribute('aria-pressed',q==b));sides(T0)});
+$('mix').innerHTML=MIX.map((_,i)=>`<button data-i="${i}" aria-label="Load example player ${i+1} into the builder"><canvas></canvas></button>`).join('');
+$('mix').onclick=e=>{const b=e.target.closest('button');if(b){sheet=0;$('sheet').hidden=true;change({...MIX[b.dataset.i]});$('phone').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
+function mixes(){document.querySelectorAll('#mix canvas').forEach((c,i)=>{const q=fit(c,1.12);if(q){q[0].clearRect(0,0,q[1],q[2]);putHero(q[0],MIX[i],q[1]/2,q[2]*.9,Math.round(q[2]*.66),i%2)}})}
+function label(g,s,x,y,r){if(!s)return;g.font=`600 ${14*r}px Figtree,system-ui,sans-serif`;const w=g.measureText(s).width+20*r,h=26*r;g.fillStyle='#FFF9EE';g.beginPath();g.roundRect(x-w/2,y-h,w,h,h/2);g.fill();g.fillStyle='#3B2417';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y-h/2+r)}
+const HERO=.74;                                     // villagers are .60
+const MYWALK=[[1.13,1.13,5],[.80,1.13,1],[1.13,1.13,3],[1.14,.94,1.5]];
+const man=new Image();
+function sizes(){const q=fit($('size'),.31);if(!q)return;const[g,W,H]=q,k=W*.115,y=H*.86;g.clearRect(0,0,W,H);
+  [['farmer',.09],['mother',.185],['girl',.27]].forEach(([id,x])=>who(g,id,W*x,y,Math.round(k*SIZE),0));
+  if(man.width){const f=k*.91/107;g.drawImage(man,W*.42-57*f,y-139*f,man.width*f,man.height*f)}
+  putHero(g,me,W*.58,y,Math.round(k*HERO),0);
+  const f=.29*k*10/256;g.save();g.translate(W*.86-128*f,y-H*.09-300*f);g.scale(f,f);drawSprite(g,'openRoofHouse');g.restore()}
+
+let T0=0;const all=t=>{T0=t;scene(t);stage(t);sides(t)},full=draw;
+man.onload=()=>sizes();man.src='data:image/png;base64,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';
+const ro=new ResizeObserver(()=>{cache.clear();full()});ro.observe(document.querySelector('main'));
+window.__t=all;
+if(!still){let last=0;const loop=n=>{if(n-last>80){last=n;T0=n/1000;if(cache.size>900)cache.clear();for(const[el,f]of[['luke',scene],['stage',stage],['sides',sides]]){const r=$(el).getBoundingClientRect();if(r.bottom>-100&&r.top<innerHeight+100)f(T0)}}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script></body></html>
