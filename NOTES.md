@@ -3176,3 +3176,6 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Updated the scene canvas check for trimmed sprites and reduced drawing-test work while keeping its pixel limits.
 - On iPhone 17 Simulator, all eight requested suites passed; the deliberate scene-anchor change made the drawing test fail and was restored.
 - For 907 scene sprites, measured full bitmap storage was 356,646,912 bytes and trimmed storage was 139,027,956 bytes.
+# Stage 40 — unused object images (29 Dec 2026)
+- Removed 174 unused object image sets; kept obj_house and obj_tree. A test checks every scene event uses a code sprite.
+

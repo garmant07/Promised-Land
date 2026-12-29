@@ -5,6 +5,17 @@ import Testing
 
 @MainActor @Suite(.serialized)
 struct SpriteArtTests {
+    @Test("Every scene sprite is code art")
+    func everySceneSpriteIsCodeArt() throws {
+        #expect(BibleCatalog.books.count == 66)
+        for book in BibleCatalog.books {
+            let scene = try #require(SceneLayoutLoader.load(bookID: book.id))
+            for event in scene.events {
+                #expect(CodeSprite(rawValue: event.sprite) != nil, "\(book.id): \(event.sprite)")
+            }
+        }
+    }
+
     @Test("Object sprites load at their authored canvas size and have measurable opaque widths")
     func objectSpritesLoadAndMeasureOpaqueWidth() throws {
         let house = try #require(ArtAssets.image("obj_house"))
