@@ -317,21 +317,27 @@ enum SceneSystem {
     }
 
     static func drawReveal(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat,
-                           from: Int, to: Int, progress: CGFloat) {
-        let oldEvents = Dictionary(activeEvents(for: item, at: from).map { ($0.slot, $0) }, uniquingKeysWith: { a, _ in a })
-        let newEvents = Dictionary(activeEvents(for: item, at: to).map { ($0.slot, $0) }, uniquingKeysWith: { a, _ in a })
-        let changed = Set(newEvents.keys).union(oldEvents.keys).filter { oldEvents[$0] != newEvents[$0] }
-        let t = max(0, min(1, progress))
-        drawEvents(&context, item: item, u: u, events: newEvents.values.filter { !changed.contains($0.slot) }.map { $0 }, cacheOrder: false)
-        for slot in changed.sorted() {
-            if let old = oldEvents[slot], let new = newEvents[slot] {
-                drawEvents(&context, item: item, u: u, events: [old], opacity: 1 - t, cacheOrder: false)
-                drawEvents(&context, item: item, u: u, events: [new], opacity: t, cacheOrder: false)
-            } else if let new = newEvents[slot] {
-                drawEvents(&context, item: item, u: u, events: [new], opacity: t,
-                           scale: t < 1 ? 1 + 0.15 * (1 - t) : 1, cacheOrder: false)
+                           drawing: GrowthMoment.SceneDrawing, elapsed: Double, fade: CGFloat, reduceMotion: Bool) {
+        drawing.draw(&context, item: item, u: u, elapsed: elapsed, fade: fade, reduceMotion: reduceMotion) { canvas, events, opacity in
+            if opacity == 1 {
+                drawEvents(&canvas, item: item, u: u, events: events, alreadyOrdered: true)
+            } else {
+                var faded = canvas
+                faded.opacity *= opacity
+                faded.drawLayer { layer in
+                    drawEvents(&layer, item: item, u: u, events: events, alreadyOrdered: true)
+                }
             }
         }
+    }
+
+    static func sameAppearance(_ a: SceneEvent, _ b: SceneEvent) -> Bool {
+        a.sprite == b.sprite && a.u == b.u && a.v == b.v && a.width == b.width && a.mirror == b.mirror
+    }
+
+    static func revealOrder(for item: Island.Item, at stage: Int) -> [SceneEvent] {
+        let events = activeEvents(for: item, at: stage).sorted { $0.slot < $1.slot }
+        return drawOrder(for: events, bookID: item.source.bookID, cache: false)
     }
 
     private static func drawStage(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat, stage: Int, layer: SceneLayer) {
@@ -356,13 +362,11 @@ enum SceneSystem {
     }
 
     private static func drawEvents(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat,
-                                   events: [SceneEvent], opacity: CGFloat = 1, scale: CGFloat = 1,
-                                   layer: SceneLayer = .all, cacheOrder: Bool = true) {
-        guard opacity > 0 else { return }
+                                   events: [SceneEvent], layer: SceneLayer = .all, alreadyOrdered: Bool = false) {
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
-        let drawOrder = drawOrder(for: events, bookID: item.source.bookID, cache: cacheOrder)
+        let drawOrder = alreadyOrdered ? events : drawOrder(for: events, bookID: item.source.bookID)
         for event in drawOrder {
             let tall = isTall(event, item: item)
             let visible: Bool
@@ -388,12 +392,6 @@ enum SceneSystem {
                                    width: size.width, height: size.height)
             if case .front(_, let personRect) = layer, !drawnRect.intersects(personRect) { continue }
             var sprite = context
-            sprite.opacity = opacity
-            if scale != 1 {
-                sprite.translateBy(x: ground.x, y: ground.y)
-                sprite.scaleBy(x: scale, y: scale)
-                sprite.translateBy(x: -ground.x, y: -ground.y)
-            }
             if event.mirror {
                 sprite.translateBy(x: ground.x * 2, y: 0)
                 sprite.scaleBy(x: -1, y: 1)

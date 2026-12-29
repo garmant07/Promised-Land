@@ -90,6 +90,7 @@ final class IslandRenderCache {
         images.totalCostLimit = Self.deviceImageBudget
         Task { @MainActor [weak self] in
             for await _ in NotificationCenter.default.notifications(named: UIApplication.didReceiveMemoryWarningNotification) {
+                SpriteMotion.clearCache()
                 self?.purge(keepingOnScreen: true)
             }
         }
@@ -579,8 +580,11 @@ final class IslandRenderCache {
                 // Mid-reveal: drawn item by item, at the growth the reveal says.
                 for i in indices {
                     var item = island.items[i]
-                    if item.source.bookID.map(SceneSystem.isSceneBook) == true { continue }
-                    if let g = overrides[i] { guard g > 0 else { continue }; item.growth = g }
+                    if let g = overrides[i] {
+                        guard g > 0 else { continue }
+                        item.growth = g
+                        if item.source.bookID.map(SceneSystem.isSceneBook) == true { item.progress = Int(g) }
+                    }
                     layers.append((lb.point(item.gx, item.gy).y + 0.001, .item(item)))
                 }
                 continue
@@ -663,12 +667,15 @@ final class IslandRenderCache {
         }
         for i in loose {
             var item = island.items[i]
-            if item.source.bookID.map(SceneSystem.isSceneBook) == true, overrides[i] != nil { continue }
             if b.baked {
                 let at = screen(CGRect(origin: lb.point(item.gx, item.gy), size: .zero), b)
                 guard wanted(at.insetBy(dx: -30, dy: -60)) else { continue }
             }
-            if let g = overrides[i] { guard g > 0 else { continue }; item.growth = g }
+            if let g = overrides[i] {
+                guard g > 0 else { continue }
+                item.growth = g
+                if item.source.bookID.map(SceneSystem.isSceneBook) == true { item.progress = Int(g) }
+            }
             layers.append((lb.point(item.gx, item.gy).y, .item(item)))
         }
         frame.layers = layers.sorted { $0.depth < $1.depth }.map(\.layer)

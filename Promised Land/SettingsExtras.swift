@@ -106,6 +106,20 @@ struct JournalSettingsSection: View {
 }
 
 #if DEBUG
+@Observable
+final class DebugGrowthPlayback {
+    var request: DebugGrowthRequest?
+}
+
+struct DebugGrowthControls {
+    let bookIDs: [String]
+    let playback: DebugGrowthPlayback
+}
+
+extension EnvironmentValues {
+    @Entry var debugGrowthControls: DebugGrowthControls? = nil
+}
+
 /// DEBUG-only tools for testing the island and journeys.
 struct DebugToolsSection: View {
     @Environment(\.appTheme) private var theme
@@ -117,6 +131,9 @@ struct DebugToolsSection: View {
     @AppStorage("debug.apiOverlay") private var showsAPIUsage = true
     @AppStorage(SceneSystem.previewBookKey) private var previewSceneBook = ""
     @AppStorage(SceneSystem.previewStageKey) private var previewSceneStage = -1
+    @Environment(\.debugGrowthControls) private var growthControls
+    @State private var growthBookID = ""
+    @State private var growthChapter = 1
     @Environment(\.bibleService) private var bible
 
     var body: some View {
@@ -154,6 +171,9 @@ struct DebugToolsSection: View {
                            in: 0...Double(book.chapterCount), step: 1)
                 }
             }
+            if let growthControls, let firstBook = growthControls.bookIDs.first {
+                growthPicker(growthControls, firstBook: firstBook)
+            }
             Button("Rebuild world") { rebuildWorld() }.buttonStyle(SoftButtonStyle())
             Button("Add 10 random reads") { addRandomReads() }.buttonStyle(SoftButtonStyle())
             Button("Complete a journey") { completeJourney() }.buttonStyle(SoftButtonStyle())
@@ -172,6 +192,34 @@ struct DebugToolsSection: View {
         } message: {
             Text("DEBUG only: every read, quiz, verse, journal entry, placement and setting is erased.")
         }
+    }
+
+    private func growthPicker(_ controls: DebugGrowthControls, firstBook: String) -> some View {
+        let bookID = controls.bookIDs.contains(growthBookID) ? growthBookID : firstBook
+        let chapterCount = BibleCatalog.book(id: bookID)?.chapterCount ?? 1
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("Play growth").font(.headline).foregroundStyle(theme.text)
+            Picker("Book", selection: Binding(get: { bookID }, set: {
+                growthBookID = $0
+                growthChapter = 1
+            })) {
+                ForEach(controls.bookIDs, id: \.self) { id in
+                    Text(BibleCatalog.book(id: id)?.name ?? id).tag(id)
+                }
+            }
+            Picker("Chapter", selection: $growthChapter) {
+                ForEach(1...chapterCount, id: \.self) { chapter in
+                    Text(chapter.formatted()).tag(chapter)
+                }
+            }
+            Button("Play") {
+                previewSceneBook = ""
+                updateScenePreview()
+                controls.playback.request = DebugGrowthRequest(bookID: bookID, chapter: min(growthChapter, chapterCount))
+            }
+            .buttonStyle(SoftButtonStyle())
+        }
+        .pickerStyle(.menu)
     }
 
     private func updateScenePreview() {

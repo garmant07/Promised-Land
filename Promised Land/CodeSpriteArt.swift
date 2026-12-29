@@ -1119,18 +1119,14 @@ enum CodeSprite: String, CaseIterable {
     }
 
     private func draw(in context: CGContext) {
-        typealias E = Earthy
-        typealias Faces = (Color, Color, Color)
-        let leaf: Faces = (E.leaf, E.leafShade, E.bush)
-        let wood: Faces = (E.wood, E.woodDark, E.woodLight)
-        let rock: Faces = (E.stone, E.stoneShade, E.wallTop)
-        let gold: Faces = (E.goldDome, E.goldShade, E.goldShine)
-        let clay: Faces = (E.roofLight, E.roofDark, E.goldDome)
-        let linen: Faces = (E.cloth, E.clothShade, E.foam)
+        drawBoxes { u, v, z, a, b, h, colors, pitch in
+            Self.paintBox(in: context, u, v, z, a, b, h, colors, pitch: pitch)
+        }
+    }
 
-        // Grid centre, elevation, half-extents and height, all in canvas pixels.
-        func box(_ u: CGFloat, _ v: CGFloat, _ z: CGFloat, _ a: CGFloat, _ b: CGFloat,
-                 _ h: CGFloat, _ colors: Faces, pitch: CGFloat = 0) {
+    static func paintBox(in context: CGContext, _ u: CGFloat, _ v: CGFloat, _ z: CGFloat,
+                         _ a: CGFloat, _ b: CGFloat, _ h: CGFloat,
+                         _ colors: (Color, Color, Color), pitch: CGFloat) {
             func point(_ x: CGFloat, _ y: CGFloat, _ elevation: CGFloat) -> CGPoint {
                 CGPoint(x: 128 + u + x - v - y, y: 300 + (u + x + v + y) / 2 - z - elevation)
             }
@@ -1152,6 +1148,21 @@ enum CodeSprite: String, CaseIterable {
             } else {
                 face(colors.2, back, right, front, left)
             }
+    }
+
+    func drawBoxes(_ record: @escaping (CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, CGFloat, (Color, Color, Color), CGFloat) -> Void) {
+        typealias E = Earthy
+        typealias Faces = (Color, Color, Color)
+        let leaf: Faces = (E.leaf, E.leafShade, E.bush)
+        let wood: Faces = (E.wood, E.woodDark, E.woodLight)
+        let rock: Faces = (E.stone, E.stoneShade, E.wallTop)
+        let gold: Faces = (E.goldDome, E.goldShade, E.goldShine)
+        let clay: Faces = (E.roofLight, E.roofDark, E.goldDome)
+        let linen: Faces = (E.cloth, E.clothShade, E.foam)
+
+        func box(_ u: CGFloat, _ v: CGFloat, _ z: CGFloat, _ a: CGFloat, _ b: CGFloat,
+                 _ h: CGFloat, _ colors: Faces, pitch: CGFloat = 0) {
+            record(u, v, z, a, b, h, colors, pitch)
         }
 
         switch self {

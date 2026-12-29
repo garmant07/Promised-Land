@@ -117,6 +117,12 @@ Mistakes already made in Promised Land, and how not to make them again.
 - **Guard:** `tiedPiecesKeepSlotOrder`. `drawReveal` still reads a Dictionary; that is planned for the growth animation stage.
 - **Source:** Stage 33 build, fix and review reports
 
+### L21. Wait until the island is visible before marking growth seen
+- **What happened:** growth started behind the reader when the clouds cleared, so closing the reader showed the finished island.
+- **Do this:** check what is covering the island before starting growth. Keep the old stages held and mark growth seen only when it can be shown.
+- **Guard:** `GrowthHoldingTests.growthWaitsForUncoveredIsland` checks the decision used before writing seen values.
+- **Source:** Stage 42 sprite animations review and fix reports
+
 ## Bible text
 
 ### L14. Saved chapters can be incomplete even when every verse number is there

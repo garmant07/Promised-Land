@@ -3183,3 +3183,11 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 ### Stage 41 — unused code
 - Removed unused screens, helpers and 23 early sprites; no saved-data or scene changes.
 - All 910 remaining sprite pixel hashes matched the repeated baseline on iPhone 17 Simulator.
+### Stage 42 sprite animations
+- Pending growth stays held under launch clouds; editing skips a reveal.
+- Scene and starter pieces use their own clocks. Combined beats animate the focus; Reduce Motion fades changed pieces in place. The Library keeps its original reveal.
+- The full-precision answer sheet matched all 195 frames, 2,853 checks and 951 endpoints.
+- DEBUG Play growth replays an existing tile without recording a read or marking growth seen.
+- Sprite pictures and motion plans are prepared before the beat and yielded between sprites during the camera glide.
+- Delayed iPhone 17 Simulator controls held 60 fps at rest. The growth hold and glide reproduced the stall without a beat. The hold disables baking, and Time Profiler sampled display work and cache rasterization. No renderer fix in this stage.
+- Reviewed four contact sheets. All 17 UI tests passed. One unit test crashed in the full suite and passed alone.

@@ -60,6 +60,7 @@ final class IslandDepthOrder {
                 guard g > 0 else { return nil }
                 var item = island.items[i]
                 item.growth = g
+                if item.source.bookID.map(SceneSystem.isSceneBook) == true { item.progress = Int(g) }
                 return item
             }.sorted { layout.depth($0.gx, $0.gy) < layout.depth($1.gx, $1.gy) }
             tall = all.filter(\.kind.isTall)

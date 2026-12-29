@@ -24,6 +24,22 @@ enum PreviewData {
 }
 
 #if DEBUG
+struct DebugGrowthRequest: Equatable {
+    let bookID: String
+    let chapter: Int
+
+    init(bookID: String, chapter: Int) {
+        self.bookID = bookID
+        self.chapter = chapter
+    }
+
+    init?(argument: String) {
+        let parts = argument.split(separator: ":", omittingEmptySubsequences: false)
+        guard parts.count == 2, !parts[0].isEmpty, let chapter = Int(parts[1]), chapter > 0 else { return nil }
+        self.init(bookID: String(parts[0]), chapter: chapter)
+    }
+}
+
 /// DEBUG-only helper so features can be checked in the simulator without tapping.
 ///
 /// Launch arguments (all optional):
@@ -34,8 +50,14 @@ enum PreviewData {
 ///   -openLibrary / -openReflection book:ch   open the journal library or a reflection card
 ///   -resetProduce                        forget past Collect All / gifts, so produce waits again (use with -seed ruth:1-4*3 jonah:1-4*3)
 ///   -seedHighlights                      Genesis 1:1-4 highlighted, a note on verse 3
+///   -playGrowth <book:chapter>           replay one growth beat after the clouds clear
 ///   -seedAll <n>                         read every chapter n times (crowns, throne room)
 enum DebugSeed {
+    static var growthRequest: DebugGrowthRequest? {
+        guard let argument = OpenTiming.argument("-playGrowth") else { return nil }
+        return DebugGrowthRequest(argument: argument)
+    }
+
     static func apply(to context: ModelContext) {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-resetProgress") {

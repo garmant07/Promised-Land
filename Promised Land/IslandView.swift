@@ -10,6 +10,8 @@ struct PlatformScene: View {
     /// `revealInitial` (the growth each changing item showed before).
     var reveal: [RevealStep] = []
     var revealInitial: [Int: CGFloat] = [:]
+    var waitingGrowth: [Int: CGFloat] = [:]
+    var onRevealStarted: (() -> Void)? = nil
     var revealID = 0
     /// Told which beat is playing (nil when none), for the caption.
     var onRevealStep: ((RevealStep?) -> Void)? = nil
@@ -108,7 +110,7 @@ struct PlatformScene: View {
     @State private var lastGroundTap: (time: Date, at: CGPoint)?
     /// While revealing: the growth each changing item shows (0 = hidden), and the beat playing.
     @State private var overrides: [Int: CGFloat] = [:]
-    @State private var beat: (step: RevealStep, start: Date)?
+    @State private var beat: (step: RevealStep, start: Date, scenes: [Int: GrowthMoment.SceneDrawing])?
     @State private var revealToken = 0
     /// Level of detail and each figure's own clock (see IslandLOD.swift).
     @State private var director = LifeDirector()
@@ -158,8 +160,9 @@ struct PlatformScene: View {
             let charH = Self.characterHeight * layout.u
             let charW = charH * 0.625 // the avatar canvas is 100 × 160
             let moving = Set(beat?.step.changes.map(\.index) ?? [])
+            let held = overrides.isEmpty && beat == nil ? waitingGrowth : overrides
             // Back-to-front order, worked out only when something is added or moves.
-            let _ = depthOrder.update(island: island, layout: layout, overrides: overrides, hidden: moving)
+            let _ = depthOrder.update(island: island, layout: layout, overrides: held, hidden: moving)
             let ordered = depthOrder.all
             #if DEBUG
             let _ = { if PerfProbe.enabled { RenderStats.nodes = island.items.count + life.villagers.count + life.travellers.count + characters.count } }()
@@ -245,7 +248,7 @@ struct PlatformScene: View {
                             IslandGroundLayer(key: .init(signature: island.signature, zoom: zoom, pan: drawPan, size: geo.size,
                                                          insets: insets, selected: selected.wrappedValue, editing: editing != nil,
                                                          editSelected: editing?.selected, draggedKey: draggingPlot?.key,
-                                                         overrides: overrides, hidden: moving,
+                                                         overrides: held, hidden: moving,
                                                          rendered: IslandRenderProgress.shared.generation + SceneSystem.renderGeneration),
                                               island: island, ordered: ordered, editing: editing)
                                 .equatable()
@@ -353,7 +356,10 @@ struct PlatformScene: View {
                                     c.translateBy(x: -slide.width, y: -slide.height)
                                     // The piece being built, and the selected item's bounce.
                                     if let beat {
-                                        Self.drawBeat(&c, beat.step, elapsed: now.timeIntervalSince(beat.start), island: island, layout: layout)
+                                        PerfProbe.measure("growth.draw") {
+                                            Self.drawBeat(&c, beat.step, elapsed: now.timeIntervalSince(beat.start),
+                                                          scenes: beat.scenes, island: island, layout: layout, reduceMotion: reduceMotion)
+                                        }
                                     }
                                     if bouncing {
                                         let e = now.timeIntervalSince(bounceStart)
@@ -576,6 +582,9 @@ struct PlatformScene: View {
             await wander()
         }
         .onChange(of: revealID) { _, _ in startReveal() }
+        .onChange(of: editing != nil) { _, isEditing in
+            if isEditing && (beat != nil || !overrides.isEmpty) { skipReveal() }
+        }
         .overlay {
             // Tap anywhere to skip the moment.
             if beat != nil || !overrides.isEmpty {
@@ -1487,21 +1496,47 @@ struct PlatformScene: View {
         let steps = reveal
         let before = (zoom: zoomStart, pan: panStart)
         withAnimation(.easeInOut(duration: 0.3)) { overrides = revealInitial }
+        onRevealStarted?()
+        #if DEBUG
+        let glideOnly = DebugSeed.growthRequest != nil &&
+            ProcessInfo.processInfo.arguments.contains("-growthGlideOnly")
+        #endif
         Task {
             // Let the reading sheet slide away first.
             try? await Task.sleep(for: .milliseconds(350))
             for step in steps {
                 guard revealToken == token else { return }
                 let focus = island.items.indices.contains(step.focus) ? island.items[step.focus] : nil
-                if let focus, !reduceMotion, persistsCamera, viewSize != .zero {
+                let glide = !reduceMotion && persistsCamera && viewSize != .zero && focus != nil
+                let glideDeadline = ContinuousClock.now + .milliseconds(750)
+                if let focus, glide {
+                    #if DEBUG
+                    PerfProbe.growthPhase("glide")
+                    #endif
                     let newZoom = max(zoom, step.kind == .combined ? 2 : 2.6)
                     animateCamera(zoom: newZoom, pan: IslandCamera.pan(toCentre: IslandCamera.focus(of: focus, in: island), island: island,
                                                                        size: viewSize, insets: insets, zoom: newZoom),
                                   duration: 0.6)
-                    try? await Task.sleep(for: .milliseconds(750))
+                }
+                let scenes = GrowthMoment.sceneDrawings(for: step, in: island)
+                await GrowthMoment.prepare(moment: step.moment, scenes: scenes, reduceMotion: reduceMotion,
+                                           duringGlide: glide, isCurrent: { revealToken == token })
+                if glide {
+                    try? await Task.sleep(until: glideDeadline, clock: .continuous)
                 }
                 guard revealToken == token else { return }
-                beat = (step, .now)
+                #if DEBUG
+                if glideOnly {
+                    PerfProbe.growthPhase("wait")
+                    try? await Task.sleep(for: .seconds(step.beatDuration(reduceMotion: reduceMotion)))
+                    continue
+                }
+                PerfProbe.growthPhase("beat")
+                #endif
+                beat = (step, .now, scenes)
+                #if DEBUG
+                if PerfProbe.logging { print("GROWTH start \(step.bookID)") }
+                #endif
                 onRevealStep?(step)
                 if let focus, !reduceMotion {
                     Task {
@@ -1517,10 +1552,13 @@ struct PlatformScene: View {
                     await walk(to: target, speed: 1.8, maxDuration: 1.4)
                     }
                 }
-                try? await Task.sleep(for: .seconds(reduceMotion ? 1.6 : step.duration - 0.75))
+                try? await Task.sleep(for: .seconds(step.beatDuration(reduceMotion: reduceMotion)))
                 guard revealToken == token else { return }
                 for change in step.changes { overrides[change.index] = change.to }
                 beat = nil
+                #if DEBUG
+                if PerfProbe.logging { print("GROWTH end \(step.bookID)") }
+                #endif
             }
             guard revealToken == token else { return }
             finishReveal(cameraBack: before, duration: 0.7)
@@ -1534,24 +1572,42 @@ struct PlatformScene: View {
 
     private func finishReveal(cameraBack: (zoom: CGFloat, pan: CGSize)?, duration: Double) {
         beat = nil
+        SpriteMotion.clearCache()
         withAnimation(.easeOut(duration: 0.3)) { overrides = [:] }
         onRevealStep?(nil)
-        if let cameraBack, visit == nil, persistsCamera { animateCamera(zoom: cameraBack.zoom, pan: cameraBack.pan, duration: duration) }
+        if let cameraBack, visit == nil, persistsCamera {
+            #if DEBUG
+            PerfProbe.growthPhase("return")
+            #endif
+            animateCamera(zoom: cameraBack.zoom, pan: cameraBack.pan, duration: duration) {
+                #if DEBUG
+                PerfProbe.growthPhase("returned")
+                #endif
+            }
+        }
     }
 
-    /// Draws one beat's changing items: new ones rise from the ground with an overshoot and a
-    /// puff of dust; growing ones spread from their old size to the new one.
-    private static func drawBeat(_ c: inout GraphicsContext, _ step: RevealStep, elapsed: Double, island: Island, layout: IslandLayout) {
+    /// Draws the changing tiles at the current beat time.
+    private static func drawBeat(_ c: inout GraphicsContext, _ step: RevealStep, elapsed: Double,
+                                 scenes: [Int: GrowthMoment.SceneDrawing], island: Island, layout: IslandLayout,
+                                 reduceMotion: Bool) {
         let big = step.kind != .grow
         let t = min(1, max(0, (elapsed - 0.15) / (big ? 0.9 : 0.7)))
-        for change in step.changes.sorted(by: { a, b in
+        let fade = CGFloat(min(1, max(0, elapsed / step.originalBeatDuration)))
+        for change in step.changes.filter({ island.items.indices.contains($0.index) }).sorted(by: { a, b in
             let ia = island.items[a.index], ib = island.items[b.index]
             return layout.depth(ia.gx, ia.gy) < layout.depth(ib.gx, ib.gy)
-        }) where island.items.indices.contains(change.index) {
+        }) {
             var item = island.items[change.index]
             let e = 1 - pow(1 - t, 3)
-            if item.source.bookID.map(SceneSystem.isSceneBook) == true {
-                SceneSystem.drawReveal(&c, item: item, u: layout.u, from: Int(change.from), to: Int(change.to), progress: CGFloat(e))
+            let base = layout.point(item.gx, item.gy)
+            if let drawing = scenes[change.index] {
+                var scene = c
+                scene.translateBy(x: base.x, y: base.y)
+                SceneSystem.drawReveal(&scene, item: item, u: layout.u, drawing: drawing,
+                                       elapsed: elapsed, fade: fade, reduceMotion: reduceMotion)
+            } else if item.kind == .starter, !reduceMotion, let moment = step.moment {
+                StarterTileArt.draw(&c, at: base, tileWidth: 44 * layout.u, moment: moment, elapsed: elapsed)
             } else if item.kind == .library {
                 // The new stage rises out of the old: the old fades as the new one grows up.
                 if t < 1 {
@@ -1567,6 +1623,8 @@ struct PlatformScene: View {
                 g.translateBy(x: 0, y: t < 1 ? (1 - t) * 24 * layout.u : 0)
                 g.opacity = min(1, t * 2)
                 IslandPainter.drawItem(&g, item, layout: layout, scale: t < 1 ? overshoot(t) : 1)
+            } else if reduceMotion || (step.kind == .combined && change.index != step.focus) {
+                GrowthMoment.crossfade(&c, item: item, change: change, layout: layout, progress: fade)
             } else if change.from == 0 {
                 // Pops up: rises out of the ground with a little bounce.
                 guard t > 0 else { continue }
@@ -1579,18 +1637,20 @@ struct PlatformScene: View {
                 item.growth = change.from + (change.to - change.from) * CGFloat(e)
                 IslandPainter.drawItem(&c, item, layout: layout)
             }
-            drawDust(&c, at: layout.point(item.gx, item.gy), progress: (elapsed - 0.15) / 0.45, u: layout.u,
+            guard !reduceMotion || item.kind == .library else { continue }
+            drawDust(&c, at: base, progress: (elapsed - 0.15) / 0.45, u: layout.u,
                      sparkles: change.index == step.focus, burst: step.kind == .library ? 3 : big ? 2 : 1,
-                     spread: item.kind == .library ? item.span / 2 : 1)
+                     spread: item.kind == .library ? item.span / 2 : 1,
+                     showPuffs: scenes[change.index] == nil && item.kind != .starter)
         }
     }
 
     /// A puff of dust at the base while something builds in, and sparkles for the focus.
     private static func drawDust(_ c: inout GraphicsContext, at base: CGPoint, progress: Double, u: CGFloat, sparkles: Bool,
-                                 burst: Int = 1, spread: CGFloat = 1) {
+                                 burst: Int = 1, spread: CGFloat = 1, showPuffs: Bool) {
         guard progress > 0, progress < 1.6 + Double(burst - 1) * 0.8 else { return }
         let t = CGFloat(min(1, progress / 1.6))
-        let puffs = spread > 1 ? 9 : 5
+        let puffs = showPuffs ? (spread > 1 ? 9 : 5) : 0
         for i in 0..<puffs {
             let a = CGFloat(i) / CGFloat(puffs) * .pi * 2
             let r = (6 + 16 * t) * u * max(1, spread)

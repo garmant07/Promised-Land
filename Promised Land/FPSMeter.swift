@@ -11,6 +11,7 @@ enum PerfProbe {
     #if DEBUG
     /// Seconds spent in each section, and how many times it ran, since the last report.
     static var totals: [String: (time: Double, calls: Int)] = [:]
+    private static var worstGrowthDraw: Double = 0
     static let logging = ProcessInfo.processInfo.arguments.contains("-perfLog")
     static var enabled = AppPreferences.defaults.bool(forKey: "debug.fpsOverlay") || logging
     private static let launchTime = CACurrentMediaTime()
@@ -40,6 +41,11 @@ enum PerfProbe {
         RenderStats.reset()
         if logging { FrameCounter.logger.start() }
         else { FrameCounter.logger.stop() }
+    }
+
+    static func growthPhase(_ phase: String) {
+        guard logging else { return }
+        print(String(format: "GROWTH phase=%@ time=%.6f", phase, CACurrentMediaTime()))
     }
 
     static func sceneDraw() {
@@ -97,12 +103,56 @@ enum PerfProbe {
         let start = CACurrentMediaTime()
         defer {
             let key = "\(label)"
+            let duration = CACurrentMediaTime() - start
             let old = totals[key] ?? (0, 0)
-            totals[key] = (old.time + CACurrentMediaTime() - start, old.calls + 1)
+            totals[key] = (old.time + duration, old.calls + 1)
+            if logging {
+                if key == "growth.draw" {
+                    worstGrowthDraw = max(worstGrowthDraw, duration)
+                }
+            }
         }
         #endif
         return try body()
     }
+
+    struct GrowthPreparation {
+        #if DEBUG
+        private let start = CACurrentMediaTime()
+        private var time: Double = 0
+        private var worst: Double = 0
+        #endif
+
+        mutating func measure(_ work: () -> Void) {
+            #if DEBUG
+            guard PerfProbe.logging else { work(); return }
+            let start = CACurrentMediaTime()
+            work()
+            let duration = CACurrentMediaTime() - start
+            time += duration
+            worst = max(worst, duration)
+            #else
+            work()
+            #endif
+        }
+
+        func report() {
+            #if DEBUG
+            guard PerfProbe.logging else { return }
+            print(String(format: "GROWTH prepare=%.3fms worstSlice=%.3fms elapsed=%.3fms",
+                         time * 1000, worst * 1000, (CACurrentMediaTime() - start) * 1000))
+            #endif
+        }
+    }
+
+    #if DEBUG
+    static func growthDrawReport() -> String {
+        defer { worstGrowthDraw = 0 }
+        guard let draw = totals["growth.draw"] else { return "" }
+        return String(format: " | growthDraw total=%.3fms calls=%d worst=%.3fms",
+                      draw.time * 1000, draw.calls, worstGrowthDraw * 1000)
+    }
+    #endif
 }
 
 #if DEBUG
@@ -181,7 +231,7 @@ final class FrameCounter {
                 String(format: "%@ %.2fms×%d", key, v.time / Double(frames) * 1000, v.calls)
             }
             print(String(format: "PERF fps=%d worst=%.1fms nodes=%d draws=%d ms/frame=%.2f | ", fps, worst * 1000, nodes, draws, ms)
-                  + parts.joined(separator: " | ") + " | " + PerfProbe.memoryReport())
+                  + parts.joined(separator: " | ") + PerfProbe.growthDrawReport() + " | " + PerfProbe.memoryReport() + String(format: " | window=%.6f..%.6f frames=%d", since, now, frames))
         }
         // Only the logger empties the totals, so the overlay reads the same numbers it does.
         if logs || !PerfProbe.logging { PerfProbe.totals = [:] }

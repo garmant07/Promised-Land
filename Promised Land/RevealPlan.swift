@@ -25,6 +25,17 @@ struct RevealStep: Equatable, Identifiable {
     let changes: [Change]
     /// The item the camera looks at and the sparkles burst from.
     let focus: Int
+    let moment: GrowthMoment?
+
+    var playLength: Double? { moment?.playLength }
+
+    var originalBeatDuration: Double { duration - 0.75 }
+
+    func beatDuration(reduceMotion: Bool) -> Double {
+        if reduceMotion { return kind == .library ? 1.6 : originalBeatDuration }
+        guard let playLength else { return originalBeatDuration }
+        return max(originalBeatDuration, playLength + 0.6)
+    }
 
     /// Seconds this beat lasts (founding and completing are a little bigger).
     var duration: Double {
@@ -45,7 +56,7 @@ enum RevealPlanner {
         return RevealStep(id: "starter-psalm-1", bookID: "psalms", kind: .starter,
                           caption: "Psalm 1: a tree grows by the water",
                           progressLabel: "The tree by the water", progress: 1,
-                          changes: [.init(index: index, from: 0, to: 1)], focus: index)
+                          changes: [.init(index: index, from: 0, to: 1)], focus: index, moment: .starter())
     }
     /// The Library growing to a new stage: the new wing or floor rises where the old one stood.
     /// - Parameter seen: the stage it had when the island was last seen.
@@ -58,7 +69,7 @@ enum RevealPlanner {
         let label = "The Library · \(g.volumes) \(g.volumes == 1 ? "volume" : "volumes"), \(g.notes) \(g.notes == 1 ? "note" : "notes")"
         return RevealStep(id: "library-\(now.rawValue)", bookID: "library", kind: .library, caption: now.caption,
                           progressLabel: label, progress: g.progressToNext,
-                          changes: [.init(index: index, from: CGFloat(seen.rawValue + 1), to: CGFloat(now.rawValue + 1))], focus: index)
+                          changes: [.init(index: index, from: CGFloat(seen.rawValue + 1), to: CGFloat(now.rawValue + 1))], focus: index, moment: nil)
     }
 
     /// More than this many chapters at once play as one combined reveal.
@@ -104,11 +115,20 @@ enum RevealPlanner {
         return (steps, initial)
     }
 
+    #if DEBUG
+    static func debugStep(island: Island, request: DebugGrowthRequest) -> RevealStep? {
+        guard let book = BibleCatalog.book(id: request.bookID), (1...book.chapterCount).contains(request.chapter),
+              let focus = island.placeIndex(book.id), SceneSystem.isSceneBook(book.id) else { return nil }
+        let change = RevealStep.Change(index: focus, from: CGFloat(request.chapter - 1), to: CGFloat(request.chapter))
+        return step(island: island, bookID: book.id, k: request.chapter, chapterOrder: [:], only: change)
+    }
+    #endif
+
     private static func step(island: Island, bookID: String, k: Int, foundingPsalm: Bool = false,
-                             chapterOrder: [String: [Int]]) -> RevealStep? {
+                             chapterOrder: [String: [Int]], only change: RevealStep.Change? = nil) -> RevealStep? {
         guard let book = BibleCatalog.book(id: bookID) else { return nil }
         let spec = PlaceData.spec(for: bookID)
-        let diff = changes(island: island, bookID: bookID, from: foundingPsalm ? 0 : k - 1, to: k)
+        let diff = change.map { [$0] } ?? changes(island: island, bookID: bookID, from: foundingPsalm ? 0 : k - 1, to: k)
         let arriving: Int? = diff.first(where: { $0.from == 0 })?.index
         let growing: Int? = diff.first?.index
         guard let focus = arriving ?? growing ?? island.placeIndex(bookID) else { return nil }
@@ -117,7 +137,8 @@ enum RevealPlanner {
         let caption = "\(book.name) \(chapter): \(ChapterGrowthStep(book: book, step: k).caption)"
         return RevealStep(id: "\(bookID)-\(k)", bookID: bookID, kind: kind, caption: caption,
                           progressLabel: "\(spec.name) · \(k) of \(book.chapterCount) \(book.chapterCount == 1 ? "chapter" : "chapters")",
-                          progress: Double(k) / Double(book.chapterCount), changes: diff, focus: focus)
+                          progress: Double(k) / Double(book.chapterCount), changes: diff, focus: focus,
+                          moment: growthMoment(island: island, changes: diff, focus: focus))
     }
 
     private static func combined(island: Island, raw: [(book: String, step: Int, founding: Bool)], chapterOrder: [String: [Int]]) -> RevealStep {
@@ -142,7 +163,16 @@ enum RevealPlanner {
         let places = books.count == 1 ? spec.name : "\(books.count) Places"
         return RevealStep(id: "combined-\(raw.count)-\(main)", bookID: main, kind: .combined,
                           caption: "\(built) chapters built: \(places) grew", progressLabel: "\(spec.name) · \(k) of \(n) chapters",
-                          progress: Double(k) / Double(n), changes: all, focus: focus)
+                          progress: Double(k) / Double(n), changes: all, focus: focus,
+                          moment: growthMoment(island: island, changes: all, focus: focus))
+    }
+
+    private static func growthMoment(island: Island, changes: [RevealStep.Change], focus: Int) -> GrowthMoment? {
+        guard island.items.indices.contains(focus),
+              let change = changes.first(where: { $0.index == focus }) else { return nil }
+        let item = island.items[focus]
+        guard item.source.bookID.map(SceneSystem.isSceneBook) == true else { return nil }
+        return .scene(item: item, from: Int(change.from), to: Int(change.to))
     }
 
     /// The items of a book's Place whose growth differs between `from` and `to` chapters read.

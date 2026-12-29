@@ -82,6 +82,7 @@ struct HomeView: View {
     @State private var selectedItem: Int?
     /// The cloud cover over the island while it loads, and whether the island says it's ready.
     @State private var cloudsUp = true
+    @State private var waitingGrowth: [Int: CGFloat] = [:]
     @State private var islandLoaded = false
     @State private var islandMounted = false
     #if DEBUG
@@ -94,6 +95,9 @@ struct HomeView: View {
     @State private var debugGallery = false
     @State private var debugCreator = false
     @State private var debugDelayed = false
+    @State private var debugGrowth = DebugGrowthPlayback()
+    @State private var playingDebugGrowth = false
+    @AppStorage(SceneSystem.previewBookKey) private var debugPreviewBook = ""
     #endif
 
     /// Items on the island when it was last seen (-1: never), so new things can build in.
@@ -262,8 +266,8 @@ struct HomeView: View {
             if let step {
                 revealLandingHaptic = Task { @MainActor in
                     if !reduceMotion {
-                        // drawBeat finishes its rise/spread at 0.15 + 0.9 (or 0.7 for growth).
-                        try? await Task.sleep(for: .seconds(step.kind == .grow ? 0.85 : 1.05))
+                        // The Library and other legacy reveals land after the original rise or spread.
+                        try? await Task.sleep(for: .seconds(step.playLength ?? (step.kind == .grow ? 0.85 : 1.05)))
                     }
                     guard !Task.isCancelled else { return }
                     Haptics.play(.place)
@@ -272,6 +276,14 @@ struct HomeView: View {
             withAnimation(.easeInOut(duration: 0.35)) { revealing = step }
             if step == nil {
                 revealActive = false
+                #if DEBUG
+                if playingDebugGrowth {
+                    playingDebugGrowth = false
+                    reveal = []
+                    revealInitial = [:]
+                    return
+                }
+                #endif
                 // Finished or skipped: whatever waited behind the reveal can show now.
                 gate.revealEnded()
                 showArrivals()
@@ -294,7 +306,8 @@ struct HomeView: View {
             Earthy.sea.ignoresSafeArea()
             // Added a moment after the clouds are up, so its first (heaviest) frame happens under them.
             if islandMounted {
-            PlatformScene(avatar: avatar, island: island, reveal: reveal, revealInitial: revealInitial, revealID: revealID,
+            PlatformScene(avatar: avatar, island: island, reveal: reveal, revealInitial: revealInitial,
+                          waitingGrowth: waitingGrowth, onRevealStarted: { waitingGrowth = [:] }, revealID: revealID,
                           onRevealStep: revealStepHandler,
                           // The island fills the whole screen, under the status bar too; the insets
                           // only keep it clear of the status pill and the bar when fitting it.
@@ -351,6 +364,7 @@ struct HomeView: View {
             // Two screen refreshes: the clouds are on screen before the island is built under them.
             await FrameTicker.shared.nextFrame()
             await FrameTicker.shared.nextFrame()
+            updateWaitingGrowth(island)
             islandMounted = true
         }
         .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { safeTop = $0 }
@@ -386,7 +400,7 @@ struct HomeView: View {
             }
         }
         .overlay(alignment: .bottom) {
-            if let revealing {
+            if let revealing, !editingIsland {
                 RevealCaption(step: revealing)
                     .padding(.horizontal, 16)
                     .padding(.bottom, 92)
@@ -489,9 +503,26 @@ struct HomeView: View {
                 CloudCover(loaded: islandLoaded) {
                     #if DEBUG
                     print(String(format: "CLOUDS cleared %.2f s after launch", CACurrentMediaTime() - Self.launchTime))
+                    PerfProbe.growthPhase("clouds")
+                    if let request = DebugSeed.growthRequest,
+                       let delay = OpenTiming.argument("-playGrowthDelay").flatMap(Double.init),
+                       delay.isFinite, delay > 0 {
+                        cloudsUp = false
+                        waitingGrowth = [:]
+                        Task {
+                            try? await Task.sleep(for: .seconds(delay))
+                            guard !Task.isCancelled else { return }
+                            playDebugGrowth(request)
+                        }
+                        return
+                    }
+                    if let request = DebugSeed.growthRequest, playDebugGrowth(request) {
+                        cloudsUp = false
+                        return
+                    }
                     #endif
                     cloudsUp = false
-                    showNewGrowth()
+                    if canStartGrowth { showNewGrowth() }
                 }
                 .transition(.identity)
             }
@@ -550,10 +581,17 @@ struct HomeView: View {
         .onChange(of: gate.avatarUpdateShowing) { _, showing in
             if !showing { showArrivals() }
         }
-        .onChange(of: Self.signature(island)) { _, _ in
-            if activeSheet == nil && interior == nil { showNewGrowth() }
+        .onChange(of: GrowthObservation(signature: Self.signature(island), starterFilled: island.hasFilledStarter)) { _, _ in
+            if canStartGrowth {
+                showNewGrowth()
+            } else {
+                updateWaitingGrowth(island)
+            }
         }
         #if DEBUG
+        .onChange(of: debugGrowth.request) { _, request in
+            if request != nil { activeSheet = nil }
+        }
         .fullScreenCover(isPresented: $debugGallery) { AvatarGallery() }
         .sheet(isPresented: $debugCreator) { AvatarCustomizeView() }
         .sheet(item: $debugReflection) { ref in
@@ -606,6 +644,12 @@ struct HomeView: View {
     }
 
     private func handleSheetDismissed() {
+        #if DEBUG
+        if let request = debugGrowth.request {
+            debugGrowth.request = nil
+            if playDebugGrowth(request) { return }
+        }
+        #endif
         if firstJourneyStep == .reading {
             FirstJourneyStore.returnToLibrary()
         }
@@ -637,6 +681,12 @@ struct HomeView: View {
                 activeSheet = nil
                 startEditing(nil)
             }, island: island)
+            #if DEBUG
+            .environment(\.debugGrowthControls, DebugGrowthControls(
+                bookIDs: BibleCatalog.books.map(\.id).filter { island.placeIndex($0) != nil && SceneSystem.isSceneBook($0) },
+                playback: debugGrowth
+            ))
+            #endif
         case .library:
             JournalHomeView()
         case .basket:
@@ -1017,6 +1067,10 @@ struct HomeView: View {
     }
 
     private func showNewGrowth() {
+        guard canStartGrowth else { return }
+        #if DEBUG
+        guard !playingDebugGrowth else { return }
+        #endif
         let island = island
         let signature = Self.signature(island)
         let libraryStage = island.index(of: .library).map { LibraryArt.stage(of: island.items[$0]) }
@@ -1027,6 +1081,7 @@ struct HomeView: View {
             if let libraryStage { libraryStageSeen = libraryStage.rawValue }
         }
         guard gardenSeen >= 0 else {
+            waitingGrowth = [:]
             if StarterTileRules.revealDecision(gardenSeen: gardenSeen,
                                                starterSeen: starterTileSeen,
                                                starterFilled: island.hasFilledStarter) == .markSeen {
@@ -1058,6 +1113,7 @@ struct HomeView: View {
             for change in step.changes { plan.initial[change.index] = change.from }
         }
         guard !plan.steps.isEmpty else {
+            if !revealActive { waitingGrowth = [:] }
             if firstJourneyStep == .reveal { firstJourneyClosingVisible = true }
             showArrivals()
             return
@@ -1068,6 +1124,42 @@ struct HomeView: View {
         // The reveal comes first: arrivals and the avatar update wait until it ends.
         gate.revealQueued()
         revealID += 1
+    }
+
+    private var canStartGrowth: Bool {
+        Self.canStartGrowth(cloudsUp: cloudsUp, sheetOpen: activeSheet != nil, interiorOpen: interior != nil)
+    }
+
+    static func canStartGrowth(cloudsUp: Bool, sheetOpen: Bool, interiorOpen: Bool) -> Bool {
+        !cloudsUp && !sheetOpen && !interiorOpen
+    }
+
+    struct GrowthObservation: Equatable {
+        let signature: String
+        let starterFilled: Bool
+    }
+
+    private func updateWaitingGrowth(_ island: Island) {
+        waitingGrowth = Self.pendingSceneGrowth(island, gardenSeen: gardenSeen, progressSeen: progressSeen,
+                                                starterSeen: starterTileSeen, chapterOrder: chapterOrder)
+    }
+
+    static func pendingSceneGrowth(_ island: Island, gardenSeen: Int, progressSeen: String,
+                                   starterSeen: Bool, chapterOrder: [String: [Int]]) -> [Int: CGFloat] {
+        guard gardenSeen >= 0 else { return [:] }
+        let before = Dictionary(progressSeen.split(separator: ",").compactMap { pair -> (String, Int)? in
+            let parts = pair.split(separator: ":")
+            guard parts.count == 2, let count = Int(parts[1]) else { return nil }
+            return (String(parts[0]), count)
+        }, uniquingKeysWith: { first, _ in first })
+        var held = RevealPlanner.plan(island: island, before: before, chapterOrder: chapterOrder).initial
+            .filter { island.items.indices.contains($0.key) && island.items[$0.key].source.bookID.map(SceneSystem.isSceneBook) == true }
+        if StarterTileRules.revealDecision(gardenSeen: gardenSeen, starterSeen: starterSeen,
+                                           starterFilled: island.hasFilledStarter) == .play,
+           let index = island.index(of: .starter) {
+            held[index] = 0
+        }
+        return held
     }
 
     /// Each book's distinct checked chapters, in the order first read.
@@ -1081,6 +1173,22 @@ struct HomeView: View {
     }
 
     #if DEBUG
+    @discardableResult
+    private func playDebugGrowth(_ request: DebugGrowthRequest) -> Bool {
+        guard !revealActive, let step = RevealPlanner.debugStep(island: island, request: request),
+              let change = step.changes.first else { return false }
+        debugPreviewBook = ""
+        SceneSystem.previewBookID = nil
+        SceneSystem.previewStage = nil
+        playingDebugGrowth = true
+        revealActive = true
+        reveal = [step]
+        revealInitial = [change.index: change.from]
+        waitingGrowth = revealInitial
+        revealID += 1
+        return true
+    }
+
     private func debugOpen(_ island: Island) {
         // "-openDelay 3" opens things 3 s after launch, so "OPEN …" timings aren't mixed up with launch.
         let delay = OpenTiming.launchDelay
