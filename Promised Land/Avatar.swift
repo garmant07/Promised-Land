@@ -103,21 +103,6 @@ struct AvatarFigure: View {
 // MARK: - Editor
 
 /// The character standing on a little plot of sand, as on the island.
-struct AvatarPreview: View {
-    let avatar: Avatar
-    var height: CGFloat = 112
-
-    var body: some View {
-        ZStack {
-            SandPlot().frame(width: height * 1.8, height: height * 1.05).offset(y: height * 0.27)
-            AvatarFigure(avatar: avatar).frame(width: height * 0.55, height: height)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 6)
-        .accessibilityElement()
-        .accessibilityLabel("Preview of your character")
-    }
-}
 
 /// A single isometric plot of sand with soft earth sides, in the island's style.
 struct SandPlot: View {

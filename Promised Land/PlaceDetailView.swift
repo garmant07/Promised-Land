@@ -176,35 +176,6 @@ struct GrowthSteps: View {
     }
 }
 
-struct LandmarkRow: View {
-    @Environment(\.appTheme) private var theme
-    let landmark: Landmark
-    let progress: GameProgress
-
-    var body: some View {
-        let stage = progress.stage(of: landmark.bookID)
-        HStack(spacing: 14) {
-            LandmarkArtView(landmark: landmark, stage: stage, level: progress.level(of: landmark.bookID), size: 56,
-                            read: progress.chaptersRead(landmark.bookID))
-            VStack(alignment: .leading, spacing: 4) {
-                Text(landmark.name)
-                    .font(.headline)
-                    .foregroundStyle(theme.text)
-                Text("\(landmark.book?.name ?? "") · \(stage.title)")
-                    .font(.subheadline)
-                    .foregroundStyle(theme.secondary)
-            }
-            Spacer(minLength: 8)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(theme.secondary.opacity(0.6))
-        }
-        .padding(12)
-        .frame(minHeight: 64)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-    }
-}
 
 #Preview {
     NavigationStack {

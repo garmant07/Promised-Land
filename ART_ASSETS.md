@@ -13,7 +13,6 @@ instead. No code changes are needed, and if an image is missing the code-drawn a
 | A finished Place catalogue picture | `place_finished_<slug>` | One image per book; `slug` is the English book name lowercased with letters and digits only, e.g. `place_finished_1samuel`, `place_finished_songofsongs`, `place_finished_3john` |
 | The Library (island) | `bld_library_<stage>` | `0` reading hut (3×3) · `1` reading room (4×4) · `2` wings (5×5) · `3` second floor (6×6) · `4` reading tower (7×7) · `5` grand central library (8×8). Anchor bottom-centre on the middle of its footprint; small touches (benches, lamps, notes) are drawn in code only when there's no image |
 | A book's building (quiz and memorise screens) | `bld_<bookID>_<level>` | `0` foundations (book opened, not finished) · `1` built · `2`–`4` built plus 1–3 extra floors from full rereads |
-| A chapter artifact | `art_<kind>_<level>` | `1`–`5`, one per read of that chapter |
 | An avatar layer | `av_<layer>_<option>` | one image per option; layers: `shadow`, `hairBack`, `cloakBack`, `body`, `robe`, `sash`, `cloakFront`, `head`, `beard`, `hairFront`, `covering`, `item` (options are the raw values in `AvatarParts.swift`, e.g. `av_hairFront_shortCurly`, `av_item_staff`) |
 | A building's inside page | `int_<bookID>` | one image (the header illustration inside the building) |
 | A book opening-page illustration | `book_<bookID>` | one wide header image per book; `book_shared` is the fallback until a book has its own art |

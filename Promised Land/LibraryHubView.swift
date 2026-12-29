@@ -389,28 +389,6 @@ struct BookSpine: View {
 }
 
 /// Something standing on the reading-room shelf.
-private struct RoomObject: View {
-    let title: String
-    let detail: String
-    let symbol: String
-    let color: Color
-    @Environment(\.appTheme) private var theme
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(color)
-                .frame(width: 44, height: 44)
-                .background(theme.page, in: RoundedRectangle(cornerRadius: 14))
-            Text(title).font(ReaderFonts.ui(16, weight: .black)).foregroundStyle(theme.text)
-            Text(detail).font(ReaderFonts.ui(13)).foregroundStyle(theme.secondary)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, minHeight: 130, alignment: .bottomLeading)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-    }
-}
 
 /// Handwritten notes tucked into the top of a book: one slip per journal entry (up to three).
 private struct TuckedNotes: View {

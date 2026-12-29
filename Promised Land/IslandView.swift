@@ -621,14 +621,6 @@ struct PlatformScene: View {
                                                            zoom: newZoom), duration: 0.5)
     }
 
-    struct WarmKey: Equatable {
-        let signature: Int
-        let zoom: CGFloat
-        let pan: CGSize
-        let size: CGSize
-        let editing: Bool
-        let paused: Bool
-    }
 
     /// The camera is moving: a finger down, a pinch, or a glide.
     private var cameraMoving: Bool { touchDown || pinch != nil || gliding }

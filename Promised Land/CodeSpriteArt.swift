@@ -140,34 +140,11 @@ enum CodeSprite: String, CaseIterable {
     case lamp = "code_lamp"
     case jars = "code_jars"
     case banner = "code_banner"
-    case life = "code_genesis_life"
-    case mountain = "code_exodus_mountain"
-    case tabernacle = "code_leviticus_tabernacle"
-    case serpent = "code_numbers_serpent"
-    case stone = "code_deuteronomy_stone"
-    case altar = "code_joshua_altar"
-    case house = "code_judges_house"
-    case sheaves = "code_ruth_sheaves"
-    case shiloh = "code_1samuel_shiloh"
-    case citadel = "code_2samuel_citadel"
-    case temple = "code_1kings_temple"
-    case gate = "code_nehemiah_gate"
 
-    case wallSegment = "code_wall_segment"
-    case softGate = "code_soft_gate"
-    case cord = "code_cord"
-    case well = "code_well"
     case harp = "code_harp"
     case bird = "code_bird"
-    case oasis = "code_oasis"
-    case plough = "code_plough"
     case yoke = "code_yoke"
-    case ruinedHouse = "code_ruined_house"
     case beehive = "code_beehive"
-    case statue = "code_statue"
-    case terrace = "code_terrace"
-    case garden = "code_garden"
-    case distaff = "code_distaff"
 
     case sheepfold = "code_sheepfold"
     case sycamoreFig = "code_sycamore_fig"
@@ -1078,8 +1055,8 @@ enum CodeSprite: String, CaseIterable {
              .lifeTree, .goldStreet, .riverOfLife: return .soft
         case .grass, .flowers, .pebbles, .bush, .tree, .water, .field, .reeds,
              .animal, .tent, .campfire, .lamp, .jars, .banner,
-             .wallSegment, .softGate, .cord, .harp, .bird, .plough, .yoke,
-             .beehive, .statue, .distaff,
+             .harp, .bird, .yoke,
+             .beehive,
              .sycamoreFig, .plumbLine, .fruitBasket, .redRocks, .harbourWater, .dock,
              .greatFish, .shadePlant, .vine, .figTree, .riverChannel,
              .tabletStand, .deerHeights, .townSquare, .singers1, .singers2,
@@ -1150,7 +1127,6 @@ enum CodeSprite: String, CaseIterable {
         let gold: Faces = (E.goldDome, E.goldShade, E.goldShine)
         let clay: Faces = (E.roofLight, E.roofDark, E.goldDome)
         let linen: Faces = (E.cloth, E.clothShade, E.foam)
-        let wall: Faces = (E.wallLeft, E.wallRight, E.wallTop)
 
         // Grid centre, elevation, half-extents and height, all in canvas pixels.
         func box(_ u: CGFloat, _ v: CGFloat, _ z: CGFloat, _ a: CGFloat, _ b: CGFloat,
@@ -1462,15 +1438,10 @@ enum CodeSprite: String, CaseIterable {
             box(-20, -18, 0, 42, 40, h, colors)
             box(-16, 46, 0, 28, 28, h * 0.55, colors)
             box(46, -6, 0, 28, 32, h * 0.7, colors)
-        case .tree, .life:
+        case .tree:
             box(0, 0, 0, 16, 16, 115, wood)
             box(0, 0, 98, 55, 55, 70, leaf)
             box(0, 0, 168, 35, 35, 47, leaf)
-            if self == .life {
-                box(0, 0, 215, 20, 20, 29, gold)
-                box(-22, 55, 124, 10, 10, 21, clay)
-                box(55, 19, 126, 10, 10, 21, gold)
-            }
         case .water:
             box(0, 0, 0, 63, 49, 14, (E.water, E.sea, E.waterShine))
             box(-14, 8, 14, 29, 5, 4, (E.water, E.sea, E.foam))
@@ -1509,66 +1480,6 @@ enum CodeSprite: String, CaseIterable {
             box(-44, 0, 0, 7, 7, 196, wood)
             box(7, 0, 110, 46, 4, 76, clay)
             box(42, 0, 110, 8, 5, 76, gold)
-        case .mountain:
-            box(0, 0, 0, 59, 59, 65, rock)
-            box(0, 0, 65, 43, 43, 70, rock)
-            box(0, 0, 135, 25, 25, 60, linen)
-        case .serpent:
-            box(0, 0, 0, 40, 40, 30, rock)
-            box(0, 0, 30, 10, 10, 205, wood)
-            for i in 0..<3 {
-                box(i == 1 ? -12 : 12, 0, CGFloat(91 + i * 36), 25, 19, 23, gold)
-            }
-            box(30, 0, 186, 25, 17, 30, gold)
-        case .stone, .altar:
-            box(0, 0, 0, 55, 50, 26, rock)
-            if self == .stone {
-                box(0, 0, 26, 38, 20, 145, rock)
-                for z: CGFloat in [80, 105, 130] { box(0, 20, z, 25, 2, 7, wood) }
-            } else {
-                box(0, 0, 26, 42, 38, 59, rock)
-                box(0, 0, 85, 54, 48, 20, wall)
-                box(0, 0, 105, 26, 21, 22, wood)
-            }
-        case .wallSegment:
-            for row in 0..<4 {
-                for column in 0..<4 {
-                    box(CGFloat(column * 48 - 72), 0, CGFloat(row * 26), 23, 18, 25,
-                        (row + column).isMultiple(of: 3) ? rock : wall)
-                }
-            }
-            box(0, 0, 104, 100, 21, 12, rock)
-        case .softGate:
-            for x: CGFloat in [-65, 65] {
-                box(x, 0, 0, 16, 17, 130, wood)
-                box(x, 0, 130, 21, 22, 12, clay)
-            }
-            box(0, 0, 107, 95, 12, 18, wood)
-            for x: CGFloat in [-36, -12, 12, 36] { box(x, 0, 0, 10, 6, 68, wood) }
-            box(0, 8, 42, 49, 4, 9, gold)
-        case .cord:
-            for i in 0..<24 {
-                let angle = CGFloat(i) * .pi / 12
-                for strand in 0..<3 {
-                    let twist = angle * 4 + CGFloat(strand) * 2 * .pi / 3
-                    let radius = 63 + cos(twist) * 10
-                    box(cos(angle) * radius, sin(angle) * radius, 10 + sin(twist) * 10,
-                        9, 9, 14, [wood, gold, linen][strand])
-                }
-            }
-        case .well:
-            box(0, 0, 0, 54, 54, 52, rock)
-            box(0, 0, 52, 58, 58, 12, wall)
-            box(0, 0, 64, 42, 42, 2, (E.water, E.sea, E.waterShine))
-            for x: CGFloat in [-49, 49] { box(x, 0, 64, 8, 9, 110, wood) }
-            box(0, 0, 142, 73, 7, 12, wood)
-            box(0, 0, 66, 2, 2, 76, gold)
-            for i in 0..<16 {
-                let angle = CGFloat(i) * .pi / 8
-                box(72, cos(angle) * 33, 142 + sin(angle) * 33, 6, 8, 13, gold)
-            }
-            box(72, 0, 144, 5, 33, 8, wood)
-            box(72, 0, 115, 5, 4, 66, wood)
         case .harp:
             box(0, 0, 0, 81, 21, 27, wood)
             box(-70, 0, 27, 9, 10, 171, gold)
@@ -1588,24 +1499,6 @@ enum CodeSprite: String, CaseIterable {
             box(0, 0, 12, 54, 19, 40, wood)
             box(47, 0, 38, 20, 20, 36, linen)
             box(73, 0, 44, 11, 9, 10, gold)
-        case .oasis:
-            box(0, 0, 0, 61, 52, 12, (E.water, E.sea, E.waterShine))
-            for x: CGFloat in [-39, 31] {
-                let h: CGFloat = x < 0 ? 165 : 101
-                box(x, -29, 12, 9, 9, h, wood)
-                box(x, -29, h, 52, 9, 24, leaf)
-                box(x, -29, h, 10, 52, 24, leaf)
-                box(x, -29, h + 24, 17, 17, 22, leaf)
-            }
-            box(12, 28, 12, 24, 4, 3, linen)
-        case .plough:
-            box(10, 0, 0, 33, 28, 14, rock, pitch: 24)
-            box(10, 0, 26, 9, 9, 43, wood)
-            box(-12, 0, 58, 89, 9, 15, wood)
-            for y: CGFloat in [-18, 18] {
-                box(55, y, 53, 8, 9, 67, wood)
-                box(71, y, 112, 24, 9, 10, wood)
-            }
         case .yoke:
             for x: CGFloat in [-51, 51] {
                 box(x, 0, 0, 30, 9, 12, gold)
@@ -1613,15 +1506,6 @@ enum CodeSprite: String, CaseIterable {
             }
             box(0, 0, 66, 101, 13, 23, wood)
             box(0, 0, 61, 13, 16, 39, rock)
-        case .ruinedHouse:
-            box(0, -45, 0, 55, 10, 98, wall)
-            box(-45, 0, 0, 10, 55, 125, wall)
-            box(-32, -45, 98, 23, 10, 27, rock)
-            for i in 0..<4 {
-                box(45, CGFloat(i * 23 - 24), 0, 10, 11, CGFloat(78 - i * 19), rock)
-            }
-            box(-34, 45, 0, 21, 10, 44, wall)
-            box(14, 52, 0, 12, 13, 15, clay)
         case .beehive:
             box(0, 0, 0, 55, 55, 13, wood)
             for i in 0..<6 {
@@ -1629,97 +1513,6 @@ enum CodeSprite: String, CaseIterable {
                 box(0, 0, CGFloat(13 + i * 21), r, r, 19, gold)
             }
             box(0, 49, 14, 12, 2, 17, (E.window, E.woodDeep, E.wood))
-        case .statue:
-            box(0, 0, 0, 49, 49, 25, rock)
-            for x: CGFloat in [-18, 18] { box(x, 0, 25, 13, 16, 74, clay) }
-            box(0, 0, 99, 35, 23, 84, gold)
-            for x: CGFloat in [-44, 44] { box(x, 0, 106, 10, 14, 74, rock) }
-            box(0, 0, 183, 23, 22, 48, gold)
-            box(0, 0, 231, 27, 26, 13, clay)
-        case .terrace:
-            for i in 0..<3 {
-                let r = CGFloat(60 - i * 13), z = CGFloat(i * 29)
-                box(0, 0, z, r, r, 24, wall)
-                box(0, 0, z + 24, r, r, 5, clay)
-            }
-            for x: CGFloat in [-25, 25] {
-                for y: CGFloat in [-25, 25] { box(x, y, 87, 6, 6, 64, wall) }
-            }
-            box(0, 0, 151, 43, 39, 10, gold, pitch: 30)
-        case .garden:
-            func hedge(_ y: CGFloat) {
-                box(0, y, 0, 57, 15, 43, leaf)
-                for x: CGFloat in [-38, 0, 38] { box(x, y, 43, 10, 10, 16, x == 0 ? gold : clay) }
-            }
-            hedge(-42)
-            box(-32, 0, 0, 15, 15, 90, wood)
-            box(-32, 0, 90, 31, 31, 54, leaf)
-            box(36, -22, 0, 6, 6, 110, wood)
-            box(36, 21, 0, 6, 6, 110, wood)
-            box(36, 0, 110, 18, 39, 22, leaf)
-            hedge(42)
-        case .distaff:
-            box(0, 0, 0, 35, 35, 14, wood)
-            box(0, 0, 14, 7, 7, 214, wood)
-            for i in 0..<5 {
-                let r = CGFloat(35 - abs(i - 2) * 8)
-                box(0, 0, CGFloat(104 + i * 20), r, r, 20, i == 2 ? gold : linen)
-            }
-            box(29, 14, 40, 2, 2, 99, linen)
-            box(29, 14, 32, 11, 11, 10, wood)
-        case .gate:
-            func tower(_ x: CGFloat) {
-                box(x, 0, 0, 26, 24, 18, rock)
-                box(x, 0, 18, 23, 21, 126, wall)
-                box(x, 22, 96, 5, 1, 26, (E.window, E.woodDeep, E.wood))
-                box(x, 0, 144, 27, 25, 13, clay)
-                for y: CGFloat in [-13, 13] {
-                    for offset: CGFloat in [-15, 15] {
-                        box(x + offset, y, 157, 10, 9, 19, wall)
-                    }
-                }
-            }
-            tower(-67)
-            box(0, 8, 0, 46, 6, 94, (E.woodDark, E.woodDeep, E.wood))
-            for x: CGFloat in [-22, 22] {
-                box(x, 16, 0, 21, 2, 90, wood)
-                for z: CGFloat in [18, 65] { box(x, 20, z, 21, 2, 7, rock) }
-            }
-            box(0, 0, 94, 48, 19, 24, wall)
-            box(0, 0, 118, 49, 22, 9, clay)
-            tower(67)
-        case .sheaves:
-            for x: CGFloat in [-39, 0, 39] {
-                let h: CGFloat = x == 0 ? 141 : 102
-                box(x, 0, 0, 16, 21, h, gold)
-                box(x, 0, h / 2, 19, 24, 18, wood)
-                box(x, 0, h, 19, 26, 30, gold)
-            }
-        case .house, .tabernacle, .shiloh, .citadel, .temple:
-            let h: CGFloat = self == .house ? 76 : 108
-            box(0, 0, 0, 55, 43, h, self == .tabernacle ? linen : wall)
-            box(0, 44, 0, 13, 2, 54, (E.woodDeep, E.woodDark, E.wood))
-            box(56, 0, 38, 2, 11, 26, wood)
-            switch self {
-            case .citadel:
-                box(0, 0, h, 60, 48, 19, rock)
-                for x: CGFloat in [-39, 39] {
-                    box(x, 0, h + 19, 19, 24, 64, wall)
-                    box(x, 0, h + 83, 23, 28, 15, clay)
-                }
-            case .temple:
-                for x: CGFloat in [-43, -21, 21, 43] { box(x, 53, 0, 7, 7, h, gold) }
-                box(0, 8, h, 60, 56, 21, gold)
-                box(0, 0, h + 21, 40, 32, 47, wall)
-                box(0, 0, h + 68, 45, 37, 19, gold)
-            case .shiloh:
-                box(0, 0, h, 61, 49, 22, clay)
-                box(0, 0, h + 22, 32, 30, 48, linen)
-                box(0, 0, h + 70, 37, 35, 12, gold, pitch: 35)
-            default:
-                box(0, 0, h, 61, 49, 12, (E.roofDark, E.wallRight, E.roofLight), pitch: 56)
-                if self == .tabernacle { box(0, 45, 0, 15, 3, 80, (E.dome, E.domeShine, E.gold)) }
-            }
         }
     }
 }

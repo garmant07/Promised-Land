@@ -3179,3 +3179,7 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 # Stage 40 — unused object images (29 Dec 2026)
 - Removed 174 unused object image sets; kept obj_house and obj_tree. A test checks every scene event uses a code sprite.
 
+
+### Stage 41 — unused code
+- Removed unused screens, helpers and 23 early sprites; no saved-data or scene changes.
+- All 910 remaining sprite pixel hashes matched the repeated baseline on iPhone 17 Simulator.

@@ -102,51 +102,6 @@ struct ChapterRef: Hashable, Identifiable {
     let chapter: Int
 }
 
-struct BookRow: View {
-    let book: Book
-    let landmark: Landmark
-    let progress: GameProgress
-    @Environment(\.bibleService) private var bible
-    @Environment(\.appTheme) private var theme
-
-    var body: some View {
-        let read = progress.chaptersRead(book.id)
-        HStack(spacing: 14) {
-            LandmarkArtView(landmark: landmark, stage: progress.stage(of: book.id),
-                            level: progress.level(of: book.id), size: 52, read: read)
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
-                    Text(book.name)
-                        .font(.headline)
-                        .foregroundStyle(theme.text)
-                    if !bible.isLive && book.hasSampleText {
-                        Text("Sample text")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(theme.chipAccent)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(theme.chip, in: Capsule())
-                    }
-                }
-                Text(landmark.name)
-                    .font(.subheadline)
-                    .foregroundStyle(theme.detail)
-                ProgressView(value: Double(read), total: Double(book.chapterCount))
-                    .tint(Color.olive)
-            }
-            Text("\(read)/\(book.chapterCount)")
-                .font(.footnote.monospacedDigit())
-                .foregroundStyle(theme.detail)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(theme.faded)
-        }
-        .padding(12)
-        .frame(minHeight: 64)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-    }
-}
 
 // MARK: - Book
 

@@ -1,12 +1,6 @@
 import SwiftUI
 
 /// The warm background shared by the Library hub and its journal shelves.
-struct LibraryBackdrop: View {
-    @Environment(\.appTheme) private var theme
-    var body: some View {
-        theme.page
-    }
-}
 
 /// A wooden shelf board shared by Library pages.
 struct LibraryPlank: View {
@@ -20,20 +14,3 @@ struct LibraryPlank: View {
 }
 
 /// A consistent serif label above a Library shelf.
-struct LibraryShelfLabel: View {
-    @Environment(\.appTheme) private var theme
-    let title: String
-    let systemImage: String?
-
-    var body: some View {
-        HStack(spacing: 6) {
-            if let systemImage {
-                Image(systemName: systemImage)
-                    .foregroundStyle(theme.text)
-            }
-            Text(title)
-                .font(.serifTitle(.title3))
-                .foregroundStyle(theme.text)
-        }
-    }
-}

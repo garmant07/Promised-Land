@@ -7,8 +7,6 @@ import UIKit
 /// Names:
 /// - `bld_<bookID>_<level>`: a book's building. Level 0 = foundations, 1 = built,
 ///   2–4 = built plus 1–3 extra floors from full rereads.
-/// - `art_<kind>_<level>`: a chapter artifact (kind = an `ArtifactKind` raw value, or a
-///   story object id such as `art_genesis-ark_3`), level 1–5.
 /// - `char_<id>`: a Bible character (used from Phase 5).
 /// Each name is a plain image name.
 @MainActor
@@ -85,9 +83,6 @@ enum ArtAssets {
         image("bld_\(bookID)_\(level)")
     }
 
-    static func artifact(_ id: String, level: Int) -> Art? {
-        image("art_\(id)_\(level)")
-    }
 
     static func character(_ id: String) -> Art? {
         image("char_\(id)")

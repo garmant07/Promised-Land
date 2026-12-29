@@ -72,39 +72,6 @@ struct BuildCatalogView: View {
 }
 
 /// The legacy reading-list row remains available to the Library's existing book list.
-struct BuildPreviewRow: View {
-    @Environment(\.appTheme) private var theme
-    let book: Book
-    let read: Int
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            InteriorHeaderArt(bookID: book.id, distinct: book.chapterCount, totalReads: book.chapterCount)
-                .frame(width: 92, height: 80)
-                .background(Earthy.groundLight.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(PlaceData.spec(for: book.id).name)
-                    .font(.headline)
-                    .foregroundStyle(theme.text)
-                Text("\(book.name) · \(read) of \(book.chapterCount) chapters")
-                    .font(.footnote)
-                    .foregroundStyle(theme.secondary)
-                Text(BuildPreview.artifactLine(book.id))
-                    .font(.footnote)
-                    .foregroundStyle(theme.secondary)
-                if let who = BuildPreview.characterLine(book.id) {
-                    Label(who, systemImage: "person.2.fill")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(theme.text)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(12)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-    }
-}
 
 struct PlaceSectionHeader: View {
     @Environment(\.appTheme) private var theme

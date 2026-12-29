@@ -1011,24 +1011,6 @@ struct JournalDestinationPicker: View {
     }
 }
 
-private struct JournalPreviewSpine: View {
-    @Environment(\.appTheme) private var theme
-    let color: Color
-
-    var body: some View {
-        VStack(spacing: 6) {
-            Color.clear.frame(width: 20, height: 88)
-            Text("0")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(theme.onText)
-                .frame(width: 24, height: 24)
-                .background(theme.text.opacity(0.75), in: Circle())
-        }
-        .frame(width: 52, height: 128)
-        .background(color, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-        .accessibilityHidden(true)
-    }
-}
 
 private struct JournalColorSwatches: View {
     @Environment(\.appTheme) private var theme
@@ -1547,27 +1529,6 @@ struct DeleteShelfSheet: View {
     }
 }
 
-struct JournalShelfAddSpine: View {
-    @Environment(\.appTheme) private var theme
-    let action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            VStack {
-                Image(systemName: "plus")
-                    .font(.title2.weight(.semibold))
-            }
-            .foregroundStyle(theme.accent)
-            .frame(width: 52, height: 128)
-            .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .stroke(style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
-                    .foregroundStyle(theme.accent.opacity(0.65))
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("New journal")
-    }
-}
 
 #Preview("Journal picker") {
     JournalDestinationPicker(bookID: "john", onSelected: { _ in }, onNewJournal: { _ in })

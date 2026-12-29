@@ -1299,46 +1299,6 @@ struct ReadingSuggestion {
     }
 }
 
-struct ReadingSuggestionCard: View {
-    @Environment(\.appTheme) private var theme
-    let suggestion: ReadingSuggestion
-    @Environment(\.bibleService) private var bible
-
-    var body: some View {
-        HStack(spacing: 14) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(suggestion.kind == .continuing ? "Continue reading" : "A place to begin")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(theme.text)
-                Text("\(suggestion.book.name) \(suggestion.chapter)")
-                    .font(.serifTitle(.title3))
-                    .foregroundStyle(theme.text)
-                Text(suggestion.preview(using: bible))
-                    .font(.subheadline)
-                    .foregroundStyle(theme.secondary)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                HStack(spacing: 8) {
-                    ProgressView(value: Double(suggestion.read), total: Double(suggestion.book.chapterCount))
-                        .tint(Color.olive)
-                    Text("\(suggestion.read)/\(suggestion.book.chapterCount)")
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(theme.secondary)
-                }
-                .padding(.top, 2)
-            }
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(theme.secondary.opacity(0.6))
-        }
-        .padding(16)
-        .frame(maxWidth: 360)
-        .background(theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens this chapter")
-    }
-}
 
 #Preview {
     HomeView()

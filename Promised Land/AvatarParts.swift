@@ -328,39 +328,3 @@ enum AgeGroup: String, CaseIterable, Identifiable {
 }
 
 /// Choose an age group (onboarding and Settings).
-struct AgeGroupPicker: View {
-    @Environment(\.appTheme) private var theme
-    @Binding var selection: String
-
-    var body: some View {
-        VStack(spacing: 16) {
-            Spacer()
-            Text("Who's reading?")
-                .font(.serifTitle(.largeTitle))
-                .foregroundStyle(theme.text)
-            Text("This only shapes the wording. It stays on this device.")
-                .font(.body)
-                .foregroundStyle(theme.secondary)
-                .multilineTextAlignment(.center)
-            VStack(spacing: 10) {
-                ForEach(AgeGroup.allCases) { group in
-                    let selected = selection == group.rawValue
-                    Button { selection = group.rawValue } label: {
-                        HStack {
-                            Text(group.rawValue).font(.headline)
-                            Spacer()
-                            if selected { Image(systemName: "checkmark.circle.fill") }
-                        }
-                        .foregroundStyle(selected ? theme.onText : theme.accent)
-                        .padding(.horizontal, 18)
-                        .frame(minHeight: 54)
-                        .background(selected ? theme.text : theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(selected ? .isSelected : [])
-                }
-            }
-            Spacer()
-        }
-    }
-}
