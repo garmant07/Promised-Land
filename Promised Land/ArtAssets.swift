@@ -16,6 +16,8 @@ enum ArtAssets {
 #if DEBUG
     /// Temporarily makes the optional object sprites fall back to their code drawings.
     static var forceCodeArt = false
+    static var keptCodeSpriteCount: Int { cache.values.compactMap { $0 }.filter { CodeSprite(rawValue: $0.name) != nil }.count }
+    static var keptCodeSpriteBytes: Int { cache.values.compactMap { $0 }.filter { CodeSprite(rawValue: $0.name) != nil }.reduce(0) { $0 + $1.image.bytesPerRow * $1.image.height } }
 #endif
     /// Authoring scale: one island tile is 64pt wide in the image (128px @2x, 192px @3x).
     static let pointsPerTile: CGFloat = 64
@@ -33,7 +35,47 @@ enum ArtAssets {
         let image: CGImage
         let size: CGSize
         let anchor: CGPoint
+        let opaqueRect: CGRect
+        let mask: [UInt8]
+        let trim: CGRect
+
+        func trimmedRect(in rect: CGRect) -> CGRect {
+            CGRect(x: rect.minX + trim.minX * rect.width, y: rect.minY + trim.minY * rect.height,
+                   width: trim.width * rect.width, height: trim.height * rect.height)
+        }
     }
+
+    private static func trimmed(_ image: CGImage) -> (CGImage, CGRect) {
+        let width = image.width, height = image.height
+        guard let source = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                     bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let data = source.data else { return (image, CGRect(x: 0, y: 0, width: 1, height: 1)) }
+        source.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let bytes = data.bindMemory(to: UInt8.self, capacity: width * height * 4)
+        var minX = width, minY = height, maxX = -1, maxY = -1
+        for y in 0..<height {
+            for x in 0..<width where bytes[(y * width + x) * 4 + 3] > 0 {
+                minX = min(minX, x); maxX = max(maxX, x)
+                minY = min(minY, y); maxY = max(maxY, y)
+            }
+        }
+        guard maxX >= 0 else { return (image, CGRect(x: 0, y: 0, width: 1, height: 1)) }
+        minX = max(0, minX - 2); minY = max(0, minY - 2)
+        maxX = min(width - 1, maxX + 2); maxY = min(height - 1, maxY + 2)
+        let w = maxX - minX + 1, h = maxY - minY + 1
+        guard let output = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8,
+                                     bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
+            return (image, CGRect(x: 0, y: 0, width: 1, height: 1))
+        }
+        output.draw(image, in: CGRect(x: -minX, y: -(height - 1 - maxY), width: width, height: height))
+        guard let copy = output.makeImage() else { return (image, CGRect(x: 0, y: 0, width: 1, height: 1)) }
+        return (copy, CGRect(x: CGFloat(minX) / CGFloat(width), y: CGFloat(minY) / CGFloat(height),
+                             width: CGFloat(w) / CGFloat(width), height: CGFloat(h) / CGFloat(height)))
+    }
+
+    static func removeAll() { cache.removeAll() }
 
     private static var cache: [String: Art?] = [:]
 
@@ -65,7 +107,12 @@ enum ArtAssets {
                 let anchor = name == "obj_tree" || name == "obj_house"
                     ? CGPoint(x: 0.5, y: 150 / 192)
                     : CGPoint(x: 0.5, y: 1)
-                return Art(name: name, image: $0, size: ui.size, anchor: anchor)
+                let opaqueRect = OpaqueBounds.unitRect(of: $0)
+                let mask = OpaqueBounds.alphaMask(of: $0)
+                let (picture, trim) = CodeSprite(rawValue: name) == nil
+                    ? ($0, CGRect(x: 0, y: 0, width: 1, height: 1)) : trimmed($0)
+                return Art(name: name, image: picture, size: ui.size, anchor: anchor,
+                           opaqueRect: opaqueRect, mask: mask, trim: trim)
             }
         }
         cache[name] = art
@@ -77,12 +124,12 @@ enum ArtAssets {
         let scale = tileWidth / pointsPerTile * (spriteMultipliers[art.name] ?? 1)
         let size = CGSize(width: art.size.width * scale, height: art.size.height * scale)
         let anchor = CGPoint(x: art.anchor.x * size.width, y: art.anchor.y * size.height)
-        context.draw(Image(decorative: art.image, scale: 1), in: CGRect(
+        context.draw(Image(decorative: art.image, scale: 1), in: art.trimmedRect(in: CGRect(
             x: ground.x - anchor.x,
             y: ground.y - anchor.y,
             width: size.width,
             height: size.height
-        ))
+        )))
     }
 }
 

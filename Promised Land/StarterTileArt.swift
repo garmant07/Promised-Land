@@ -19,8 +19,8 @@ enum StarterTileArt {
             let size = CGSize(width: art.size.width * scale, height: art.size.height * scale)
             let point = CGPoint(x: ground.x + sprite.dx * tileWidth, y: ground.y + sprite.dy * tileWidth)
             let anchor = CGPoint(x: size.width / 2, y: size.height * 300 / 384)
-            context.draw(Image(decorative: art.image, scale: 1), in: CGRect(
-                x: point.x - anchor.x, y: point.y - anchor.y, width: size.width, height: size.height))
+            context.draw(Image(decorative: art.image, scale: 1), in: art.trimmedRect(in: CGRect(
+                x: point.x - anchor.x, y: point.y - anchor.y, width: size.width, height: size.height)))
         }
     }
 
@@ -41,7 +41,7 @@ enum StarterTileArt {
     static func hitRegion(base: CGPoint, tileWidth: CGFloat) -> HitRegion {
         let frame = treeFrame(tileWidth: tileWidth).offsetBy(dx: base.x, dy: base.y)
         let tree = ArtAssets.image("code_bonsai")
-        let alpha = tree.map { OpaqueBounds.alphaMask(of: $0.image) }
+        let alpha = tree.map { $0.mask }
         return HitRegion(parts: [HitRegion.Part(bounds: frame, alpha: alpha)])
     }
 }

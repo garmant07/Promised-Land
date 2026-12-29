@@ -49,11 +49,12 @@ struct ChapterGrowthPicture: View {
     let size: CGFloat
 
     private var picture: CGImage? {
-        guard let sprite = growth.sprite, let art = ArtAssets.image(sprite) else { return nil }
-        let bounds = OpaqueBounds.unitRect(of: art.image)
-        return art.image.cropping(to: CGRect(
-            x: bounds.minX * CGFloat(art.image.width), y: bounds.minY * CGFloat(art.image.height),
-            width: bounds.width * CGFloat(art.image.width), height: bounds.height * CGFloat(art.image.height))) ?? art.image
+        guard let sprite = growth.sprite,
+              let image = CodeSprite(rawValue: sprite)?.image().cgImage ?? ArtAssets.image(sprite)?.image else { return nil }
+        let bounds = OpaqueBounds.unitRect(of: image)
+        return image.cropping(to: CGRect(
+            x: bounds.minX * CGFloat(image.width), y: bounds.minY * CGFloat(image.height),
+            width: bounds.width * CGFloat(image.width), height: bounds.height * CGFloat(image.height))) ?? image
     }
 
     var body: some View {

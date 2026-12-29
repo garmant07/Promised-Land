@@ -217,7 +217,7 @@ enum SceneSystem {
         #if DEBUG
         PerfProbe.opaqueMeasurement()
         #endif
-        let top = OpaqueBounds.unitRect(of: art.image).minY * 384
+        let top = art.opaqueRect.minY * 384
         let plotWidth = item.span * 44
         let drawnHeight = max(0, (300 - top) / 384) * 1.5 * event.width * plotWidth
         let result = drawnHeight >= 7.5
@@ -300,7 +300,7 @@ enum SceneSystem {
             let anchor = CGPoint(x: size.width / 2, y: size.height * 300 / 384)
             let x = event.mirror ? ground.x + anchor.x - size.width : ground.x - anchor.x
             let rect = CGRect(x: x, y: ground.y - anchor.y, width: size.width, height: size.height)
-            let mask = LandmarkMiniCache.alphaMask(event.sprite, art.image)
+            let mask = art.mask
             let alpha = event.mirror
                 ? stride(from: 0, to: mask.count, by: 64).flatMap { mask[$0..<$0 + 64].reversed() }
                 : mask
@@ -401,7 +401,7 @@ enum SceneSystem {
             #if DEBUG
             PerfProbe.spriteImageDrawn()
             #endif
-            sprite.draw(Image(decorative: art.image, scale: 1), in: drawnRect)
+            sprite.draw(Image(decorative: art.image, scale: 1), in: art.trimmedRect(in: drawnRect))
         }
     }
 }

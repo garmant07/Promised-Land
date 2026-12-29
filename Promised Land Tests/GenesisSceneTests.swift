@@ -685,8 +685,14 @@ struct GenesisSceneTests {
                 }
                 let art = ArtAssets.image(event.sprite)
                 #expect(art != nil)
-                #expect(art?.image.width == 256)
-                #expect(art?.image.height == 384)
+                let full = CodeSprite(rawValue: event.sprite)?.image().cgImage
+                #expect(full?.width == 256 && full?.height == 384)
+                if let art {
+                    #expect(art.size == CGSize(width: 256, height: 384))
+                    #expect(CGRect(x: 0, y: 0, width: 1, height: 1).contains(art.trim))
+                    #expect(art.image.width == Int((256 * art.trim.width).rounded()))
+                    #expect(art.image.height == Int((384 * art.trim.height).rounded()))
+                }
             }
             #expect(layout.events(at: book.chapterCount + 1) == layout.events(at: book.chapterCount))
         }

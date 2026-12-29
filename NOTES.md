@@ -3171,3 +3171,8 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Scene pictures are queued only when the target is not baked. Bounds are kept once per book, stage and span at `u = 1` and scaled for other units. Normal draw order remains cached by book and stage.
 - Front scene redraw translates the person's view-space rect into item coordinates once and grows it by 1 point per side before filtering pieces. No art, placement, growth, zoom limits or saved data changed.
 - Speed after this change has not been measured. No physical-device measurement.
+
+### Stage 39 finish, round 2 — 29 Dec 2026
+- Updated the scene canvas check for trimmed sprites and reduced drawing-test work while keeping its pixel limits.
+- On iPhone 17 Simulator, all eight requested suites passed; the deliberate scene-anchor change made the drawing test fail and was restored.
+- For 907 scene sprites, measured full bitmap storage was 356,646,912 bytes and trimmed storage was 139,027,956 bytes.
