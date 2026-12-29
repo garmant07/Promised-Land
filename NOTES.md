@@ -3165,3 +3165,9 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - The starter tile is movable; it stays 2×2 until Psalm 1 is checked, then becomes 3×3.
 - New books always leave the starter's 3×3 area free; existing Psalms tiles stay where they are.
 - Starter art and the approved sizes are unchanged.
+
+## Stage 38 — Smooth zoom (fix round 2, 28 Dec 2026)
+- Scene borrowing checks the borrowed picture's on-screen stretch directly, allows shrinking, caps enlargement at 2.5×, tries every available neighbour before direct fallback, and uses one plot rect covering every scene item, including rewards.
+- Scene pictures are queued only when the target is not baked. Bounds are kept once per book, stage and span at `u = 1` and scaled for other units. Normal draw order remains cached by book and stage.
+- Front scene redraw translates the person's view-space rect into item coordinates once and grows it by 1 point per side before filtering pieces. No art, placement, growth, zoom limits or saved data changed.
+- Speed after this change has not been measured. No physical-device measurement.

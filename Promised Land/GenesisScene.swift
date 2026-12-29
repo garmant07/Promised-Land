@@ -23,7 +23,11 @@ struct SceneEvent: Decodable, Equatable {
     let slot: String
     let sprite: String
 
+    private static var groundPieceCache: [String: Bool] = [:]
+
     var isGroundPiece: Bool {
+        if let cached = Self.groundPieceCache[sprite] { return cached }
+        let result: Bool =
         sprite == CodeSprite.harbourWater.rawValue || sprite == CodeSprite.riverChannel.rawValue
             || sprite == CodeSprite.townSquare.rawValue
             || sprite == CodeSprite.lake.rawValue || sprite == CodeSprite.lakeSide.rawValue
@@ -98,6 +102,8 @@ struct SceneEvent: Decodable, Equatable {
             || sprite == CodeSprite.hopeValley1.rawValue
             || sprite == CodeSprite.hopeValley2.rawValue
             || sprite == CodeSprite.hopeValley3.rawValue
+        Self.groundPieceCache[sprite] = result
+        return result
     }
 
     let u: CGFloat
@@ -129,7 +135,7 @@ struct SceneEvent: Decodable, Equatable {
 }
 
 enum SceneRevealKind: Equatable { case pop, crossfade }
-enum SceneLayer: Equatable { case all, back, tall, front(CGFloat) }
+enum SceneLayer: Equatable { case all, back, tall, front(CGFloat, CGRect) }
 
 enum SceneLayoutLoader {
     static func load(bookID: String, bundle: Bundle = .main) -> SceneLayout? {
@@ -148,6 +154,8 @@ enum SceneSystem {
     private static var layouts: [String: SceneLayout?] = [:]
     private static var eventsCache: [String: [SceneEvent]] = [:]
     private static var tallCache: [String: Bool] = [:]
+    private static var drawOrderCache: [String: [SceneEvent]] = [:]
+    private static var boundsCache: [String: CGRect] = [:]
 
     #if DEBUG
     static var previewBookID: String?
@@ -231,11 +239,26 @@ enum SceneSystem {
     static func localBounds(item: Island.Item, u: CGFloat, stage: Int? = nil,
                              layer: SceneLayer = .all) -> CGRect {
         let sceneStage = stage ?? self.stage(for: item)
+        if layer == .all {
+            let key = (item.source.bookID ?? "unknown") + "|\(sceneStage)|\(item.span)"
+            let kept = boundsCache[key] ?? {
+                let result = workedOutLocalBounds(item: item, u: 1, stage: sceneStage, layer: .all)
+                boundsCache[key] = result
+                return result
+            }()
+            return CGRect(x: kept.minX * u, y: kept.minY * u,
+                          width: kept.width * u, height: kept.height * u)
+        }
+        return workedOutLocalBounds(item: item, u: u, stage: sceneStage, layer: layer)
+    }
+
+    private static func workedOutLocalBounds(item: Island.Item, u: CGFloat, stage: Int,
+                                             layer: SceneLayer) -> CGRect {
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
         var result = CGRect.null
-        for event in activeEvents(for: item, at: sceneStage) {
+        for event in activeEvents(for: item, at: stage) {
             let tall = isTall(event, item: item)
             let visible: Bool
             switch layer {
@@ -245,7 +268,7 @@ enum SceneSystem {
                 visible = !tall
             case .tall:
                 visible = tall
-            case .front(let depth):
+            case .front(let depth, _):
                 visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
@@ -299,14 +322,14 @@ enum SceneSystem {
         let newEvents = Dictionary(activeEvents(for: item, at: to).map { ($0.slot, $0) }, uniquingKeysWith: { a, _ in a })
         let changed = Set(newEvents.keys).union(oldEvents.keys).filter { oldEvents[$0] != newEvents[$0] }
         let t = max(0, min(1, progress))
-        drawEvents(&context, item: item, u: u, events: newEvents.values.filter { !changed.contains($0.slot) }.map { $0 })
+        drawEvents(&context, item: item, u: u, events: newEvents.values.filter { !changed.contains($0.slot) }.map { $0 }, cacheOrder: false)
         for slot in changed.sorted() {
             if let old = oldEvents[slot], let new = newEvents[slot] {
-                drawEvents(&context, item: item, u: u, events: [old], opacity: 1 - t)
-                drawEvents(&context, item: item, u: u, events: [new], opacity: t)
+                drawEvents(&context, item: item, u: u, events: [old], opacity: 1 - t, cacheOrder: false)
+                drawEvents(&context, item: item, u: u, events: [new], opacity: t, cacheOrder: false)
             } else if let new = newEvents[slot] {
                 drawEvents(&context, item: item, u: u, events: [new], opacity: t,
-                           scale: t < 1 ? 1 + 0.15 * (1 - t) : 1)
+                           scale: t < 1 ? 1 + 0.15 * (1 - t) : 1, cacheOrder: false)
             }
         }
     }
@@ -316,21 +339,30 @@ enum SceneSystem {
         drawEvents(&context, item: item, u: u, events: activeEvents(for: item, at: stage), layer: layer)
     }
 
-    static func drawOrder(for events: [SceneEvent], bookID: String?) -> [SceneEvent] {
+    static func drawOrder(for events: [SceneEvent], bookID: String?, cache: Bool = true) -> [SceneEvent] {
+        let stage = events.map(\.chapter).max() ?? 0
+        let cacheKey = "\(bookID ?? "unknown")|\(stage)"
+        if cache, let cached = drawOrderCache[cacheKey] { return cached }
         let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
-        guard sorted.contains(where: \.isGroundPiece) else { return sorted }
-        // Preserve depth order within both groups so only the water moves.
-        return sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }
+        let result: [SceneEvent]
+        if sorted.contains(where: \.isGroundPiece) {
+            // Preserve depth order within both groups so only the water moves.
+            result = sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }
+        } else {
+            result = sorted
+        }
+        if cache { drawOrderCache[cacheKey] = result }
+        return result
     }
 
     private static func drawEvents(_ context: inout GraphicsContext, item: Island.Item, u: CGFloat,
                                    events: [SceneEvent], opacity: CGFloat = 1, scale: CGFloat = 1,
-                                   layer: SceneLayer = .all) {
+                                   layer: SceneLayer = .all, cacheOrder: Bool = true) {
         guard opacity > 0 else { return }
         let halfWidth = item.span * 22 * u
         let halfHeight = item.span * 11 * u
         let plotWidth = halfWidth * 2
-        let drawOrder = drawOrder(for: events, bookID: item.source.bookID)
+        let drawOrder = drawOrder(for: events, bookID: item.source.bookID, cache: cacheOrder)
         for event in drawOrder {
             let tall = isTall(event, item: item)
             let visible: Bool
@@ -341,7 +373,7 @@ enum SceneSystem {
                 visible = !tall
             case .tall:
                 visible = tall
-            case .front(let depth):
+            case .front(let depth, _):
                 visible = !event.isGroundPiece && event.u + event.v >= depth
             }
             guard visible else { continue }
@@ -352,6 +384,9 @@ enum SceneSystem {
             let imageScale = width / art.size.width
             let size = CGSize(width: art.size.width * imageScale, height: art.size.height * imageScale)
             let anchor = CGPoint(x: size.width / 2, y: size.height * 300 / 384)
+            let drawnRect = CGRect(x: ground.x - anchor.x, y: ground.y - anchor.y,
+                                   width: size.width, height: size.height)
+            if case .front(_, let personRect) = layer, !drawnRect.intersects(personRect) { continue }
             var sprite = context
             sprite.opacity = opacity
             if scale != 1 {
@@ -366,9 +401,7 @@ enum SceneSystem {
             #if DEBUG
             PerfProbe.spriteImageDrawn()
             #endif
-            sprite.draw(Image(decorative: art.image, scale: 1),
-                        in: CGRect(x: ground.x - anchor.x, y: ground.y - anchor.y,
-                                   width: size.width, height: size.height))
+            sprite.draw(Image(decorative: art.image, scale: 1), in: drawnRect)
         }
     }
 }

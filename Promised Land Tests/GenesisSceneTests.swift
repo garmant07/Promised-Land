@@ -856,6 +856,162 @@ struct GenesisSceneTests {
         }
     }
 
+    @Test("Deferred scene frames borrow neighbouring pictures instead of direct items")
+    func deferredSceneFramesBorrowPictures() throws {
+        let cache = IslandRenderCache.shared
+        let oldBackground = cache.rendersInBackground
+        cache.rendersInBackground = false
+        defer {
+            cache.removeAll()
+            cache.rendersInBackground = oldBackground
+        }
+        let island = LODTests.island
+        let size = CGSize(width: 390, height: 844)
+        #expect(cache.prewarmScenes(island: island, size: size, insets: EdgeInsets(), zoom: 1.6, pan: .zero))
+        let directFrame = try #require(cache.frame(island: island, size: size, insets: EdgeInsets(), zoom: 8, pan: .zero,
+                                                   overrides: [:], hidden: [], bake: false, viewport: CGRect(x: -20_000, y: -20_000,
+                                                                                                             width: 40_000, height: 40_000),
+                                                   deferMissing: true))
+        #expect(directFrame.layers.contains { if case .item = $0 { return true }; return false })
+        cache.removeAll()
+        #expect(cache.prewarmScenes(island: island, size: size, insets: EdgeInsets(), zoom: 8, pan: .zero))
+        let frame = try #require(cache.frame(island: island, size: size, insets: EdgeInsets(), zoom: 1.6, pan: .zero,
+                                             overrides: [:], hidden: [], bake: false, viewport: CGRect(x: -20_000, y: -20_000,
+                                                                                                        width: 40_000, height: 40_000),
+                                             deferMissing: true))
+        #expect(frame.layers.contains { if case .picture = $0 { return true }; return false })
+        #expect(!frame.layers.contains {
+            guard case .item(let item) = $0 else { return false }
+            return item.source.bookID.map(SceneSystem.isSceneBook) == true
+        })
+    }
+
+    @Test("Front scene redraw uses item coordinates and skips only outside pieces")
+    func sceneFrontRedrawUsesItemCoordinates() throws {
+        let cache = IslandRenderCache.shared
+        let size = CGSize(width: 390, height: 844)
+        for bookID in ["genesis", "exodus", "job", "luke"] {
+            let book = try #require(BibleCatalog.book(id: bookID))
+            let island = Island.single(bookID: bookID, distinct: book.chapterCount, totalReads: book.chapterCount)
+            let item = try #require(island.items.first)
+            let layout = IslandLayout(island: island, size: size, zoom: 4)
+            let bounds = IslandPainter.drawnBounds(of: item, layout: layout)
+            let figure = try #require(sceneFigure(item: item, layout: layout, bounds: bounds, behind: true))
+            let itemOrigin = layout.point(item.gx, item.gy)
+            let localRect = figure.rect.offsetBy(dx: -itemOrigin.x, dy: -itemOrigin.y)
+                .insetBy(dx: -1, dy: -1)
+            let depth = IslandWorld.sceneDepth(for: figure.feet, item: item, layout: layout)
+            func pixelCount(_ rect: CGRect) -> Int {
+                let renderer = ImageRenderer(content: Canvas { context, _ in
+                    let origin = layout.point(item.gx, item.gy)
+                    context.translateBy(x: size.width / 2 - origin.x, y: size.height / 2 - origin.y)
+                    cache.drawItem(&context, item, layout: layout, sceneLayer: .front(depth, rect))
+                }.frame(width: size.width, height: size.height))
+                renderer.scale = 1
+                guard let image = renderer.cgImage else { return 0 }
+                var bytes = [UInt8](repeating: 0, count: Int(size.width) * Int(size.height) * 4)
+                let context = CGContext(data: &bytes, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8,
+                                        bytesPerRow: Int(size.width) * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(image, in: CGRect(origin: .zero, size: size))
+                return stride(from: 3, to: bytes.count, by: 4).filter { bytes[$0] > 0 }.count
+            }
+            let clipped = pixelCount(localRect)
+            let allPieces = pixelCount(CGRect(x: -10_000, y: -10_000, width: 20_000, height: 20_000))
+            #expect(clipped > 0)
+            #expect(clipped < allPieces)
+        }
+    }
+
+    @Test("Scene bounds stay equal to fresh bounds at three stages and scales")
+    func keptSceneBoundsMatchFreshBounds() throws {
+        for book in BibleCatalog.books {
+            guard let scene = SceneLayoutLoader.load(bookID: book.id) else { continue }
+            let island = Island.single(bookID: book.id, distinct: scene.chapters, totalReads: scene.chapters)
+            let item = try #require(island.items.first)
+            for stage in [0, max(0, scene.chapters / 2), scene.chapters] {
+                for u in [CGFloat(0.5), 1, 3] {
+                    let kept = SceneSystem.localBounds(item: item, u: u, stage: stage)
+                    let fresh = SceneSystem.localBounds(item: item, u: 1, stage: stage)
+                    let expected = CGRect(x: fresh.minX * u, y: fresh.minY * u,
+                                          width: fresh.width * u, height: fresh.height * u)
+                    #expect(abs(kept.minX - expected.minX) < 0.01)
+                    #expect(abs(kept.minY - expected.minY) < 0.01)
+                    #expect(abs(kept.width - expected.width) < 0.01)
+                    #expect(abs(kept.height - expected.height) < 0.01)
+                }
+            }
+        }
+    }
+
+    @Test("Borrowed scene pictures keep the exact picture rect")
+    func borrowedScenePictureRectMatchesPictureRect() throws {
+        let cache = IslandRenderCache.shared
+        let island = LODTests.island
+        let size = CGSize(width: 390, height: 844)
+        let target: CGFloat = 4
+        let layout = IslandLayout(island: island, size: size, zoom: target)
+        for source in [CGFloat(3.2), 5] {
+            cache.removeAll()
+            #expect(cache.prewarmScenes(island: island, size: size, insets: EdgeInsets(), zoom: source, pan: .zero))
+            let borrowed = try #require(cache.frame(island: island, size: size, insets: EdgeInsets(), zoom: target, pan: .zero,
+                                                     overrides: [:], hidden: [], bake: false,
+                                                     viewport: CGRect(x: -20_000, y: -20_000, width: 40_000, height: 40_000),
+                                                     deferMissing: true))
+            let plot = try #require(island.plots.first { $0.bookID == "genesis" })
+            let borrowedRect = try #require(scenePictureRect(in: borrowed, plot: plot, layout: layout))
+            cache.removeAll()
+            #expect(cache.prewarmScenes(island: island, size: size, insets: EdgeInsets(), zoom: target, pan: .zero))
+            let exact = try #require(cache.frame(island: island, size: size, insets: EdgeInsets(), zoom: target, pan: .zero,
+                                                  overrides: [:], hidden: [], bake: false,
+                                                  viewport: CGRect(x: -20_000, y: -20_000, width: 40_000, height: 40_000),
+                                                  deferMissing: true))
+            let exactRect = try #require(scenePictureRect(in: exact, plot: plot, layout: layout))
+            #expect(abs(borrowedRect.minX - exactRect.minX) <= 2)
+            #expect(abs(borrowedRect.minY - exactRect.minY) <= 2)
+            #expect(abs(borrowedRect.maxX - exactRect.maxX) <= 2)
+            #expect(abs(borrowedRect.maxY - exactRect.maxY) <= 2)
+        }
+        cache.removeAll()
+    }
+
+    @Test("Scene plot rect includes quiz and verse rewards")
+    func scenePlotRectIncludesRewards() throws {
+        let date = Date(timeIntervalSince1970: 1_780_000_000)
+        let island = Island.build(chapters: [(book: "genesis", chapter: 1, date: date)],
+                                  quizzes: [(book: "genesis", date: date)], verses: [(book: "genesis", date: date)])
+        let cache = IslandRenderCache.shared
+        cache.removeAll()
+        defer { cache.removeAll() }
+        let size = CGSize(width: 390, height: 844)
+        let zoom: CGFloat = 4
+        #expect(cache.prewarmScenes(island: island, size: size, insets: EdgeInsets(), zoom: zoom, pan: .zero))
+        let frame = try #require(cache.frame(island: island, size: size, insets: EdgeInsets(), zoom: zoom, pan: .zero,
+                                             overrides: [:], hidden: [], bake: false,
+                                             viewport: CGRect(x: -20_000, y: -20_000, width: 40_000, height: 40_000),
+                                             deferMissing: true))
+        let layout = IslandLayout(island: island, size: size, zoom: zoom)
+        let indices = island.items.indices.filter { island.items[$0].plotKey == "genesis" }
+        let plot = try #require(island.plots.first { $0.bookID == "genesis" })
+        let picture = try #require(scenePictureRect(in: frame, plot: plot, layout: layout))
+        var bounds = CGRect.null
+        for index in indices { bounds = bounds.union(IslandPainter.drawnBounds(of: island.items[index], layout: layout)) }
+        let expected = bounds.insetBy(dx: -4 * layout.u, dy: -4 * layout.u).integral
+        #expect(picture.contains(CGPoint(x: layout.point(plot.centre.x, plot.centre.y).x,
+                                        y: layout.point(plot.centre.x, plot.centre.y).y)))
+        #expect(picture.contains(CGPoint(x: expected.minX, y: expected.minY)))
+        #expect(picture.contains(CGPoint(x: expected.maxX - 1, y: expected.maxY - 1)))
+    }
+
+    private func scenePictureRect(in frame: IslandRenderCache.Frame, plot: Island.Plot,
+                                  layout: IslandLayout) -> CGRect? {
+        let centre = layout.point(plot.centre.x, plot.centre.y)
+        return frame.layers.compactMap { layer in
+            guard case .picture(_, let rect) = layer, rect.contains(centre) else { return nil }
+            return rect
+        }.first
+    }
+
     @Test("Scene redraw depth is in the same local coordinates as the scene")
     func sceneRedrawUsesSceneDepth() {
         let island = Island.single(bookID: "ruth", distinct: 4, totalReads: 4)
@@ -978,5 +1134,20 @@ struct GenesisSceneTests {
         let feet = CGPoint(x: ground.x, y: ground.y + halfHeight * 0.1)
         let rect = CGRect(x: feet.x - 18, y: feet.y - 38, width: 36, height: 38)
         return (IslandWorld.Figure(id: item.source.bookID ?? "scene", feet: feet, rect: rect), event)
+    }
+
+    @Test("Cached scene ordering is unchanged at every stage")
+    func cachedOrderMatchesLayoutAtEveryStage() {
+        for book in BibleCatalog.books {
+            guard let layout = SceneLayoutLoader.load(bookID: book.id) else { continue }
+            for stage in 0...layout.chapters {
+                let events = layout.islandEvents(bookID: book.id, at: stage)
+                let sorted = events.sorted { ($0.u + $0.v, $0.chapter) < ($1.u + $1.v, $1.chapter) }
+                let expected = sorted.contains(where: \.isGroundPiece)
+                    ? sorted.filter(\.isGroundPiece) + sorted.filter { !$0.isGroundPiece }
+                    : sorted
+                #expect(SceneSystem.drawOrder(for: events, bookID: book.id) == expected)
+            }
+        }
     }
 }

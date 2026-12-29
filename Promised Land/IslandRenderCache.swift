@@ -322,9 +322,9 @@ final class IslandRenderCache {
         let layout = IslandLayout(island: island, size: size, insets: insets, zoom: zoom)
         for plot in plots {
             guard let content = placeContentKeys(island)[plot.bookID] else { continue }
-            let rect = placeRect(plot, layout: layout)
             let indices = island.items.indices.filter { island.items[$0].plotKey == plot.bookID }
             guard let first = indices.first else { continue }
+            let rect = scenePlotRect(plot, indices: indices, island: island, layout: layout)
             let key = placePictureKey(island: island, plot: plot, content: content, scale: layout.scale,
                                       stage: SceneSystem.stage(for: island.items[first]))
             let draw: (inout GraphicsContext) -> Void = { c in
@@ -346,7 +346,7 @@ final class IslandRenderCache {
     /// The other zoom buckets, nearest first (for drawing something that's already cached while a
     /// picture for this zoom is still being rendered).
     private static func neighbours(of zb: CGFloat) -> [CGFloat] {
-        let near = buckets.filter { $0 != zb }.sorted { abs(log($0 / zb)) < abs(log($1 / zb)) }.prefix(6).map { $0 }
+        let near = buckets.filter { $0 != zb }.sorted { abs(log($0 / zb)) < abs(log($1 / zb)) }
         // The whole-island overview (zoom 1, made when the island first appears) is always the last resort.
         return near.contains(overviewZoom) || zb == overviewZoom ? near : near + [overviewZoom]
     }
@@ -569,18 +569,9 @@ final class IslandRenderCache {
         var others: [Bucket]?
         for plot in island.allPlots {
             guard let indices = byPlot[plot.bookID], let content = keys[plot.bookID] else { continue }
-            let rect: CGRect
-            if SceneSystem.isSceneBook(plot.bookID) {
-                var bounds = CGRect.null
-                for index in indices {
-                    bounds = bounds.union(IslandPainter.drawnBounds(of: island.items[index], layout: lb))
-                }
-                rect = bounds.isNull
-                    ? placeRect(plot, layout: lb)
-                    : bounds.insetBy(dx: -4 * lb.u, dy: -4 * lb.u).integral
-            } else {
-                rect = placeRect(plot, layout: lb)
-            }
+            let rect = SceneSystem.isSceneBook(plot.bookID)
+                ? scenePlotRect(plot, indices: indices, island: island, layout: lb)
+                : placeRect(plot, layout: lb)
             let dest = screen(rect, b)
             let depth = lb.point(plot.centre.x, plot.centre.y).y
             if indices.contains(where: { overrides[$0] != nil }) {
@@ -620,18 +611,6 @@ final class IslandRenderCache {
                 continue
             }
             if deferMissing {
-                if SceneSystem.isSceneBook(plot.bookID) {
-                    // A scene has a different silhouette at every bucket. Until its exact
-                    // picture is ready, draw its pieces directly at this camera's geometry.
-                    if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
-                    #if DEBUG
-                    PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: String(key), drawn: "direct")
-                    #endif
-                    for i in indices {
-                        layers.append((lb.point(island.items[i].gx, island.items[i].gy).y, .item(island.items[i])))
-                    }
-                    continue
-                }
                 // Not rendered at this zoom yet: the same Place's picture from the nearest zoom that has it.
                 if others == nil {
                     others = Self.neighbours(of: zb).map {
@@ -639,21 +618,31 @@ final class IslandRenderCache {
                     }
                 }
                 if let (image, b2) = others!.lazy.compactMap({ b2 -> (CGImage, Bucket)? in
-                    self.picture(self.placePictureKey(island: island, plot: plot, content: content, scale: b2.lb.scale, stage: stage), using: &used).map { ($0, b2) }
+                    guard Self.canBorrow(stretchedScale: b2.k) else { return nil }
+                    return self.picture(self.placePictureKey(island: island, plot: plot, content: content, scale: b2.lb.scale, stage: stage), using: &used).map { ($0, b2) }
                 }).first {
                     #if DEBUG
                     if SceneSystem.isSceneBook(plot.bookID) {
                         PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: "p\(content)|\(Int(b2.lb.scale * 100))", drawn: "cached picture")
                     }
                     #endif
-                    layers.append((depth, .picture(image, screen(placeRect(plot, layout: b2.lb), b2))))
-                    if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
-                    continue
+                    let borrowedRect = SceneSystem.isSceneBook(plot.bookID)
+                        ? scenePlotRect(plot, indices: indices, island: island, layout: b2.lb)
+                        : placeRect(plot, layout: b2.lb)
+                    if Self.canBorrow(stretchedScale: b2.k) {
+                        layers.append((depth, .picture(image, screen(borrowedRect, b2))))
+                        if !b.baked {
+                            queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw]))
+                        }
+                        continue
+                    }
                 }
-                if b.baked || interacting {
+                if SceneSystem.isSceneBook(plot.bookID) || b.baked || interacting {
                     // No picture of it at any zoom yet: its pieces are drawn directly meanwhile (never a
                     // picture rendered mid-gesture); it gets its picture once the camera stops.
-                    if !b.baked { queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw])) }
+                    if !b.baked {
+                        queued.append(Pending(key: key, size: rect.size, scale: renderScale, steps: [draw]))
+                    }
                     #if DEBUG
                     if SceneSystem.isSceneBook(plot.bookID) {
                         PerfProbe.sceneTransition(zoomBucket: zb, baked: b.baked, cacheKey: String(key), drawn: "direct")
@@ -913,6 +902,12 @@ final class IslandRenderCache {
     /// Size units are bucketed ×1.25 apart; pictures are scaled a little in between.
     static func sizeBucket(_ u: CGFloat) -> CGFloat { CGFloat(pow(1.25, ceil(log(Double(max(0.05, u))) / log(1.25)))) }
 
+    /// A borrowed picture may be made smaller without a limit; only enlarging it risks a visible
+    /// blur during a live zoom.
+    static func canBorrow(stretchedScale: CGFloat) -> Bool {
+        stretchedScale <= 2.5
+    }
+
     /// Is this item's picture at this camera already rendered?
     func hasPicture(_ item: Island.Item, layout: IslandLayout) -> Bool {
         images.object(forKey: itemKey(item, layout: layout)) != nil
@@ -988,6 +983,16 @@ final class IslandRenderCache {
         // The Library stands much taller than any Place.
         let head = layout.u * (plot.bookID == IslandPlacement.libraryKey ? 250 : 90)
         return CGRect(x: xs.min()!, y: ys.min()! - head, width: ceil(xs.max()! - xs.min()!), height: ceil(ys.max()! - ys.min()! + head))
+    }
+
+    /// A scene picture must include every item in the plot, including rewards at its edges.
+    /// Keep this geometry shared by exact and borrowed pictures so a stand-in cannot crop a piece.
+    private func scenePlotRect(_ plot: Island.Plot, indices: [Int], island: Island, layout: IslandLayout) -> CGRect {
+        var bounds = CGRect.null
+        for index in indices {
+            bounds = bounds.union(IslandPainter.drawnBounds(of: island.items[index], layout: layout))
+        }
+        return bounds.isNull ? placeRect(plot, layout: layout) : bounds.insetBy(dx: -4 * layout.u, dy: -4 * layout.u).integral
     }
 
     /// A key for each Place's contents (relative to its own corner), so moving it reuses its picture.

@@ -264,45 +264,57 @@ struct PlatformScene: View {
                             Canvas { c, _ in
                                 // Worked out in view points; drawn in the world's coordinates.
                                 c.translateBy(x: -slide.width, y: -slide.height)
-                                PerfProbe.measure("life") {
-                                    if lifeOn && tier == .far {
+                                if lifeOn && tier == .far {
+                                    PerfProbe.measure("figures") {
                                         _ = IslandLife.drawFarBoats(&c, life: life, director: director, layout: layout, time: lifeTime, visible: viewport)
                                     }
-                                    // Smoke rises above the roofs (under the people, as before).
-                                    if lifeOn { _ = IslandLife.drawSmoke(&c, life: life, tier: tier, layout: layout, time: lifeTime, visible: viewport) }
+                                }
+                                // Smoke rises above the roofs (under the people, as before).
+                                if lifeOn {
+                                    PerfProbe.measure("smoke") {
+                                        _ = IslandLife.drawSmoke(&c, life: life, tier: tier, layout: layout, time: lifeTime, visible: viewport)
+                                    }
+                                }
                                     for (k, person) in people.enumerated() {
-                                        if person.id == "me" {
-                                            if let me = c.resolveSymbol(id: "me") {
-                                                c.draw(me, at: CGPoint(x: feet.x, y: feet.y + charH * 0.07 + bounce), anchor: .bottom)
+                                        PerfProbe.measure("figures") {
+                                            if person.id == "me" {
+                                                if let me = c.resolveSymbol(id: "me") {
+                                                    c.draw(me, at: CGPoint(x: feet.x, y: feet.y + charH * 0.07 + bounce), anchor: .bottom)
+                                                }
+                                            } else if person.id.hasPrefix("c:") {
+                                                if let symbol = c.resolveSymbol(id: person.id), let shown = shownCharacters[String(person.id.dropFirst(2))] {
+                                                    var g = c
+                                                    g.opacity = shown.opacity
+                                                    g.draw(symbol, at: CGPoint(x: shown.point.x, y: shown.point.y + charH * 0.055), anchor: .bottom)
+                                                }
+                                            } else if let shown = lifeByID[person.id] {
+                                                IslandLife.drawFigure(&c, shown, life: life, layout: layout)
                                             }
-                                        } else if person.id.hasPrefix("c:") {
-                                            if let symbol = c.resolveSymbol(id: person.id), let shown = shownCharacters[String(person.id.dropFirst(2))] {
-                                                var g = c
-                                                g.opacity = shown.opacity
-                                                g.draw(symbol, at: CGPoint(x: shown.point.x, y: shown.point.y + charH * 0.055), anchor: .bottom)
-                                            }
-                                        } else if let shown = lifeByID[person.id] {
-                                            IslandLife.drawFigure(&c, shown, life: life, layout: layout)
                                         }
                                         // The island in front of them, over them, inside their rect only.
                                         if !over[k].isEmpty {
-                                            var g = c
-                                            g.clip(to: Path(person.rect.insetBy(dx: -1, dy: -1)))
-                                            for i in over[k] {
-                                                // Mid-zoom, drawn directly rather than rendering a new picture each step.
-                                                if nearItems[i].item.source.bookID.map(SceneSystem.isSceneBook) == true {
-                                                    let item = nearItems[i].item
-                                                    let sceneDepth = IslandWorld.sceneDepth(for: person.feet, item: item, layout: layout)
-                                                    IslandRenderCache.shared.drawItem(&g, item, layout: layout, sceneLayer: .front(sceneDepth))
-                                                } else if zooming {
-                                                    IslandPainter.drawItem(&g, nearItems[i].item, layout: layout)
-                                                } else {
-                                                    IslandRenderCache.shared.drawItem(&g, nearItems[i].item, layout: layout)
+                                            PerfProbe.measure("pieces.front") {
+                                                var g = c
+                                                g.clip(to: Path(person.rect.insetBy(dx: -1, dy: -1)))
+                                                for i in over[k] {
+                                                    // Mid-zoom, drawn directly rather than rendering a new picture each step.
+                                                    if nearItems[i].item.source.bookID.map(SceneSystem.isSceneBook) == true {
+                                                        let item = nearItems[i].item
+                                                        let sceneDepth = IslandWorld.sceneDepth(for: person.feet, item: item, layout: layout)
+                                                            let itemOrigin = layout.point(item.gx, item.gy)
+                                                            let localPersonRect = person.rect.offsetBy(dx: -itemOrigin.x, dy: -itemOrigin.y)
+                                                                .insetBy(dx: -1, dy: -1)
+                                                            IslandRenderCache.shared.drawItem(&g, item, layout: layout,
+                                                                                              sceneLayer: .front(sceneDepth, localPersonRect))
+                                                    } else if zooming {
+                                                        IslandPainter.drawItem(&g, nearItems[i].item, layout: layout)
+                                                    } else {
+                                                        IslandRenderCache.shared.drawItem(&g, nearItems[i].item, layout: layout)
+                                                    }
                                                 }
                                             }
                                         }
                                     }
-                                }
                             } symbols: {
                                 AvatarFigure(avatar: avatar)
                                     .frame(width: charW, height: charH)
