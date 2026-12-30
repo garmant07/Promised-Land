@@ -118,6 +118,7 @@ final class IslandRenderCache {
     /// frame looks the same); in the background nothing is kept (the next frame after coming back
     /// makes what it needs). Nothing is lost for good: pictures are always redrawn from the island.
     func purge(keepingOnScreen: Bool) {
+        VillagerPictures.shared.purge(keepingPreferredSize: keepingOnScreen)
         if keepingOnScreen { ArtAssets.removeAll() }
         images.removeAllObjects()
         lastPlacePictures = [:]

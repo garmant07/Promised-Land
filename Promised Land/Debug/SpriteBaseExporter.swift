@@ -110,9 +110,6 @@ enum SpriteBaseExporter {
         if let image = renderCrowdPerson() {
             output.append(imageRecord(image, name: "base_crowd_person.png", kind: "crowd_person", usedBy: "Place crowd", growth: "n/a"))
         }
-        if let image = renderVillager() {
-            output.append(imageRecord(image, name: "base_villager_standing.png", kind: "villager_standing", usedBy: "Island life", growth: "n/a"))
-        }
         return output
     }
 
@@ -140,13 +137,6 @@ enum SpriteBaseExporter {
 
     private static func renderCrowdPerson() -> (image: CGImage, scale: CGFloat, placement: String)? {
         render { context, u in PlaceArt.person(IsoPen(c: context, u: u), 0, 0, s: 1, seed: 7) }
-    }
-
-    private static func renderVillager() -> (image: CGImage, scale: CGFloat, placement: String)? {
-        render { context, u in
-            IslandLife.villager(&context, at: .zero, pose: Villager.Pose(point: .zero, pose: .idle, carrying: false, facingLeft: false),
-                                robe: 0, produce: .bread, u: u, time: 0)
-        }
     }
 
     private static func render(_ drawing: @escaping (inout GraphicsContext, CGFloat) -> Void) -> (image: CGImage, scale: CGFloat, placement: String)? {

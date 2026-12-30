@@ -8,7 +8,44 @@ import Foundation
 // open sea when the island is built. Positions are a pure function of time, so
 // nothing needs updating: what's off screen simply isn't drawn.
 
-nonisolated enum VillagerPose: Sendable { case walk, boat, work, idle }
+nonisolated enum VillagerPose: Sendable {
+    case walk, boat, work, idle
+
+    func pictureFrame(at time: TimeInterval, reduceMotion: Bool) -> String {
+        guard !reduceMotion else { return "stand" }
+        switch self {
+        case .walk: return ["stand", "stepA", "stand", "stepB"][Self.tick(time, rate: 5, count: 4)]
+        case .boat: return ["stepB", "stand", "stepA", "stand"][Self.tick(time, rate: 2, count: 4)]
+        case .work: return Self.tick(time, rate: 2, count: 2) == 0 ? "stand" : "work"
+        case .idle: return "stand"
+        }
+    }
+
+    private static func tick(_ time: TimeInterval, rate: Double, count: Int) -> Int {
+        let ticks = floor(time * rate).truncatingRemainder(dividingBy: Double(count))
+        return (Int(ticks) + count) % count
+    }
+}
+
+nonisolated enum VillagerFacing: Int, Sendable {
+    case downLeft, downRight, upRight, upLeft
+
+    init(dx: CGFloat, dy: CGFloat) {
+        if abs(dx) > abs(dy) {
+            self = dx > 0 ? .downRight : .upLeft
+        } else {
+            self = dy < 0 ? .upRight : .downLeft
+        }
+    }
+
+    var towardViewer: Self {
+        switch self {
+        case .upRight: .downRight
+        case .upLeft: .downLeft
+        default: self
+        }
+    }
+}
 
 nonisolated struct Waypoint: Sendable, Equatable {
     /// Place-local position (0…1 across the footprint; beyond 1 on +x is out at sea).
@@ -27,7 +64,28 @@ nonisolated struct Waypoint: Sendable, Equatable {
 }
 
 nonisolated struct Routine: Sendable, Equatable {
+    enum Role: Sendable {
+        case fisherman, family, child, trader, harvester, baker, gardener, shepherd, townsfolk, sailor, crowd
+
+        @MainActor func kind(id: String, index: Int) -> VillagerPictures.Kind {
+            switch self {
+            case .fisherman: .fisherman
+            case .family: [.mother, .father][Island.hash(id) % 2]
+            case .child: [.boy, .girl][Island.hash(id) % 2]
+            case .trader: .trader
+            case .harvester: .farmer
+            case .baker: .baker
+            case .gardener: .gardener
+            case .shepherd: .shepherd
+            case .townsfolk: [.elder, .mother, .father, .reader][Island.hash(id) % 4]
+            case .sailor: .boat
+            case .crowd: [.elder, .mother, .boy, .father, .girl, .reader][index]
+            }
+        }
+    }
+
     let name: String
+    var role: Role = .townsfolk
     let waypoints: [Waypoint]
     /// Walking speed in tiles a second.
     var speed: Double = 0.45
@@ -42,10 +100,24 @@ struct Villager: Identifiable, Equatable {
     let size: CGFloat
     /// Seconds into the loop at time zero, so neighbours don't move in step.
     let phase: Double
-    let robe: Int
-    let produce: ProduceKind
+    let kind: VillagerPictures.Kind
 
-    struct Pose { let point: CGPoint; let pose: VillagerPose; let carrying: Bool; let facingLeft: Bool }
+    init(id: String, routine: Routine, origin: CGPoint, size: CGFloat, phase: Double,
+         kind: VillagerPictures.Kind) {
+        self.id = id
+        self.routine = routine
+        self.origin = origin
+        self.size = size
+        self.phase = phase
+        self.kind = kind
+    }
+
+    struct Pose {
+        let point: CGPoint
+        let pose: VillagerPose
+        let carrying: Bool
+        let facing: VillagerFacing
+    }
 
     /// Place-local to grid.
     func grid(_ w: Waypoint) -> CGPoint {
@@ -81,26 +153,29 @@ struct Villager: Identifiable, Equatable {
     func pose(at time: TimeInterval) -> Pose {
         let legs = legs
         guard legs.count > 1 else {
-            return Pose(point: grid(routine.waypoints.first ?? Waypoint(0.5, 0.5)), pose: .idle, carrying: false, facingLeft: false)
+            return Pose(point: grid(routine.waypoints.first ?? Waypoint(0.5, 0.5)), pose: .idle, carrying: false, facing: .downLeft)
         }
         let period = Self.period(legs)
         var t = (time + phase).truncatingRemainder(dividingBy: period)
         if t < 0 { t += period }
         for leg in legs {
+            let facing = VillagerFacing(dx: leg.to.x - leg.from.x, dy: leg.to.y - leg.from.y)
             if t < leg.walk {
                 let k = CGFloat(t / leg.walk)
                 let e = k * k * (3 - 2 * k)
                 let p = CGPoint(x: leg.from.x + (leg.to.x - leg.from.x) * e, y: leg.from.y + (leg.to.y - leg.from.y) * e)
                 return Pose(point: p, pose: leg.arrive.pose == .boat ? .boat : .walk, carrying: leg.arrive.carry,
-                            facingLeft: (leg.to.x - leg.to.y) < (leg.from.x - leg.from.y))
+                            facing: facing)
             }
             t -= leg.walk
             if t < leg.pause {
-                return Pose(point: leg.to, pose: leg.arrive.pose == .walk ? .idle : leg.arrive.pose, carrying: leg.arrive.carry, facingLeft: false)
+                return Pose(point: leg.to, pose: leg.arrive.pose == .walk ? .idle : leg.arrive.pose,
+                            carrying: leg.arrive.carry,
+                            facing: leg.arrive.pose == .boat ? facing : facing.towardViewer)
             }
             t -= leg.pause
         }
-        return Pose(point: legs[0].from, pose: .idle, carrying: false, facingLeft: false)
+        return Pose(point: legs[0].from, pose: .idle, carrying: false, facing: .downLeft)
     }
 }
 
@@ -112,7 +187,7 @@ enum VillagerData {
 
     // MARK: Routines
 
-    static let fisherman = Routine(name: "Rows out, casts a net and carries the catch home", waypoints: [
+    static let fisherman = Routine(name: "Rows out, casts a net and carries the catch home", role: .fisherman, waypoints: [
         Waypoint(0.5, 0.5, pause: 1.5, .idle),
         Waypoint(1.2, 0.5), // outer edge of the skirt
         Waypoint(1.45, 0.45, pause: 0.5, .boat),
@@ -121,38 +196,38 @@ enum VillagerData {
         Waypoint(1.2, 0.5, carry: true),
         Waypoint(0.3, 0.72, pause: 2.5, .idle, carry: true),
     ])
-    static let family = Routine(name: "Waits by the house", waypoints: [
+    static let family = Routine(name: "Waits by the house", role: .family, waypoints: [
         Waypoint(0.28, 0.78, pause: 4, .idle), Waypoint(0.36, 0.7, pause: 2, .idle), Waypoint(0.22, 0.68, pause: 3, .idle),
     ], speed: 0.3)
-    static let child = Routine(name: "Plays by the water", waypoints: [
+    static let child = Routine(name: "Plays by the water", role: .child, waypoints: [
         Waypoint(0.88, 0.25, pause: 0.6), Waypoint(0.9, 0.62, pause: 0.4), Waypoint(0.78, 0.4, pause: 0.8),
     ], speed: 0.8)
-    static let trader = Routine(name: "Keeps a market stall", waypoints: [
+    static let trader = Routine(name: "Keeps a market stall", role: .trader, waypoints: [
         Waypoint(0.72, 0.22, pause: 5, .work), Waypoint(0.8, 0.3, pause: 3, .idle),
     ], speed: 0.3)
-    static let harvester = Routine(name: "Harvests wheat and carries it to the mill", waypoints: [
+    static let harvester = Routine(name: "Harvests wheat and carries it to the mill", role: .harvester, waypoints: [
         Waypoint(0.22, 0.8, pause: 3, .work), Waypoint(0.3, 0.7, pause: 2, .work),
         Waypoint(0.8, 0.5, pause: 2, .work, carry: true), Waypoint(0.76, 0.76, pause: 1.5, .idle),
     ])
-    static let baker = Routine(name: "Brings bread from the oven", waypoints: [
+    static let baker = Routine(name: "Brings bread from the oven", role: .baker, waypoints: [
         Waypoint(0.8, 0.55, pause: 3, .work), Waypoint(0.5, 0.58, pause: 2, .idle, carry: true), Waypoint(0.55, 0.42, pause: 2, .idle),
     ], speed: 0.35)
-    static let gardener = Routine(name: "Tends the plants", waypoints: [
+    static let gardener = Routine(name: "Tends the plants", role: .gardener, waypoints: [
         Waypoint(0.4, 0.45, pause: 3, .work), Waypoint(0.25, 0.3, pause: 3, .work), Waypoint(0.7, 0.3, pause: 3, .work),
         Waypoint(0.62, 0.65, pause: 2, .idle),
     ], speed: 0.3)
-    static let shepherd = Routine(name: "Walks with the flock", waypoints: [
+    static let shepherd = Routine(name: "Walks with the flock", role: .shepherd, waypoints: [
         Waypoint(0.3, 0.75, pause: 2, .idle), Waypoint(0.75, 0.8, pause: 2, .idle), Waypoint(0.8, 0.35, pause: 2, .idle),
     ], speed: 0.3)
-    static let townsfolk = Routine(name: "Strolls through town", waypoints: [
+    static let townsfolk = Routine(name: "Strolls through town", role: .townsfolk, waypoints: [
         Waypoint(0.5, 0.62, pause: 2, .idle), Waypoint(0.2, 0.5, pause: 1), Waypoint(0.4, 0.25, pause: 2, .idle),
         Waypoint(0.78, 0.3, pause: 1), Waypoint(0.78, 0.7, pause: 2, .idle),
     ], speed: 0.4)
-    static let sailor = Routine(name: "Brings a ship into the harbour", waypoints: [
+    static let sailor = Routine(name: "Brings a ship into the harbour", role: .sailor, waypoints: [
         Waypoint(2.6, 0.2, pause: 1, .boat), Waypoint(1.35, 0.5, pause: 4, .boat), Waypoint(2.6, 0.8, pause: 6, .boat),
     ], speed: 0.4)
     /// The crowd that gathers in the plaza (local to the automatic starting square).
-    static let crowd = Routine(name: "Gathers in the plaza", waypoints: [
+    static let crowd = Routine(name: "Gathers in the plaza", role: .crowd, waypoints: [
         Waypoint(0.3, 0.4, pause: 3, .idle), Waypoint(0.6, 0.3, pause: 4, .idle), Waypoint(0.7, 0.7, pause: 3, .idle),
     ], speed: 0.25)
     static func starterCrowdPlacement(island: Island) -> (origin: CGPoint, routine: Routine) {
@@ -177,7 +252,7 @@ enum VillagerData {
             Waypoint((point.x - origin.x) / CGFloat(size), (point.y - origin.y) / CGFloat(size),
                      pause: index == 0 ? 3 : index == 1 ? 4 : 3, .idle)
         }
-        return (origin, Routine(name: "Gathers beside the tree by the water", waypoints: waypoints, speed: 0.25))
+        return (origin, Routine(name: "Gathers beside the tree by the water", role: .crowd, waypoints: waypoints, speed: 0.25))
     }
 
     /// Who lives in a complete Place of each style, in the order they move in.
@@ -222,7 +297,7 @@ enum VillagerData {
             }
             return Waypoint(x, y, pause: point.pause, point.pose, carry: point.carry)
         }
-        return Routine(name: routine.name, waypoints: points, speed: routine.speed)
+        return Routine(name: routine.name, role: routine.role, waypoints: points, speed: routine.speed)
     }
 
     private static func clear(_ a: Waypoint, _ b: Waypoint, plot: Island.Plot, land: Set<Island.Tile>) -> Bool {
@@ -261,7 +336,7 @@ enum VillagerData {
                     : routine
                 out.append(Villager(id: id, routine: chosen, origin: CGPoint(x: plot.x, y: plot.y),
                                     size: CGFloat(plot.size), phase: Double(Island.hash("\(plot.bookID)\(i)") % 97),
-                                    robe: Island.hash(plot.bookID) + i, produce: spec.produce))
+                                    kind: chosen.role.kind(id: id, index: i)))
             }
         }
         // A small crowd gathers in the plaza once any Place is complete.
@@ -273,9 +348,10 @@ enum VillagerData {
             let crowdRoutine = crowdPlacement.routine
             let crowdSizeInTiles = island.starterPlot.size
             for i in 0..<crowdSize {
-                out.append(Villager(id: "crowd-\(i)", routine: crowdRoutine, origin: crowdPlacement.origin,
-                                    size: CGFloat(crowdSizeInTiles), phase: Double(i) * 3.7, robe: i * 3,
-                                    produce: .bread))
+                let id = "crowd-\(i)"
+                out.append(Villager(id: id, routine: crowdRoutine, origin: crowdPlacement.origin,
+                                    size: CGFloat(crowdSizeInTiles), phase: Double(i) * 3.7,
+                                    kind: crowdRoutine.role.kind(id: id, index: i)))
             }
         }
         return out
@@ -287,9 +363,17 @@ struct Traveller: Equatable {
     let road: [Island.Tile]
     let cart: Bool
     let phase: Double
-    let robe: Int
-    /// What they carry (readers walking to the Library carry a book, drawn in the bread colour).
-    var carrying: ProduceKind = .wool
+    let kind: VillagerPictures.Kind
+
+    struct Position {
+        let point: CGPoint
+        let facing: VillagerFacing
+        let moving: Bool
+    }
+
+    static func kind(index: Int) -> VillagerPictures.Kind {
+        index % 3 == 1 ? .cart : [.trader, .mother, .father, .shepherd][index % 4]
+    }
 
     /// Everywhere the road goes, as a grid rect.
     var bounds: CGRect {
@@ -299,8 +383,11 @@ struct Traveller: Equatable {
     }
 
     /// Out and back along the road at a stroll, with a rest at each end.
-    func position(at time: TimeInterval) -> (point: CGPoint, facingLeft: Bool) {
-        guard road.count > 1 else { return (CGPoint(x: CGFloat(road.first?.x ?? 0) + 0.5, y: CGFloat(road.first?.y ?? 0) + 0.5), false) }
+    func position(at time: TimeInterval) -> Position {
+        guard road.count > 1 else {
+            let point = CGPoint(x: CGFloat(road.first?.x ?? 0) + 0.5, y: CGFloat(road.first?.y ?? 0) + 0.5)
+            return Position(point: point, facing: .downLeft, moving: false)
+        }
         let speed = cart ? 0.3 : 0.4
         let legs = Double(road.count - 1) / speed
         let rest = 4.0
@@ -314,7 +401,11 @@ struct Traveller: Equatable {
         let a = road[i], b = road[i + 1]
         let p = CGPoint(x: CGFloat(a.x) + 0.5 + CGFloat(b.x - a.x) * f, y: CGFloat(a.y) + 0.5 + CGFloat(b.y - a.y) * f)
         let dir = back ? -1 : 1
-        return (p, CGFloat((b.x - a.x) - (b.y - a.y)) * CGFloat(dir) < 0)
+        let step = back ? max(0, Int(ceil(d)) - 1) : i
+        let from = road[step], to = road[step + 1]
+        let facing = VillagerFacing(dx: CGFloat((to.x - from.x) * dir), dy: CGFloat((to.y - from.y) * dir))
+        let moving = t < legs
+        return Position(point: p, facing: moving || cart ? facing : facing.towardViewer, moving: moving)
     }
 
     /// The longest roads get travellers (at most `VillagerData.maxTravellers`); a join is walked to
@@ -323,7 +414,7 @@ struct Traveller: Equatable {
     static func make(island: Island) -> [Traveller] {
         var out = island.roads.filter { $0.count >= 4 }.sorted { ($0.count, $0.first?.x ?? 0) > ($1.count, $1.first?.x ?? 0) }
             .prefix(VillagerData.maxTravellers).enumerated()
-            .map { Traveller(road: $1, cart: $0 % 3 == 1, phase: Double($0) * 11.3, robe: $0 * 5 + 2) }
+            .map { Traveller(road: $1, cart: $0 % 3 == 1, phase: Double($0) * 11.3, kind: kind(index: $0)) }
         if island.library != nil, island.libraryGrowth.stage >= .upperFloor {
             let readers = island.libraryGrowth.stage == .upperFloor ? 2 : 4
             let library = IslandPlacement.libraryKey
@@ -333,7 +424,7 @@ struct Traveller: Equatable {
             }
                 .sorted { ($0.count, $0.first?.x ?? 0, $0.first?.y ?? 0) > ($1.count, $1.first?.x ?? 0, $1.first?.y ?? 0) }
             for (i, route) in routes.prefix(readers).enumerated() {
-                out.append(Traveller(road: route, cart: false, phase: Double(i) * 17.9, robe: i * 3 + 1, carrying: .bread))
+                out.append(Traveller(road: route, cart: false, phase: Double(i) * 17.9, kind: .reader))
             }
         }
         return out

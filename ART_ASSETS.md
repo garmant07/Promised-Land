@@ -93,3 +93,10 @@ height, so any size works; keep the figure standing on the bottom edge.
 - **Artifacts:** `ArtifactArt` in `IslandArt.swift`.
 - **Rewards:** quiz banners, lanterns and fruit trees: `RewardArt` in `IslandArt.swift`
   (rules in `RewardData.swift`).
+
+## Island villagers and travellers
+
+The 28 approved PNG sheets in `Promised Land/VillagerSheets/` cover 12 people, a
+donkey cart and a boat. `villager_sheets.json` gives each frame's pixel crop and
+its position relative to the figure's ground point. The app reads these as bundled
+files.

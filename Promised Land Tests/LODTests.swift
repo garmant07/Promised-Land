@@ -77,6 +77,40 @@ struct LODTests {
         #expect(later.contains { $0.opacity >= 0.99 })
     }
 
+    @Test("A paused clock shows and hides selected figures immediately without fades")
+    func noFadeWithPausedClock() {
+        let director = LifeDirector()
+        let viewport = CGRect(x: 0, y: 0, width: 390, height: 844)
+        let figure = LifeDirector.Figure(id: "v0", home: viewport) { _ in
+            CGPoint(x: 195, y: 422)
+        }
+        director.begin(now: 0, u: 2)
+        let shown = director.plan([figure], now: 0, viewport: viewport, noFade: true)
+        #expect(shown.map(\.opacity) == [1])
+        #expect(shown.map(\.time) == [0])
+
+        director.begin(now: 0, u: 0)
+        #expect(director.plan([figure], now: 0, viewport: viewport, noFade: true).isEmpty)
+    }
+
+    @Test("With fades enabled figures take 0.3 seconds to show and to hide")
+    func fadeDuration() {
+        let director = LifeDirector()
+        let viewport = CGRect(x: 0, y: 0, width: 390, height: 844)
+        let figure = LifeDirector.Figure(id: "v0", home: viewport) { _ in
+            CGPoint(x: 195, y: 422)
+        }
+        func opacity(at time: Double, unit: CGFloat) -> Double {
+            director.begin(now: time, u: unit)
+            return director.plan([figure], now: time, viewport: viewport, noFade: false).first?.opacity ?? 0
+        }
+        #expect(opacity(at: 0, unit: 2) == 0)
+        #expect(abs(opacity(at: 0.15, unit: 2) - 0.5) < 0.001)
+        #expect(opacity(at: 0.3, unit: 2) == 1)
+        #expect(abs(opacity(at: 0.45, unit: 0) - 0.5) < 0.001)
+        #expect(opacity(at: 0.6, unit: 0) < 0.001)
+    }
+
     @Test("Off-screen figures are paused and carry on where they left off")
     func pausedOffScreen() {
         let director = LifeDirector()

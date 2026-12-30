@@ -71,6 +71,7 @@ struct PlatformScene: View {
     var onFocusConsumed: (() -> Void)? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.displayScale) private var displayScale
     @AppStorage(StorageKeys.playerName) private var playerName = ""
     @Environment(\.scenePhase) private var scenePhase
 
@@ -157,6 +158,7 @@ struct PlatformScene: View {
             // `layout` has the pan built in, for drawing.
             let base = IslandLayout(island: island, size: geo.size, insets: insets, zoom: zoom)
             let layout = base.panned(pan)
+            let pictureSize = VillagerPictures.Size(unit: IslandLife.pictureUnit(layout.u), displayScale: displayScale)
             let charH = Self.characterHeight * layout.u
             let charW = charH * 0.625 // the avatar canvas is 100 × 160
             let moving = Set(beat?.step.changes.map(\.index) ?? [])
@@ -213,7 +215,8 @@ struct PlatformScene: View {
                             let figures: () -> [LifeDirector.Figure] = {
                                 life.figures(layout: layout, viewport: viewport) + characterFigures(layout: layout, charH: charH)
                             }
-                            return director.plan(figures(), now: lifeTime, viewport: viewport, screen: screen)
+                            return director.plan(figures(), now: lifeTime, viewport: viewport, screen: screen,
+                                                 noFade: reduceMotion)
                         } : []
                         let shownCharacters: [String: LifeDirector.Shown] = Self.characterMap(shown)
                         let lifeOn = editing == nil && !life.isEmpty
@@ -224,7 +227,7 @@ struct PlatformScene: View {
                         // island in front of them drawn again, clipped to just their own rect, in the
                         // island's own back-to-front order: buildings are never copied anywhere else.
                         let people = Self.people(feet: feet, charW: charW, charH: charH, cast: shownCast.map(\.id),
-                                                 shownCharacters: shownCharacters, life: lifeShown, u: layout.u)
+                                                 shownCharacters: shownCharacters, shownLife: lifeShown, life: life, u: layout.u, reduceMotion: reduceMotion)
                         let near = people.reduce(CGRect.null) { $0.union($1.rect) }.intersection(viewport)
                         let nearItems = near.isNull ? [] : PerfProbe.measure("tick.items") {
                             IslandWorld.visibleItems(ordered, layout: layout, visible: near)
@@ -262,14 +265,18 @@ struct PlatformScene: View {
                             KeyedLayer(key: PeopleLayerKey(drawPan: drawPan, zoom: zoom, time: t, people: people.map(\.id),
                                                            places: people.flatMap { [Int(((($0.feet.x - slide.width) * 8)).rounded()),
                                                                                      Int(((($0.feet.y - slide.height) * 8)).rounded())] },
-                                                           over: over, facingLeft: facingLeft, avatar: avatar.hashValue, zooming: zooming,
+                                                           over: over, facingLeft: facingLeft, avatar: avatar.hashValue,
+                                                           villagerPictures: lifeOn ? VillagerPictures.shared.generation : 0,
+                                                           villagerSize: pictureSize, villagersActive: scenePhase == .active,
+                                                           villagersStill: reduceMotion, zooming: zooming,
                                                            size: geo.size)) {
                             Canvas { c, _ in
                                 // Worked out in view points; drawn in the world's coordinates.
                                 c.translateBy(x: -slide.width, y: -slide.height)
                                 if lifeOn && tier == .far {
                                     PerfProbe.measure("figures") {
-                                        _ = IslandLife.drawFarBoats(&c, life: life, director: director, layout: layout, time: lifeTime, visible: viewport)
+                                        _ = IslandLife.drawFarBoats(&c, life: life, director: director, layout: layout, time: lifeTime, visible: viewport,
+                                                                  size: pictureSize, reduceMotion: reduceMotion)
                                     }
                                 }
                                 // Smoke rises above the roofs (under the people, as before).
@@ -291,7 +298,8 @@ struct PlatformScene: View {
                                                     g.draw(symbol, at: CGPoint(x: shown.point.x, y: shown.point.y + charH * 0.055), anchor: .bottom)
                                                 }
                                             } else if let shown = lifeByID[person.id] {
-                                                IslandLife.drawFigure(&c, shown, life: life, layout: layout)
+                                                IslandLife.drawFigure(&c, shown, life: life, layout: layout,
+                                                                      size: pictureSize, reduceMotion: reduceMotion)
                                             }
                                         }
                                         // The island in front of them, over them, inside their rect only.
@@ -919,16 +927,17 @@ struct PlatformScene: View {
 
     /// Everyone on screen this frame (you, Bible characters, villagers, travellers), back to front.
     private static func people(feet: CGPoint, charW: CGFloat, charH: CGFloat, cast: [String],
-                               shownCharacters: [String: LifeDirector.Shown], life: [LifeDirector.Shown], u: CGFloat) -> [IslandWorld.Figure] {
+                               shownCharacters: [String: LifeDirector.Shown], shownLife: [LifeDirector.Shown], life: IslandLife,
+                               u: CGFloat, reduceMotion: Bool) -> [IslandWorld.Figure] {
         var out: [IslandWorld.Figure] = []
-        out.reserveCapacity(1 + cast.count + life.count)
+        out.reserveCapacity(1 + cast.count + shownLife.count)
         out.append(IslandWorld.Figure(id: "me", feet: feet, rect: CGRect(x: feet.x - charW / 2, y: feet.y - charH, width: charW, height: charH)))
         for id in cast {
             guard let f = shownCharacters[id] else { continue }
             let rect = CGRect(x: f.point.x - charH * 0.37, y: f.point.y - charH * 1.05, width: charH * 0.75, height: charH * 1.05)
             out.append(IslandWorld.Figure(id: "c:" + id, feet: f.point, rect: rect))
         }
-        for f in life { out.append(IslandWorld.Figure(id: f.id, feet: f.point, rect: IslandLife.figureRect(f, u: u))) }
+        for f in shownLife { out.append(IslandWorld.Figure(id: f.id, feet: f.point, rect: life.figureRect(f, u: u, reduceMotion: reduceMotion))) }
         return out.sorted { $0.feet.y < $1.feet.y }
     }
 

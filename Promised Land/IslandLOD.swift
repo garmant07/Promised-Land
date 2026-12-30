@@ -138,7 +138,8 @@ final class LifeDirector {
 
     /// Works out which figures show this frame, and how strongly (fading over `IslandLOD.fade`).
     /// Figures whose home is off screen aren't looked at at all: their clocks stay paused.
-    func plan(_ figures: @autoclosure () -> [Figure], now: Double, viewport: CGRect, screen: CGRect? = nil) -> [Shown] {
+    func plan(_ figures: @autoclosure () -> [Figure], now: Double, viewport: CGRect,
+              screen: CGRect? = nil, noFade: Bool = false) -> [Shown] {
         let tier = tier ?? .far
         // Far out nobody shows: once the last has faded, nothing is worked out at all.
         if tier == .far && opacities.isEmpty {
@@ -156,7 +157,7 @@ final class LifeDirector {
         }
         let selected = Set(IslandLOD.select(candidates, tier: tier, viewport: viewport, screen: screen, showing: showing))
         showing = selected
-        let step = lastWallStep / IslandLOD.fade
+        let step = noFade ? 1 : lastWallStep / IslandLOD.fade
         var out: [Shown] = []
         for (id, a) in awake {
             let target: Double = selected.contains(id) ? 1 : 0

@@ -128,6 +128,10 @@ nonisolated struct PeopleLayerKey: Equatable, Sendable {
     let facingLeft: Bool
     /// The avatar's look (its hash).
     let avatar: Int
+    var villagerPictures = 0
+    var villagerSize: VillagerPictures.Size = .small
+    var villagersActive = true
+    var villagersStill = false
     let zooming: Bool
     let size: CGSize
 }

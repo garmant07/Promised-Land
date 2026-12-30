@@ -33,6 +33,10 @@ struct IslandLife: Equatable {
     /// Everything for an island; `baskets` maps complete books to what's waiting in them.
     static func make(island: Island, baskets: [String: Int] = [:]) -> IslandLife {
         var life = IslandLife(villagers: VillagerData.villagers(island: island), travellers: Traveller.make(island: island))
+        if !life.villagers.isEmpty || !life.travellers.isEmpty {
+            // Decode frame bounds before the first redraw, independently of sheet loading.
+            _ = VillagerPictures.Catalog.bundled
+        }
         life.villagerHomes = life.villagers.map(\.bounds)
         life.travellerHomes = life.travellers.map(\.bounds)
         if let x0 = island.tiles.map(\.x).min(), let x1 = island.tiles.map(\.x).max(),
@@ -101,40 +105,96 @@ struct IslandLife: Equatable {
 
     /// Far out: just a couple of boats out on the water (drawn on the water, under everything else).
     static func drawFarBoats(_ c: inout GraphicsContext, life: IslandLife, director: LifeDirector, layout: IslandLayout,
-                             time: TimeInterval, visible: CGRect) -> Int {
+                             time: TimeInterval, visible: CGRect, size: VillagerPictures.Size, reduceMotion: Bool) -> Int {
         var boats = 0
         for (i, v) in life.villagers.enumerated() where boats < IslandLOD.farBoats && v.routine.waypoints.contains(where: { $0.pose == .boat }) {
             guard screenRect(life.villagerHomes[i], layout: layout).intersects(visible) else { continue }
-            let p = v.pose(at: director.time("v\(i)", now: time))
+            let clock = director.time("v\(i)", now: time)
+            let p = v.pose(at: clock)
             guard p.pose == .boat else { continue }
-            villager(&c, at: layout.point(p.point.x, p.point.y), pose: p, robe: v.robe, produce: v.produce, u: layout.u, time: time)
+            let picture = FigurePicture.select(kind: .boat, pose: .boat, facing: p.facing,
+                                               carrying: p.carrying, time: clock + v.phase, reduceMotion: reduceMotion)
+            drawFigure(&c, picture, at: layout.point(p.point.x, p.point.y), u: layout.u, size: size, pictures: .shared)
             boats += 1
         }
         return boats
     }
 
-    /// One villager or traveller the director chose, at its own time and fade.
-    static func drawFigure(_ c: inout GraphicsContext, _ f: LifeDirector.Shown, life: IslandLife, layout: IslandLayout) {
-        var g = c
-        g.opacity = f.opacity
-        let u = layout.u
-        if f.id.hasPrefix("v"), let i = Int(f.id.dropFirst()), life.villagers.indices.contains(i) {
-            let v = life.villagers[i]
-            villager(&g, at: f.point, pose: v.pose(at: f.time), robe: v.robe, produce: v.produce, u: u, time: f.time)
-        } else if f.id.hasPrefix("t"), let i = Int(f.id.dropFirst()), life.travellers.indices.contains(i) {
-            let t = life.travellers[i]
-            let p = t.position(at: f.time)
-            if t.cart { cart(&g, at: f.point, u: u, flip: p.facingLeft) }
-            else {
-                villager(&g, at: f.point, pose: Villager.Pose(point: p.point, pose: .walk, carrying: true, facingLeft: p.facingLeft),
-                         robe: t.robe, produce: t.carrying, u: u, time: f.time)
-            }
+    struct FigurePicture {
+        let kind: VillagerPictures.Kind
+        let name: String
+
+        fileprivate static func select(kind: VillagerPictures.Kind, pose: VillagerPose, facing: VillagerFacing,
+                                       carrying: Bool, time: TimeInterval, reduceMotion: Bool) -> Self {
+            let frame = pose.pictureFrame(at: time, reduceMotion: reduceMotion)
+            return Self(kind: kind, name: "\(frame)|\(kind.skin(carrying: carrying))|\(facing.rawValue)")
         }
     }
 
+    private func figurePicture(_ f: LifeDirector.Shown, reduceMotion: Bool) -> FigurePicture? {
+        let kind: VillagerPictures.Kind
+        let pose: VillagerPose
+        let facing: VillagerFacing
+        let carrying: Bool
+        let time: TimeInterval
+        if f.id.hasPrefix("v"), let i = Int(f.id.dropFirst()), villagers.indices.contains(i) {
+            let villager = villagers[i]
+            let position = villager.pose(at: f.time)
+            kind = position.pose == .boat ? .boat : villager.kind
+            pose = position.pose
+            facing = position.facing
+            carrying = position.carrying
+            time = f.time + villager.phase
+        } else if f.id.hasPrefix("t"), let i = Int(f.id.dropFirst()), travellers.indices.contains(i) {
+            let traveller = travellers[i]
+            let position = traveller.position(at: f.time)
+            kind = traveller.kind
+            pose = position.moving ? .walk : .idle
+            facing = position.facing
+            carrying = true
+            time = f.time + traveller.phase
+        } else {
+            return nil
+        }
+
+        return FigurePicture.select(kind: kind, pose: pose, facing: facing, carrying: carrying, time: time,
+                                    reduceMotion: reduceMotion)
+    }
+
+    /// One villager or traveller the director chose, at its own time and fade.
+    static func drawFigure(_ c: inout GraphicsContext, _ f: LifeDirector.Shown, life: IslandLife, layout: IslandLayout,
+                           size: VillagerPictures.Size, reduceMotion: Bool, pictures: VillagerPictures? = nil) {
+        guard let picture = life.figurePicture(f, reduceMotion: reduceMotion) else { return }
+        var g = c
+        g.opacity = f.opacity
+        drawFigure(&g, picture, at: f.point, u: layout.u, size: size, pictures: pictures ?? .shared)
+    }
+
+    static func drawFigure(_ c: inout GraphicsContext, _ frame: FigurePicture, at point: CGPoint, u: CGFloat,
+                           size: VillagerPictures.Size, pictures: VillagerPictures) {
+        guard let picture = pictures.frame(frame.name, kind: frame.kind, size: size) else { return }
+        let rect = pictureRect(picture.rect, at: point, u: u)
+        c.draw(Image(decorative: picture.image, scale: 1).interpolation(.medium), in: rect)
+    }
+
+    static func pictureUnit(_ u: CGFloat) -> CGFloat { u * 13.2 / 68 }
+
+    private static func pictureRect(_ rect: CGRect, at point: CGPoint, u: CGFloat) -> CGRect {
+        guard !rect.isNull else { return .null }
+        let unit = pictureUnit(u)
+        return CGRect(x: point.x + rect.minX * unit, y: point.y + rect.minY * unit,
+                      width: rect.width * unit, height: rect.height * unit)
+    }
+
     /// The screen rect a villager or traveller covers (for depth against buildings).
-    static func figureRect(_ f: LifeDirector.Shown, u: CGFloat) -> CGRect {
-        CGRect(x: f.point.x - 4 * u, y: f.point.y - 15 * u, width: 8 * u, height: 15 * u)
+    func figureRect(_ f: LifeDirector.Shown, u: CGFloat, reduceMotion: Bool) -> CGRect {
+        guard let picture = figurePicture(f, reduceMotion: reduceMotion) else { return .null }
+        return Self.figureRect(picture, at: f.point, u: u)
+    }
+
+    static func figureRect(_ picture: FigurePicture, at point: CGPoint, u: CGFloat) -> CGRect {
+        let bounds = VillagerPictures.Catalog.bundled?.bounds(for: picture.kind, frame: picture.name) ?? .null
+        return pictureRect(bounds, at: point, u: u).insetBy(dx: -1, dy: -1)
     }
 
     /// Baskets go on top of everything, so they're always easy to see and tap.
@@ -168,49 +228,6 @@ struct IslandLife: Equatable {
     /// Where a basket floats, above its Place (bobbing gently).
     static func basketPoint(_ base: CGPoint, u: CGFloat, time: TimeInterval) -> CGPoint {
         CGPoint(x: base.x, y: base.y - 58 * u - CGFloat(sin(time * 2)) * 2 * u)
-    }
-
-    /// A chibi villager: a round head, a robe, and what they carry.
-    static func villager(_ c: inout GraphicsContext, at p: CGPoint, pose: Villager.Pose, robe: Int, produce: ProduceKind,
-                         u: CGFloat, time: TimeInterval) {
-        let s = u * 0.9
-        let robes = [Earthy.roofLight, Earthy.dome, Color(hex: "#E8D4B0"), Earthy.leaf, Earthy.goldDome, Color(hex: "#B9CBD8")]
-        if pose.pose == .boat {
-            var g = c
-            g.translateBy(x: p.x, y: p.y)
-            BuildingArt.boat(IsoPen(c: g, u: u), x: 0, y: 0, size: 0.55)
-        }
-        let bob: CGFloat = pose.pose == .walk ? -abs(CGFloat(sin(time * 8 + Double(robe)))) * 1.2 * s : 0
-        let work: CGFloat = pose.pose == .work ? CGFloat(sin(time * 4 + Double(robe))) * 1.5 * s : 0
-        let base = CGPoint(x: p.x, y: p.y - (pose.pose == .boat ? 4 * u : 0) + bob)
-        c.fill(Path(ellipseIn: CGRect(x: base.x - 3 * s, y: base.y - 1.2 * s, width: 6 * s, height: 2.4 * s)),
-               with: .color(Earthy.shadow.opacity(pose.pose == .boat ? 0 : 0.7)))
-        c.fill(Path(roundedRect: CGRect(x: base.x - 2.6 * s, y: base.y - 8 * s, width: 5.2 * s, height: 8 * s), cornerRadius: 2.4 * s),
-               with: .color(robes[abs(robe) % robes.count]))
-        c.fill(Path(ellipseIn: CGRect(x: base.x - 2.5 * s + work, y: base.y - 13 * s, width: 5 * s, height: 5 * s)),
-               with: .color(Color(hex: robe % 3 == 0 ? "#C99474" : "#DDAE8C")))
-        c.fill(Path(ellipseIn: CGRect(x: base.x - 2.7 * s + work, y: base.y - 13.6 * s, width: 5.4 * s, height: 2.6 * s)),
-               with: .color(Color(hex: robe % 2 == 0 ? "#6E4E3A" : "#F1E6D7")))
-        if pose.carrying {
-            let x = base.x + (pose.facingLeft ? -3.6 : 3.6) * s
-            c.fill(Path(roundedRect: CGRect(x: x - 2 * s, y: base.y - 7 * s, width: 4 * s, height: 3 * s), cornerRadius: 1 * s),
-                   with: .color(Earthy.woodLight))
-            c.fill(Path(ellipseIn: CGRect(x: x - 1.6 * s, y: base.y - 8.4 * s, width: 3.2 * s, height: 2 * s)), with: .color(colour(produce)))
-        }
-    }
-
-    static func cart(_ c: inout GraphicsContext, at p: CGPoint, u: CGFloat, flip: Bool) {
-        let s = u
-        let dir: CGFloat = flip ? -1 : 1
-        c.fill(Path(ellipseIn: CGRect(x: p.x - 7 * s, y: p.y - 1.5 * s, width: 14 * s, height: 3 * s)), with: .color(Earthy.shadow.opacity(0.7)))
-        c.fill(Path(roundedRect: CGRect(x: p.x - 6 * s, y: p.y - 8 * s, width: 12 * s, height: 5 * s), cornerRadius: 1 * s), with: .color(Earthy.wood))
-        c.fill(Path(ellipseIn: CGRect(x: p.x - 5 * s, y: p.y - 5 * s, width: 4 * s, height: 4 * s)), with: .color(Earthy.woodDeep))
-        c.fill(Path(ellipseIn: CGRect(x: p.x + 1 * s, y: p.y - 5 * s, width: 4 * s, height: 4 * s)), with: .color(Earthy.woodDeep))
-        c.fill(Path(ellipseIn: CGRect(x: p.x - 4 * s, y: p.y - 11 * s, width: 8 * s, height: 4 * s)), with: .color(Earthy.goldShine))
-        // A donkey in front.
-        let d = CGPoint(x: p.x + dir * 10 * s, y: p.y)
-        c.fill(Path(roundedRect: CGRect(x: d.x - 3.5 * s, y: d.y - 7 * s, width: 7 * s, height: 4 * s), cornerRadius: 2 * s), with: .color(Color(hex: "#B7A595")))
-        c.fill(Path(ellipseIn: CGRect(x: d.x + dir * 3 * s - 1.5 * s, y: d.y - 9.5 * s, width: 3 * s, height: 3.5 * s)), with: .color(Color(hex: "#A29081")))
     }
 
     static func smoke(_ c: inout GraphicsContext, at p: CGPoint, time: TimeInterval, u: CGFloat, seed: Int, puffs: Int = 3) {

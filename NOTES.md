@@ -3191,3 +3191,13 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Sprite pictures and motion plans are prepared before the beat and yielded between sprites during the camera glide.
 - Delayed iPhone 17 Simulator controls held 60 fps at rest. The growth hold and glide reproduced the stall without a beat. The hold disables baking, and Time Profiler sampled display work and cache rasterization. No renderer fix in this stage.
 - Reviewed four contact sheets. All 17 UI tests passed. One unit test crashed in the full suite and passed alone.
+
+### Stage 44 villagers
+- Island villagers, travellers, carts and boats use the approved bundled sheets and their ground anchors.
+- Route direction supplies the facing. A cache load refreshes still figures, and backgrounding clears both picture sizes.
+- iPhone 17 Simulator close pan went from 26 fps / 66.7 ms to 24 fps / 83.3 ms at the extremes. Zoom went from 17 fps / 133.4 ms to 18 fps / 116.7 ms.
+- The pan profile sampled more time redrawing foreground scenery than drawing figures. The isolated worst frame's cause is unconfirmed.
+- Fix round 1 uses the displayed frame's bounds across both sheet sizes for foreground redraw, with medium interpolation for villagers.
+- On the iPhone 17 Simulator in Debug, close-pan median was 59 → 48 → 59 fps. Foreground redraw measured 1.00 → 1.04 ms per frame after tightening the bounds, so the expected time saving was unconfirmed.
+- Final close pan reached 25 fps at its slowest with a 50.1 ms worst frame. Zoom posted 49 fps median, 16 fps at its slowest and a 116.8 ms worst frame.
+- Fix round 2 shows selected figures immediately with Reduce Motion, keeping their clocks still. Failed villager sheets use the other size until the cache is purged.

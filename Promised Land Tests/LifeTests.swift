@@ -134,3 +134,91 @@ struct VillagerTests {
         #expect(IslandRenderCache.bucket(for: 4) == 4)
     }
 }
+
+@MainActor
+struct VillagerFrameTests {
+    @Test("Travel follows all four grid facings and stops turn a person toward the viewer")
+    func facing() {
+        let directions: [(CGFloat, CGFloat, VillagerFacing, VillagerFacing)] = [
+            (0, 1, .downLeft, .downLeft), (1, 0, .downRight, .downRight),
+            (0, -1, .upRight, .downRight), (-1, 0, .upLeft, .downLeft),
+            (1, -1, .upRight, .downRight)
+        ]
+        for (dx, dy, moving, stopped) in directions {
+            let walker = Villager(id: "test", routine: Routine(name: "Test", waypoints: [
+                Waypoint(0, 0), Waypoint(dx, dy, pause: 2)
+            ], speed: 1), origin: .zero, size: 1, phase: 0, kind: .elder)
+            #expect(walker.pose(at: 0.2).facing == moving)
+            #expect(walker.pose(at: 2).facing == stopped)
+        }
+    }
+
+    @Test("The return walk faces along each reversed road step and recalls its arrival at rest")
+    func bentRoad() {
+        let road = [Island.Tile(x: 0, y: 0), Island.Tile(x: 0, y: 1), Island.Tile(x: 1, y: 1)]
+        let traveller = Traveller(road: road, cart: false, phase: 0, kind: .trader)
+        #expect(traveller.position(at: 1).facing == .downLeft)
+        #expect(traveller.position(at: 3).facing == .downRight)
+        #expect(traveller.position(at: 10).facing == .upLeft)
+        #expect(traveller.position(at: 11.5).facing == .upRight)
+        #expect(traveller.position(at: 13).facing == .upRight)
+        #expect(traveller.position(at: 15).facing == .downRight)
+        #expect(!traveller.position(at: 15).moving)
+        let cart = Traveller(road: road, cart: true, phase: 0, kind: .cart)
+        #expect(cart.position(at: 18).facing == .upRight)
+        #expect(!cart.position(at: 18).moving)
+    }
+
+    @Test("Figure clocks select the approved frame sequence, including a still boat")
+    func frames() {
+        #expect([0.0, 0.2, 0.4, 0.6, 0.8].map { VillagerPose.walk.pictureFrame(at: $0, reduceMotion: false) }
+                == ["stand", "stepA", "stand", "stepB", "stand"])
+        #expect([0.0, 0.5, 1.0].map { VillagerPose.work.pictureFrame(at: $0, reduceMotion: false) }
+                == ["stand", "work", "stand"])
+        #expect([0.0, 0.5, 1.0, 1.5].map { VillagerPose.boat.pictureFrame(at: $0, reduceMotion: false) }
+                == ["stepB", "stand", "stepA", "stand"])
+        #expect(VillagerPose.boat.pictureFrame(at: 1, reduceMotion: true) == "stand")
+        #expect(VillagerPose.idle.pictureFrame(at: 1, reduceMotion: false) == "stand")
+    }
+
+    @Test("Every routine selects its assigned figure and variable roles use the stable ID")
+    func kinds() {
+        let fixed: [(Routine, VillagerPictures.Kind)] = [
+            (VillagerData.fisherman, .fisherman), (VillagerData.trader, .trader),
+            (VillagerData.harvester, .farmer), (VillagerData.baker, .baker),
+            (VillagerData.gardener, .gardener), (VillagerData.shepherd, .shepherd),
+            (VillagerData.sailor, .boat)
+        ]
+        for (routine, kind) in fixed {
+            #expect(routine.role.kind(id: "test", index: 0) == kind)
+        }
+        let variable: [(Routine, [VillagerPictures.Kind])] = [
+            (VillagerData.family, [.mother, .father]), (VillagerData.child, [.boy, .girl]),
+            (VillagerData.townsfolk, [.elder, .mother, .father, .reader])
+        ]
+        for (routine, kinds) in variable {
+            for id in ["john-0", "john-1", "luke-0", "luke-1"] {
+                let expected = kinds[Island.hash(id) % kinds.count]
+                #expect(routine.role.kind(id: id, index: 0) == expected)
+                #expect(routine.role.kind(id: id, index: 1) == expected)
+            }
+        }
+        let crowd: [VillagerPictures.Kind] = [.elder, .mother, .boy, .father, .girl, .reader]
+        let island = Island(tiles: [], items: [])
+        let starter = VillagerData.starterCrowdPlacement(island: island).routine
+        for (index, kind) in crowd.enumerated() {
+            #expect(starter.role.kind(id: "crowd", index: index) == kind)
+            #expect(VillagerData.crowd.role.kind(id: "crowd", index: index) == kind)
+        }
+        #expect((0..<6).map(Traveller.kind(index:)) == [.trader, .cart, .father, .shepherd, .cart, .mother])
+    }
+
+    @Test("Only the three kinds with empty artwork use a route's carrying flag")
+    func carrying() {
+        let canBeEmpty: Set<VillagerPictures.Kind> = [.fisherman, .farmer, .baker]
+        for kind in VillagerPictures.Kind.allCases {
+            #expect(kind.skin(carrying: true) == "carry")
+            #expect(kind.skin(carrying: false) == (canBeEmpty.contains(kind) ? "empty" : "carry"))
+        }
+    }
+}
