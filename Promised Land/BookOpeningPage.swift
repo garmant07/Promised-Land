@@ -69,7 +69,7 @@ struct BookOpeningPage: View {
             if isLandscape {
                 GeometryReader { geometry in
                     HStack(spacing: 0) {
-                        BookHeaderIllustration(bookID: book.id, ground: page, fillsTallColumn: true)
+                        BookHeaderIllustration(bookID: book.id, ground: page)
                             .frame(width: geometry.size.width * 0.4, height: geometry.size.height)
                             .clipped()
                         ScrollView {
@@ -401,65 +401,21 @@ private struct OverviewCard<Extra: View>: View {
 struct BookHeaderIllustration: View {
     let bookID: String
     let ground: Color
-    var fillsTallColumn = false
 
     var body: some View {
-        if let image = UIImage(named: "book_\(bookID)") {
-            Image(uiImage: image).resizable().scaledToFill().clipped()
-        } else if bookID != "genesis", let image = UIImage(named: "book_shared") {
-            Image(uiImage: image).resizable().scaledToFill().clipped()
-        } else {
-            BookLandscapeArt(bookID: bookID, ground: ground, keepsTreeTogether: fillsTallColumn)
-        }
-    }
-}
-
-struct BookLandscapeArt: View {
-    let bookID: String
-    let ground: Color
-    var keepsTreeTogether = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            let size = proxy.size
-            ZStack {
-                Color(hex: "F3D9A8")
-                Circle().fill(Color(hex: "F5CE86")).frame(width: 116, height: 116).position(x: size.width * 0.28, y: 72)
-                Circle().fill(Color(hex: "F2AE4E")).frame(width: 72, height: 72).position(x: size.width * 0.28, y: 72)
-                cloud.position(x: size.width * 0.74, y: 55)
-                HillShape(depth: 0.36).fill(Color(hex: "C9C99A"))
-                HillShape(depth: 0.56).fill(Color(hex: "9DB27A"))
-                if bookID == "genesis" {
-                    GenesisTrees(keepsTreeTogether: keepsTreeTogether)
-                } else {
-                    Path { path in
-                        path.move(to: CGPoint(x: size.width * 0.43, y: size.height))
-                        path.addCurve(to: CGPoint(x: size.width * 0.64, y: size.height * 0.56),
-                                      control1: CGPoint(x: size.width * 0.48, y: size.height * 0.82),
-                                      control2: CGPoint(x: size.width * 0.56, y: size.height * 0.62))
-                        path.addLine(to: CGPoint(x: size.width * 0.67, y: size.height * 0.57))
-                        path.addCurve(to: CGPoint(x: size.width * 0.58, y: size.height),
-                                      control1: CGPoint(x: size.width * 0.62, y: size.height * 0.68),
-                                      control2: CGPoint(x: size.width * 0.57, y: size.height * 0.84))
-                        path.closeSubpath()
-                    }
-                    .fill(Color(hex: "E8D3A6"))
+        ground
+            .overlay {
+                if let image = UIImage(named: "book_\(bookID)") {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
                 }
+            }
+            .overlay {
                 HillShape(depth: 0.78).fill(ground)
             }
             .clipped()
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(bookID == "genesis"
-            ? "Genesis illustration: fruit trees beside green hills and a river"
-            : "Shared illustration: morning sun over quiet hills and a winding path")
-    }
-
-    private var cloud: some View {
-        Capsule().fill(Color(hex: "FFF6E4")).frame(width: 82, height: 28)
-            .overlay(alignment: .topLeading) {
-                Circle().fill(Color(hex: "FFF6E4")).frame(width: 42, height: 42).offset(x: 17, y: -15)
-            }
+            .accessibilityHidden(true)
     }
 }
 
@@ -475,38 +431,6 @@ private struct HillShape: Shape {
             path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
             path.addLine(to: CGPoint(x: 0, y: rect.maxY))
             path.closeSubpath()
-        }
-    }
-}
-
-private struct GenesisTrees: View {
-    var keepsTreeTogether = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            // The original short header keeps its exact positions. A tall book column uses
-            // the trunk as a common anchor so foliage cannot drift away as height increases.
-            let trunkY = proxy.size.height * 0.59
-            ZStack {
-                Rectangle().fill(Color(hex: "7A4E32")).frame(width: 11, height: 76)
-                    .position(x: proxy.size.width * 0.20, y: trunkY)
-                Circle().fill(Color(hex: "6E9450")).frame(width: 70, height: 70)
-                    .position(x: proxy.size.width * 0.20, y: keepsTreeTogether ? trunkY - 48 : proxy.size.height * 0.43)
-                Circle().fill(Color(hex: "6E9450")).frame(width: 54, height: 54)
-                    .position(x: proxy.size.width * 0.26, y: keepsTreeTogether ? trunkY - 60 : proxy.size.height * 0.39)
-                Path { path in
-                    path.move(to: CGPoint(x: proxy.size.width * 0.62, y: proxy.size.height))
-                    path.addCurve(to: CGPoint(x: proxy.size.width * 0.66, y: proxy.size.height * 0.53),
-                                  control1: CGPoint(x: proxy.size.width * 0.64, y: proxy.size.height * 0.78),
-                                  control2: CGPoint(x: proxy.size.width * 0.60, y: proxy.size.height * 0.63))
-                    path.addLine(to: CGPoint(x: proxy.size.width * 0.70, y: proxy.size.height * 0.52))
-                    path.addCurve(to: CGPoint(x: proxy.size.width * 0.68, y: proxy.size.height),
-                                  control1: CGPoint(x: proxy.size.width * 0.66, y: proxy.size.height * 0.66),
-                                  control2: CGPoint(x: proxy.size.width * 0.72, y: proxy.size.height * 0.78))
-                    path.closeSubpath()
-                }
-                .fill(Color(hex: "7EC6D1"))
-            }
         }
     }
 }
