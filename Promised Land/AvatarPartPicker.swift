@@ -48,6 +48,13 @@ struct AvatarPartPicker: View {
         Text(text).font(.subheadline.weight(.semibold)).foregroundStyle(theme.secondary)
     }
 
+    private var thumbnailFraming: BlockPersonFraming {
+        switch tab {
+        case .skin, .hair, .beard, .head: .face
+        case .robe, .cloak, .item, .sandals: .whole
+        }
+    }
+
     /// A row of the avatar drawn with each option.
     private func thumbnails<O: CaseIterable & Hashable & RawRepresentable>(_ options: O.AllCases, _ key: WritableKeyPath<AvatarConfig, O>) -> some View
     where O.RawValue == String {
@@ -55,14 +62,18 @@ struct AvatarPartPicker: View {
             HStack(spacing: 8) {
                 ForEach(Array(options), id: \.self) { option in
                     let selected = config[keyPath: key] == option
+                    let thumbnail = {
+                        var look = config
+                        look[keyPath: key] = option
+                        return look
+                    }()
                     Button {
-                        var c = config
-                        c[keyPath: key] = option
-                        onChange(c)
+                        onChange(thumbnail)
                     } label: {
                         VStack(spacing: 4) {
-                            AvatarView(config: { var c = config; c[keyPath: key] = option; return c }())
-                                .frame(width: 58, height: 92)
+                            AvatarView(config: thumbnail, facing: tab == .cloak ? 1 : 0, framing: thumbnailFraming)
+                                .frame(width: 66, height: 87)
+                                .clipped()
                             Text(option.rawValue.splitCamel)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.text)
@@ -134,7 +145,7 @@ struct CharacterPresetPicker: View {
                         let open = unlocked.contains(id)
                         Button { if open { onPick(AvatarPresets.config(for: id)) } } label: {
                             VStack(spacing: 6) {
-                                CharacterFigure(id: id, look: Avatar(config: AvatarPresets.config(for: id)))
+                                AvatarView(config: AvatarPresets.config(for: id))
                                     .frame(height: 110)
                                     .saturation(open ? 1 : 0)
                                     .opacity(open ? 1 : 0.4)

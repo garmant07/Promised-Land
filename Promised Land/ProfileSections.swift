@@ -20,11 +20,8 @@ struct ProfileCharacterCard: View {
     var body: some View {
         VStack(spacing: 4) {
             Button(action: edit) {
-                ZStack {
-                    SandPlot().frame(width: 150, height: 86).offset(y: 40)
-                    AvatarFigure(avatar: avatar).frame(width: 80, height: 128).offset(y: -6)
-                }
-                .frame(height: 150)
+                CharacterStage(config: avatar.config)
+                    .frame(width: 220)
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.plain)

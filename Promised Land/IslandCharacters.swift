@@ -39,20 +39,19 @@ struct IslandCharacter: Identifiable, Equatable {
     }
 }
 
-/// A character's picture: the hand-drawn `char_<id>` art when there is some, otherwise their
-/// look drawn by the avatar renderer.
+/// A Journey character standing in the requested direction.
 struct CharacterFigure: View {
     let id: String
     let look: Avatar
+    var facing = 1
 
     var body: some View {
-        if ArtAssets.character(id) != nil {
-            Image("char_\(id)")
-                .resizable()
-                .scaledToFit()
+        let people = BlockPeople.shared
+        if people.characterIDs.contains(id) {
+            BlockPersonCanvas(figure: people.character(id, facing: facing))
                 .accessibilityHidden(true)
         } else {
-            AvatarFigure(avatar: look)
+            AvatarView(config: look.config, facing: facing)
         }
     }
 }
@@ -230,7 +229,7 @@ struct CharacterLookPreview: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                CharacterFigure(id: journey.characterId, look: Avatar(config: AvatarPresets.config(for: journey.characterId)))
+                AvatarView(config: AvatarPresets.config(for: journey.characterId))
                     .frame(width: 170, height: 240)
                 Text("\(journey.name)'s look").font(.title.bold())
                 Button("Use this look") {

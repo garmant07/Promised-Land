@@ -13,7 +13,6 @@ struct AvatarCreatorView: View {
     var doneTitle = "Done"
 
     @Environment(\.modelContext) private var context
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var profiles: [AvatarProfile]
     @State private var config = AvatarConfig()
     @State private var name = ""
@@ -32,7 +31,7 @@ struct AvatarCreatorView: View {
                     switchRequest = AvatarSexSwitchRequest(id: target, target: target)
                 }
             }
-            preview
+            CharacterStage(config: config, editable: true)
             if showsName {
                 TextField("Your name", text: $name)
                     .textInputAutocapitalization(.words)
@@ -109,23 +108,6 @@ struct AvatarCreatorView: View {
         profile?.apply(new)
         history.removeAll()
         tab = .skin
-    }
-
-    private var preview: some View {
-        TimelineView(.animation) { t in
-            // Reduce Motion: the character stands still.
-            let bob = reduceMotion ? 0 : sin(t.date.timeIntervalSinceReferenceDate * 2) * 2.5
-            ZStack {
-                SandPlot().frame(width: 230, height: 120).offset(y: 92)
-                AvatarView(config: config)
-                    .frame(width: 140, height: 224)
-                    .offset(y: bob)
-            }
-            .frame(height: 260)
-            .frame(maxWidth: .infinity)
-        }
-        .accessibilityElement()
-        .accessibilityLabel("Preview of your character")
     }
 
     @ViewBuilder private var actionButtons: some View {

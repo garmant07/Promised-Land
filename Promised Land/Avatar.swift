@@ -102,31 +102,6 @@ struct AvatarFigure: View {
 
 // MARK: - Editor
 
-/// The character standing on a little plot of sand, as on the island.
-
-/// A single isometric plot of sand with soft earth sides, in the island's style.
-struct SandPlot: View {
-    var body: some View {
-        Canvas { context, size in
-            let w = size.width, depth = size.height * 0.16
-            let h = (size.height - depth)
-            let top = CGPoint(x: w / 2, y: 0), right = CGPoint(x: w, y: h / 2)
-            let bottom = CGPoint(x: w / 2, y: h), left = CGPoint(x: 0, y: h / 2)
-            func poly(_ pts: [CGPoint], _ c: Color) {
-                context.fill(Path { p in p.addLines(pts); p.closeSubpath() }, with: .color(c))
-            }
-            poly([left, bottom, CGPoint(x: bottom.x, y: bottom.y + depth), CGPoint(x: left.x, y: left.y + depth)], Earthy.strataLeftTop)
-            poly([bottom, right, CGPoint(x: right.x, y: right.y + depth), CGPoint(x: bottom.x, y: bottom.y + depth)], Earthy.strataRightTop)
-            poly([top, right, bottom, left], Earthy.ground)
-            context.fill(Path(ellipseIn: CGRect(x: w * 0.3, y: h * 0.3, width: w * 0.4, height: h * 0.3)), with: .color(Earthy.groundLight))
-            for (x, y) in [(0.24, 0.48), (0.74, 0.5)] {
-                context.fill(Path(ellipseIn: CGRect(x: w * x - 5, y: h * y - 3, width: 10, height: 6)), with: .color(Earthy.bush))
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
 /// The avatar creator in a sheet (from your Profile or Settings).
 struct AvatarCustomizeView: View {
     @Environment(\.dismiss) private var dismiss

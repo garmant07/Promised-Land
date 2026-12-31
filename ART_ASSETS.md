@@ -100,3 +100,7 @@ The 28 approved PNG sheets in `Promised Land/VillagerSheets/` cover 12 people, a
 donkey cart and a boat. `villager_sheets.json` gives each frame's pixel crop and
 its position relative to the figure's ground point. The app reads these as bundled
 files.
+
+### Block people
+
+Player and Journey figures now come from `Promised Land/BlockPeople/block_people.txt`, the approved reference drawing code. The app paints its polygons through `BlockPeople.swift`. The old avatar layers and `char_*` images are retained for part 2 cleanup.

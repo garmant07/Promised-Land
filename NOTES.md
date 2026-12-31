@@ -3201,3 +3201,8 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - On the iPhone 17 Simulator in Debug, close-pan median was 59 → 48 → 59 fps. Foreground redraw measured 1.00 → 1.04 ms per frame after tightening the bounds, so the expected time saving was unconfirmed.
 - Final close pan reached 25 fps at its slowest with a 50.1 ms worst frame. Zoom posted 49 fps median, 16 fps at its slowest and a 116.8 ms worst frame.
 - Fix round 2 shows selected figures immediately with Reduce Motion, keeping their clocks still. Failed villager sheets use the other size until the cache is purged.
+
+### Stage 45 characters, part 1
+- Player and Journey pictures use the approved block-people script. The editor and Profile share its grass stand.
+- The editor's facing is temporary. Preset previews show the player look, without Journey-only props.
+- Island positioning and movement are deferred to part 2.
