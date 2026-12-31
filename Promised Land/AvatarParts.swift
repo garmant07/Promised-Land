@@ -2,7 +2,7 @@ import SwiftUI
 
 // The avatar's parts. Every layer is an enum of options, so new options are just data.
 // Colours are kept as hex strings and applied as tints. Options are drawn from the features of
-// the 12 character designs (the char_ assets).
+// the character designs (the block-people Journey figures).
 
 /// A colour option with a name for VoiceOver and a hex value.
 nonisolated protocol AvatarSwatch: CaseIterable, Hashable, Codable, RawRepresentable where RawValue == String {

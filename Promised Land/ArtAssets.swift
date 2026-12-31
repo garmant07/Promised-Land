@@ -7,7 +7,6 @@ import UIKit
 /// Names:
 /// - `bld_<bookID>_<level>`: a book's building. Level 0 = foundations, 1 = built,
 ///   2–4 = built plus 1–3 extra floors from full rereads.
-/// - `char_<id>`: a Bible character (used from Phase 5).
 /// Each name is a plain image name.
 @MainActor
 enum ArtAssets {
@@ -83,10 +82,6 @@ enum ArtAssets {
         image("bld_\(bookID)_\(level)")
     }
 
-
-    static func character(_ id: String) -> Art? {
-        image("char_\(id)")
-    }
 
     private static func lookup(_ name: String) -> Art? {
 #if DEBUG

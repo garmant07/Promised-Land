@@ -3206,3 +3206,9 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Player and Journey pictures use the approved block-people script. The editor and Profile share its grass stand.
 - The editor's facing is temporary. Preset previews show the player look, without Journey-only props.
 - Island positioning and movement are deferred to part 2.
+
+### Stage 45 characters, part 2
+- Island player and Journey poses use the approved block size and ground point.
+- The picture worker owns its JavaScript context. The Canvas only draws ready pictures.
+- The picture size changes after zoom settles. The renderer drops pictures in the background.
+- The player name tag follows the same panned ground point as the player.

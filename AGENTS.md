@@ -103,7 +103,7 @@ There is no `CLAUDE.md`; this file and the documents above are the conventions.
 
 ### Art
 
-- All island art is drawn in code in the warm, earthy, soft-isometric style. Any piece can be replaced by an asset with the name in `ART_ASSETS.md` (`place_…`, `bld_…`, `art_…`, `av_…`, `int_…`, `char_…`); missing images must fall back to the code-drawn art.
+- All island art is drawn in code in the warm, earthy, soft-isometric style. Places, buildings, artifacts and interiors can be replaced by an asset with the name in `ART_ASSETS.md` (`place_…`, `bld_…`, `art_…`, `int_…`). Missing images fall back to the code-drawn art. Player and Journey figures use the approved block-people script.
 
 ### Debug-only code
 

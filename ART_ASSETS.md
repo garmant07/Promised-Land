@@ -13,16 +13,14 @@ instead. No code changes are needed, and if an image is missing the code-drawn a
 | A finished Place catalogue picture | `place_finished_<slug>` | One image per book; `slug` is the English book name lowercased with letters and digits only, e.g. `place_finished_1samuel`, `place_finished_songofsongs`, `place_finished_3john` |
 | The Library (island) | `bld_library_<stage>` | `0` reading hut (3×3) · `1` reading room (4×4) · `2` wings (5×5) · `3` second floor (6×6) · `4` reading tower (7×7) · `5` grand central library (8×8). Anchor bottom-centre on the middle of its footprint; small touches (benches, lamps, notes) are drawn in code only when there's no image |
 | A book's building (quiz and memorise screens) | `bld_<bookID>_<level>` | `0` foundations (book opened, not finished) · `1` built · `2`–`4` built plus 1–3 extra floors from full rereads |
-| An avatar layer | `av_<layer>_<option>` | one image per option; layers: `shadow`, `hairBack`, `cloakBack`, `body`, `robe`, `sash`, `cloakFront`, `head`, `beard`, `hairFront`, `covering`, `item` (options are the raw values in `AvatarParts.swift`, e.g. `av_hairFront_shortCurly`, `av_item_staff`) |
 | A building's inside page | `int_<bookID>` | one image (the header illustration inside the building) |
 | A book illustration | `book_<bookID>` | one 3× JPEG per book (1170 × 900 pixels, 390 × 300 points); the book page and Library Continue card crop it to fit and draw their ground-coloured hill over it. A missing picture shows the ground colour. |
-| A Bible character | `char_<id>` | one image (ids in `CharacterUnlocks.swift`: `moses`, `jonah`, `ruth`, `david`, `daniel`, `paul`, `disciples`, `jesus`) |
 
 - `bookID` is the id in `BibleCatalog.swift`, e.g. `genesis`, `1samuel`, `songofsongs`.
 - `kind` is an `ArtifactKind` raw value from `BuildingData.swift`: `olive`, `palm`, `cypress`,
   `bush`, `flowers`, `sheep`, `tent`, `well`, `scroll`, `jar`, `stele`, `altar`, `boat`,
   `fishBasket`, `wheat`, `vine`, `oilLamp`, `harp`, `domedHouse`.
-- Examples: `bld_ruth_0`, `bld_ruth_1`, `bld_ruth_2`, `art_olive_3`, `char_moses`.
+- Examples: `bld_ruth_0`, `bld_ruth_1`, `bld_ruth_2`, `art_olive_3`.
 
 The Psalm 1 Place's first piece is `place_psalms_streamtree_1`, a tree beside a small stream.
 It currently uses the code-drawn fallback in `PlaceArt` when the asset is not present.
@@ -75,13 +73,7 @@ used for all four island rotations.
 The app icon source is `Art/AppIcon-1024.png`. The `AppIcon` asset catalogue icon set uses
 this 1024 × 1024 RGB PNG unmodified for its Any appearance image; Dark and Tinted are empty.
 
-The characters drawn for the art direction (the *Character style* board) are in the asset
-catalogue as `char_moses`, `char_ruth`, `char_david`, `char_daniel`, `char_paul`,
-`char_jesus` and `char_disciples` (John's picture). Their cream backgrounds were cut out
-and the stray pebbles removed. `char_jonah` was drawn afterwards in the same style (curly
-hair and short beard, a sea-blue mantle, a traveller's satchel, and seaweed about his head
-from Jonah 2:5); its editable source is `Art/char_jonah.svg`. Characters are drawn bottom-centre at their feet and scaled to the character's
-height, so any size works; keep the figure standing on the bottom edge.
+The original Jonah illustration is kept at `Art/char_jonah.svg`.
 
 ## What's drawn in code today
 
@@ -103,4 +95,4 @@ files.
 
 ### Block people
 
-Player and Journey figures now come from `Promised Land/BlockPeople/block_people.txt`, the approved reference drawing code. The app paints its polygons through `BlockPeople.swift`. The old avatar layers and `char_*` images are retained for part 2 cleanup.
+Player and Journey figures now come from `Promised Land/BlockPeople/block_people.txt`, the approved reference drawing code. The app paints its polygons through `BlockPeople.swift`. The island caches finished pictures at its settled zoom.

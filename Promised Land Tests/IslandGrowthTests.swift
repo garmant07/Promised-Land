@@ -142,6 +142,11 @@ struct ReadingCheckTests {
         #expect(try context.fetch(FetchDescriptor<ChapterRead>()).first?.checked == false)
         context.markLatestChecked("ruth", 1)
         #expect(try context.fetch(FetchDescriptor<ChapterRead>()).first?.checked == true)
+        // L5: recordRead leaves a widget refresh pending. Run it now, while the container is alive,
+        // so it can't fire later against a freed store and crash whichever test is running.
+        withExtendedLifetime(container) {
+            WidgetSnapshotWriter.shared.schedule(context, immediately: true)
+        }
     }
 
     @Test("Earlier reads count as checked")
@@ -360,25 +365,33 @@ private extension AvatarConfig {
 
 @MainActor
 struct AvatarRenderingTests {
-    let canvas = CGRect(origin: .zero, size: AvatarRenderer.canvas)
-
-    func check(_ c: AvatarConfig) {
-        let layers = AvatarRenderer.layers(c)
-        #expect(layers.count == 12) // every layer is always present (maybe empty)
-        let b = AvatarRenderer.bounds(c)
-        #expect(canvas.insetBy(dx: -0.5, dy: -0.5).contains(b), "\(c) draws outside the canvas: \(b)")
-        // The sandalled feet stand on the shared anchor.
-        let feet = layers.first { $0.name == "body" }!.shapes.map { $0.path.boundingRect }.reduce(CGRect.null) { $0.union($1) }
-        #expect(abs(feet.maxY - AvatarRenderer.footAnchor.y) < 3)
+    private func check(_ config: AvatarConfig) {
+        let envelope = CGRect(x: -38, y: -84, width: 76, height: 100)
+        for facing in 0..<4 {
+            guard let figure = BlockPeople.shared.player(config, facing: facing) else {
+                Issue.record("No drawing for \(config), facing \(facing)")
+                continue
+            }
+            #expect(figure.polygonCount > 0)
+            #expect(envelope.contains(figure.bounds), "\(config) facing \(facing): \(figure.bounds)")
+        }
     }
 
-    @Test("Every single option renders inside the canvas, feet on the anchor")
+    @Test("Every single option draws within the block bounds")
     func everyOption() {
         let base = AvatarConfig()
         for v in SkinTone.allCases { var c = base; c.skin = v; check(c) }
         for v in HairStyle.allCases { var c = base; c.hair = v; c.head = .none; check(c) }
         for v in HairColour.allCases { var c = base; c.hairColour = v; check(c) }
         for v in BeardStyle.allCases { var c = base; c.beard = v; check(c) }
+        for v in ClothColour.allCases {
+            var config = base
+            config.headColour = v
+            config.robeColour = v
+            config.cloak = .longCloak
+            config.cloakColour = v
+            check(config)
+        }
         for v in HeadCovering.allCases { var c = base; c.head = v; check(c) }
         for v in RobeStyle.allCases { var c = base; c.robe = v; check(c) }
         for v in SashStyle.allCases { var c = base; c.sash = v; check(c) }
@@ -445,7 +458,7 @@ struct AvatarRenderingTests {
         }
     }
 
-    @Test("Female combinations stay inside the canvas and on the shared foot anchor")
+    @Test("Female combinations draw within the block bounds")
     func femaleRendering() {
         let base = AvatarSexRules.defaults(for: .female)
         for hair in AvatarSexRules.allowedHair(for: .female) {
@@ -470,18 +483,18 @@ struct AvatarRenderingTests {
     }
 
     @Test("Male and nil avatars use identical renderer geometry")
-    func maleAndNilRenderingMatch() {
+    func maleAndNilRenderingMatch() throws {
         var nilConfig = AvatarConfig()
         nilConfig.head = .none
         var maleConfig = nilConfig
         maleConfig.sex = .male
-        let nilLayers = AvatarRenderer.layers(nilConfig)
-        let maleLayers = AvatarRenderer.layers(maleConfig)
-        #expect(nilLayers.count == maleLayers.count)
-        for (nilLayer, maleLayer) in zip(nilLayers, maleLayers) {
-            #expect(nilLayer.name == maleLayer.name)
-            #expect(nilLayer.option == maleLayer.option)
-            #expect(nilLayer.shapes.map { $0.path.boundingRect } == maleLayer.shapes.map { $0.path.boundingRect })
+        let people = BlockPeople.shared
+        let unset = try JSONEncoder().encode(nilConfig)
+        let male = try JSONEncoder().encode(maleConfig)
+        for facing in 0..<4 {
+            let unsetDrawing = try #require(people.playerJSON(String(decoding: unset, as: UTF8.self), facing: facing, step: 0))
+            let maleDrawing = try #require(people.playerJSON(String(decoding: male, as: UTF8.self), facing: facing, step: 0))
+            #expect(unsetDrawing == maleDrawing)
         }
     }
 }

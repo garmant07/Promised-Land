@@ -137,7 +137,9 @@ struct PlatformScene: View {
     @State private var walkStart = Date.distantPast
     @State private var walkDuration: TimeInterval = 0
     @State private var walking = false
-    @State private var facingLeft = false
+    @State private var walkFacing: VillagerFacing = .downLeft
+    @State private var blockPictureSize: BlockPeoplePictures.Size = .one
+    @State private var blockPictures = BlockPeoplePictures()
 
     // Selection
     @State private var bounceStart = Date.distantPast
@@ -147,8 +149,6 @@ struct PlatformScene: View {
 
     private var interactive: Bool { onTap != nil }
 
-    /// The character's height in island units: constant against the world.
-    static let characterHeight: CGFloat = 24
     /// How far beyond the screen villagers, travellers and characters are looked after (points).
     static let lifeMargin: CGFloat = 140
 
@@ -159,8 +159,7 @@ struct PlatformScene: View {
             let base = IslandLayout(island: island, size: geo.size, insets: insets, zoom: zoom)
             let layout = base.panned(pan)
             let pictureSize = VillagerPictures.Size(unit: IslandLife.pictureUnit(layout.u), displayScale: displayScale)
-            let charH = Self.characterHeight * layout.u
-            let charW = charH * 0.625 // the avatar canvas is 100 × 160
+            let blockSize = BlockPeoplePictures.blockSize(layout.u)
             let moving = Set(beat?.step.changes.map(\.index) ?? [])
             let held = overrides.isEmpty && beat == nil ? waitingGrowth : overrides
             // Back-to-front order, worked out only when something is added or moves.
@@ -176,6 +175,14 @@ struct PlatformScene: View {
             // Mid-zoom (a pinch, or a glide to a new zoom), detail level stays at the settled zoom.
             let zooming = pinch != nil || zoom != zoomStart
             let settledU = layout.u * zoomStart / max(0.001, zoom)
+            let pictureGeneration = blockPictures.generation
+            let settledPictureSize = !zooming && cameraLoaded
+                ? BlockPeoplePictures.Size(blockSize: blockSize, displayScale: displayScale) : nil
+            let blockSizeChoice = settledPictureSize ?? blockPictureSize
+            let blockRequest = scenePhase == .active && cameraLoaded
+                ? BlockPeoplePictures.Request(player: avatar.config, characters: characters.map(\.characterId),
+                                              size: blockSizeChoice, reload: blockPictures.reload)
+                : nil
 
             ZStack(alignment: .topLeading) {
                 Earthy.sea
@@ -201,8 +208,6 @@ struct PlatformScene: View {
                         let pos = position(at: now)
                         let feet = layout.point(pos.x, pos.y)
                         let t = now.timeIntervalSinceReferenceDate
-                        let bounce = walking ? -abs(sin(t * 9)) * charH * 0.05 : 0
-                        let lean = walking ? sin(t * 9) * 3 : 0
                         let screen = CGRect(origin: .zero, size: geo.size)
                         // One visible rect with a generous margin, for people and buildings alike:
                         // things are picked up (and people faded in) well before they come into view,
@@ -213,7 +218,7 @@ struct PlatformScene: View {
                         let tier = director.begin(now: lifeTime, u: zooming ? settledU / layout.lodFactor : layout.lodU)
                         let shown: [LifeDirector.Shown] = editing == nil ? PerfProbe.measure("tick.plan") {
                             let figures: () -> [LifeDirector.Figure] = {
-                                life.figures(layout: layout, viewport: viewport) + characterFigures(layout: layout, charH: charH)
+                                life.figures(layout: layout, viewport: viewport) + characterFigures(layout: layout, blockSize: blockSize, now: now)
                             }
                             return director.plan(figures(), now: lifeTime, viewport: viewport, screen: screen,
                                                  noFade: reduceMotion)
@@ -221,13 +226,16 @@ struct PlatformScene: View {
                         let shownCharacters: [String: LifeDirector.Shown] = Self.characterMap(shown)
                         let lifeOn = editing == nil && !life.isEmpty
                         let lifeShown = lifeOn ? shown.filter { !$0.id.hasPrefix("c:") } : []
-                        let shownCast = characters.filter { shownCharacters[$0.id] != nil }
+                        let blockFigures = self.blockFigures(at: feet, shown: shownCharacters, time: t, now: now,
+                                                        blockSize: blockSize, size: blockSizeChoice)
+                        let blocksByID: [String: BlockFigure] = Dictionary(uniqueKeysWithValues: blockFigures.map {
+                            ($0.figure.id, $0)
+                        })
 
                         // People over the still island. Anyone standing behind a building gets the
                         // island in front of them drawn again, clipped to just their own rect, in the
                         // island's own back-to-front order: buildings are never copied anywhere else.
-                        let people = Self.people(feet: feet, charW: charW, charH: charH, cast: shownCast.map(\.id),
-                                                 shownCharacters: shownCharacters, shownLife: lifeShown, life: life, u: layout.u, reduceMotion: reduceMotion)
+                        let people = orderedFigures(blockFigures, villagers: lifeShown, u: layout.u)
                         let near = people.reduce(CGRect.null) { $0.union($1.rect) }.intersection(viewport)
                         let nearItems = near.isNull ? [] : PerfProbe.measure("tick.items") {
                             IslandWorld.visibleItems(ordered, layout: layout, visible: near)
@@ -241,6 +249,16 @@ struct PlatformScene: View {
                         let _ = { if PerfProbe.enabled { RenderStats.figures = people.count; RenderStats.life = over.reduce(0) { $0 + $1.count } } }()
                         #endif
 
+                        let places = Self.peoplePositions(people, slide: slide)
+                        let poses = blockFigures.map(\.pose)
+                        let peopleIDs = people.map(\.id)
+                        let villagerGeneration = lifeOn ? VillagerPictures.shared.generation : 0
+                        let peopleKey = PeopleLayerKey(drawPan: drawPan, zoom: zoom, time: t, people: peopleIDs,
+                                                       places: places, over: over, poses: poses, avatar: avatar.hashValue,
+                                                       blockPictures: pictureGeneration, blockSize: blockSizeChoice,
+                                                       villagerPictures: villagerGeneration, villagerSize: pictureSize,
+                                                       villagersActive: scenePhase == .active, villagersStill: reduceMotion,
+                                                       zooming: zooming, size: geo.size)
                         let canvasSize = PanStep.canvasSize(geo.size)
                         ZStack(alignment: .topLeading) {
                         // The world: ground, buildings, people, effects, birds and baskets, all drawn in
@@ -262,14 +280,7 @@ struct PlatformScene: View {
                                     .allowsHitTesting(false).transition(.opacity).zIndex(IslandLayer.dim.z)
                             }
                             // Drawn again only when what it shows changes: a pan within a step only moves it.
-                            KeyedLayer(key: PeopleLayerKey(drawPan: drawPan, zoom: zoom, time: t, people: people.map(\.id),
-                                                           places: people.flatMap { [Int(((($0.feet.x - slide.width) * 8)).rounded()),
-                                                                                     Int(((($0.feet.y - slide.height) * 8)).rounded())] },
-                                                           over: over, facingLeft: facingLeft, avatar: avatar.hashValue,
-                                                           villagerPictures: lifeOn ? VillagerPictures.shared.generation : 0,
-                                                           villagerSize: pictureSize, villagersActive: scenePhase == .active,
-                                                           villagersStill: reduceMotion, zooming: zooming,
-                                                           size: geo.size)) {
+                            KeyedLayer(key: peopleKey) {
                             Canvas { c, _ in
                                 // Worked out in view points; drawn in the world's coordinates.
                                 c.translateBy(x: -slide.width, y: -slide.height)
@@ -285,59 +296,9 @@ struct PlatformScene: View {
                                         _ = IslandLife.drawSmoke(&c, life: life, tier: tier, layout: layout, time: lifeTime, visible: viewport)
                                     }
                                 }
-                                    for (k, person) in people.enumerated() {
-                                        PerfProbe.measure("figures") {
-                                            if person.id == "me" {
-                                                if let me = c.resolveSymbol(id: "me") {
-                                                    c.draw(me, at: CGPoint(x: feet.x, y: feet.y + charH * 0.07 + bounce), anchor: .bottom)
-                                                }
-                                            } else if person.id.hasPrefix("c:") {
-                                                if let symbol = c.resolveSymbol(id: person.id), let shown = shownCharacters[String(person.id.dropFirst(2))] {
-                                                    var g = c
-                                                    g.opacity = shown.opacity
-                                                    g.draw(symbol, at: CGPoint(x: shown.point.x, y: shown.point.y + charH * 0.055), anchor: .bottom)
-                                                }
-                                            } else if let shown = lifeByID[person.id] {
-                                                IslandLife.drawFigure(&c, shown, life: life, layout: layout,
-                                                                      size: pictureSize, reduceMotion: reduceMotion)
-                                            }
-                                        }
-                                        // The island in front of them, over them, inside their rect only.
-                                        if !over[k].isEmpty {
-                                            PerfProbe.measure("pieces.front") {
-                                                var g = c
-                                                g.clip(to: Path(person.rect.insetBy(dx: -1, dy: -1)))
-                                                for i in over[k] {
-                                                    // Mid-zoom, drawn directly rather than rendering a new picture each step.
-                                                    if nearItems[i].item.source.bookID.map(SceneSystem.isSceneBook) == true {
-                                                        let item = nearItems[i].item
-                                                        let sceneDepth = IslandWorld.sceneDepth(for: person.feet, item: item, layout: layout)
-                                                            let itemOrigin = layout.point(item.gx, item.gy)
-                                                            let localPersonRect = person.rect.offsetBy(dx: -itemOrigin.x, dy: -itemOrigin.y)
-                                                                .insetBy(dx: -1, dy: -1)
-                                                            IslandRenderCache.shared.drawItem(&g, item, layout: layout,
-                                                                                              sceneLayer: .front(sceneDepth, localPersonRect))
-                                                    } else if zooming {
-                                                        IslandPainter.drawItem(&g, nearItems[i].item, layout: layout)
-                                                    } else {
-                                                        IslandRenderCache.shared.drawItem(&g, nearItems[i].item, layout: layout)
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                            } symbols: {
-                                AvatarFigure(avatar: avatar)
-                                    .frame(width: charW, height: charH)
-                                    .scaleEffect(x: facingLeft ? -1 : 1, y: 1)
-                                    .rotationEffect(.degrees(lean), anchor: .bottom)
-                                    .tag("me" as String)
-                                ForEach(shownCast) { c in
-                                    CharacterFigure(id: c.characterId, look: c.look)
-                                        .frame(width: charH * 0.75, height: charH * 1.05)
-                                        .scaleEffect(x: c.facingLeft(at: shownCharacters[c.id]?.time ?? 0) ? -1 : 1, y: 1)
-                                        .tag("c:" + c.id as String)
-                                }
+                                drawPeople(&c, people: people, blocks: blocksByID, villagers: lifeByID,
+                                           over: over, nearItems: nearItems, layout: layout,
+                                           blockSize: blockSize, villagerSize: pictureSize, zooming: zooming)
                             }
                             .frame(width: canvasSize.width, height: canvasSize.height)
                             }
@@ -353,8 +314,7 @@ struct PlatformScene: View {
                                     .padding(.vertical, 4)
                                     .background(Color.card.opacity(0.94), in: Capsule())
                                     .shadow(color: Color.primaryBrown.opacity(0.16), radius: 6, y: 2)
-                                    .position(x: base.point(pos.x, pos.y).x,
-                                              y: base.point(pos.x, pos.y).y - charH * 1.05 - 12)
+                                    .position(Self.playerNamePoint(feet: feet, slide: slide, blockSize: blockSize))
                                     .zIndex(IslandLayer.bubbles.z)
                                     .allowsHitTesting(false)
                             }
@@ -425,13 +385,12 @@ struct PlatformScene: View {
                             if let speaking, let c = characters.first(where: { $0.id == speaking.id }),
                                now.timeIntervalSince(speaking.since) < 7, let time = director.peek("c:\(c.id)") {
                                 let p = c.position(at: time)
-                                let head = layout.point(p.x, p.y)
-                                SpeechBubble(name: c.name, line: c.line, content: CharacterJourneys.journey(id: c.id)) {
-                                    self.speaking = nil
-                                    onViewJourney?(c.id)
+                                SpeechBubblePlacement(ground: layout.point(p.x, p.y), blockSize: blockSize) {
+                                    SpeechBubble(name: c.name, line: c.line, content: CharacterJourneys.journey(id: c.id)) {
+                                        self.speaking = nil
+                                        onViewJourney?(c.id)
+                                    }
                                 }
-                                .fixedSize()
-                                .position(x: head.x, y: head.y - charH * 1.05 - 62)
                                 .zIndex(IslandLayer.bubbles.z)
                             }
                         }
@@ -447,6 +406,12 @@ struct PlatformScene: View {
                 // A saved zoom from a bigger island can't go past this one's limit.
                 let limit = maxZoom(geo.size)
                 if zoom > limit { zoom = limit; zoomStart = limit; pan = clamp(pan, size: geo.size); panStart = pan }
+            }
+            .onChange(of: settledPictureSize, initial: true) { _, size in
+                if let size { blockPictureSize = size }
+            }
+            .task(id: blockRequest) {
+                if let blockRequest { await prepareBlockPictures(blockRequest) }
             }
             .onChange(of: geo.size) { oldSize, size in
                 reconcileCamera(from: oldSize, to: size)
@@ -925,20 +890,118 @@ struct PlatformScene: View {
         animateCamera(zoom: newZoom, pan: target, duration: 0.35)
     }
 
-    /// Everyone on screen this frame (you, Bible characters, villagers, travellers), back to front.
-    private static func people(feet: CGPoint, charW: CGFloat, charH: CGFloat, cast: [String],
-                               shownCharacters: [String: LifeDirector.Shown], shownLife: [LifeDirector.Shown], life: IslandLife,
-                               u: CGFloat, reduceMotion: Bool) -> [IslandWorld.Figure] {
-        var out: [IslandWorld.Figure] = []
-        out.reserveCapacity(1 + cast.count + shownLife.count)
-        out.append(IslandWorld.Figure(id: "me", feet: feet, rect: CGRect(x: feet.x - charW / 2, y: feet.y - charH, width: charW, height: charH)))
-        for id in cast {
-            guard let f = shownCharacters[id] else { continue }
-            let rect = CGRect(x: f.point.x - charH * 0.37, y: f.point.y - charH * 1.05, width: charH * 0.75, height: charH * 1.05)
-            out.append(IslandWorld.Figure(id: "c:" + id, feet: f.point, rect: rect))
+    private static func peoplePositions(_ people: [IslandWorld.Figure], slide: CGSize) -> [Int] {
+        people.flatMap { person in
+            let x = (person.feet.x - slide.width) * 8
+            let y = (person.feet.y - slide.height) * 8
+            return [Int(x.rounded()), Int(y.rounded())]
         }
-        for f in shownLife { out.append(IslandWorld.Figure(id: f.id, feet: f.point, rect: life.figureRect(f, u: u, reduceMotion: reduceMotion))) }
-        return out.sorted { $0.feet.y < $1.feet.y }
+    }
+
+    private func orderedFigures(_ blocks: [BlockFigure], villagers: [LifeDirector.Shown], u: CGFloat) -> [IslandWorld.Figure] {
+        var figures = blocks.map(\.figure)
+        figures.reserveCapacity(blocks.count + villagers.count)
+        for villager in villagers {
+            let rect = life.figureRect(villager, u: u, reduceMotion: reduceMotion)
+            figures.append(IslandWorld.Figure(id: villager.id, feet: villager.point, rect: rect))
+        }
+        figures.sort { $0.feet.y < $1.feet.y }
+        return figures
+    }
+
+    private func drawPeople(_ c: inout GraphicsContext, people: [IslandWorld.Figure],
+                            blocks: [String: BlockFigure], villagers: [String: LifeDirector.Shown],
+                            over: [[Int]], nearItems: [(item: Island.Item, bounds: CGRect)],
+                            layout: IslandLayout, blockSize: CGFloat, villagerSize: VillagerPictures.Size,
+                            zooming: Bool) {
+        for (k, person) in people.enumerated() {
+            PerfProbe.measure("figures") {
+                if let block = blocks[person.id] {
+                    var g = c
+                    g.opacity = block.opacity
+                    block.frame.draw(in: g, at: person.feet, blockSize: blockSize)
+                } else if let shown = villagers[person.id] {
+                    IslandLife.drawFigure(&c, shown, life: life, layout: layout,
+                                          size: villagerSize, reduceMotion: reduceMotion)
+                }
+            }
+            // The island in front of them, over them, inside their rect only.
+            if !over[k].isEmpty {
+                PerfProbe.measure("pieces.front") {
+                    var g = c
+                    let clip = blocks[person.id] == nil
+                        ? person.rect.insetBy(dx: -1, dy: -1) : person.rect
+                    g.clip(to: Path(clip))
+                    for i in over[k] {
+                        // Mid-zoom, drawn directly rather than rendering a new picture each step.
+                        if nearItems[i].item.source.bookID.map(SceneSystem.isSceneBook) == true {
+                            let item = nearItems[i].item
+                            let sceneDepth = IslandWorld.sceneDepth(for: person.feet, item: item, layout: layout)
+                            let itemOrigin = layout.point(item.gx, item.gy)
+                            let localPersonRect = clip.offsetBy(dx: -itemOrigin.x, dy: -itemOrigin.y)
+                            IslandRenderCache.shared.drawItem(&g, item, layout: layout,
+                                                              sceneLayer: .front(sceneDepth, localPersonRect))
+                        } else if zooming {
+                            IslandPainter.drawItem(&g, nearItems[i].item, layout: layout)
+                        } else {
+                            IslandRenderCache.shared.drawItem(&g, nearItems[i].item, layout: layout)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private struct BlockFigure {
+        let figure: IslandWorld.Figure
+        let pose: BlockPeoplePictures.Pose
+        let frame: BlockPeoplePictures.Frame
+        let opacity: Double
+    }
+
+    private func playerPose(at time: TimeInterval) -> BlockPeoplePictures.Pose {
+        .island(facing: walkFacing, time: time, moving: walking, reduceMotion: reduceMotion)
+    }
+
+    private func prepareBlockPictures(_ request: BlockPeoplePictures.Request) async {
+        let now = Date.now
+        var facings: [String: VillagerFacing] = [:]
+        for character in characters {
+            let time = director.peek("c:" + character.id) ?? 0
+            facings[character.characterId] = character.pose(at: time, talking: isTalking(character.id, at: now),
+                                                           reduceMotion: reduceMotion).facing
+        }
+        let facing = playerPose(at: now.timeIntervalSinceReferenceDate).facing
+        await blockPictures.prepare(request, playerFacing: facing, characterFacings: facings)
+    }
+
+    private func blockFigures(at feet: CGPoint, shown: [String: LifeDirector.Shown], time: TimeInterval, now: Date,
+                              blockSize: CGFloat, size: BlockPeoplePictures.Size) -> [BlockFigure] {
+        func figure(_ person: BlockPeoplePictures.Person, id: String, pose: BlockPeoplePictures.Pose,
+                    point: CGPoint, opacity: Double) -> BlockFigure? {
+            guard let picture = blockPictures.frame(for: person, pose: pose, size: size) else { return nil }
+            let bounds = picture.figureRect(at: point, blockSize: blockSize)
+            return BlockFigure(figure: IslandWorld.Figure(id: id, feet: point, rect: bounds),
+                               pose: pose, frame: picture, opacity: opacity)
+        }
+
+        var figures: [BlockFigure] = []
+        if let player = figure(.player(avatar.config), id: "me", pose: playerPose(at: time), point: feet, opacity: 1) {
+            figures.append(player)
+        }
+        for character in characters {
+            guard let shown = shown[character.id] else { continue }
+            let pose = character.pose(at: shown.time, talking: isTalking(character.id, at: now), reduceMotion: reduceMotion)
+            if let block = figure(.character(character.characterId), id: shown.id, pose: pose,
+                                  point: shown.point, opacity: shown.opacity) {
+                figures.append(block)
+            }
+        }
+        return figures
+    }
+
+    private func isTalking(_ id: String, at now: Date) -> Bool {
+        speaking.map { $0.id == id && now.timeIntervalSince($0.since) < 7 } ?? false
     }
 
     /// The Bible characters showing this frame, by character id.
@@ -949,12 +1012,13 @@ struct PlatformScene: View {
     }
 
     /// Bible characters for the level of detail (ids "c:<id>"); each stands still while talking.
-    private func characterFigures(layout: IslandLayout, charH: CGFloat) -> [LifeDirector.Figure] {
+    private func characterFigures(layout: IslandLayout, blockSize: CGFloat, now: Date) -> [LifeDirector.Figure] {
         characters.map { c in
             let a = layout.point(c.home.x - c.radius, c.home.y - c.radius), b = layout.point(c.home.x + c.radius, c.home.y + c.radius)
             let l = layout.point(c.home.x - c.radius, c.home.y + c.radius), r = layout.point(c.home.x + c.radius, c.home.y - c.radius)
-            let home = CGRect(x: l.x, y: a.y - charH * 1.1, width: r.x - l.x, height: b.y - a.y + charH * 1.2)
-            let talking = speaking.map { $0.id == c.id && Date.now.timeIntervalSince($0.since) < 7 } ?? false
+            let home = CGRect(x: l.x - 50 * blockSize, y: a.y - 84 * blockSize,
+                              width: r.x - l.x + 100 * blockSize, height: b.y - a.y + 100 * blockSize)
+            let talking = isTalking(c.id, at: now)
             return LifeDirector.Figure(id: "c:\(c.id)", home: home,
                                        position: { t in let g = c.position(at: t); return layout.point(g.x, g.y) }, frozen: talking)
         }
@@ -1004,24 +1068,32 @@ struct PlatformScene: View {
         return plaza.insetBy(dx: -0.2, dy: -0.2).contains(g)
     }
 
+    static func personTapRect(at feet: CGPoint, blockSize: CGFloat) -> CGRect {
+        CGRect(x: feet.x - 26 * blockSize, y: feet.y - 76 * blockSize,
+               width: 52 * blockSize, height: 86 * blockSize)
+    }
+
+    static func playerNamePoint(feet: CGPoint, slide: CGSize, blockSize: CGFloat) -> CGPoint {
+        // The figure already includes the camera pan. The stack adds the slide after layout.
+        CGPoint(x: feet.x - slide.width, y: feet.y - slide.height - 80 * blockSize - 12)
+    }
+
     private func characterCandidates(layout: IslandLayout) -> [HitCandidate<String>] {
-        let charH = Self.characterHeight * layout.u
+        let blockSize = BlockPeoplePictures.blockSize(layout.u)
         return characters.compactMap { c -> HitCandidate<String>? in
             guard let time = director.peek("c:\(c.id)"), director.opacity("c:\(c.id)") > 0.5 else { return nil }
             let g = c.position(at: time)
             let feet = layout.point(g.x, g.y)
             return HitCandidate(id: c.id, depth: feet.y, onGround: false,
-                                bounds: CGRect(x: feet.x - charH * 0.37, y: feet.y - charH * 1.05,
-                                               width: charH * 0.75, height: charH * 1.05))
+                                bounds: Self.personTapRect(at: feet, blockSize: blockSize))
         }
     }
 
     private func playerIsTapped(at location: CGPoint, layout: IslandLayout) -> Bool {
         let p = CGPoint(x: location.x - pan.width, y: location.y - pan.height)
-        let feet = layout.point(spot.x, spot.y)
-        let height = Self.characterHeight * layout.u
-        let width = height * 0.625
-        return CGRect(x: feet.x - width / 2, y: feet.y - height, width: width, height: height).contains(p)
+        let player = position(at: .now)
+        let feet = layout.point(player.x, player.y)
+        return Self.personTapRect(at: feet, blockSize: BlockPeoplePictures.blockSize(layout.u)).contains(p)
     }
 
     /// The character under a tap, if any (44pt minimum target).
@@ -1450,8 +1522,8 @@ struct PlatformScene: View {
         guard distance > 0.3 else { return }
         walkToken += 1
         let token = walkToken
-        facingLeft = (target.x - target.y) < (spot.x - spot.y)
         walkFrom = position(at: .now)
+        walkFacing = VillagerFacing(dx: target.x - walkFrom.x, dy: target.y - walkFrom.y)
         walkDuration = min(maxDuration, max(0.8, distance / speed))
         walkStart = .now
         spot = target
@@ -1681,5 +1753,34 @@ struct PlatformScene: View {
             }
             c.fill(star, with: .color(Earthy.gold.opacity(Double(1 - t))))
         }
+    }
+}
+
+// MARK: - Speech bubble placement
+
+/// Places a speaking character's bubble by its bottom: the tip of its tail sits `gap` points above
+/// the line 80 blocks over the ground point, however tall the line or the text size makes it.
+/// A zero-size anchor at that point carries the bubble as a bottom-aligned overlay, so the bubble
+/// grows upwards through layout alone, with nothing measured into state.
+struct SpeechBubblePlacement<Bubble: View>: View {
+    let ground: CGPoint
+    let blockSize: CGFloat
+    @ViewBuilder var bubble: Bubble
+
+    /// Space between the tail's tip and the head line.
+    static var gap: CGFloat { 4 }
+
+    /// The line over the character's head that the bubble sits above.
+    var headLine: CGFloat { ground.y - 80 * blockSize }
+
+    var body: some View {
+        Color.clear
+            .frame(width: 0, height: 0)
+            .overlay(alignment: .bottom) {
+                bubble
+                    .fixedSize()
+                    .padding(.bottom, SpeechBubble.tailHang + Self.gap)
+            }
+            .position(x: ground.x, y: headLine)
     }
 }

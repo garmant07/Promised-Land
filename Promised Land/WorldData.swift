@@ -68,13 +68,11 @@ struct Connection: Identifiable, Hashable {
 // MARK: - Characters
 
 struct WorldCharacter: Identifiable, Hashable {
-    let id: String          // asset name is "char_<id>"
+    let id: String
     let name: String
     let bookID: String
     let line: String
     let robe: String        // hex colour for the placeholder figure
-
-    var imageName: String { "char_\(id)" }
 }
 
 // MARK: - Terrain features

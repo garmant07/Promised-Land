@@ -31,7 +31,7 @@ extension ImageRenderingTests {
                 let placement = SpeechBubblePlacement(ground: ground, blockSize: blockSize) {
                     SpeechBubble(name: journey.name, line: line, content: journey) {}
                 }
-                let tip = try #require(lowestInkRow(placement, size: size), "\(size) \(line.count) characters")
+                let tip = try #require(try lowestInkRow(placement, size: size), "\(size) \(line.count) characters")
                 let gap = placement.headLine - tip
                 #expect(abs(gap - 4) <= 1, "\(size), \(line.count) characters: tail tip is \(gap) pt above the line")
             }

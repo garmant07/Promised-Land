@@ -15,7 +15,7 @@ struct PanGlitchTests {
             let slide = PanStep.offset(pan)
             return PeopleLayerKey(drawPan: PanStep.drawPan(pan), zoom: 2, time: 7, people: ["me"],
                                   places: [Int(((feet.x + pan.width - slide.width) * 8).rounded()), Int(((feet.y + pan.height - slide.height) * 8).rounded())],
-                                  over: [[]], facingLeft: false, avatar: 1, zooming: false, size: CGSize(width: 390, height: 844))
+                                  over: [[]], poses: [.init(facing: .downRight)], avatar: 1, zooming: false, size: CGSize(width: 390, height: 844))
         }
         let feet = CGPoint(x: 100, y: 200)   // where they stand, before the pan
         // Panning within a step: the same drawing, only moved.

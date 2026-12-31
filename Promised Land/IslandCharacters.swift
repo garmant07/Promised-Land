@@ -21,10 +21,11 @@ struct IslandCharacter: Identifiable, Equatable {
         return CGPoint(x: home.x + cos(theta) * radius, y: home.y + sin(theta) * radius)
     }
 
-    /// Facing left when moving left on screen (before any mirroring).
-    func facingLeft(at time: TimeInterval) -> Bool {
-        let a = position(at: time), b = position(at: time + 0.1)
-        return (b.x - b.y) < (a.x - a.y)
+    func pose(at time: TimeInterval, talking: Bool, reduceMotion: Bool) -> BlockPeoplePictures.Pose {
+        let start = position(at: time)
+        let next = position(at: time + 0.1)
+        let facing = VillagerFacing(dx: next.x - start.x, dy: next.y - start.y)
+        return .island(facing: facing, time: time, moving: !talking, reduceMotion: reduceMotion)
     }
 
     /// Characters to show, from the journeys completed, each beside one of their story's plots.
@@ -64,6 +65,8 @@ struct SpeechBubble: View {
     /// The content behind the line (for the Draft badge).
     var content: (any ReviewableContent)?
     var onView: () -> Void
+    /// How far the tip of the tail hangs below the bubble's bottom edge.
+    static let tailHang: CGFloat = 8
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -85,7 +88,7 @@ struct SpeechBubble: View {
         .frame(width: 220, alignment: .leading)
         .background(theme.page, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(alignment: .bottom) {
-            Triangle().fill(theme.page).frame(width: 16, height: 9).offset(y: 8)
+            Triangle().fill(theme.page).frame(width: 16, height: 9).offset(y: Self.tailHang)
         }
         .shadow(color: theme.accent.opacity(0.15), radius: 8, y: 3)
     }
@@ -248,5 +251,14 @@ struct CharacterLookPreview: View {
 #Preview("Character joins") {
     if let journey = CharacterJourneys.all.first {
         CharacterUnlockView(journey: journey, onView: {})
+    }
+}
+
+extension BlockPeoplePictures.Pose {
+    nonisolated static func island(facing: VillagerFacing, time: TimeInterval, moving: Bool,
+                                   reduceMotion: Bool) -> Self {
+        guard moving, !reduceMotion else { return Self(facing: facing.towardViewer) }
+        let tick = Int(floor(time * 5).truncatingRemainder(dividingBy: 4))
+        return Self(facing: facing, step: [0, 1, 0, -1][(tick + 4) % 4], walking: true)
     }
 }

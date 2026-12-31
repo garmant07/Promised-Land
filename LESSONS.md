@@ -38,6 +38,7 @@ Mistakes already made in Promised Land, and how not to make them again.
 ### L5. Keep the ModelContainer alive for the whole test
 - **What happened:** a `ModelContext` outlived its `ModelContainer`. That crashed the test runner and took unrelated tests down with it. Written down in Stage 39, repeated in Stage 41.
 - **Do this:** hold the container with `withExtendedLifetime` until the test ends.
+- **Stage 45:** happened again in `ReadingCheckTests.markLatestChecked`, from a delayed widget refresh.
 - **Guard:** words only. A shared test helper that owns the container would fix it for good. **Repeated.**
 - **Source:** NOTES, Stage 39 A, Stage 41 B
 

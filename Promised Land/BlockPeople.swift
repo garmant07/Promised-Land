@@ -6,13 +6,13 @@ import UIKit
 final class BlockPeople {
     static let shared = BlockPeople()
 
-    struct Figure {
+    nonisolated struct Figure {
         let bounds: CGRect
         let polygonCount: Int
 
-        private let stroke: CGFloat
-        private let colours: [Color]
-        private let polygons: [[CGFloat]]
+        let stroke: CGFloat
+        private let colours: [CGColor]
+        private let shapes: [(path: CGPath, colour: Int)]
 
         private struct Drawing: Decodable {
             let stroke: CGFloat
@@ -24,11 +24,11 @@ final class BlockPeople {
         init?(json: String) {
             guard let drawing = try? JSONDecoder().decode(Drawing.self, from: Data(json.utf8)),
                   drawing.bounds.count == 4 else { return nil }
-            let colours = drawing.colours.compactMap { hex -> Color? in
+            let colours = drawing.colours.compactMap { hex -> CGColor? in
                 guard let rgb = UInt32(hex.dropFirst(hex.hasPrefix("#") ? 1 : 0), radix: 16) else { return nil }
-                return Color(red: Double(rgb >> 16) / 255,
-                             green: Double((rgb >> 8) & 255) / 255,
-                             blue: Double(rgb & 255) / 255)
+                return CGColor(srgbRed: CGFloat(rgb >> 16) / 255,
+                               green: CGFloat((rgb >> 8) & 255) / 255,
+                               blue: CGFloat(rgb & 255) / 255, alpha: 1)
             }
             guard colours.count == drawing.colours.count,
                   drawing.polygons.allSatisfy({ polygon in
@@ -37,8 +37,16 @@ final class BlockPeople {
                   }) else { return nil }
             self.colours = colours
             stroke = drawing.stroke
-            polygons = drawing.polygons
-            polygonCount = polygons.count
+            shapes = drawing.polygons.map { polygon in
+                let path = CGMutablePath()
+                path.move(to: CGPoint(x: polygon[1], y: polygon[2]))
+                for index in stride(from: 3, to: polygon.count, by: 2) {
+                    path.addLine(to: CGPoint(x: polygon[index], y: polygon[index + 1]))
+                }
+                path.closeSubpath()
+                return (path, Int(polygon[0]))
+            }
+            polygonCount = shapes.count
             bounds = CGRect(x: drawing.bounds[0], y: drawing.bounds[1],
                             width: drawing.bounds[2] - drawing.bounds[0],
                             height: drawing.bounds[3] - drawing.bounds[1])
@@ -48,18 +56,29 @@ final class BlockPeople {
             var context = context
             context.translateBy(x: ground.x, y: ground.y)
             context.scaleBy(x: scale, y: scale)
-            for polygon in polygons {
-                let path = Path { path in
-                    path.move(to: CGPoint(x: polygon[1], y: polygon[2]))
-                    for index in stride(from: 3, to: polygon.count, by: 2) {
-                        path.addLine(to: CGPoint(x: polygon[index], y: polygon[index + 1]))
-                    }
-                    path.closeSubpath()
-                }
-                let colour = colours[Int(polygon[0])]
+            for shape in shapes {
+                let path = Path(shape.path)
+                let colour = Color(cgColor: colours[shape.colour])
                 context.fill(path, with: .color(colour))
                 if stroke > 0 {
                     context.stroke(path, with: .color(colour), style: StrokeStyle(lineWidth: stroke, lineJoin: .round))
+                }
+            }
+        }
+
+        // The island rasterizes into Core Graphics on its worker. Both painters use these same paths and colours.
+        func paint(in context: CGContext) {
+            context.setLineWidth(stroke)
+            context.setLineJoin(.round)
+            for shape in shapes {
+                let colour = colours[shape.colour]
+                context.setFillColor(colour)
+                context.addPath(shape.path)
+                context.fillPath()
+                if stroke > 0 {
+                    context.setStrokeColor(colour)
+                    context.addPath(shape.path)
+                    context.strokePath()
                 }
             }
         }
@@ -71,16 +90,31 @@ final class BlockPeople {
         case stand
     }
 
-    private lazy var script: JSContext? = {
-        guard let url = Bundle.main.url(forResource: "block_people", withExtension: "txt"),
-              let source = try? String(contentsOf: url, encoding: .utf8),
-              let context = JSContext(), context.evaluateScript(source) != nil,
-              context.exception == nil else {
-            assertionFailure("Could not load the block people script")
-            return nil
+    nonisolated final class Script {
+        private lazy var context: JSContext? = {
+            guard let url = Bundle.main.url(forResource: "block_people", withExtension: "txt"),
+                  let source = try? String(contentsOf: url, encoding: .utf8),
+                  let context = JSContext(), context.evaluateScript(source) != nil,
+                  context.exception == nil else {
+                assertionFailure("Could not load the block people script")
+                return nil
+            }
+            return context
+        }()
+
+        func call(_ name: String, _ arguments: [Any] = []) -> String? {
+            guard let script = context else { return nil }
+            script.exception = nil
+            guard let value = script.objectForKeyedSubscript(name)?.call(withArguments: arguments),
+                  script.exception == nil, value.isString else {
+                assertionFailure("Block people script failed in \(name)")
+                return nil
+            }
+            return value.toString()
         }
-        return context
-    }()
+    }
+
+    private let script = Script()
     private var figures: [Key: Figure] = [:]
     private var memoryWarnings: Task<Void, Never>?
     private(set) var drawCalls = 0
@@ -98,7 +132,7 @@ final class BlockPeople {
     }
 
     lazy var characterIDs: [String] = {
-        call("characterIDs")?.split(separator: ",").map(String.init) ?? []
+        script.call("characterIDs")?.split(separator: ",").map(String.init) ?? []
     }()
 
     func player(_ look: AvatarConfig, facing: Int, step: Int = 0) -> Figure? {
@@ -118,17 +152,17 @@ final class BlockPeople {
 
     func playerJSON(_ look: String, facing: Int, step: Int) -> String? {
         drawCalls += 1
-        return call("drawPlayer", [look, facing, step])
+        return script.call("drawPlayer", [look, facing, step])
     }
 
     func characterJSON(_ id: String, facing: Int, step: Int, walking: Bool) -> String? {
         drawCalls += 1
-        return call("drawCharacter", [id, facing, step, walking])
+        return script.call("drawCharacter", [id, facing, step, walking])
     }
 
     func standJSON() -> String? {
         drawCalls += 1
-        return call("drawStand")
+        return script.call("drawStand")
     }
 
     private func cached(_ key: Key, draw: () -> String?) -> Figure? {
@@ -143,17 +177,6 @@ final class BlockPeople {
         }
         figures[key] = figure
         return figure
-    }
-
-    private func call(_ name: String, _ arguments: [Any] = []) -> String? {
-        guard let script else { return nil }
-        script.exception = nil
-        guard let value = script.objectForKeyedSubscript(name)?.call(withArguments: arguments),
-              script.exception == nil, value.isString else {
-            assertionFailure("Block people script failed in \(name)")
-            return nil
-        }
-        return value.toString()
     }
 }
 

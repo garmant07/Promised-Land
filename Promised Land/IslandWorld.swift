@@ -125,9 +125,11 @@ nonisolated struct PeopleLayerKey: Equatable, Sendable {
     /// change during a pan, but do the moment anyone moves, even between ticks of the clock.
     let places: [Int]
     let over: [[Int]]
-    let facingLeft: Bool
+    let poses: [BlockPeoplePictures.Pose]
     /// The avatar's look (its hash).
     let avatar: Int
+    var blockPictures = 0
+    var blockSize: BlockPeoplePictures.Size = .one
     var villagerPictures = 0
     var villagerSize: VillagerPictures.Size = .small
     var villagersActive = true

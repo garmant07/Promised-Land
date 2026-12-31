@@ -77,7 +77,7 @@ struct AvatarPartPicker: View {
                             Text(option.rawValue.splitCamel)
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.text)
-                                .lineLimit(2)
+                                .lineLimit(2, reservesSpace: true)
                                 .multilineTextAlignment(.center)
                                 .minimumScaleFactor(0.7)
                                 .fixedSize(horizontal: false, vertical: true)

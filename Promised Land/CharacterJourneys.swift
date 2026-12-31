@@ -105,7 +105,7 @@ struct JourneyStopData: Identifiable, Hashable, ReviewableContent {
 
 struct CharacterJourney: Identifiable, Hashable, ReviewableContent {
     let id: String
-    /// Matches the char_ asset.
+    /// Picks the character's figure in the block-people script and its look in `AvatarPresets`.
     let characterId: String
     let title: String
     let subtitle: String

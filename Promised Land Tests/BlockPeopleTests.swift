@@ -77,6 +77,14 @@ extension ImageRenderingTests {
             #expect(matches(actual, expected), "\(name)")
             #expect(!matches(actual, expected, flipY: true), "\(name) flipped")
             #expect(!matches(actual, expected, flipX: true), "\(name) mirrored")
+            let frame = try #require(BlockPeoplePictures.Worker.rasterize(figure, size: .four))
+            let island = ImageRenderer(content: Canvas { context, _ in
+                frame.draw(in: context, at: CGPoint(x: 160, y: 340), blockSize: 4)
+            }.frame(width: 320, height: 416))
+            let rendered = try pixels(#require(island.cgImage))
+            #expect(matches(rendered, expected), "\(name) island")
+            #expect(!matches(rendered, expected, flipY: true), "\(name) island flipped")
+            #expect(!matches(rendered, expected, flipX: true), "\(name) island mirrored")
         }
 
         private func pixels(_ image: CGImage) throws -> [UInt8] {

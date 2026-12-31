@@ -29,7 +29,7 @@ struct LoadingCloudTests {
     func peopleLayerHoldsStill() {
         func key(_ pan: CGSize) -> PeopleLayerKey {
             PeopleLayerKey(drawPan: PanStep.drawPan(pan), zoom: 1, time: 5, people: ["me"], places: [80, 80], over: [[]],
-                           facingLeft: false, avatar: 1, zooming: false, size: CGSize(width: 390, height: 844))
+                           poses: [.init(facing: .downRight)], avatar: 1, zooming: false, size: CGSize(width: 390, height: 844))
         }
         #expect(key(CGSize(width: 10, height: 5)) == key(CGSize(width: 30, height: -20)))   // same step: not redrawn
         #expect(key(CGSize(width: 10, height: 5)) != key(CGSize(width: 200, height: 5)))    // next step: redrawn
