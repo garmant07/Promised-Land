@@ -15,6 +15,8 @@ enum StorageKeys {
     static let libraryRevealed = "libraryRevealed"
     static let journeyStopsSeen = "journeyStopsSeen"
     static let journeysCompleted = "journeysCompleted"
+    /// Journey IDs whose Meet cards have been shown (a set, stored as an array).
+    static let journeyMeetSeen = "journeys.meetSeen"
     static let throneRevealed = "throneRevealed"
     // Legacy key retained for the one-time Strict-mode migration.
     static let readingStrictness = "reading.strictness"
@@ -104,6 +106,7 @@ struct SettingsView: View {
         AppPreferences.defaults.removeObject(forKey: StorageKeys.celebrated)
         AppPreferences.defaults.removeObject(forKey: StorageKeys.journeyStopsSeen)
         AppPreferences.defaults.removeObject(forKey: StorageKeys.journeysCompleted)
+        JourneyMeetSeen.reset()
         AppPreferences.defaults.removeObject(forKey: StorageKeys.throneRevealed)
         message = "Progress cleared. A fresh start."
     }

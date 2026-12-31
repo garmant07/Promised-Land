@@ -62,7 +62,12 @@ struct JourneyMoveStage43Tests {
 
     @Test func newFieldsAreEmpty() {
         for journey in CharacterJourneys.all {
-            #expect(journey.biography.isEmpty && journey.sources.isEmpty, "\(journey.id)")
+            // Stage 44: Paul now has his three Meet cards and their sources. Everyone else is still empty.
+            if journey.id == "paul" {
+                #expect(journey.biography.count == 3 && journey.sources.count == 3, "paul")
+            } else {
+                #expect(journey.biography.isEmpty && journey.sources.isEmpty, "\(journey.id)")
+            }
             for stop in journey.stops {
                 #expect(stop.date == nil && stop.context.isEmpty && stop.scholarsDiffer == nil
                         && stop.letter == nil && stop.sourceIDs.isEmpty, "\(stop.id)")

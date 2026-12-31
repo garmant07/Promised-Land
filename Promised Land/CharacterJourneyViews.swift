@@ -19,6 +19,7 @@ struct CharacterJourneysView: View {
                             JourneyCardRow(journey: journey, progress: progress.journeyProgress(journey))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("journey-row-\(journey.id)")
                     }
                 }
                 .padding(16)
@@ -120,8 +121,15 @@ struct JourneyMapView: View {
     @CurrentAvatar private var avatar: Avatar
     @State private var openStop: JourneyStopData?
     @State private var readingChapter: ChapterRef?
+    /// "Meet <name>" cards: open by themselves the first time, and again from the person button.
+    @State private var showMeet: Bool
 
     private let rowHeight: CGFloat = 118
+
+    init(journey: CharacterJourney) {
+        self.journey = journey
+        _showMeet = State(initialValue: JourneyMeetSeen.shouldOpenAutomatically(journey))
+    }
 
     var body: some View {
         let p = progress.journeyProgress(journey)
@@ -147,8 +155,20 @@ struct JourneyMapView: View {
         .themedScreen()
         .navigationTitle(journey.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !journey.meetCards().isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showMeet = true } label: { Image(systemName: "person.circle") }
+                        .accessibilityLabel("Meet \(journey.name)")
+                        .accessibilityIdentifier("journey-person")
+                }
+            }
+        }
         .sheet(item: $openStop) { stop in StopCardView(stop: stop, journey: journey) }
         .fullScreenReading(item: $readingChapter)
+        .fullScreenCover(isPresented: $showMeet) {
+            JourneyMeetView(journey: journey, cards: journey.meetCards()) { showMeet = false }
+        }
     }
 
     private func header(_ p: JourneyProgress) -> some View {

@@ -3148,3 +3148,14 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - Sort rule stays in code (fewest chapters, then the file's `order`). Files were generated from `JourneysBaseline.json`, not retyped.
 - New optional fields (biography, sources, stop date/context/scholarsDiffer/letter/sourceIDs) are empty and not shown yet.
 - Tests: permanent `JourneyBaselineTests` (IDs, characterId, rarity, required set, celebrated safety); Stage 43 only `JourneyMoveStage43Tests` (stop IDs/order, ordered required list, exact text; Stages 45–46 may update these on purpose); `JourneyFileTests` (validation, byte-identical copies, gating).
+
+## Stage 44 A — Meet cards
+- Two optional fields, both decoded with defaults so older files load unchanged: `biography[].references` (custom `init(from:)` in an extension, to keep the memberwise init) and `date.note` (`String?`).
+- Paul's three Meet cards and three sources are in both copies of `paul.json`. Paul stays `reviewed: false`, so Release shows no Meet and no person button for him.
+- `CharacterJourney.meetCards(showsDrafts:)` is the single visibility rule. `sources(for:)` resolves IDs in citation order and skips unknown or repeated ones; the file tests make sure none ships.
+- `JourneyMeetSeen` (in JourneyMeetView.swift) keeps a set of journey IDs under `journeys.meetSeen` in `AppPreferences.defaults`, so `-uiTestStore` is isolated. Settings → Reset progress clears it.
+- `JourneyMapView` decides in its `init` whether to open Meet, so the map never flashes first. Meet is a `fullScreenCover`; Start journey, Skip and back all mark it as seen. The person button (top right) shows only when Meet cards are visible.
+- Card changes: Next/Start buttons, plus a sideways swipe (a `simultaneousGesture` that only reads `onEnded`, so a cancelled drag leaves nothing behind). Reduce Motion swaps cards with no slide.
+- The "N sources" count is the card's cited sources only (Paul's first card shows "1 source"). The mockup's "5 sources" doesn't match any rule from the data; Bible references appear in the Sources sheet's "The Bible" row instead.
+- `JourneySourcesSheet` was built in A because the Meet cards need it. B reuses it for stops.
+- Gotcha: an `.accessibilityIdentifier` on a whole screen is passed down to its buttons and replaces theirs. The Meet marker now sits on the header only.

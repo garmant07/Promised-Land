@@ -56,6 +56,9 @@ those that point at the text, e.g.:
   confirm). John's journey: that the beloved disciple and the author of the letters and
   Revelation are John is church tradition, not stated in the texts (see the journey's note).
 - Map positions are not used (journeys are a level map, not geography).
+- **Stage 44: Paul's three Meet cards** (`Content/Journeys/paul.json` → `biography`, `sources` S6-5, S4-2,
+  S4-7). Wording copied from the reviewed content draft. Paul's journey stays `reviewed: false`, so
+  Release hides the cards until a person signs it off. Check the references under each card and the page ranges.
 
 ## 3. Bible text and deep dives
 - **New sample text:** John 15:12–14 (ASV) in `BibleData.swift`. Check against the ASV.

@@ -23,12 +23,14 @@ nonisolated struct ChapterSpan: Hashable, Sendable {
 }
 
 // MARK: - Optional history fields
-// Stage 43 adds room for these. They are empty in every file until Stages 44–46, and no view shows them yet.
+// Stage 43 added room for these; Stage 44 shows the Meet cards, context and notes. Dates on the map and letters come later.
 
 /// When a stop happened, e.g. "c. AD 50".
 nonisolated struct JourneyDate: Hashable, Sendable, Codable {
     let label: String
     let approx: Bool
+    /// The highlighted note at the top of a stop sheet, e.g. "The one fixed date…". Optional in the file.
+    var note: String? = nil
 }
 
 /// A short book or article that a journey's facts rest on. `id` is only meaningful inside its own file.
@@ -46,7 +48,22 @@ nonisolated struct JourneySource: Hashable, Sendable, Codable {
 nonisolated struct JourneyBiographyCard: Hashable, Sendable, Codable {
     let title: String
     let text: String
+    /// Bible references shown under the card, e.g. "Acts 22:3". References only, never Bible wording. Optional in the file.
+    var references: [String] = []
     let sourceIDs: [String]
+}
+
+extension JourneyBiographyCard {
+    private enum CodingKeys: String, CodingKey { case title, text, references, sourceIDs }
+
+    /// `references` may be missing in a file; it then reads as empty.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        title = try c.decode(String.self, forKey: .title)
+        text = try c.decode(String.self, forKey: .text)
+        references = try c.decodeIfPresent([String].self, forKey: .references) ?? []
+        sourceIDs = try c.decode([String].self, forKey: .sourceIDs)
+    }
 }
 
 /// Background for a stop: political, cultural or spiritual.
@@ -126,6 +143,21 @@ struct CharacterJourney: Identifiable, Hashable, ReviewableContent {
     var sources: [JourneySource] = []
 
     var name: String { title.replacingOccurrences(of: "'s journey", with: "") }
+
+    /// The Meet cards this build may show: none unless the journey is reviewed (or this is a Debug build).
+    func meetCards(showsDrafts: Bool = ContentGate.showsDrafts) -> [JourneyBiographyCard] {
+        reviewed || showsDrafts ? biography : []
+    }
+
+    /// The sources a card or stop cites, in the order cited. An ID that can't be found is skipped
+    /// (the file tests make sure none ships).
+    func sources(for ids: [String]) -> [JourneySource] {
+        var seen: Set<String> = []
+        return ids.compactMap { id in
+            guard seen.insert(id).inserted else { return nil }
+            return sources.first { $0.id == id }
+        }
+    }
 
     /// Every chapter the journey needs, in order.
     var requiredChapters: [(book: String, chapter: Int)] {
