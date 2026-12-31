@@ -126,7 +126,10 @@ nonisolated final class TileWalk: Sendable {
             let dx = b.x - a.x, dy = b.y - a.y
             let length = hypot(dx, dy)
             if length > 0 { facing = VillagerFacing(dx: dx, dy: dy) }
-            legs.append(Leg(dx: dx, dy: dy, length: length, pause: b.pause, boat: b.boat, facing: facing,
+            // The leg that closes the loop from a boat point (a fisherman rowing home to the shore
+            // point) is rowed too: he steps out at the shore point, not out on the water.
+            let boat = b.boat || (i == n - 1 && a.boat)
+            legs.append(Leg(dx: dx, dy: dy, length: length, pause: b.pause, boat: boat, facing: facing,
                             walkCarry: walkCarry[i], pausePose: poses[i], pauseCarry: pauseCarry[i],
                             lengthBefore: lengthBefore, pauseBefore: pauseBefore))
             if i < land { lengthBefore += length; pauseBefore += b.pause }
@@ -228,7 +231,7 @@ enum TileWalks {
     private(set) static var builds = 0
     static var builtCount: Int { cache.count }
 
-    private struct Book: Decodable {
+    nonisolated private struct Book: Decodable {
         let loops: [[[Double]]]
         let shore: [[[Double]]]?
     }

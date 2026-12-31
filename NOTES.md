@@ -3212,3 +3212,12 @@ iPhone 17 Simulator, full Bible, Debug: pan steady 60 fps (worst frame 16.8 ms);
 - The picture worker owns its JavaScript context. The Canvas only draws ready pictures.
 - The picture size changes after zoom settles. The renderer drops pictures in the background.
 - The player name tag follows the same panned ground point as the player.
+
+### Stage 46 walking spaces, part 1
+- Villagers on finished tiles play back the architect's loops (`TileWalks.swift`, `TileWalks/tile_walks.json`); villager i of a book walks loop i. Nothing searches for a path while the app runs.
+- The file is read once. Each loop's lengths and pauses are added up once per book, loop and role, in tile fractions, and shared; a pose is a binary search. Villagers compare by which walk they use, not its points.
+- Constant speed on loops (children 0.6 cells/s, others 0.36). Job holders alternate work and rest at stops; the harvester and baker carry after work until the next rest ends.
+- A fisherman on open sea walks the shore walk for his turn, then rows the old boat legs (old pace and easing). He carries from the shore point until his first rest on land.
+- Height lifts only the picture and its figureRect (height × 22/25.6 × u). The ground point used for depth stays unlifted, so who is in front of what doesn't change.
+- Every routine's points are kept: the no-loops fallback (decision 6), `boatTurns` and the sailor still read them.
+- Fix 1: the leg from the last boat point back to the shore point is rowed (boat picture, pace, easing); he steps out at the shore point. Before, he got out about 1.25 cells from land and walked home over the water. Guard: `VillagerWalkTests.rowsHome`.

@@ -94,7 +94,11 @@ nonisolated struct Routine: Sendable, Equatable {
 /// One villager on the island.
 struct Villager: Identifiable, Equatable {
     let id: String
+    /// Their role's routine (for a fisherman, turned toward the open sea). On a finished tile with
+    /// walking loops, `walk` sets where they go instead.
     let routine: Routine
+    /// The ready-made walk they follow, shared with anyone else on the same one (`TileWalks`).
+    let walk: TileWalk?
     /// The Place's footprint.
     let origin: CGPoint
     let size: CGFloat
@@ -102,14 +106,22 @@ struct Villager: Identifiable, Equatable {
     let phase: Double
     let kind: VillagerPictures.Kind
 
-    init(id: String, routine: Routine, origin: CGPoint, size: CGFloat, phase: Double,
+    init(id: String, routine: Routine, walk: TileWalk? = nil, origin: CGPoint, size: CGFloat, phase: Double,
          kind: VillagerPictures.Kind) {
         self.id = id
         self.routine = routine
+        self.walk = walk
         self.origin = origin
         self.size = size
         self.phase = phase
         self.kind = kind
+    }
+
+    /// Cheap: a walk is compared by which one it is, never point by point.
+    static func == (a: Villager, b: Villager) -> Bool {
+        guard a.id == b.id, a.kind == b.kind, a.origin == b.origin, a.size == b.size, a.phase == b.phase,
+              a.walk?.key == b.walk?.key else { return false }
+        return a.walk != nil || a.routine == b.routine
     }
 
     struct Pose {
@@ -117,6 +129,9 @@ struct Villager: Identifiable, Equatable {
         let pose: VillagerPose
         let carrying: Bool
         let facing: VillagerFacing
+        /// How high the ground is here, in art blocks. Only the picture is lifted; `point` stays
+        /// on the ground, because it decides who is in front of what.
+        var height: Double = 0
     }
 
     /// Place-local to grid.
@@ -136,7 +151,7 @@ struct Villager: Identifiable, Equatable {
         }
     }
 
-    var period: Double { Self.period(legs) }
+    var period: Double { walk?.period(size: Double(size)) ?? Self.period(legs) }
 
     private static func period(_ legs: [(from: CGPoint, to: CGPoint, walk: Double, pause: Double, arrive: Waypoint)]) -> Double {
         legs.reduce(0) { $0 + $1.walk + $1.pause }
@@ -144,6 +159,11 @@ struct Villager: Identifiable, Equatable {
 
     /// Everywhere the routine goes, as a grid rect (for culling before any pose maths).
     var bounds: CGRect {
+        if let walk {
+            let b = walk.bounds
+            return CGRect(x: origin.x + b.minX * size, y: origin.y + b.minY * size,
+                          width: b.width * size, height: b.height * size).insetBy(dx: -0.3, dy: -0.3)
+        }
         let pts = routine.waypoints.map(grid)
         let xs = pts.map(\.x), ys = pts.map(\.y)
         guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return .zero }
@@ -151,6 +171,15 @@ struct Villager: Identifiable, Equatable {
     }
 
     func pose(at time: TimeInterval) -> Pose {
+        if let walk {
+            let period = walk.period(size: Double(size))
+            guard period > 0 else { return Pose(point: grid(Waypoint(0.5, 0.5)), pose: .idle, carrying: false, facing: .downLeft) }
+            var t = (time + phase).truncatingRemainder(dividingBy: period)
+            if t < 0 { t += period }
+            let s = walk.spot(at: t, size: Double(size))
+            return Pose(point: CGPoint(x: origin.x + CGFloat(s.x) * size, y: origin.y + CGFloat(s.y) * size),
+                        pose: s.pose, carrying: s.carrying, facing: s.facing, height: s.height)
+        }
         let legs = legs
         guard legs.count > 1 else {
             return Pose(point: grid(routine.waypoints.first ?? Waypoint(0.5, 0.5)), pose: .idle, carrying: false, facing: .downLeft)
@@ -285,7 +314,7 @@ enum VillagerData {
         return turns
     }
 
-    private static func rotated(_ routine: Routine, by turns: Int) -> Routine {
+    static func rotated(_ routine: Routine, by turns: Int) -> Routine {
         guard turns > 0 else { return routine }
         let points = routine.waypoints.map { point in
             var (x, y) = (point.x, point.y)
@@ -320,6 +349,23 @@ enum VillagerData {
         return cuts.allSatisfy(open) && zip(cuts, cuts.dropFirst()).allSatisfy { open(($0 + $1) / 2) }
     }
 
+    /// The ready-made walk for villager `index` of a finished book, or nil to keep the routine:
+    /// the sailor keeps his boat route, and a book without loops keeps today's routines. A
+    /// fisherman on open sea walks the shore walk for that turn, then rows out as before.
+    private static func walk(book: String, index: Int, routine: Routine, turn: Int?) -> TileWalk? {
+        switch routine.role {
+        case .sailor, .crowd:
+            return nil
+        case .fisherman:
+            guard let turn else { return nil }
+            // The routine's shore point (1.2, 0.5), then its three boat points, already turned.
+            let trip = Array(routine.waypoints.dropFirst().prefix(4))
+            return TileWalks.shore(book: book, index: index, turn: turn, trip: trip)
+        default:
+            return TileWalks.loop(book: book, index: index, role: routine.role)
+        }
+    }
+
     /// Villagers for every complete Place (1 + richness, up to 4 each), and the plaza crowd.
     static func villagers(island: Island) -> [Villager] {
         var out: [Villager] = []
@@ -331,10 +377,12 @@ enum VillagerData {
             let count = min(perPlace, 1 + max(1, item.level))
             for (i, routine) in routines(for: spec.style).prefix(count).enumerated() {
                 let id = "\(plot.bookID)-\(i)"
+                let turn = island.boatTurns[id]
                 let chosen = routine.waypoints.contains { $0.pose == .boat }
-                    ? island.boatTurns[id].map { rotated(routine, by: $0) } ?? townsfolk
+                    ? turn.map { rotated(routine, by: $0) } ?? townsfolk
                     : routine
-                out.append(Villager(id: id, routine: chosen, origin: CGPoint(x: plot.x, y: plot.y),
+                out.append(Villager(id: id, routine: chosen, walk: walk(book: plot.bookID, index: i, routine: chosen, turn: turn),
+                                    origin: CGPoint(x: plot.x, y: plot.y),
                                     size: CGFloat(plot.size), phase: Double(Island.hash("\(plot.bookID)\(i)") % 97),
                                     kind: chosen.role.kind(id: id, index: i)))
             }

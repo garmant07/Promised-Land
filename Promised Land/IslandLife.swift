@@ -123,12 +123,24 @@ struct IslandLife: Equatable {
     struct FigurePicture {
         let kind: VillagerPictures.Kind
         let name: String
+        /// How high the ground under them is, in art blocks (raised ground on a finished tile).
+        var height: Double = 0
 
         fileprivate static func select(kind: VillagerPictures.Kind, pose: VillagerPose, facing: VillagerFacing,
-                                       carrying: Bool, time: TimeInterval, reduceMotion: Bool) -> Self {
+                                       carrying: Bool, time: TimeInterval, reduceMotion: Bool, height: Double = 0) -> Self {
             let frame = pose.pictureFrame(at: time, reduceMotion: reduceMotion)
-            return Self(kind: kind, name: "\(frame)|\(kind.skin(carrying: carrying))|\(facing.rawValue)")
+            return Self(kind: kind, name: "\(frame)|\(kind.skin(carrying: carrying))|\(facing.rawValue)", height: height)
         }
+    }
+
+    /// How far up raised ground lifts a picture, in points: an art block is 22 of the 25.6 units
+    /// a cell is wide. Only the picture moves; the feet used for depth stay on the ground.
+    static func lift(_ height: Double, u: CGFloat) -> CGFloat {
+        CGFloat(height) * 22 / 25.6 * u
+    }
+
+    private static func lifted(_ point: CGPoint, _ picture: FigurePicture, u: CGFloat) -> CGPoint {
+        picture.height == 0 ? point : CGPoint(x: point.x, y: point.y - lift(picture.height, u: u))
     }
 
     private func figurePicture(_ f: LifeDirector.Shown, reduceMotion: Bool) -> FigurePicture? {
@@ -137,6 +149,7 @@ struct IslandLife: Equatable {
         let facing: VillagerFacing
         let carrying: Bool
         let time: TimeInterval
+        var height = 0.0
         if f.id.hasPrefix("v"), let i = Int(f.id.dropFirst()), villagers.indices.contains(i) {
             let villager = villagers[i]
             let position = villager.pose(at: f.time)
@@ -145,6 +158,7 @@ struct IslandLife: Equatable {
             facing = position.facing
             carrying = position.carrying
             time = f.time + villager.phase
+            height = position.height
         } else if f.id.hasPrefix("t"), let i = Int(f.id.dropFirst()), travellers.indices.contains(i) {
             let traveller = travellers[i]
             let position = traveller.position(at: f.time)
@@ -158,7 +172,7 @@ struct IslandLife: Equatable {
         }
 
         return FigurePicture.select(kind: kind, pose: pose, facing: facing, carrying: carrying, time: time,
-                                    reduceMotion: reduceMotion)
+                                    reduceMotion: reduceMotion, height: height)
     }
 
     /// One villager or traveller the director chose, at its own time and fade.
@@ -167,7 +181,8 @@ struct IslandLife: Equatable {
         guard let picture = life.figurePicture(f, reduceMotion: reduceMotion) else { return }
         var g = c
         g.opacity = f.opacity
-        drawFigure(&g, picture, at: f.point, u: layout.u, size: size, pictures: pictures ?? .shared)
+        drawFigure(&g, picture, at: lifted(f.point, picture, u: layout.u), u: layout.u, size: size,
+                   pictures: pictures ?? .shared)
     }
 
     static func drawFigure(_ c: inout GraphicsContext, _ frame: FigurePicture, at point: CGPoint, u: CGFloat,
@@ -189,7 +204,7 @@ struct IslandLife: Equatable {
     /// The screen rect a villager or traveller covers (for depth against buildings).
     func figureRect(_ f: LifeDirector.Shown, u: CGFloat, reduceMotion: Bool) -> CGRect {
         guard let picture = figurePicture(f, reduceMotion: reduceMotion) else { return .null }
-        return Self.figureRect(picture, at: f.point, u: u)
+        return Self.figureRect(picture, at: Self.lifted(f.point, picture, u: u), u: u)
     }
 
     static func figureRect(_ picture: FigurePicture, at point: CGPoint, u: CGFloat) -> CGRect {
